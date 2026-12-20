@@ -1,0 +1,2024 @@
+/* ==========================================================================
+   29j-adaptive-widgets.css — 5-Size Adaptive Widget System & Flex-Scroll Containment
+   Sorts < 30 so 30-experience-layer.css remains the final stylesheet.
+   Strict selector policy: pure data-attribute & class selectors only.
+   Supports Dark Noir, Warm Parchment (.theme-light), custom --at-accent*,
+   Mobile (390x844), pointer: coarse, and prefers-reduced-motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. INSPECTOR & QUICK-SIZE POPOVER — LIVE ADAPTIVE SIZE MODE READOUT
+   -------------------------------------------------------------------------- */
+.atelier-studio-root .at-widget-cfg-label-row,
+.at-widget-drawer .at-widget-cfg-label-row,
+.at-widget-size-popover .at-widget-cfg-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+
+.atelier-studio-root .at-inspector-size-mode-pill,
+.at-widget-drawer .at-inspector-size-mode-pill,
+.at-widget-size-popover .at-inspector-size-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-family: var(--at-sans);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 15%, rgba(244, 238, 228, 0.04));
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 34%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 78%, #f8ede0);
+}
+
+.theme-light .atelier-studio-root .at-inspector-size-mode-pill,
+.theme-light .at-widget-drawer .at-inspector-size-mode-pill,
+.theme-light .at-widget-size-popover .at-inspector-size-mode-pill {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #b8622c) 88%, #2a180d);
+}
+
+/* --------------------------------------------------------------------------
+   2. BOUNDED FLEX-SCROLL CONTAINMENT (square / tall / stage)
+   Keeps headers pinned & lets inner lists scroll smoothly within exact row height.
+   -------------------------------------------------------------------------- */
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body > .at-panel > .at-w-head,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body > .at-panel > .at-panel-head,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body > .at-panel > .at-panel-top,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body > .at-w-section > .at-sec-head,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body > .at-panel > .at-adp-head {
+  flex-shrink: 0;
+}
+
+
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-focus-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-schedule-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-email-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-vitals-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-bookmarks-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-gallery-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-note-body,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-rs-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-pin-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-proj-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-proj-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-scripts-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-filmstrip,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-pillars,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-body,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-w-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-rings-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-checklist,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-list,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-rings-grid,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-checklist,
+.atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-log-recent-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 238, 228, 0.16) transparent;
+}
+
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-focus-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-schedule-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-email-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-vitals-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-bookmarks-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-gallery-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-note-body,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-rs-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-pin-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-proj-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-proj-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-scripts-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-filmstrip,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-pillars,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-body,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-w-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-rings-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-checklist,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-list,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-rings-grid,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-checklist,
+.theme-light .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-log-recent-list {
+  scrollbar-color: rgba(34, 28, 22, 0.18) transparent;
+}
+
+/* Wide Stage & Tall Column Expansions */
+.atelier-studio-root .at-bento-widget[data-size-class="stage"] .at-w-bookmarks-grid,
+.atelier-studio-root .at-bento-widget[data-size-class="stage"] .at-w-vitals-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+}
+
+.atelier-studio-root .at-bento-widget[data-size-class="tall"] .at-w-bookmarks-grid,
+.atelier-studio-root .at-bento-widget[data-size-class="tall"] .at-w-vitals-grid,
+.atelier-studio-root .at-bento-widget[data-size-class="tall"] .at-home-proj-grid,
+.atelier-studio-root .at-bento-widget[data-size-class="tall"] .at-home-scripts-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+/* --------------------------------------------------------------------------
+   3. ADAPTIVE COMPACT PANELS (MICRO FOCUS BOX + STEPPER & STRIP HORIZONTAL RAIL)
+   Engineered to fit cleanly inside 1r (152px calm / 120px body in Customize)
+   -------------------------------------------------------------------------- */
+.atelier-studio-root .at-bento-widget:not(.is-frameless) > .at-widget-body > .at-panel.at-adp-panel {
+  padding: 13px 16px 13px;
+  gap: 8px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-grid.is-editing .at-bento-widget:not(.is-frameless) > .at-widget-body > .at-panel.at-adp-panel {
+  padding: 9px 14px 10px;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-adp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 24px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-adp-title-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+
+.atelier-studio-root .at-adp-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-adp-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-family: var(--at-sans);
+  font-size: 10px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: rgba(244, 238, 228, 0.07);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  color: var(--at-muted, #a69f96);
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-adp-count.is-accent {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 82%, #fff2e4);
+}
+
+.atelier-studio-root .at-adp-head-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+
+.atelier-studio-root .at-adp-link {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Micro Stepper Controls (< 1/N >) */
+.atelier-studio-root .at-adp-step-nav,
+.atelier-studio-root .at-adp-rail-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-adp-step-nav.is-empty,
+.atelier-studio-root .at-adp-rail-nav.is-hidden {
+  display: none;
+}
+
+
+.atelier-studio-root button.at-adp-step-btn,
+.atelier-studio-root button.at-adp-rail-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.04);
+  color: var(--at-ink, #f4f0e8);
+  font-family: var(--at-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.atelier-studio-root button.at-adp-step-btn:hover:not(:disabled),
+.atelier-studio-root button.at-adp-rail-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(244, 238, 228, 0.06));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  color: #fff6eb;
+}
+
+.atelier-studio-root button.at-adp-step-btn:disabled,
+.atelier-studio-root button.at-adp-rail-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.atelier-studio-root .at-adp-step-cnt {
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--at-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--at-muted, #a69f96);
+  white-space: nowrap;
+}
+
+/* Micro Focus Stage & Slide Card */
+.atelier-studio-root .at-adp-step-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  outline: none;
+}
+
+.atelier-studio-root .at-adp-step-stage:focus-visible {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+}
+
+
+.atelier-studio-root .at-adp-focus-item {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: rgba(244, 238, 228, 0.035);
+  color: var(--at-ink, #f4f0e8);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-adp-focus-item:hover {
+  background: rgba(244, 238, 228, 0.065);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, rgba(244, 238, 228, 0.14));
+}
+
+.atelier-studio-root .at-adp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-adp-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-adp-item-title {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.28;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-adp-item-sub {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--at-muted, #a69f96);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-adp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+
+.atelier-studio-root .at-adp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(244, 238, 228, 0.07);
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  color: var(--at-muted, #a69f96);
+}
+
+.atelier-studio-root .at-adp-pill.is-accent {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 82%, #fff2e4);
+}
+
+.atelier-studio-root .at-adp-pill.is-warn {
+  background: rgba(229, 83, 83, 0.16);
+  border-color: rgba(229, 83, 83, 0.36);
+  color: #f8a29b;
+}
+
+.atelier-studio-root .at-adp-empty {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 2px;
+}
+
+/* Strip Horizontal Rail & Chips */
+.atelier-studio-root .at-adp-rail-shell {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.atelier-studio-root .at-adp-rail-shell > .at-rail-mask {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.atelier-studio-root .at-adp-rail-track {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  padding: 2px 1px;
+}
+
+.atelier-studio-root .at-adp-rail-track::-webkit-scrollbar {
+  display: none;
+}
+
+
+.atelier-studio-root .at-adp-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  max-height: 76px;
+  max-width: 248px;
+  padding: 9px 12px;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: rgba(244, 238, 228, 0.038);
+  color: var(--at-ink, #f4f0e8);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.atelier-studio-root .at-adp-chip:hover {
+  background: rgba(244, 238, 228, 0.075);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 42%, rgba(244, 238, 228, 0.16));
+}
+
+/* Interactive Check & Habit Dots */
+.atelier-studio-root button.at-adp-check-btn,
+.atelier-studio-root .at-adp-habit-dot {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 238, 228, 0.28);
+  background: transparent;
+  color: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root button.at-adp-check-btn:hover,
+.atelier-studio-root .at-adp-habit-chip:hover .at-adp-habit-dot,
+.atelier-studio-root .at-adp-habit-slide:hover .at-adp-habit-dot {
+  border-color: var(--at-accent, #d9844e);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent);
+}
+
+.atelier-studio-root button.at-adp-check-btn.is-checked,
+.atelier-studio-root .at-adp-habit-dot.is-done {
+  background: var(--at-accent, #d9844e);
+  border-color: var(--at-accent, #d9844e);
+  color: #151210;
+}
+
+.atelier-studio-root .at-adp-habit-chip.is-done .at-adp-item-title,
+.atelier-studio-root .at-adp-habit-slide.is-done .at-adp-item-title {
+  color: var(--at-muted, #a69f96);
+}
+
+
+/* Progress Bar (Projects) */
+.atelier-studio-root .at-adp-proj-chip {
+  min-width: 176px;
+}
+
+.atelier-studio-root .at-adp-prog {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.09);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.atelier-studio-root .at-adp-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+}
+
+/* Books Mini Cover Thumb */
+.atelier-studio-root .at-adp-book-thumb {
+  width: 30px;
+  height: 42px;
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(244, 238, 228, 0.06));
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--at-ink, #f4f0e8);
+}
+
+
+.atelier-studio-root .at-adp-book-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gallery Micro Slide & Strip 4:3 Filmstrip Chips */
+.atelier-studio-root .at-adp-gal-slide {
+  position: relative;
+  height: 100%;
+  min-height: 68px;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+.atelier-studio-root .at-adp-gal-chip {
+  width: 96px;
+  height: 68px;
+  min-height: 68px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.atelier-studio-root .at-adp-gal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.atelier-studio-root .at-adp-gal-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 550;
+  color: #f7f3ec;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 14, 0.78) 100%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Homelab Vital Status Dot & Readout */
+.atelier-studio-root .at-adp-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #52c48a;
+  box-shadow: 0 0 0 3px rgba(82, 196, 138, 0.16);
+}
+
+.atelier-studio-root .at-adp-status-dot.is-warn {
+  background: #e3a74f;
+  box-shadow: 0 0 0 3px rgba(227, 167, 79, 0.18);
+}
+
+.atelier-studio-root .at-adp-status-dot.is-crit {
+  background: #e55b5b;
+  box-shadow: 0 0 0 3px rgba(229, 91, 91, 0.2);
+}
+
+.atelier-studio-root .at-adp-vital-val {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--at-ink, #f4f0e8);
+  line-height: 1.15;
+}
+
+.atelier-studio-root .at-adp-inline-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Quick-Jot Compact Inline Bar & Rhythm Dots */
+.atelier-studio-root .at-adp-jot-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 0;
+}
+
+
+.atelier-studio-root input.at-adp-jot-inp {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.04);
+  color: var(--at-ink, #f4f0e8);
+  font-family: var(--at-sans);
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root input.at-adp-jot-inp:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent);
+}
+
+.atelier-studio-root .at-adp-rhythm-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-adp-rhythm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.14);
+}
+
+.atelier-studio-root .at-adp-rhythm-dot.is-lit {
+  background: var(--at-accent, #d9844e);
+}
+
+
+/* Note-Embed Compact Excerpt */
+.atelier-studio-root .at-adp-note-excerpt {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(244, 238, 228, 0.03);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-adp-note-lines {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--at-muted, #a69f96);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   4. BESPOKE 5-SIZE CSS ADAPTATIONS FOR INSTRUMENT / VISUAL WIDGETS
+      (clock, weather, focus-timer, daily-momentum, hero, smart-brief)
+   -------------------------------------------------------------------------- */
+
+/* --- CLOCK --- */
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] > .at-widget-body > .at-clk-widget,
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] > .at-widget-body > .at-clk-widget {
+  padding: 12px 16px;
+  gap: 6px;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] .at-clk-head,
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] .at-clk-head {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] .at-clk-stage {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] .at-clk-dial-wrap {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] .at-clk-hm {
+  font-size: 1.85rem;
+}
+
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="micro"] .at-clk-zone-pill {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] .at-clk-stage {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] .at-clk-dial-wrap {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] .at-clk-hm {
+  font-size: 2.05rem;
+}
+
+/* --- WEATHER --- */
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="micro"] > .at-widget-body > .at-wx-widget,
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="strip"] > .at-widget-body > .at-wx-widget {
+  padding: 12px 16px;
+  gap: 6px;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="micro"] .at-wx-meta {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="micro"] .at-wx-temp {
+  font-size: 1.8rem;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="strip"] .at-wx-hero {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="strip"] .at-wx-temp {
+  font-size: 1.9rem;
+}
+
+/* --- FOCUS TIMER --- */
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] > .at-widget-body > .at-w-focus,
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] > .at-widget-body > .at-w-focus {
+  padding: 12px 16px;
+  gap: 8px;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-head,
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-presets,
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-label {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-main {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-time {
+  font-size: 1.65rem;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-head {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-focus-main {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-focus-time {
+  font-size: 1.85rem;
+}
+
+/* --- DAILY MOMENTUM --- */
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="micro"] > .at-widget-body > .at-w-momentum,
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] > .at-widget-body > .at-w-momentum {
+  padding: 12px 16px;
+  gap: 6px;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="micro"] .at-w-momentum-goals,
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="micro"] .at-w-momentum-intention,
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] .at-w-momentum-intention {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="micro"] .at-w-momentum-ring,
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] .at-w-momentum-ring {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] .at-w-momentum-body {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] .at-w-momentum-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+/* --- HERO & SMART BRIEF --- */
+.atelier-studio-root .at-bento-widget[data-widget-type="hero"][data-row-span="1"] .at-hero {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"][data-row-span="1"] .at-brief-bar {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. WARM PARCHMENT LIGHT MODE PARITY (.theme-light)
+   -------------------------------------------------------------------------- */
+.theme-light .atelier-studio-root .at-adp-title,
+.theme-light .atelier-studio-root .at-adp-item-title,
+.theme-light .atelier-studio-root .at-adp-vital-val {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-adp-item-sub,
+.theme-light .atelier-studio-root .at-adp-step-cnt,
+.theme-light .atelier-studio-root .at-adp-note-lines {
+  color: #6b635b;
+}
+
+.theme-light .atelier-studio-root .at-adp-count,
+.theme-light .atelier-studio-root .at-adp-pill {
+  background: rgba(34, 28, 22, 0.055);
+  border-color: rgba(34, 28, 22, 0.11);
+  color: #5c534a;
+}
+
+.theme-light .atelier-studio-root .at-adp-count.is-accent,
+.theme-light .atelier-studio-root .at-adp-pill.is-accent {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #b8622c) 88%, #2a180d);
+}
+
+.theme-light .atelier-studio-root .at-adp-pill.is-warn {
+  background: rgba(208, 66, 66, 0.1);
+  border-color: rgba(208, 66, 66, 0.28);
+  color: #a62626;
+}
+
+.theme-light .atelier-studio-root button.at-adp-step-btn,
+.theme-light .atelier-studio-root button.at-adp-rail-btn {
+  background: #f5efe6;
+  border-color: rgba(34, 28, 22, 0.13);
+  color: #2c2621;
+}
+
+.theme-light .atelier-studio-root button.at-adp-step-btn:hover:not(:disabled),
+.theme-light .atelier-studio-root button.at-adp-rail-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 46%, transparent);
+  color: #8f3f13;
+}
+
+.theme-light .atelier-studio-root .at-adp-focus-item,
+.theme-light .atelier-studio-root .at-adp-chip,
+.theme-light .atelier-studio-root .at-adp-note-excerpt {
+  background: #f8f3eb;
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-adp-focus-item:hover,
+.theme-light .atelier-studio-root .at-adp-chip:hover {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 40%, rgba(34, 28, 22, 0.14));
+}
+
+.theme-light .atelier-studio-root button.at-adp-check-btn,
+.theme-light .atelier-studio-root .at-adp-habit-dot {
+  border-color: rgba(34, 28, 22, 0.28);
+}
+
+.theme-light .atelier-studio-root button.at-adp-check-btn.is-checked,
+.theme-light .atelier-studio-root .at-adp-habit-dot.is-done {
+  color: #ffffff;
+}
+
+.theme-light .atelier-studio-root .at-adp-prog,
+.theme-light .atelier-studio-root .at-adp-rhythm-dot {
+  background: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light .atelier-studio-root .at-adp-book-thumb {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, #f4ede3);
+  border-color: rgba(34, 28, 22, 0.12);
+  color: #2c2621;
+}
+
+.theme-light .atelier-studio-root input.at-adp-jot-inp {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #1c1917;
+}
+
+/* --------------------------------------------------------------------------
+   6. MOBILE (390x844), COARSE POINTER & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-focus-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-schedule-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-email-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-vitals-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-bookmarks-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-gallery-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-w-note-body,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-rs-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-lp-pin-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-proj-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-proj-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-home-scripts-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-filmstrip,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-pillars,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-body,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-w-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-rings-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-habits-checklist,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-list,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-rings-grid,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-hab-checklist,
+  .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) .at-log-recent-list {
+    flex: 0 0 auto;
+    overflow-y: visible;
+    max-height: none;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="clock"][data-size-class="strip"] .at-clk-stage,
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="strip"] .at-wx-hero,
+  .atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-focus-main,
+  .atelier-studio-root .at-bento-widget[data-widget-type="daily-momentum"][data-size-class="strip"] .at-w-momentum-body {
+    flex-wrap: wrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. WAVE 24 EDGE-CASE POLISH: CONTENT PIPELINE (ZERO CLIPPING) &
+      HABITS (ZERO DEAD SPACE ACROSS 1r..4r AND GRID | RINGS | CHECKLIST)
+   -------------------------------------------------------------------------- */
+
+/* 7A. Content Pipeline — Strict Bounded Flex Discipline Across 1r..5r */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] > .at-widget-body > .at-w-section.at-content-widget-host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 15px 18px 13px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-sec-head {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-filmstrip {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  min-height: 0;
+  align-content: start;
+  padding-right: 2px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-thumb {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 9px 12px 10px;
+  gap: 4px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-channel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"] .at-story-title {
+  font-size: 0.94rem;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 2r Bounded Height: compact thumbnail geometry so titles, stage pills & footer never clip */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-thumb {
+  height: 82px;
+  min-height: 76px;
+  aspect-ratio: auto;
+}
+
+.atelier-studio-root .at-bento-grid.is-editing .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-thumb {
+  height: 70px;
+  min-height: 66px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-body {
+  padding: 8px 11px 9px;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-title {
+  font-size: 0.89rem;
+  line-height: 1.24;
+  -webkit-line-clamp: 2;
+}
+
+/* Square (<=6 cols, 2r): crisp horizontal story rows instead of tall cramped vertical thumbs */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-filmstrip {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-card {
+  flex-direction: row;
+  align-items: stretch;
+  border-radius: 12px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-thumb {
+  width: 92px;
+  min-width: 92px;
+  height: auto;
+  min-height: 62px;
+  aspect-ratio: auto;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-thumb .at-stage-pill {
+  font-size: 9px;
+  padding: 2px 6px;
+  top: 5px;
+  left: 5px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-thumb .at-pin-thumb-btn {
+  display: none;
+}
+
+/* Tall (<=5 cols, 3r+): balanced vertical cards with bounded thumbs */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="tall"] .at-filmstrip {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="tall"] .at-story-thumb {
+  height: 92px;
+  aspect-ratio: auto;
+}
+
+/* Stage 3r+: generous editorial thumbs */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="stage"][data-row-span="3"] .at-story-thumb,
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="stage"][data-row-span="4"] .at-story-thumb,
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="stage"][data-row-span="5"] .at-story-thumb {
+  height: 112px;
+  aspect-ratio: auto;
+}
+
+/* Compact Non-Clipping Footer (Channels Rail + Pipeline Count) */
+.atelier-studio-root .at-content-widget-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 26px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+.atelier-studio-root .at-content-widget-foot .at-strip-rail-shell {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.atelier-studio-root .at-content-widget-foot .at-channel-chip {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.atelier-studio-root .at-content-foot-count {
+  font-size: 10.6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--at-muted, #a69f96);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.theme-light .atelier-studio-root .at-content-widget-foot {
+  border-top-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-content-foot-count {
+  color: #6b635b;
+}
+
+/* 7B. Habits Widget — Zero Dead Space Across 1r..4r & Grid | Rings | Checklist */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] > .at-widget-body > .at-panel.at-habits-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-head {
+  flex-shrink: 0;
+}
+
+/* Home Habits Bento card keeps a calm header — never render the inline Grid|Rings|List switcher */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-style-seg,
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-acts .at-style-seg {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Automatic Bento dimension adaptation for Home Habits (square / tall / stage) */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"][data-size-class="stage"] .at-habits-w-list:not(.at-habits-rings-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"][data-size-class="stage"] .at-habits-rings-grid {
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"][data-size-class="tall"] .at-habits-w-list:not(.at-habits-rings-grid) {
+  gap: 8px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Grid mode (default): stretch rows gracefully in narrow cards; 2-col grid in wide cards */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list:not(.at-habits-rings-grid):not(.at-habits-checklist) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list:not(.at-habits-rings-grid):not(.at-habits-checklist) > .at-habit-row {
+  flex: 1 1 auto;
+  min-height: 36px;
+  max-height: 58px;
+}
+
+/* Rings mode: auto-fit stretches columns across full width & align-content fills vertical height cleanly */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  grid-auto-rows: minmax(98px, 1fr);
+  align-content: stretch;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] button.at-habit-ring-card {
+  justify-content: space-between;
+  min-height: 98px;
+}
+
+/* Checklist mode: balanced vertical distribution in narrow cards */
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-checklist > .at-habit-row.is-checklist {
+  flex: 1 1 auto;
+  min-height: 34px;
+  max-height: 54px;
+}
+
+/* Wide Stage Habits (>=560px container): 2-column balanced grids eliminate right-side empty voids */
+@container at-widget (min-width: 560px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list:not(.at-habits-rings-grid):not(.at-habits-checklist) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(40px, 1fr);
+    align-content: stretch;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list:not(.at-habits-rings-grid):not(.at-habits-checklist) > .at-habit-row {
+    max-height: 68px;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 4px;
+    align-content: start;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-rings-grid {
+    grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  }
+}
+
+/* Calm Rhythm Summary Footer inside 2r..4r Habits Widgets */
+.atelier-studio-root .at-habits-w-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+.atelier-studio-root .at-habits-w-foot-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-habits-w-foot-bar {
+  width: 54px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-habits-w-foot-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  transition: width 200ms ease;
+}
+
+.atelier-studio-root .at-habits-w-foot-txt {
+  font-size: 11px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--at-muted, #a69f96);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-habits-w-foot-spark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-habits-w-foot-col {
+  width: 4px;
+  min-height: 3px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.22);
+}
+
+.atelier-studio-root .at-habits-w-foot-col.is-high {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 68%, rgba(244, 238, 228, 0.2));
+}
+
+.atelier-studio-root .at-habits-w-foot-col.is-today {
+  background: var(--at-accent, #d9844e);
+}
+
+.theme-light .atelier-studio-root .at-habits-w-foot {
+  border-top-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-habits-w-foot-bar {
+  background: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-habits-w-foot-txt {
+  color: #6b635b;
+}
+
+.theme-light .atelier-studio-root .at-habits-w-foot-col {
+  background: rgba(34, 28, 22, 0.18);
+}
+
+/* 1r Adaptive Habit Chip Accent Parity */
+.atelier-studio-root .at-adp-habit-chip .at-adp-habit-dot,
+.atelier-studio-root .at-adp-habit-slide .at-adp-habit-dot {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 72%, rgba(244, 238, 228, 0.28));
+}
+
+.atelier-studio-root .at-adp-habit-chip .at-adp-habit-dot.is-done,
+.atelier-studio-root .at-adp-habit-slide .at-adp-habit-dot.is-done {
+  background: var(--hab-color, var(--at-accent, #d9844e));
+  border-color: var(--hab-color, var(--at-accent, #d9844e));
+}
+
+@media (max-width: 720px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-card {
+    flex-direction: column;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-size-class="square"] .at-story-thumb {
+    width: 100%;
+    height: 112px;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-w-list:not(.at-habits-rings-grid):not(.at-habits-checklist) > .at-habit-row,
+  .atelier-studio-root .at-bento-widget[data-widget-type="habits"] .at-habits-checklist > .at-habit-row.is-checklist {
+    flex: 0 0 auto;
+    max-height: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root button.at-adp-step-btn,
+  .atelier-studio-root button.at-adp-rail-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 16px;
+  }
+
+  .atelier-studio-root button.at-adp-check-btn,
+  .atelier-studio-root .at-adp-habit-dot {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root button.at-adp-step-btn,
+  .atelier-studio-root button.at-adp-rail-btn,
+  .atelier-studio-root .at-adp-focus-item,
+  .atelier-studio-root .at-adp-chip,
+  .atelier-studio-root button.at-adp-check-btn,
+  .atelier-studio-root .at-adp-habit-dot {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. WAVE 24 FOLLOW-UP: ALL-WIDGET ZERO CUT-OFF CONTAINMENT AUDIT
+   Guarantees zero clipped headers, pills, inputs, timers, or footers across
+   all 11 core Bento widgets at every colSpan (3..12) & rowSpan (1r..4r).
+   -------------------------------------------------------------------------- */
+
+/* 8A. Universal 1r Micro / Strip Horizontal & Vertical Safety */
+.atelier-studio-root .at-bento-widget:not(.is-frameless) > .at-widget-body > .at-panel.at-adp-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.atelier-studio-root .at-adp-focus-item {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-adp-chip {
+  min-width: 0;
+  max-width: min(248px, 88%);
+}
+
+.atelier-studio-root .at-adp-mail-slide,
+.atelier-studio-root .at-adp-mail-chip,
+.atelier-studio-root .at-adp-vital-slide,
+.atelier-studio-root .at-adp-vital-chip {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-adp-inline-acts {
+  flex-shrink: 0;
+}
+
+/* 8B. Tasks Widget — Let .at-panel-top shrink so Open Tasks, Done Today & Quick-Add NEVER clip at 2r..4r */
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel {
+  padding: 14px 18px 12px;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel > .at-panel-top {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-panel-head,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-home-cap-wrap,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-home-sched-strip,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-wins-drawer,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-inline-add,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-footer {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* At 2r bounded height, keep schedule strip single-row scrollable & tighten drawers so tasks + Done Today never clip */
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-panel-head {
+  margin-bottom: 4px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-home-cap-wrap {
+  margin-bottom: 5px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-home-sched-strip {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  margin-bottom: 6px;
+  padding-bottom: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-home-sched-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-home-sched-pill,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-home-sched-more {
+  flex-shrink: 0;
+}
+
+/* Breathable Tasks list across 2r..4r: zero negative-margin clip, clean scroll fade cue, smooth scroll flow at rest */
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-list {
+  flex: 1 1 0;
+  min-height: 36px;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px 6px 0;
+  margin: 0;
+  scroll-padding-bottom: 10px;
+}
+
+/* Subtle bottom/top scroll-edge fade cue ONLY when hidden tasks lie beyond the scroll edge */
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-list.has-more-below {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 20px), transparent 100%);
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-list.has-more-above:not(.has-more-below) {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16px, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16px, #000 100%);
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-list.has-more-above.has-more-below {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14px, #000 calc(100% - 20px), transparent 100%);
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-item {
+  min-height: 36px;
+  padding: 6px 8px;
+  margin: 0;
+  gap: 8px;
+  box-sizing: border-box;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-left {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-tag,
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-play {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@keyframes at-task-row-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-item.is-just-revealed {
+  animation: at-task-row-reveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Inline "N more ↓" expansion: flex-basis: auto lets card genuinely grow to reveal hidden rows with zero clipping */
+.atelier-studio-root .at-bento-grid:not(.is-editing) .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded:not(.is-collapsed) {
+  height: auto;
+  min-height: var(--at-widget-h, 322px);
+  max-height: max(var(--at-widget-h, 322px), min(620px, 74vh));
+}
+
+.atelier-studio-root .at-bento-grid:not(.is-editing) .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded:not(.is-collapsed) > .at-widget-body {
+  flex: 1 1 auto;
+  height: auto;
+  max-height: none;
+}
+
+.atelier-studio-root .at-bento-grid:not(.is-editing) .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+.atelier-studio-root .at-bento-grid:not(.is-editing) .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel > .at-panel-top {
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded .at-tasks-panel .at-focus-list {
+  flex: 1 1 auto;
+  min-height: 160px;
+  max-height: min(360px, 46vh);
+  overscroll-behavior: contain;
+}
+
+.atelier-studio-root .at-wins-drawer:not([open]) > .at-wins-list {
+  display: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-wins-drawer[open] > .at-wins-list {
+  max-height: 92px;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-wins-drawer {
+  margin-top: 2px;
+  padding-top: 4px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"][data-row-span="2"] .at-tasks-panel .at-wins-summary {
+  padding: 2px 0;
+  line-height: 1.3;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-inline-add {
+  padding-top: 6px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-inline-input {
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-footer {
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-more-btn {
+  font-weight: 560;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="tasks"] .at-tasks-panel .at-focus-item.is-just-revealed {
+    animation: none;
+  }
+}
+
+/* 8C. Quick Jot Widget — Scrollable .at-home-jot-feed inside bounded 2r..5r + crisp 1r input */
+.atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-desk-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-desk-panel > .at-panel-top {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] .at-home-jot-section {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] .at-home-jot-feed {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 238, 228, 0.16) transparent;
+}
+
+.theme-light .atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] .at-home-jot-feed {
+  scrollbar-color: rgba(34, 28, 22, 0.18) transparent;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] input.at-adp-jot-inp {
+  min-width: 0;
+  height: 30px;
+}
+
+.atelier-studio-root button.at-adp-jot-collapsed-cta {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 0;
+  min-height: 36px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px dashed rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.025);
+  color: var(--at-muted, #a69f96);
+  font-family: var(--at-sans);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root button.at-adp-jot-collapsed-cta:hover {
+  background: rgba(244, 238, 228, 0.055);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.16));
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root button.at-adp-jot-collapsed-cta[hidden] {
+  display: none;
+}
+
+.atelier-studio-root .at-adp-jot-collapsed-lbl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-light .atelier-studio-root button.at-adp-jot-collapsed-cta {
+  border-color: rgba(34, 28, 22, 0.16);
+  background: rgba(34, 28, 22, 0.025);
+  color: #6b635b;
+}
+
+.theme-light .atelier-studio-root button.at-adp-jot-collapsed-cta:hover {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 45%, rgba(34, 28, 22, 0.16));
+  color: #1c1917;
+}
+
+/* 8D. Focus Timer — Zero Right-Edge Control Clip at 3/12 x 1r (micro) & Compact Widths */
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"] .at-w-focus-main {
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"] .at-w-focus-controls {
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-main {
+  gap: 6px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-focus-presets {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="strip"] .at-w-focus-presets::-webkit-scrollbar {
+  display: none;
+}
+
+@container at-widget (max-width: 290px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"] .at-w-focus-time {
+    font-size: clamp(1.15rem, 8cqi, 1.55rem);
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"] .at-w-focus-controls button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="email-triage"] .at-adp-mail-slide {
+    padding: 8px 9px;
+    gap: 7px;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="email-triage"] .at-adp-mail-slide .at-email-avatar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-bento-widget[data-widget-type="email-triage"] .at-adp-mail-task-btn {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+}
+
+@container at-widget (max-width: 265px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="focus-timer"][data-size-class="micro"] .at-w-focus-controls > .at-mini-btn:nth-child(2) {
+    display: none;
+  }
+}
+
+/* 8E. Smart Brief — Clean Wrapping & Clamping Across 4/12..12/12 & 1r..2r */
+.atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"] .at-brief-card,
+.atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"] .at-brief-bar {
+  min-width: 0;
+  min-height: 0;
+}
+
+@container at-widget (max-width: 560px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"] .at-brief-bar.at-brief-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"] .at-brief-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="smart-brief"] .at-brief-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* 8F. Books / Reading Now — Bounded Rail & 2-Line Echo Whisper (Zero 2r Clip) */
+.atelier-studio-root .at-bento-widget[data-widget-type="books-reading"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-books-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="books-reading"] .at-books-rail-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="books-reading"] .at-echo-whisper {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="books-reading"][data-row-span="2"] .at-echo-whisper-q {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 8G. Weather Widget — Fluid Temp & Safe Ellipsis at 3/12 x 1r (micro) & Strip */
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-head {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-city-btn {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="micro"] .at-wx-temp {
+  font-size: clamp(1.32rem, 10cqi, 1.8rem);
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-meta-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 8H. Day Arc — Safe Truncation Across 4/12..12/12 & 1r..2r */
+.atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] .at-w-day-arc-head {
+  min-width: 0;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] .at-w-day-arc-micro-title {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] button.at-w-day-arc-open-cue {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 2px;
+  border-radius: 10px;
+  border: 1px dashed rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.025);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] button.at-w-day-arc-open-cue:hover {
+  background: rgba(244, 238, 228, 0.05);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, rgba(244, 238, 228, 0.14));
+}
+
+.theme-light .atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] button.at-w-day-arc-open-cue {
+  border-color: rgba(34, 28, 22, 0.13);
+  background: rgba(34, 28, 22, 0.025);
+}
+
+.theme-light .atelier-studio-root .at-bento-widget[data-widget-type="day-arc"] button.at-w-day-arc-open-cue:hover {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 40%, rgba(34, 28, 22, 0.14));
+}
+
+/* 8I. Mobile Natural Scroll Reset for Tasks & Quick Jot */
+@media (max-width: 720px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-tasks-panel > .at-panel-top,
+  .atelier-studio-root .at-bento-widget[data-widget-type="tasks"]:not(.is-collapsed) .at-tasks-panel .at-focus-list,
+  .atelier-studio-root .at-bento-widget[data-widget-type="tasks"].is-tasks-expanded .at-tasks-panel .at-focus-list,
+  .atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"]:not(.is-collapsed) > .at-widget-body > .at-panel.at-desk-panel > .at-panel-top,
+  .atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] .at-home-jot-section,
+  .atelier-studio-root .at-bento-widget[data-widget-type="quick-jot"] .at-home-jot-feed {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* 2r Content Pipeline: one honest row of cards. A second row would squeeze both rows into
+   ~200px and clip titles/footers, so cards past the row's column count step aside. */
+@supports (container-type: inline-size) {
+  @container at-widget (max-width: 600px) {
+    .atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-filmstrip > .at-story-card:nth-child(n + 2) {
+      display: none;
+    }
+  }
+  @container at-widget (min-width: 601px) and (max-width: 980px) {
+    .atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-filmstrip > .at-story-card:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  @container at-widget (min-width: 981px) {
+    .atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-filmstrip > .at-story-card:nth-child(n + 4) {
+      display: none;
+    }
+  }
+}
+
+/* …and that single row owns the widget's height: thumbnails grow instead of leaving a gap. */
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-filmstrip {
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-thumb {
+  flex: 1 1 auto;
+  height: auto;
+}
+.atelier-studio-root .at-bento-widget[data-widget-type="content-pipeline"][data-row-span="2"] .at-story-body {
+  flex: 0 0 auto;
+}

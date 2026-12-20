@@ -1,0 +1,1135 @@
+/* ==========================================================================
+   THE ATELIER — Signature Ambient Aurora Lights, Per-Space First-Visit
+   Guided Setup Banner & Upgraded Interactive Studio Tour
+   (29q-ambient-aurora.css)
+   - Directly inspired by RayLight volumetric top-cascading rays
+   - Unlayered CSS · Zero :has() · Zero !important · Zero modal leaks
+   - Dark Noir & Warm Parchment (.theme-light) parity · 390x844 mobile safe
+   - GPU-only transform breathing · Frozen under prefers-reduced-motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. STUDIO ROOT STACKING & AMBIENT AURORA STAGE
+   -------------------------------------------------------------------------- */
+
+.atelier-studio-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.atelier-studio-root > .atelier-studio-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.atelier-studio-root .at-aurora-stage {
+  --at-aurora-strength: 0.36;
+  --at-space-aurora-mul: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+  user-select: none;
+}
+
+.atelier-studio-root[data-at-aurora="off"] .at-aurora-stage {
+  display: none;
+}
+
+.atelier-studio-root[data-at-aurora="subtle"] .at-aurora-stage {
+  --at-aurora-strength: 0.36;
+}
+
+.atelier-studio-root[data-at-aurora="atmospheric"] .at-aurora-stage {
+  --at-aurora-strength: 0.68;
+}
+
+.theme-light .atelier-studio-root .at-aurora-stage,
+.theme-light .atelier-studio-root[data-at-aurora="subtle"] .at-aurora-stage {
+  --at-aurora-strength: 0.3;
+}
+
+.theme-light .atelier-studio-root[data-at-aurora="atmospheric"] .at-aurora-stage {
+  --at-aurora-strength: 0.54;
+}
+
+/* Individual volumetric angled light rays cascading softly from top edge */
+.atelier-studio-root .at-aurora-ray {
+  --at-ray-x: 0px;
+  --at-ray-y: 0px;
+  --at-ray-rot: -20deg;
+  --at-ray-alpha: 1;
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(64px);
+  mix-blend-mode: screen;
+  will-change: transform;
+  opacity: calc(var(--at-aurora-strength, 0.36) * var(--at-space-aurora-mul, 1) * var(--at-ray-alpha, 1));
+  transform: translate3d(var(--at-ray-x), var(--at-ray-y), 0) rotate(var(--at-ray-rot));
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-light .atelier-studio-root .at-aurora-ray {
+  mix-blend-mode: normal;
+  filter: blur(64px);
+}
+
+/* Ray 1: Primary left-sweeping beam (-20deg) */
+.atelier-studio-root .at-aurora-ray-1 {
+  --at-ray-rot: -20deg;
+  --at-ray-alpha: 1;
+  top: -120px;
+  left: 2%;
+  width: 620px;
+  height: 390px;
+  animation: at-aurora-breathe-a 26s ease-in-out infinite alternate;
+}
+
+/* Ray 2: Diagonal center core beam (-32deg) */
+.atelier-studio-root .at-aurora-ray-2 {
+  --at-ray-rot: -32deg;
+  --at-ray-alpha: 0.92;
+  top: -145px;
+  left: 24%;
+  width: 720px;
+  height: 420px;
+  animation: at-aurora-breathe-b 31s ease-in-out -7s infinite alternate;
+}
+
+/* Ray 3: Right-side counter-angled beam (+36deg) */
+.atelier-studio-root .at-aurora-ray-3 {
+  --at-ray-rot: 36deg;
+  --at-ray-alpha: 0.9;
+  top: -115px;
+  right: 1%;
+  width: 640px;
+  height: 400px;
+  animation: at-aurora-breathe-a 28s ease-in-out -13s infinite alternate;
+}
+
+/* Ray 4: Soft upper-right ambient crown (-28deg) */
+.atelier-studio-root .at-aurora-ray-4 {
+  --at-ray-rot: -28deg;
+  --at-ray-alpha: 0.82;
+  top: -155px;
+  right: 20%;
+  width: 580px;
+  height: 370px;
+  animation: at-aurora-breathe-b 24s ease-in-out -4s infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   2. CURATED AURORA PALETTES (Accent Harmony & Hornet Aurora)
+   -------------------------------------------------------------------------- */
+
+/* Palette A: Accent Harmony (default) — harmonizes with every Atelier accent */
+.atelier-studio-root .at-aurora-ray-1,
+.atelier-studio-root .at-aurora-ray-3,
+.atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-1,
+.atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-3 {
+  background: radial-gradient(
+    ellipse closest-side at center,
+    color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent) 0%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 26%, transparent) 52%,
+    transparent 100%
+  );
+}
+
+.atelier-studio-root .at-aurora-ray-2,
+.atelier-studio-root .at-aurora-ray-4,
+.atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-2,
+.atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-4 {
+  background: radial-gradient(
+    ellipse farthest-corner at center,
+    color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) 0%,
+    color-mix(in srgb, var(--at-accent-soft, #4b7bb5) 28%, transparent) 56%,
+    transparent 100%
+  );
+}
+
+/* Warm Parchment tuning for Accent Harmony — delicate sunlit mist */
+.theme-light .atelier-studio-root .at-aurora-ray-1,
+.theme-light .atelier-studio-root .at-aurora-ray-3,
+.theme-light .atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-1,
+.theme-light .atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-3 {
+  background: radial-gradient(
+    ellipse closest-side at center,
+    color-mix(in srgb, var(--at-accent, #c46d38) 54%, transparent) 0%,
+    color-mix(in srgb, var(--at-accent, #c46d38) 22%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.theme-light .atelier-studio-root .at-aurora-ray-2,
+.theme-light .atelier-studio-root .at-aurora-ray-4,
+.theme-light .atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-2,
+.theme-light .atelier-studio-root[data-at-aurora-palette="accent"] .at-aurora-ray-4 {
+  background: radial-gradient(
+    ellipse farthest-corner at center,
+    color-mix(in srgb, var(--at-accent, #c46d38) 40%, transparent) 0%,
+    color-mix(in srgb, var(--at-accent-soft, #4b7bb5) 24%, transparent) 58%,
+    transparent 100%
+  );
+}
+
+/* Palette B: Hornet Aurora — iconic emerald-sapphire northern lights */
+.atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-1,
+.atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-3 {
+  background: radial-gradient(
+    ellipse closest-side at center,
+    hsla(138, 62%, 66%, 0.66) 0%,
+    hsla(216, 62%, 48%, 0.38) 54%,
+    transparent 100%
+  );
+}
+
+.atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-2,
+.atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-4 {
+  background: radial-gradient(
+    ellipse farthest-corner at center,
+    hsla(164, 48%, 54%, 0.52) 0%,
+    hsla(202, 60%, 36%, 0.28) 56%,
+    transparent 100%
+  );
+}
+
+/* Warm Parchment tuning for Hornet Aurora — serene emerald-sapphire wash, zero wash-out */
+.theme-light .atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-1,
+.theme-light .atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-3 {
+  background: radial-gradient(
+    ellipse closest-side at center,
+    hsla(150, 56%, 46%, 0.52) 0%,
+    hsla(214, 62%, 48%, 0.3) 54%,
+    transparent 100%
+  );
+}
+
+.theme-light .atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-2,
+.theme-light .atelier-studio-root[data-at-aurora-palette="aurora"] .at-aurora-ray-4 {
+  background: radial-gradient(
+    ellipse farthest-corner at center,
+    hsla(168, 48%, 42%, 0.42) 0%,
+    hsla(204, 58%, 42%, 0.24) 56%,
+    transparent 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   3. PER-SPACE SUBTLE RAY CHOREOGRAPHY (data-active-space)
+   -------------------------------------------------------------------------- */
+
+.atelier-studio-root[data-active-space="overview"] .at-aurora-stage {
+  --at-space-aurora-mul: 1;
+}
+
+.atelier-studio-root[data-active-space="calendar"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.88;
+}
+.atelier-studio-root[data-active-space="calendar"] .at-aurora-ray-1 {
+  --at-ray-rot: -16deg;
+  --at-ray-x: 28px;
+}
+.atelier-studio-root[data-active-space="calendar"] .at-aurora-ray-2 {
+  --at-ray-rot: -28deg;
+  --at-ray-x: 34px;
+}
+.atelier-studio-root[data-active-space="calendar"] .at-aurora-ray-3 {
+  --at-ray-rot: 32deg;
+}
+
+.atelier-studio-root[data-active-space="content"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.96;
+}
+.atelier-studio-root[data-active-space="content"] .at-aurora-ray-1 {
+  --at-ray-rot: -24deg;
+  --at-ray-x: -18px;
+}
+.atelier-studio-root[data-active-space="content"] .at-aurora-ray-2 {
+  --at-ray-rot: -36deg;
+}
+.atelier-studio-root[data-active-space="content"] .at-aurora-ray-3 {
+  --at-ray-rot: 40deg;
+  --at-ray-x: 16px;
+}
+.atelier-studio-root[data-active-space="content"] .at-aurora-ray-4 {
+  --at-ray-rot: -31deg;
+}
+
+.atelier-studio-root[data-active-space="books"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.84;
+}
+.atelier-studio-root[data-active-space="books"] .at-aurora-ray-1 {
+  --at-ray-rot: -14deg;
+  --at-ray-y: -10px;
+}
+.atelier-studio-root[data-active-space="books"] .at-aurora-ray-2 {
+  --at-ray-rot: -24deg;
+}
+.atelier-studio-root[data-active-space="books"] .at-aurora-ray-3 {
+  --at-ray-rot: 28deg;
+}
+
+.atelier-studio-root[data-active-space="gallery"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.92;
+}
+.atelier-studio-root[data-active-space="gallery"] .at-aurora-ray-1 {
+  --at-ray-rot: -18deg;
+}
+.atelier-studio-root[data-active-space="gallery"] .at-aurora-ray-3 {
+  --at-ray-rot: 38deg;
+  --at-ray-x: -22px;
+}
+
+.atelier-studio-root[data-active-space="bookmarks"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.85;
+}
+.atelier-studio-root[data-active-space="bookmarks"] .at-aurora-ray-2 {
+  --at-ray-rot: -29deg;
+  --at-ray-x: 42px;
+}
+
+.atelier-studio-root[data-active-space="memos"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.9;
+}
+.atelier-studio-root[data-active-space="memos"] .at-aurora-ray-1 {
+  --at-ray-rot: -22deg;
+  --at-ray-x: -24px;
+}
+.atelier-studio-root[data-active-space="memos"] .at-aurora-ray-4 {
+  --at-ray-rot: -25deg;
+  --at-ray-x: -20px;
+}
+
+.atelier-studio-root[data-active-space="homelab"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.86;
+}
+.atelier-studio-root[data-active-space="homelab"] .at-aurora-ray-1 {
+  --at-ray-rot: -26deg;
+}
+.atelier-studio-root[data-active-space="homelab"] .at-aurora-ray-3 {
+  --at-ray-rot: 30deg;
+}
+
+.atelier-studio-root[data-active-space="email"] .at-aurora-stage {
+  --at-space-aurora-mul: 0.8;
+}
+.atelier-studio-root[data-active-space="email"] .at-aurora-ray-1 {
+  --at-ray-rot: -15deg;
+}
+
+.atelier-studio-root[data-active-space="profile"] .at-aurora-stage {
+  --at-space-aurora-mul: 1.04;
+}
+.atelier-studio-root[data-active-space="profile"] .at-aurora-ray-1 {
+  --at-ray-rot: -18deg;
+  --at-ray-x: 18px;
+}
+.atelier-studio-root[data-active-space="profile"] .at-aurora-ray-2 {
+  --at-ray-rot: -30deg;
+  --at-ray-y: 8px;
+}
+.atelier-studio-root[data-active-space="profile"] .at-aurora-ray-3 {
+  --at-ray-rot: 34deg;
+  --at-ray-x: -14px;
+}
+
+/* --------------------------------------------------------------------------
+   4. CALM GPU-ONLY BREATHING KEYFRAMES
+   -------------------------------------------------------------------------- */
+
+@keyframes at-aurora-breathe-a {
+  0% {
+    transform: translate3d(var(--at-ray-x, 0px), var(--at-ray-y, 0px), 0)
+      rotate(var(--at-ray-rot, -20deg)) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(calc(var(--at-ray-x, 0px) + 14px), calc(var(--at-ray-y, 0px) + 9px), 0)
+      rotate(calc(var(--at-ray-rot, -20deg) + 2deg)) scale3d(1.05, 1.03, 1);
+  }
+  100% {
+    transform: translate3d(calc(var(--at-ray-x, 0px) - 10px), calc(var(--at-ray-y, 0px) + 5px), 0)
+      rotate(calc(var(--at-ray-rot, -20deg) - 1.5deg)) scale3d(0.97, 1.04, 1);
+  }
+}
+
+@keyframes at-aurora-breathe-b {
+  0% {
+    transform: translate3d(var(--at-ray-x, 0px), var(--at-ray-y, 0px), 0)
+      rotate(var(--at-ray-rot, -32deg)) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(calc(var(--at-ray-x, 0px) - 16px), calc(var(--at-ray-y, 0px) + 11px), 0)
+      rotate(calc(var(--at-ray-rot, -32deg) - 2.2deg)) scale3d(1.04, 0.98, 1);
+  }
+  100% {
+    transform: translate3d(calc(var(--at-ray-x, 0px) + 12px), calc(var(--at-ray-y, 0px) + 4px), 0)
+      rotate(calc(var(--at-ray-rot, -32deg) + 1.8deg)) scale3d(0.98, 1.05, 1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. PER-SPACE FIRST-VISIT GUIDED SETUP BANNER (.at-space-guide-banner)
+   -------------------------------------------------------------------------- */
+
+.atelier-studio-root .at-space-guide-host {
+  width: 100%;
+  margin: 0 0 14px;
+}
+
+.atelier-studio-root .at-space-guide-host:empty {
+  display: none;
+  margin: 0;
+}
+
+.atelier-studio-root .at-space-guide-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: var(--at-radius-lg, 14px);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 24%, var(--at-border, rgba(244, 238, 228, 0.1)));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 7%, var(--at-surface, #131317)) 0%,
+    var(--at-surface, #131317) 58%,
+    color-mix(in srgb, var(--at-surface-2, #191920) 92%, transparent) 100%
+  );
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+  color: var(--at-ink, #f4f0e8);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.atelier-studio-root .at-space-guide-banner.is-closing {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+.atelier-studio-root .at-space-guide-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-space-guide-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.atelier-studio-root .at-space-guide-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+  color: var(--at-accent, #d9844e);
+  margin-top: 1px;
+}
+
+.atelier-studio-root .at-space-guide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-space-guide-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atelier-studio-root .at-space-guide-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
+}
+
+.atelier-studio-root .at-space-guide-title {
+  margin: 0;
+  font-family: var(--at-serif, Georgia, serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-space-guide-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--at-muted, #a69f96);
+}
+
+.atelier-studio-root .at-space-guide-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--at-muted, #a69f96);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-space-guide-close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--at-border, rgba(244, 238, 228, 0.12));
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-space-guide-close:focus-visible,
+.atelier-studio-root .at-space-guide-chip:focus-visible,
+.atelier-studio-root .at-space-guide-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.atelier-studio-root .at-space-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-left: 40px;
+}
+
+.atelier-studio-root .at-space-guide-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.atelier-studio-root .at-space-guide-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-space-guide-lbl {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--at-muted, #a69f96);
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-space-guide-seg {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.1));
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.atelier-studio-root .at-space-guide-chip {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--at-muted, #a69f96);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-space-guide-chip:hover {
+  color: var(--at-ink, #f4f0e8);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.atelier-studio-root .at-space-guide-chip.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  color: var(--at-ink, #f4f0e8);
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-space-guide-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.1));
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 11.5px;
+  color: var(--at-muted, #a69f96);
+}
+
+.atelier-studio-root .at-space-guide-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.atelier-studio-root .at-space-guide-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.12));
+  background: transparent;
+  color: var(--at-muted, #a69f96);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-space-guide-btn:hover {
+  color: var(--at-ink, #f4f0e8);
+  border-color: var(--at-border-strong, rgba(244, 238, 228, 0.2));
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.atelier-studio-root .at-space-guide-btn.is-primary {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, var(--at-surface-2, #191920));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent);
+  color: var(--at-ink, #f4f0e8);
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-space-guide-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 26%, var(--at-surface-2, #191920));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent);
+}
+
+/* Warm Parchment (.theme-light) Guided Setup Banner parity */
+.theme-light .atelier-studio-root .at-space-guide-banner {
+  border-color: color-mix(in srgb, var(--at-accent, #c46d38) 26%, rgba(34, 28, 22, 0.11));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--at-accent, #c46d38) 6%, #ffffff) 0%,
+    #ffffff 62%,
+    #fbf8f3 100%
+  );
+  box-shadow: 0 4px 16px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-space-guide-seg {
+  background: rgba(34, 28, 22, 0.035);
+  border-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-space-guide-chip:hover,
+.theme-light .atelier-studio-root .at-space-guide-close:hover,
+.theme-light .atelier-studio-root .at-space-guide-btn:hover {
+  background: rgba(34, 28, 22, 0.055);
+}
+
+.theme-light .atelier-studio-root .at-space-guide-chip.is-active {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #c46d38) 42%, transparent);
+  color: var(--at-ink, #1c1917);
+  box-shadow: 0 1px 3px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-space-guide-btn.is-primary {
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 13%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #c46d38) 42%, transparent);
+  color: var(--at-ink, #1c1917);
+}
+
+.theme-light .atelier-studio-root .at-space-guide-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 20%, #ffffff);
+}
+
+/* --------------------------------------------------------------------------
+   6. UPGRADED INTERACTIVE STUDIO TOUR POLISH (.at-tour-card.at-studio-tour-card)
+   -------------------------------------------------------------------------- */
+
+.at-tour-card.at-studio-tour-card {
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  padding: 18px 20px;
+  border-radius: 16px;
+  gap: 11px;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 30%, transparent);
+  color: var(--at-accent, #d9844e);
+  flex-shrink: 0;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-btn {
+  height: 29px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: transparent;
+  color: #d8d1c7;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4efe6;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-btn.is-primary {
+  background: var(--at-accent, #d9844e);
+  border-color: var(--at-accent, #d9844e);
+  color: #14110e;
+  font-weight: 600;
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-btn.is-primary:hover {
+  filter: brightness(1.06);
+}
+
+.at-tour-card.at-studio-tour-card .at-tour-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.theme-light .at-tour-card.at-studio-tour-card .at-tour-btn {
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #3d3630;
+}
+
+.theme-light .at-tour-card.at-studio-tour-card .at-tour-btn:hover {
+  background: rgba(34, 28, 22, 0.06);
+  color: #1c1917;
+}
+
+.theme-light .at-tour-card.at-studio-tour-card .at-tour-btn.is-primary {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   7. MOBILE & REDUCED-MOTION PARITY
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .atelier-studio-root .at-aurora-ray {
+    filter: blur(50px);
+  }
+
+  .atelier-studio-root .at-aurora-ray-1 {
+    top: -95px;
+    width: 390px;
+    height: 290px;
+    left: -12%;
+  }
+
+  .atelier-studio-root .at-aurora-ray-2 {
+    top: -110px;
+    width: 430px;
+    height: 300px;
+    left: 10%;
+  }
+
+  .atelier-studio-root .at-aurora-ray-3 {
+    top: -95px;
+    width: 380px;
+    height: 290px;
+    right: -14%;
+  }
+
+  .atelier-studio-root .at-aurora-ray-4 {
+    top: -115px;
+    width: 350px;
+    height: 270px;
+    right: 6%;
+  }
+
+  .atelier-studio-root .at-space-guide-banner {
+    padding: 12px 13px;
+  }
+
+  .atelier-studio-root .at-space-guide-bar {
+    padding-left: 0;
+  }
+
+  .atelier-studio-root .at-space-guide-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-aurora-ray,
+  .atelier-studio-root .at-aurora-ray-1,
+  .atelier-studio-root .at-aurora-ray-2,
+  .atelier-studio-root .at-aurora-ray-3,
+  .atelier-studio-root .at-aurora-ray-4 {
+    animation: none;
+    transition: none;
+    transform: translate3d(var(--at-ray-x, 0px), var(--at-ray-y, 0px), 0)
+      rotate(var(--at-ray-rot, -20deg));
+  }
+
+  .atelier-studio-root .at-space-guide-banner,
+  .atelier-studio-root .at-space-guide-chip,
+  .atelier-studio-root .at-space-guide-btn,
+  .atelier-studio-root .at-space-guide-close,
+  .at-tour-card.at-studio-tour-card .at-tour-btn {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. WAVE 27b: ONBOARDING WIZARD PINNED FOOTER, LIGHT PREVIEW, SPOTLIGHT & TOAST
+   -------------------------------------------------------------------------- */
+
+.modal.atelier-modal.at-onboard-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(680px, calc(100vh - 48px));
+  overflow: hidden;
+}
+
+.modal.atelier-modal.at-onboard-shell > .modal-content.at-onboard-modal {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  gap: 14px;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-progress {
+  flex: 0 0 auto;
+}
+
+.at-onboard-shell .at-ob-body .at-ob-swatches {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: min(100%, 330px);
+  gap: 5px;
+}
+.at-onboard-shell .at-ob-swatches button.at-ob-swatch {
+  position: relative;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 10px;
+}
+.at-onboard-shell .at-ob-swatch .at-ob-swatch-dot {
+  height: 17px;
+  width: 17px;
+}
+.at-onboard-shell .at-ob-styles .at-ob-card, .at-onboard-shell .at-ob-folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px;
+}
+.at-onboard-shell .at-ob-style-copy { min-width: 0; }
+.at-onboard-shell .at-ob-card-preview {
+  flex: 0 0 56px;
+  background: rgba(128, 128, 128, .08);
+  padding: 4px;
+  border-radius: 6px;
+}
+.at-onboard-shell .at-ob-card-preview svg { display: block; width: 100%; height: auto; }
+.at-onboard-shell .at-ob-card-desc { display: block; margin-top: 2px; }
+.at-onboard-shell .at-ob-card:focus-visible,
+.at-onboard-shell .at-ob-swatch:focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: -2px;
+}
+.at-onboard-shell .at-ob-check, .at-onboard-shell .at-ob-integrations summary {
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+  padding: 8px 0;
+}
+.at-onboard-shell .at-ob-check { display: flex; align-items: center; gap: 9px; }
+.at-onboard-shell .at-ob-integrations { border-bottom: 1px solid var(--background-modifier-border); }
+.at-onboard-shell .at-ob-folder input, .at-onboard-shell .at-ob-check input {
+  flex: none;
+  accent-color: var(--at-accent);
+  margin: 0;
+}
+.at-onboard-shell .at-ob-title:focus { outline: none; }
+@media (max-width: 560px) {
+  .modal.atelier-modal.at-onboard-shell .at-ob-live-preview .at-ob-prev-tabs { display: none; }
+  .at-onboard-shell .at-ob-body .at-ob-grid { grid-template-columns: 1fr; gap: 7px; }
+  .at-onboard-shell .at-ob-styles .at-ob-card { padding: 8px 10px; }
+  .at-onboard-shell .at-ob-foot > button { min-height: 42px; }
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-foot {
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--at-modal-bg, #15151a);
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-foot {
+  background: #fbf8f3;
+}
+
+/* Step 1 theme-adaptive live preview card (Dark Noir + Warm Parchment .theme-light) */
+.modal.atelier-modal.at-onboard-shell .at-ob-live-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 10%, #101014) 0%,
+    #141419 100%
+  );
+  color: #f4f0e8;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-word {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f4f0e8;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-pill {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: rgba(244, 238, 228, 0.6);
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-pill.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  color: #f4f0e8;
+  font-weight: 600;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-cta {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  color: #14110e;
+}
+
+.modal.atelier-modal.at-onboard-shell .at-ob-prev-greet {
+  font-family: var(--at-serif, Georgia, serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: #f4f0e8;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-live-preview {
+  border-color: rgba(34, 28, 22, 0.12);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--at-accent, #c46d38) 8%, #fbf8f3) 0%,
+    #ffffff 100%
+  );
+  color: #1c1917;
+  box-shadow: 0 2px 10px rgba(34, 28, 22, 0.06);
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-word,
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-greet {
+  color: #1c1917;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-tabs {
+  border-color: rgba(34, 28, 22, 0.1);
+  background: rgba(34, 28, 22, 0.04);
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-pill {
+  color: #5c544d;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-pill.active {
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 16%, #ffffff);
+  color: #1c1917;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-prev-cta {
+  color: #ffffff;
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-card {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.12);
+}
+
+.theme-light .modal.atelier-modal.at-onboard-shell .at-ob-card-preview {
+  background: #f6f3ee;
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #292420;
+}
+
+@media (max-width: 640px) {
+  .modal.atelier-modal.at-onboard-shell {
+    max-height: calc(100dvh - 28px);
+  }
+}
+
+/* Spotlight inline service action pill + quiet prefix hint footer */
+.modal.atelier-modal.at-cmd-modal .at-cmd-inline-act {
+  margin-left: auto;
+  margin-right: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  color: var(--at-ink, #f4f0e8);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.modal.atelier-modal.at-cmd-modal .at-cmd-inline-act:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 24%, transparent);
+}
+
+.modal.atelier-modal.at-cmd-modal .at-cmd-prefix-hints {
+  font-size: 11px;
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-light .modal.atelier-modal.at-cmd-modal .at-cmd-inline-act {
+  color: #1c1917;
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #c46d38) 38%, transparent);
+}
+
+/* Warm Parchment (.theme-light) Undo / Action Toast Parity */
+.theme-light .at-undo-toast,
+.theme-light .at-toast {
+  background: rgba(251, 248, 243, 0.98);
+  border: 1px solid rgba(34, 28, 22, 0.15);
+  box-shadow: 0 14px 36px rgba(34, 28, 22, 0.14);
+  color: #1c1917;
+}
+
+.theme-light .at-undo-toast .at-undo-toast-lbl {
+  color: #1c1917;
+}
+
+.theme-light .at-undo-toast .at-undo-btn,
+.theme-light .at-undo-toast .at-undo-sec-btn {
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 14%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #c46d38) 32%, transparent);
+  color: #7c3b14;
+}
+
+.theme-light .at-undo-toast .at-undo-btn:hover,
+.theme-light .at-undo-toast .at-undo-sec-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #c46d38) 22%, #ffffff);
+}

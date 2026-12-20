@@ -1,0 +1,135 @@
+.at-floating-month {
+  --ink:var(--text-normal); --muted:var(--text-muted); --accent:var(--interactive-accent);
+  --surface:color-mix(in srgb,var(--background-primary) 90%,transparent);
+  --line:color-mix(in srgb,var(--ink) 9%,transparent);
+  --tint:color-mix(in srgb,var(--accent) 12%,transparent);
+  /* Keep native action menus and dialogs above the floating calendar. */
+  position:fixed; top:56px; right:24px; z-index:var(--layer-popover, 30); display:flex; flex-direction:column;
+  box-sizing:border-box; width:336px; min-width:min(288px,100vw - 16px); max-width:calc(100vw - 16px);
+  height:min(665px,100dvh - 16px); max-height:calc(100dvh - 16px); overflow:hidden;
+  background:color-mix(in srgb,var(--background-secondary) 83%,transparent);
+  backdrop-filter:blur(26px) saturate(145%); border:1px solid var(--line); border-radius:21px;
+  box-shadow:0 18px 60px #0003,0 3px 10px #0001,inset 0 1px #ffffff14;
+  color:var(--ink); padding:9px 9px 20px; font:13px/1.35 var(--font-interface);
+  font-variant-numeric:tabular-nums; isolation:isolate;
+}
+.at-floating-month button {
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+  padding:0 6px; height:28px; min-width:26px; border:0; border-radius:8px;
+  color:var(--muted); background:transparent; box-shadow:none; font-size:12px;
+}
+.at-floating-month button svg { width:15px; height:15px }
+.at-floating-month button:hover { background:var(--line); color:var(--ink) }
+.at-floating-month button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.at-floating-month > div:first-child,.at-month-nav,.at-floating-date,.at-month-editor > div {
+  display:flex; align-items:center; gap:3px;
+}
+.at-floating-month > div:first-child,.at-month-card {
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 3px 10px #00000009,inset 0 1px #ffffff0a;
+}
+.at-floating-month > div:first-child {
+  flex:none; padding:7px 6px 7px 12px; cursor:grab; touch-action:none; user-select:none;
+}
+.at-month-summary,.at-month-nav strong,.at-floating-date strong { flex:1 }
+.at-month-summary small { display:block; color:var(--muted); font-size:11px }
+.at-floating-month > div:first-child [aria-pressed=true] { color:var(--accent); background:var(--tint) }
+.at-floating-month > div:nth-child(2):not([hidden]) {
+  display:flex; flex-direction:column; flex:1; overflow-y:auto; min-height:0; scrollbar-width:thin;
+}
+.at-month-card { margin:9px 0 2px; padding:11px 10px 9px; flex:none }
+.at-month-progress > div {
+  display:grid; grid-template-columns:1fr auto; row-gap:4px; font-size:10px; color:var(--muted);
+}
+.at-month-progress > div + div { margin-top:8px; padding-top:8px; border-top:1px solid var(--line) }
+.at-month-progress progress { grid-column:1/-1; appearance:none; width:100%; height:5px; border:0 }
+.at-month-progress progress::-webkit-progress-bar { background:var(--line); border-radius:5px }
+.at-month-progress progress::-webkit-progress-value { background:var(--accent); border-radius:5px }
+.at-month-nav { margin:10px 0 4px }
+.at-month-nav button,.at-floating-date button { font-size:18px }
+.at-month-nav button:nth-child(3) { font-size:11px }
+.at-floating-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; text-align:center }
+.at-floating-days > span { font-size:10px; color:var(--muted); margin-bottom:4px }
+.at-floating-days button { position:relative; color:var(--ink); font-size:13px; height:31px; margin:auto; width:100%; max-width:39px }
+.at-floating-days .is-adjacent { color:var(--text-faint) }
+.at-floating-days .is-marked { background:color-mix(in srgb,var(--marker) 24%,transparent); box-shadow:inset 0 -2px var(--marker) }
+.at-floating-days [aria-current] { outline:1px solid var(--accent); outline-offset:-1px }
+.at-floating-days button[aria-pressed=true] { background:var(--accent); color:var(--text-on-accent); font-weight:650 }
+.at-month-dots { display:flex; gap:2px; position:absolute; bottom:3px; color:var(--accent) }
+[aria-pressed=true] > .at-month-dots { color:inherit }
+.at-month-dots span { width:3px; height:3px; background:currentColor; border-radius:50% }
+.at-floating-date { flex:none; padding:5px 2px }
+.at-floating-date strong { text-transform:uppercase; letter-spacing:.12em; font-size:10px; color:var(--text-accent) }
+.at-floating-agenda { overflow:auto; min-height:90px; flex:1; scrollbar-width:thin; overscroll-behavior:contain }
+.at-floating-agenda > div {
+  --item-color:var(--accent); display:flex; align-items:center; gap:8px;
+  padding:6px 9px; margin-bottom:2px; border-radius:9px;
+}
+.at-floating-agenda > div:hover { background:var(--surface) }
+.at-floating-agenda > div.is-live { background:var(--tint); box-shadow:inset 0 0 0 1px var(--line) }
+.at-floating-agenda > div > button,.at-floating-agenda button.at-month-note {
+  display:block; flex:1; text-align:left; white-space:normal; overflow-wrap:anywhere; padding:0 8px;
+  height:auto; font-size:13px; color:var(--ink); border-left:3px solid var(--item-color); border-radius:2px; background:transparent;
+}
+.at-floating-agenda button.at-month-note { margin:6px 9px; border-left-style:solid; color:var(--muted) }
+.at-floating-agenda small { display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-bottom:2px }
+.at-month-live:not(:empty) { color:var(--text-accent); background:var(--tint); border-radius:6px; padding:0 5px }
+.at-floating-agenda > span { display:block; padding:20px; text-align:center; color:var(--muted); font-size:12px }
+.at-floating-month .is-list .at-month-card,.at-floating-month.is-folded .at-month-grip,
+.at-floating-month.is-folded > div:first-child button:first-of-type { display:none }
+.at-floating-month.is-folded { height:auto !important; padding:5px }
+.at-floating-month button.at-month-grip { position:absolute; bottom:0; left:1px; height:20px; cursor:nesw-resize; touch-action:none; transform:scaleX(-1) }
+.at-month-editor {
+  position:absolute; inset:50% 14px auto; transform:translateY(-50%); z-index:2;
+  background:var(--background-primary); padding:14px; border-radius:14px; box-shadow:var(--shadow-l); border:1px solid var(--line);
+}
+.at-month-editor > div { margin-top:12px; justify-content:space-between }
+.at-month-editor > div:first-of-type button { border-radius:50%; width:21px; min-width:21px; height:21px }
+.at-month-editor [aria-pressed=true] { outline:2px solid var(--ink); outline-offset:2px }
+.at-month-editor input { width:100%; margin-top:12px }
+.at-month-editor button.mod-cta { background:var(--accent); color:var(--text-on-accent) }
+@media (prefers-reduced-motion:no-preference) {
+  .at-floating-month { animation:at-month-in .17s ease-out }
+  .at-floating-month button { transition:background-color .13s,color .13s,transform .13s }
+  .at-floating-month button:active:not(.at-month-grip) { transform:scale(.94) }
+  @keyframes at-month-in { from { opacity:0; transform:translateY(-5px) } }
+}
+.at-floating-month { container: floating-month / size }
+.at-floating-month.is-folded { container-type: normal }
+@container floating-month (height < 545px) {
+  .at-month-progress { display:none }
+  .at-month-card .at-month-nav { margin-top:0 }
+  .at-floating-days button { height:25px }
+}
+@container floating-month (height < 405px) {
+  .at-floating-month > div:not(.show-month) > .at-month-card { display:none }
+}
+.at-calendar-status { cursor:pointer; max-width:32vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.at-floating-month .at-month-nav button:last-child { font-size:11px; background:var(--tint); color:var(--text-accent) }
+.at-floating-agenda > div > button.at-month-join,.at-floating-agenda > div > button.at-month-more {
+  flex:none; border:none; padding:5px; border-radius:7px; color:var(--text-accent); background:var(--tint); font-size:12px;
+}
+.at-floating-agenda > div > button.at-month-more { background:transparent; font-weight:bold }
+.at-floating-agenda > div > button.at-month-more:hover { background:var(--line) }
+.at-calendar-commands {
+  position:absolute; inset:55px 8px auto; max-height:calc(100% - 64px); padding:9px;
+  background:var(--background-primary); border-radius:14px; box-shadow:var(--shadow-l); border:1px solid var(--line); z-index:3;
+}
+.at-calendar-commands:not([hidden]) { display:flex; flex-direction:column; gap:7px }
+.at-calendar-commands input { width:100%; flex:none }
+.at-calendar-commands > div { overflow:auto; scrollbar-width:thin; font-size:12px; color:var(--muted) }
+.at-calendar-commands button {
+  display:flex; width:100%; justify-content:space-between; gap:8px; min-height:34px; height:auto;
+  text-align:left; white-space:normal; padding:7px; color:var(--ink); overflow-wrap:anywhere;
+}
+.at-calendar-commands small { color:var(--muted); text-align:right; flex:none; max-width:50% }
+.at-calendar-commands .is-selected { background:var(--tint) }
+.at-call-check {
+  width:min(360px,90vw); padding:18px; border-radius:16px; border:1px solid var(--line);
+  box-shadow:var(--shadow-l); background:var(--background-primary); color:var(--ink)
+}
+.at-call-check::backdrop { background:#0005 }
+.at-call-check video { width:100%; transform:scaleX(-1); border-radius:10px; background:#17181a; margin-top:10px }
+.at-call-check meter { display:block; width:100%; margin-bottom:10px }
+.at-call-check button[hidden] { display:none }
+.at-call-check button:last-child { background:var(--tint); color:var(--text-accent) }

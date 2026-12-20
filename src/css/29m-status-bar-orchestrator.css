@@ -1,0 +1,166 @@
+/* ==========================================================================
+   THE ATELIER — Smart Status Bar Orchestrator Stylesheet
+   (29m-status-bar-orchestrator.css — auto-globbed after 29k, before 30)
+
+   Architectural Invariants (#120 §3E):
+     1. ZERO relational pseudo-selectors.
+     2. ZERO !important declarations (yields cleanly to Hider, Border, & user snippets).
+     3. NEVER mutates `position: fixed` on `.status-bar` (Aperture veil invariant).
+     4. ZERO click-stealing `::before` hit halo.
+     5. Retires legacy `body.at-autohide-statusbar`; scoped strictly to
+        `body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide)`.
+     6. Full Dark Noir & Warm Parchment (.theme-light) + prefers-reduced-motion parity.
+   ========================================================================== */
+
+/* ---------- 1. FLOATING OBSIDIAN-GLASS PILL TOKENS (@layer atelier-craft) ---------- */
+@layer atelier-craft {
+  body.at-sb-managed.at-sb-float:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+    --status-bar-background: color-mix(in srgb, var(--at-surface-strong, #141418) 84%, transparent);
+    --status-bar-border-color: var(--at-border, rgba(244, 238, 228, 0.11));
+    --status-bar-border-width: 1px;
+    --status-bar-radius: 999px;
+    --status-bar-text-color: var(--at-muted, rgba(244, 238, 228, 0.72));
+  }
+
+  body.theme-light.at-sb-managed.at-sb-float:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+    --status-bar-background: color-mix(in srgb, var(--at-surface-strong, #f8f5ef) 88%, transparent);
+    --status-bar-border-color: var(--at-border, rgba(34, 28, 22, 0.12));
+    --status-bar-text-color: var(--at-muted, rgba(34, 28, 22, 0.68));
+  }
+}
+
+/* ---------- 2. INTENTIONAL UNLAYERED FLOATING PILL GEOMETRY & STATE MACHINE ----------
+   Kept intentionally unlayered (ZERO !important) so normal declarations cleanly outrank
+   Obsidian's unlayered app.css & theme `.status-bar` defaults while still yielding to
+   Hider (`body.hider-status`), Border (`body.status-bar-autohide`), and user snippets.
+   ---------------------------------------------------------------------------------- */
+
+/* Base managed status-bar transitions (preserves position: fixed) */
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+  z-index: 30;
+  will-change: opacity, transform;
+  transform: translate3d(0, var(--at-sb-lift-y, 0px), 0);
+  transition:
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* Optional floating obsidian-glass pill geometry (Dark Noir + Warm Parchment) */
+body.at-sb-managed.at-sb-float:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+  bottom: 10px;
+  right: 12px;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  padding: 3px 10px;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--status-bar-border-color, rgba(244, 238, 228, 0.11));
+  background: var(--status-bar-background, rgba(20, 20, 24, 0.84));
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.theme-light.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar,
+.theme-light body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+  border-color: rgba(34, 28, 22, 0.14);
+  background: rgba(250, 246, 239, 0.92);
+  color: #2b231b;
+  box-shadow:
+    0 8px 22px rgba(34, 28, 22, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+body.theme-light.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar .status-bar-item,
+.theme-light body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar .status-bar-item {
+  color: #3b3127;
+}
+
+body.theme-light.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar .status-bar-item:hover,
+.theme-light body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar .status-bar-item:hover {
+  background: rgba(34, 28, 22, 0.07);
+  color: #18130e;
+}
+
+[dir="rtl"] body.at-sb-managed.at-sb-float:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar,
+body[dir="rtl"].at-sb-managed.at-sb-float:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar {
+  right: auto;
+  left: 12px;
+}
+
+/* State: visible / engaged (hover, focus-within, Aperture popover, open menu, hot-edge) */
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="visible"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="engaged"] .status-bar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, var(--at-sb-lift-y, 0px), 0);
+}
+
+/* State: resting (visible at configured resting opacity; lifts to 1.0 on hover/focus/Aperture) */
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="resting"] .status-bar {
+  opacity: var(--at-sb-opacity, 0.78);
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="resting"] .status-bar:hover,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="resting"] .status-bar:focus-within,
+body.at-sb-managed.ap-popover-visible:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="resting"] .status-bar {
+  opacity: 1;
+}
+
+/* State: lifted / yield-lift (elevated cleanly above bottom bar via GPU translate3d) */
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="lifted"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-lift"] .status-bar {
+  opacity: var(--at-sb-opacity, 0.78);
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, var(--at-sb-lift-y, 0px), 0);
+}
+
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="lifted"] .status-bar:hover,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="lifted"] .status-bar:focus-within,
+body.at-sb-managed.ap-popover-visible:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="lifted"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-lift"] .status-bar:hover,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-lift"] .status-bar:focus-within {
+  opacity: 1;
+}
+
+/* State: hidden / yielded / yield-fade / auto-hidden (completely click-through) */
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="hidden"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yielded"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-fade"] .status-bar,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="auto-hidden"] .status-bar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, var(--at-sb-lift-y, 0px), 0);
+  transition:
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 160ms;
+}
+
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="hidden"] .status-bar > *,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yielded"] .status-bar > *,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-fade"] .status-bar > *,
+body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="auto-hidden"] .status-bar > * {
+  pointer-events: none;
+}
+
+/* Reduced motion: instant state transitions, zero animation */
+@media (prefers-reduced-motion: reduce) {
+  body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"]) .status-bar,
+  body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="hidden"] .status-bar,
+  body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yielded"] .status-bar,
+  body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="yield-fade"] .status-bar,
+  body.at-sb-managed:not(.is-mobile):not(.hider-status):not(.status-bar-autohide):not([data-at-sb-external="1"])[data-at-sb-state="auto-hidden"] .status-bar {
+    transition: none;
+    transform: translate3d(0, var(--at-sb-lift-y, 0px), 0);
+  }
+}

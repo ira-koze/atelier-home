@@ -1,0 +1,1411 @@
+/* ==========================================================================
+   THE ATELIER — Multi-Style Space Surfaces (29h-surface-styles.css)
+   Loads < 30 so 30-experience-layer.css always sorts last.
+   Strict CSS selector policy · Obsidian Noir +
+   Warm Parchment (.theme-light) + Custom Palettes (var(--at-accent*)) +
+   Mobile 390x844 + Coarse Pointer + Reduced Motion.
+
+   Elevates 5 Spaces with calm, genuinely distinct editorial styles:
+     0. Shared Quiet Segmented Style Toggle (.at-style-seg / .at-style-seg-btn)
+     1. Jots:     Stream | Cards | Journal         (data-at-memos-layout)
+     2. Gallery:  Masonry | Grid | Cinema          (data-at-gallery-layout)
+     3. Habits:   Matrix | Rings | Checklist       (data-at-habits-style)
+     4. Profile:  Editorial | Compact | Focus      (data-at-profile-style)
+     5. Homelab:  Telemetry | Ledger               (data-at-homelab-style)
+   ========================================================================== */
+
+/* ---------- 0. SHARED QUIET SEGMENTED STYLE TOGGLE ---------- */
+.atelier-studio-root .at-style-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root button.at-style-seg-btn {
+  appearance: none;
+  box-shadow: none !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 999px;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: rgba(244, 238, 228, 0.6) !important;
+  font-family: var(--at-sans);
+  font-size: 11.2px;
+  font-weight: 520;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root button.at-style-seg-btn:hover {
+  color: var(--at-ink, #f4f0e8) !important;
+  background: rgba(244, 238, 228, 0.065) !important;
+}
+
+.atelier-studio-root button.at-style-seg-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, #191614) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec) !important;
+  font-weight: 600;
+}
+
+.atelier-studio-root button.at-style-seg-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 1px;
+}
+
+.atelier-studio-root .at-style-seg.is-compact {
+  padding: 2px;
+}
+
+.atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
+  height: 21px !important;
+  min-height: 21px !important;
+  padding: 0 8px !important;
+  font-size: 10.6px;
+}
+
+/* ---------- 1. JOTS MULTI-STYLE SURFACE (Stream | Cards | Journal) ---------- */
+
+/* 1A. CARDS — 2-3 Column Responsive Editorial Card Grid (CSS Grid, zero opacity animation trap) */
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"].is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-card {
+  height: 100%;
+  animation: none;
+  opacity: 1;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-card.is-editing,
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-empty,
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-load-more-wrap {
+  grid-column: 1 / -1;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-body {
+  flex: 1 1 auto;
+  font-size: 13.5px;
+  line-height: 1.56;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+/* 1B. JOURNAL — Elevated Editorial Cards with Quiet Left Date/Time Rail & Calm Prose */
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 9px;
+  align-items: start;
+  padding: 18px 22px 17px 14px;
+  border-radius: var(--at-radius-lg, 18px);
+  overflow: hidden;
+  animation: none;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"].is-compact .at-memo-card {
+  padding: 13px 16px 12px 12px;
+  column-gap: 16px;
+  row-gap: 6px;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card > :not(.at-memo-journal-rail) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-memo-journal-rail {
+  grid-column: 1;
+  grid-row: 1 / 8;
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: 3px;
+  padding-right: 12px;
+  min-height: 100%;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.atelier-studio-root .at-memo-journal-rail::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 3px;
+  bottom: -24px;
+  width: 1px;
+  background: rgba(244, 238, 228, 0.1);
+  pointer-events: none;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card:last-child .at-memo-journal-rail::after {
+  bottom: 4px;
+  background: linear-gradient(180deg, rgba(244, 238, 228, 0.1) 0%, transparent 100%);
+}
+
+.atelier-studio-root .at-memo-journal-node {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.28);
+  border: 1.5px solid rgba(16, 16, 21, 0.9);
+  box-shadow: 0 0 0 1px rgba(244, 238, 228, 0.16);
+  flex-shrink: 0;
+  margin-right: -12px;
+}
+
+.atelier-studio-root .at-memo-card.is-pinned .at-memo-journal-node {
+  background: var(--at-accent, #d9844e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+}
+
+.atelier-studio-root .at-memo-journal-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-memo-journal-date {
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--at-ink, #f4f0e8);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-memo-journal-time {
+  font-size: 10.6px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.48));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-body {
+  font-size: 14.8px;
+  line-height: 1.72;
+  max-width: 68ch;
+  color: var(--at-ink, #f3efe7);
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-head {
+  min-height: 22px;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-ts {
+  opacity: 0.56;
+  font-size: 11px;
+}
+
+.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-ts:hover {
+  opacity: 1;
+}
+
+/* ---------- 2. GALLERY MULTI-STYLE SURFACE (Masonry | Grid | Cinema) ---------- */
+
+/* 2A. GRID — Uniform 4 / 3 Crisp Editorial Contact-Sheet Tiles (CSS Grid, zero staggered opacity animation) */
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] {
+  column-count: initial;
+  column-gap: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-3 {
+  column-count: initial;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-4 {
+  column-count: initial;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-5 {
+  column-count: initial;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].is-edge {
+  column-gap: 0;
+  gap: 7px;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] .at-masonry-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  break-inside: auto;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  animation: none;
+  opacity: 1;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].is-edge .at-masonry-card {
+  margin-bottom: 0;
+  border-radius: 8px;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] .at-masonry-img,
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] .at-masonry-video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] .at-masonry-card.kind-audio .at-masonry-audio-box {
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 14px 14px 42px;
+}
+
+/* 2B. CINEMA — Wide 16 / 9 2-Column Widescreen Filmstrip Frames + Clean Lower-Third Caption */
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"],
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-3,
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-4,
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-5 {
+  column-count: initial;
+  column-gap: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].is-edge {
+  gap: 10px;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  break-inside: auto;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0c0c10;
+  animation: none;
+  opacity: 1;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].is-edge .at-masonry-card {
+  margin-bottom: 0;
+  border-radius: 9px;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-img,
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-card.kind-audio .at-masonry-audio-box {
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 20px 20px 56px;
+}
+
+/* Cinema Lower-Third Caption Treatment */
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-overlay {
+  opacity: 1;
+  transform: none;
+  padding: 36px 16px 13px;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 10, 0) 0%,
+    rgba(7, 7, 10, 0.34) 44%,
+    rgba(7, 7, 10, 0.88) 100%
+  );
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-ov-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--at-accent, #d9844e) 82%, transparent);
+  min-width: 0;
+}
+
+.atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-cap {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.008em;
+  color: #faf6ee;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.52);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-ov-acts {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-card:hover .at-masonry-ov-acts,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-card:focus-within .at-masonry-ov-acts {
+    opacity: 1;
+  }
+}
+
+/* Gallery Grid & Cinema Container Responsive Reflow */
+@container at-studio (max-width: 1120px) {
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-5 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container at-studio (max-width: 780px) {
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"],
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-3,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-4,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"],
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-3,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-4,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-5 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ---------- 3. HABITS MULTI-STYLE SURFACE (Grid | Rings | List) ---------- */
+.atelier-studio-root .at-habits-widget {
+  --at-habit-ring-track: rgba(244, 238, 228, 0.12);
+}
+
+.atelier-studio-root .at-habits-studio {
+  --at-habit-ring-track: rgba(244, 238, 228, 0.12);
+  --at-card-bg: linear-gradient(168deg, rgba(26, 25, 32, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%);
+  --at-border: rgba(244, 238, 228, 0.095);
+}
+
+.atelier-studio-root .at-habits-w-head {
+  flex-wrap: wrap;
+}
+
+.atelier-studio-root .at-habits-w-acts {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.atelier-studio-root .at-habits-studio-acts {
+  flex-wrap: wrap;
+}
+
+/* Habits layout now uses the shared one-icon cycling switcher (.at-layout-cycle). */
+
+@keyframes atHabitCardGlow {
+  0% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 0 0 0 color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 42%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 0 4px color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 18%, transparent),
+      0 14px 32px -14px rgba(0, 0, 0, 0.56);
+  }
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 14px 36px -16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* 3A. RINGS — Crisp Mini-Cards (Widget) & Elevated Editorial Ring Cards (Agenda Studio) */
+.atelier-studio-root .at-habits-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 9px;
+}
+
+.atelier-studio-root button.at-habit-ring-card {
+  appearance: none;
+  box-shadow: none !important;
+  height: auto !important;
+  min-height: 0;
+  width: 100%;
+  padding: 12px 13px !important;
+  border-radius: var(--at-radius-md, 14px);
+  border: 1px solid rgba(244, 238, 228, 0.09) !important;
+  background: linear-gradient(168deg, rgba(26, 25, 32, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%) !important;
+  color: var(--at-ink, #f4f0e8);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root button.at-habit-ring-card:hover {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 44%, rgba(244, 238, 228, 0.14)) !important;
+  transform: translateY(-1px);
+}
+
+.atelier-studio-root button.at-habit-ring-card.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 46%, transparent) !important;
+  background:
+    radial-gradient(ellipse 85% 80% at 15% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 15%, transparent), transparent 72%),
+    linear-gradient(168deg, rgba(26, 24, 30, 0.92) 0%, rgba(16, 16, 21, 0.98) 100%) !important;
+}
+
+.atelier-studio-root .at-habit-ring-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-habit-ring-svg-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-habit-ring-svg-wrap svg.at-svg-ring {
+  display: block;
+}
+
+.atelier-studio-root .at-habit-ring-svg-wrap svg.at-svg-ring circle {
+  transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1), stroke 180ms ease;
+}
+
+.atelier-studio-root .at-habit-ring-today-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 238, 228, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #121110;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-habit-ring-today-dot.is-checked {
+  background: var(--hab-color, var(--at-accent, #d9844e));
+  border-color: var(--hab-color, var(--at-accent, #d9844e));
+}
+
+.atelier-studio-root .at-habit-ring-today-dot.is-just-completed {
+  animation: atHabitPop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atelier-studio-root .at-habit-ring-title {
+  font-size: 12.8px;
+  font-weight: 560;
+  color: var(--at-ink, #f4f0e8);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-habit-ring-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.atelier-studio-root .at-habit-ring-week {
+  font-size: 11px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.56));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Agenda Studio Rings Grid */
+.atelier-studio-root .at-habits-rings-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio {
+  padding: 16px 17px 14px;
+  height: 100%;
+  border-radius: var(--at-radius-lg, 16px);
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.095));
+  background: var(--at-card-bg, linear-gradient(168deg, rgba(26, 25, 32, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 14px 36px -16px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  box-sizing: border-box;
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio:hover {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 40%, rgba(244, 238, 228, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 44%, rgba(244, 238, 228, 0.1));
+  background:
+    radial-gradient(ellipse 78% 78% at 10% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 13%, transparent), transparent 72%),
+    var(--at-card-bg, linear-gradient(168deg, rgba(26, 24, 30, 0.93) 0%, rgba(16, 16, 21, 0.98) 100%));
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio.is-just-completed,
+.atelier-studio-root .at-habit-check-row.is-just-completed {
+  animation: atHabitCardGlow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atelier-studio-root .at-habit-ring-studio-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.atelier-studio-root button.at-habit-ring-tap {
+  appearance: none;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root button.at-habit-ring-tap:hover {
+  transform: scale(1.05);
+}
+
+.atelier-studio-root .at-habit-ring-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio .at-habit-ring-title {
+  font-size: 13.8px;
+}
+
+.atelier-studio-root .at-habit-ring-studio-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 238, 228, 0.068);
+}
+
+.atelier-studio-root .at-habit-ring-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-habit-ring-card.is-studio:hover .at-habits-row-acts,
+.atelier-studio-root .at-habit-ring-card.is-studio:focus-within .at-habits-row-acts {
+  opacity: 1;
+}
+
+/* 3B. CHECKLIST — Serene Daily Tick List (Widget) & Full-Width Elevated Cards (Agenda Studio) */
+.atelier-studio-root .at-habits-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atelier-studio-root .at-habit-row.is-checklist {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.055);
+  cursor: pointer;
+}
+
+.atelier-studio-root .at-habit-row.is-checklist:last-child {
+  border-bottom: none;
+}
+
+.atelier-studio-root .at-habit-row.is-checklist:hover {
+  background: rgba(244, 238, 228, 0.035);
+}
+
+.atelier-studio-root .at-habit-row.is-checklist.is-done .at-habit-row-title {
+  text-decoration: line-through;
+  text-decoration-color: rgba(244, 238, 228, 0.3);
+}
+
+.atelier-studio-root .at-habits-checklist-studio {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.atelier-studio-root .at-habit-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--at-radius-md, 14px);
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.095));
+  background: var(--at-card-bg, linear-gradient(168deg, rgba(26, 25, 32, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px -15px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  min-width: 0;
+  box-sizing: border-box;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 160ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-habit-check-row:hover {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 36%, rgba(244, 238, 228, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 32px -15px rgba(0, 0, 0, 0.56);
+  transform: translateY(-1px);
+}
+
+.atelier-studio-root .at-habit-check-row.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 32%, rgba(244, 238, 228, 0.08));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 9%, transparent) 0%, transparent 48%),
+    var(--at-card-bg, linear-gradient(168deg, rgba(25, 24, 30, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%));
+}
+
+.atelier-studio-root .at-habit-check-row .at-habits-name-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-habit-check-row.is-done .at-habits-name-txt {
+  color: var(--at-muted, rgba(244, 238, 228, 0.54));
+  text-decoration: line-through;
+  text-decoration-color: rgba(244, 238, 228, 0.28);
+}
+
+.atelier-studio-root .at-habit-check-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-habit-check-row:hover .at-habits-row-acts,
+.atelier-studio-root .at-habit-check-row:focus-within .at-habits-row-acts {
+  opacity: 1;
+}
+
+/* 3C. HABITS GLOBAL BENTO CARD STYLE PARITY (Hairline & Flat) */
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habits-matrix-wrap,
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-ring-card.is-studio,
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-check-row,
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-editor-card {
+  background: var(--at-surface, #131317);
+  background-image: none;
+  border-color: rgba(244, 238, 228, 0.14);
+  border-radius: var(--at-radius-md, 13px);
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-ring-card.is-studio:hover,
+.atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-check-row:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 42%, rgba(244, 238, 228, 0.2));
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habits-matrix-wrap,
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-ring-card.is-studio,
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-check-row,
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-editor-card {
+  background: transparent;
+  background-image: none;
+  border-color: transparent;
+  border-top-color: rgba(244, 238, 228, 0.11);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-ring-card.is-studio:hover,
+.atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-check-row:hover {
+  transform: none;
+  background: rgba(244, 238, 228, 0.025);
+  box-shadow: none;
+}
+
+/* ---------- 4. PROFILE MULTI-STYLE SURFACE (Editorial | Compact | Focus) ---------- */
+.atelier-studio-root .at-profile-view .at-prof-header-tools {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-profile-view .at-prof-style-seg {
+  background: rgba(11, 11, 16, 0.54);
+  border-color: rgba(244, 238, 228, 0.11);
+}
+
+/* 4A. COMPACT — Tighter Telemetry Grid & Condensed Metric Strip */
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] {
+  gap: 14px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-header {
+  padding: 14px 18px;
+  border-radius: 15px;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-avatar-text {
+  font-size: 16px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-title {
+  font-size: 1.24rem;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-summary {
+  font-size: 11.8px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-tabpanel {
+  gap: 13px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-section {
+  gap: 11px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-kpi-grid {
+  gap: 9px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] button.at-prof-kpi-card {
+  padding: 10px 13px;
+  border-radius: 12px;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-kpi-val {
+  font-size: 1.32rem;
+  line-height: 1.15;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-kpi-sub {
+  font-size: 11px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-analytics-grid,
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-lists-grid,
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-studio-strip {
+  gap: 11px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-card {
+  padding: 13px 15px;
+  border-radius: 13px;
+  gap: 9px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-card-title {
+  font-size: 14.5px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] .at-prof-chart-wrap svg {
+  max-height: 132px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="compact"] button.at-prof-pulse-cell {
+  height: 14px;
+}
+
+/* 4B. FOCUS — Calm Minimalist Summary (Top KPIs + Current Rhythm/Streaks, Secondary Cards Tucked) */
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-secondary-card {
+  display: none;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-tabpanel {
+  max-width: 920px;
+  margin-inline: auto;
+  gap: 20px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-header {
+  max-width: 920px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 18px 22px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-hero-ambient {
+  opacity: 0.45;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-editorial-grid,
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-analytics-grid,
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-lists-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] .at-prof-rhythm-card {
+  padding: 24px 26px;
+  gap: 16px;
+}
+
+.atelier-studio-root .at-profile-view[data-at-profile-style="focus"] button.at-prof-pulse-cell {
+  height: 22px;
+  border-radius: 6px;
+}
+
+/* ---------- 5. HOMELAB VITALS MULTI-STYLE SURFACE (Telemetry | Ledger) ---------- */
+.atelier-studio-root .at-vital-ledger-bar {
+  display: none;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-links {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vitals-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  background: rgba(12, 12, 17, 0.62);
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
+  display: grid;
+  grid-template-columns: 146px minmax(96px, 1fr) minmax(118px, auto) minmax(0, 148px);
+  align-items: center;
+  gap: 14px;
+  padding: 9px 14px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.065);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 140ms ease;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile:last-child {
+  border-bottom: none;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile:hover {
+  transform: none;
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-ring-tile .at-vital-ring-meta {
+  display: contents;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-ring-tile svg.at-svg-ring {
+  display: none;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-ledger-bar {
+  display: block;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile .at-panel-meta {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile .at-vital-bar {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 0;
+  height: 5px;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile strong {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-drive-pill,
+.atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-sub {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- WARM PARCHMENT LIGHT THEME (.theme-light) ---------- */
+.theme-light .atelier-studio-root .at-style-seg {
+  background: rgba(45, 36, 28, 0.045);
+  border-color: rgba(45, 36, 28, 0.12);
+}
+
+.theme-light .atelier-studio-root button.at-style-seg-btn {
+  color: rgba(45, 36, 28, 0.64) !important;
+}
+
+.theme-light .atelier-studio-root button.at-style-seg-btn:hover {
+  color: #1f1a15 !important;
+  background: rgba(45, 36, 28, 0.06) !important;
+}
+
+.theme-light .atelier-studio-root button.at-style-seg-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #c46a34) 16%, #fbf7f0) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent) !important;
+  color: color-mix(in srgb, var(--at-accent, #c46a34) 70%, #241911) !important;
+}
+
+/* Light: Jots Cards & Journal */
+.theme-light .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-foot {
+  border-top-color: rgba(45, 36, 28, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-memo-journal-rail::after {
+  background: rgba(45, 36, 28, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-memo-journal-node {
+  background: rgba(45, 36, 28, 0.34);
+  border-color: #faf6ef;
+  box-shadow: 0 0 0 1px rgba(45, 36, 28, 0.16);
+}
+
+.theme-light .atelier-studio-root .at-memo-journal-date {
+  color: #241d16;
+}
+
+.theme-light .atelier-studio-root .at-memo-journal-time {
+  color: rgba(45, 36, 28, 0.54);
+}
+
+.theme-light .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-body {
+  color: #241d16;
+}
+
+/* Light: Gallery Cinema */
+.theme-light .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-card {
+  background: #ebe4d9;
+}
+
+/* Light: Habits Switcher, Rings & Checklist */
+.theme-light .atelier-studio-root .at-habits-widget,
+.theme-light .atelier-studio-root .at-habits-studio {
+  --at-habit-ring-track: rgba(45, 36, 28, 0.13);
+  --at-card-bg: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%);
+  --at-border: rgba(34, 28, 22, 0.115);
+}
+
+.theme-light .atelier-studio-root button.at-habit-ring-card {
+  background: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%) !important;
+  border-color: rgba(45, 36, 28, 0.12) !important;
+  color: #1f1b17;
+}
+
+.theme-light .atelier-studio-root button.at-habit-ring-card.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 44%, transparent) !important;
+  background:
+    radial-gradient(ellipse 80% 80% at 15% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 12%, transparent), transparent 72%),
+    linear-gradient(168deg, #ffffff 0%, #f8f2e8 100%) !important;
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-card.is-studio {
+  background: var(--at-card-bg, linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%));
+  border-color: var(--at-border, rgba(45, 36, 28, 0.12));
+  color: #1f1b17;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -10px rgba(34, 28, 22, 0.085);
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-card.is-studio:hover {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 42%, rgba(45, 36, 28, 0.18));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 30px -12px rgba(34, 28, 22, 0.13);
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-card.is-studio.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 44%, rgba(45, 36, 28, 0.1));
+  background:
+    radial-gradient(ellipse 80% 80% at 15% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 12%, transparent), transparent 72%),
+    var(--at-card-bg, linear-gradient(168deg, #ffffff 0%, #f8f2e8 100%));
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-title {
+  color: #1f1b17;
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-week {
+  color: rgba(45, 36, 28, 0.6);
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-today-dot {
+  border-color: rgba(45, 36, 28, 0.26);
+  color: #fffdf9;
+}
+
+.theme-light .atelier-studio-root .at-habit-ring-studio-foot {
+  border-top-color: rgba(45, 36, 28, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-habits-checklist-studio {
+  background: transparent;
+  border-color: transparent;
+}
+
+.theme-light .atelier-studio-root .at-habit-row.is-checklist {
+  border-bottom-color: rgba(45, 36, 28, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-habit-row.is-checklist:hover {
+  background: rgba(45, 36, 28, 0.04);
+}
+
+.theme-light .atelier-studio-root .at-habit-check-row {
+  background: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%);
+  border-color: rgba(45, 36, 28, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px -10px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-habit-check-row:hover {
+  background: linear-gradient(168deg, #ffffff 0%, #faf5ed 100%);
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 38%, rgba(45, 36, 28, 0.18));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 26px -12px rgba(34, 28, 22, 0.12);
+}
+
+.theme-light .atelier-studio-root .at-habit-check-row.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 34%, rgba(45, 36, 28, 0.1));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 9%, transparent) 0%, transparent 48%),
+    linear-gradient(168deg, #ffffff 0%, #faf6ef 100%);
+}
+
+.theme-light .atelier-studio-root .at-habit-row.is-checklist.is-done .at-habit-row-title,
+.theme-light .atelier-studio-root .at-habit-check-row.is-done .at-habits-name-txt {
+  color: rgba(45, 36, 28, 0.5);
+  text-decoration-color: rgba(45, 36, 28, 0.28);
+}
+
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habits-matrix-wrap,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-ring-card.is-studio,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-check-row,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habit-editor-card {
+  background: #ffffff;
+  background-image: none;
+  border-color: rgba(34, 28, 22, 0.16);
+  box-shadow: none;
+}
+
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habits-matrix-wrap,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-ring-card.is-studio,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-check-row,
+.theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="flat"] .at-habit-editor-card {
+  background: transparent;
+  background-image: none;
+  border-color: transparent;
+  border-top-color: rgba(34, 28, 22, 0.14);
+  box-shadow: none;
+}
+
+/* Light: Profile Style Seg */
+.theme-light .atelier-studio-root .at-profile-view .at-prof-style-seg {
+  background: rgba(45, 36, 28, 0.045);
+  border-color: rgba(45, 36, 28, 0.12);
+}
+
+/* Light: Homelab Ledger */
+.theme-light .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vitals-grid {
+  background: rgba(255, 252, 247, 0.85);
+  border-color: rgba(45, 36, 28, 0.12);
+}
+
+.theme-light .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
+  border-bottom-color: rgba(45, 36, 28, 0.08);
+  background: transparent;
+}
+
+.theme-light .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile:hover {
+  background: rgba(45, 36, 28, 0.035);
+}
+
+/* ---------- MOBILE (390x844) & COARSE POINTER ---------- */
+@media (max-width: 640px) {
+  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"],
+  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"].is-compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    padding: 15px 4px 17px;
+  }
+
+  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card > :not(.at-memo-journal-rail) {
+    grid-column: 1;
+  }
+
+  .atelier-studio-root .at-memo-journal-rail {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    min-height: 0;
+    padding: 0 0 2px;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-memo-journal-rail::after {
+    display: none;
+  }
+
+  .atelier-studio-root .at-memo-journal-node {
+    margin: 0;
+  }
+
+  .atelier-studio-root .at-memo-journal-stamp {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 7px;
+    text-align: left;
+  }
+
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"],
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-3,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-4,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"],
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-3,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-4,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-5 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .atelier-studio-root .at-habits-rings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atelier-studio-root .at-habits-rings-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-studio-root .at-profile-view .at-prof-header-tools {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+    column-gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile .at-panel-meta {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile .at-vital-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-drive-pill,
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-sub {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    text-align: left;
+  }
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root button.at-style-seg-btn {
+    height: 32px !important;
+    min-height: 44px !important;
+    padding: 0 11px !important;
+  }
+
+  .atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    padding: 0 9px !important;
+  }
+
+  .atelier-studio-root .at-habit-ring-card.is-studio .at-habits-row-acts,
+  .atelier-studio-root .at-habit-check-row .at-habits-row-acts {
+    opacity: 1;
+  }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root button.at-style-seg-btn,
+  .atelier-studio-root button.at-habits-style-btn,
+  .atelier-studio-root button.at-habit-ring-card,
+  .atelier-studio-root .at-habit-ring-card.is-studio,
+  .atelier-studio-root button.at-habit-ring-tap,
+  .atelier-studio-root .at-habit-ring-today-dot,
+  .atelier-studio-root .at-habit-ring-svg-wrap svg.at-svg-ring circle,
+  .atelier-studio-root .at-habit-check-row,
+  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-ov-acts,
+  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
+    transition: none !important;
+  }
+
+  .atelier-studio-root .at-habit-ring-today-dot.is-just-completed,
+  .atelier-studio-root .at-habit-ring-card.is-studio.is-just-completed,
+  .atelier-studio-root .at-habit-check-row.is-just-completed {
+    animation: none;
+  }
+}

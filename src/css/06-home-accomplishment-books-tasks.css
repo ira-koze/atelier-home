@@ -1,0 +1,921 @@
+/* ==========================================================================
+   HOME ACCOMPLISHMENT, EDITORIAL HERO FALLBACK, MINI SCHEDULE & DAILY WRAP
+   ========================================================================== */
+.at-hero.no-photo {
+  background:
+    radial-gradient(ellipse 75% 85% at 88% 18%, rgba(217, 132, 78, 0.24), transparent 62%),
+    radial-gradient(ellipse 60% 70% at 14% 88%, rgba(124, 152, 133, 0.16), transparent 65%),
+    linear-gradient(135deg, #171519 0%, #111115 54%, #1a1512 100%);
+}
+
+.at-hero-top-right {
+  --at-hero-pill-h: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.atelier-studio-root .at-hero-wins-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 8px;
+  height: var(--at-hero-pill-h, 34px);
+  min-height: var(--at-hero-pill-h, 34px);
+  padding: 0 13px 0 3px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.18) !important;
+  background: rgba(14, 14, 18, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f4f0e8;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.atelier-studio-root .at-hero-wins-pill:hover {
+  border-color: var(--at-accent) !important;
+  background: rgba(20, 18, 22, 0.84);
+  transform: translateY(-1px);
+}
+
+.atelier-studio-root .at-hero-wins-pill.is-clear {
+  border-color: rgba(124, 152, 133, 0.52) !important;
+}
+
+  .at-hero-wins-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .at-hero-wins-txt {
+    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  /* Home Today Mini Schedule Strip */
+  .at-home-sched-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 4px;
+    min-width: 0;
+  }
+
+.atelier-studio-root .at-home-sched-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  min-width: 0;
+  padding: 4px 10px;
+  height: auto;
+  line-height: 1.25;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(217, 132, 78, 0.28) !important;
+  background: rgba(217, 132, 78, 0.09);
+  color: var(--at-ink);
+  font-size: 11.5px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.atelier-studio-root .at-home-sched-pill.is-event {
+  border-color: rgba(124, 152, 133, 0.34) !important;
+  background: rgba(124, 152, 133, 0.1);
+}
+
+.atelier-studio-root .at-home-sched-pill:hover {
+  border-color: var(--at-accent) !important;
+  background: rgba(217, 132, 78, 0.16);
+}
+
+  .at-home-sched-time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--at-accent);
+    flex-shrink: 0;
+  }
+
+  .at-home-sched-pill.is-event .at-home-sched-time {
+    color: #9ec0aa;
+  }
+
+  .at-home-sched-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+.atelier-studio-root .at-home-sched-more {
+  appearance: none;
+  border: none;
+  background: transparent !important;
+  color: var(--at-muted);
+  font-size: 11px;
+  padding: 3px 6px;
+  height: auto;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.atelier-studio-root .at-home-sched-more:hover {
+  color: var(--at-accent);
+}
+
+/* All-Clear Row & Collapsible Done Today Wins Drawer */
+.at-allclear-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.025);
+  margin: 6px 0 8px;
+}
+
+.at-allclear-txt {
+  font-size: 12.5px;
+  color: var(--at-muted);
+}
+
+.at-wins-drawer {
+  margin-top: 8px;
+  border-top: 1px solid var(--at-border);
+  padding-top: 8px;
+}
+
+.at-wins-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--at-muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.at-wins-summary::-webkit-details-marker {
+  display: none;
+}
+
+.at-wins-summary:hover {
+  color: var(--at-ink);
+}
+
+  .at-wins-sum-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--at-accent-soft);
+    color: var(--at-accent);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .at-wins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .at-wins-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--at-muted);
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .at-wins-item:hover {
+    background: rgba(244, 238, 228, 0.04);
+  }
+
+.at-wins-item-chk {
+  color: var(--at-accent);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+  .at-wins-item-txt {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: line-through;
+    text-decoration-color: rgba(244, 238, 228, 0.25);
+  }
+
+  .at-wins-item-src {
+    font-size: 10.5px;
+    color: var(--at-faint);
+    flex-shrink: 0;
+  }
+
+  /* Home Empty State Cards & Completed Project Badge */
+  .at-home-empty-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+  }
+
+  .at-home-proj-done-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9ec0aa;
+    background: rgba(124, 152, 133, 0.12);
+    border: 1px solid rgba(124, 152, 133, 0.28);
+    border-radius: 8px;
+    padding: 5px 10px;
+    margin-top: 4px;
+  }
+
+/* Daily Wrap Modal */
+.at-wrap-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+  .at-wrap-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 28px 6px 0;
+  }
+
+  .at-wrap-ring {
+    flex-shrink: 0;
+  }
+
+  .at-wrap-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .at-wrap-eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--at-accent, #d9844e);
+  }
+
+.at-wrap-title {
+  margin: 0;
+  font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #f4f0e8;
+}
+
+  .at-wrap-sub {
+    font-size: 12.5px;
+    color: var(--at-muted, #9a948a);
+  }
+
+  .at-wrap-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .at-wrap-kpi {
+    background: rgba(244, 238, 228, 0.035);
+    border: 1px solid rgba(244, 238, 228, 0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .at-wrap-kpi-val {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #f4f0e8;
+  }
+
+  .at-wrap-kpi-lbl {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9a948a;
+    margin-top: 2px;
+  }
+
+  .at-wrap-sec-lbl {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #9a948a;
+  }
+
+  .at-wrap-wins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 170px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .at-wrap-win-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(244, 238, 228, 0.03);
+    border: 1px solid rgba(244, 238, 228, 0.08);
+    font-size: 12.5px;
+    color: #e7e1d7;
+    cursor: pointer;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+
+  .at-wrap-win-row:hover {
+    border-color: rgba(217, 132, 78, 0.45);
+    background: rgba(217, 132, 78, 0.07);
+  }
+
+  .at-wrap-check {
+    color: var(--at-accent, #d9844e);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .at-wrap-win-txt {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .at-wrap-win-src {
+    font-size: 11px;
+    color: #8b857b;
+    flex-shrink: 0;
+  }
+
+  .at-wrap-empty {
+    font-size: 12.5px;
+    color: #8b857b;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px dashed rgba(244, 238, 228, 0.12);
+  }
+
+  .at-wrap-ref-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+.at-wrap-ref-row input {
+  flex: 1;
+}
+
+.at-wrap-foot {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==========================================================================
+   BOOKS EMPOWERING WELCOME, READING NOW HIERARCHY & CUSTOM LAYOUT MODES
+   ========================================================================== */
+.at-books-welcome {
+  background:
+    radial-gradient(ellipse 65% 80% at 92% 10%, rgba(217, 132, 78, 0.14), transparent 62%),
+    var(--at-surface);
+  border: 1px solid var(--at-border-strong);
+  border-radius: 20px;
+  padding: 28px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.at-books-welcome-title {
+  margin: 0;
+  font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--at-ink);
+  letter-spacing: -0.015em;
+}
+
+.at-books-welcome-copy {
+  margin: 0;
+  max-width: 680px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--at-muted);
+}
+
+  .at-books-starter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .at-starter-book-card {
+    background: rgba(244, 238, 228, 0.028);
+    border: 1px solid var(--at-border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .at-starter-book-card.is-featured {
+    border-color: rgba(217, 132, 78, 0.36);
+    background: linear-gradient(150deg, rgba(217, 132, 78, 0.09) 0%, rgba(244, 238, 228, 0.02) 65%);
+  }
+
+  .at-starter-badge {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--at-accent);
+    background: var(--at-accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .at-starter-badge.sage {
+    color: #9ec0aa;
+    background: rgba(124, 152, 133, 0.16);
+  }
+
+  .at-starter-book-title {
+    font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+    font-size: 1.32rem;
+    font-weight: 500;
+    color: var(--at-ink);
+  }
+
+  .at-starter-book-author {
+    font-size: 12px;
+    color: var(--at-muted);
+  }
+
+  .at-starter-book-desc {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--at-muted);
+    margin-bottom: 6px;
+    flex: 1;
+  }
+
+  .at-books-welcome-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px solid var(--at-border);
+  }
+
+/* Books Sort Select & Toolbar */
+.atelier-studio-root .at-lib-sort {
+  background: var(--at-surface-2, #17171c);
+  color: var(--at-ink);
+  border: 1px solid var(--at-border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  height: auto;
+  cursor: pointer;
+}
+
+/* Reading Now Primary Lead Spotlight vs Subordinate On-Deck Grid */
+.at-book-lead-wrap {
+  margin-bottom: 18px;
+}
+
+.at-book-lead-card {
+  background:
+    radial-gradient(ellipse 60% 90% at 96% 12%, rgba(217, 132, 78, 0.14), transparent 62%),
+    var(--at-surface-2, #17171d) !important;
+  border: 1px solid rgba(217, 132, 78, 0.36);
+  padding: 20px 22px;
+  gap: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+}
+
+.at-book-lead-card .at-book-cover-wrap,
+.at-book-lead-card .at-book-cover-lg,
+.at-book-lead-card .at-book-spine {
+  width: 96px;
+  height: 142px;
+  flex-shrink: 0;
+}
+
+.at-book-lead-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--at-accent);
+  margin-bottom: 4px;
+}
+
+.at-book-lead-card .at-book-title {
+  font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.at-book-lead-card .at-thread {
+  margin: 10px 0 8px;
+}
+
+.at-book-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-book-sub-card {
+  background: rgba(244, 238, 228, 0.018);
+  border-color: rgba(244, 238, 228, 0.07);
+  opacity: 0.88;
+  transition: opacity 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.at-book-sub-card:hover {
+  opacity: 1;
+  border-color: rgba(217, 132, 78, 0.32);
+}
+
+/* Books Custom Layout: Vertical Cover Grid */
+.at-book-grid.at-books-mode-grid {
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 14px;
+}
+
+.at-book-grid.at-books-mode-grid.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.at-book-grid.at-books-mode-grid .at-book-card {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  gap: 10px;
+  position: relative;
+}
+
+.at-book-grid.at-books-mode-grid .at-book-cover-wrap,
+.at-book-grid.at-books-mode-grid .at-book-cover-lg,
+.at-book-grid.at-books-mode-grid .at-book-spine {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.at-book-grid.at-books-mode-grid.is-compact .at-book-cover-wrap,
+.at-book-grid.at-books-mode-grid.is-compact .at-book-cover-lg,
+.at-book-grid.at-books-mode-grid.is-compact .at-book-spine {
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+/* Books Custom Layout: Compact Vertical List */
+.at-book-grid.at-books-mode-list {
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.at-book-grid.at-books-mode-list .at-book-card {
+  flex-direction: row;
+  align-items: center;
+  padding: 9px 14px;
+  gap: 14px;
+}
+
+.at-book-grid.at-books-mode-list .at-book-cover-wrap,
+.at-book-grid.at-books-mode-list .at-book-cover-lg,
+.at-book-grid.at-books-mode-list .at-book-spine {
+  width: 38px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.at-book-grid.at-books-mode-list .at-thread {
+  width: 96px;
+  margin: 0;
+}
+
+/* ==========================================================================
+   CALM TASKS GROUPING, QUICK TRIAGE & CUSTOM REPEAT BUILDER
+   ========================================================================== */
+.at-task-group {
+  margin-top: 12px;
+}
+
+.at-task-group:first-of-type {
+  margin-top: 4px;
+}
+
+.at-task-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.06);
+  margin-bottom: 4px;
+}
+
+.at-task-group-head::-webkit-details-marker {
+  display: none;
+}
+
+  .at-task-group-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--at-muted);
+  }
+
+  .at-task-group.is-urgent .at-task-group-lbl {
+    color: var(--at-accent);
+  }
+
+  .at-task-group-cnt {
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--at-faint);
+    background: rgba(244, 238, 228, 0.05);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+.at-focus-list.at-tasks-compact .at-focus-item {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Calm 1-by-1 Task Triage Card */
+  .at-task-triage-card {
+    background:
+      radial-gradient(ellipse 65% 90% at 95% 10%, rgba(217, 132, 78, 0.12), transparent 60%),
+      rgba(244, 238, 228, 0.025);
+    border: 1px solid rgba(217, 132, 78, 0.34);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .at-task-triage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .at-task-triage-title {
+    font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--at-ink);
+    cursor: pointer;
+  }
+
+  .at-task-triage-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Custom Repeat Builder inside Task Inspector Modal */
+  .at-repeat-custom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(244, 238, 228, 0.03);
+    border: 1px solid rgba(244, 238, 228, 0.1);
+  }
+
+  .at-repeat-custom-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+.at-repeat-num {
+  width: 64px;
+  height: auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.at-repeat-unit {
+  flex: 1;
+}
+
+.at-repeat-days {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.at-day-pill {
+  min-width: 32px;
+  height: auto;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 5px 8px !important;
+}
+
+/* Home North Star + Goal subtle add pill */
+.atelier-studio-root .at-northstar-chip.at-northstar-add {
+  border-style: dashed;
+  color: var(--at-muted);
+}
+
+.atelier-studio-root .at-northstar-chip.at-northstar-add:hover {
+  color: var(--at-accent);
+  border-color: var(--at-accent);
+}
+
+@media (max-width: 780px) {
+  .at-books-starter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container at-studio (max-width: 780px) {
+  .at-books-starter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   EPUB READER POLISH: Top Chapter Hairline & Spread Edge Page-Turn Controls
+   ========================================================================== */
+  .at-reader-top-progress {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: color-mix(in srgb, var(--rd-border) 60%, transparent);
+    flex-shrink: 0;
+    z-index: 5;
+  }
+
+  .at-reader-top-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--rd-accent);
+    transition: width 160ms ease;
+  }
+
+  .atelier-reader-root.quiet-mode .at-reader-top-progress {
+    opacity: 0.35;
+  }
+
+.at-reader-edge-btn {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 38px;
+  height: 68px;
+  border-radius: 12px;
+  border: 1px solid var(--rd-border);
+  background: color-mix(in srgb, var(--rd-surface) 82%, transparent);
+  color: var(--rd-ink);
+  font-size: 26px;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.22;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 180ms ease, border-color 180ms ease, transform 160ms ease, background 180ms ease;
+}
+
+.at-reader-edge-btn.prev { left: 14px; }
+.at-reader-edge-btn.next { right: 14px; }
+
+.atelier-reader-root[data-layout="spread"] .at-reader-edge-btn {
+  display: inline-flex;
+}
+
+.atelier-reader-root[data-layout="spread"] .at-reader-edge-btn:hover,
+.atelier-reader-root[data-layout="spread"] .at-reader-edge-btn:focus-visible {
+  opacity: 0.96;
+  border-color: var(--rd-accent);
+  background: var(--rd-surface);
+  transform: translateY(-50%) scale(1.04);
+}
+
+/* ==========================================================================
+   DISTINCT WORKSPACE ARCHETYPE LAYOUTS (Builder, Writer, Minimal, Creator)
+   ========================================================================== */
+.atelier-studio-root .at-shell.at-arch-builder .at-home-projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.atelier-studio-root .at-shell.at-arch-builder .at-home-proj-card {
+  padding: 16px 18px;
+  border-left: 3px solid var(--at-accent);
+}
+
+.atelier-studio-root .at-shell.at-arch-writer .at-spread.writer-desk {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
+}
+
+.atelier-studio-root .at-shell.at-arch-writer .at-spread.writer-desk > :first-child {
+  order: 2;
+}
+
+.atelier-studio-root .at-shell.at-arch-writer .at-spread.writer-desk > :last-child {
+  order: 1;
+}
+
+.atelier-studio-root .at-shell.at-arch-writer .at-spread.writer-desk .at-scratch-ta {
+  min-height: 196px;
+  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.atelier-studio-root .at-shell.at-arch-minimal {
+  max-width: 920px;
+}
+
+.atelier-studio-root .at-shell.at-arch-minimal .at-home-projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.atelier-studio-root .at-shell.at-arch-minimal .at-hero {
+  min-height: 148px;
+}

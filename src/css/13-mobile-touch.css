@@ -1,0 +1,1908 @@
+/* ==========================================================================
+   THE ATELIER — Wave 10 Mobile / iPhone Touch Polish & EPUB Reader Ergonomics
+   (13-mobile-touch.css — loaded after 12-gallery-wave10.css)
+   Invariants:
+   - Zero unsupported pseudo-class selectors (cross-platform WebView safe)
+   - Genuine flex/grid child reflow on narrow screens (no viewport axis masking)
+   - Vertical native scrolling preserved via pan-y on swipeable surfaces
+   - Full Obsidian Noir + Warm Parchment .theme-light & prefers-reduced-motion parity
+   ========================================================================== */
+
+/* ---------- 1. NATIVE EPUB READER TOUCH ERGONOMICS & TAP-ZONE FEEDBACK ---------- */
+.atelier-reader-root .at-reader-stage {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: max(72px, calc(56px + env(safe-area-inset-bottom)));
+}
+
+.atelier-reader-root .at-reader-drawer {
+  touch-action: pan-y;
+}
+
+.atelier-reader-root .at-reader-drawer-list {
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: max(32px, calc(20px + env(safe-area-inset-bottom)));
+}
+
+
+.workspace-leaf-content[data-type="atelier-studio"] .view-content,
+.at-bm-peek-body {
+  scroll-padding-bottom: max(88px, calc(76px + env(safe-area-inset-bottom)));
+}
+
+/* Reader Overlay Backdrop (drawer outside-tap + mobile Aa bottom-sheet scrim) */
+.atelier-reader-root .at-reader-overlay-backdrop {
+  position: absolute;
+  top: 49px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  background: rgba(8, 8, 12, 0.34);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 200ms;
+}
+
+.atelier-reader-root .at-reader-overlay-backdrop.open.is-drawer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.atelier-reader-root[data-theme="paper"] .at-reader-overlay-backdrop,
+.atelier-reader-root[data-theme="sepia"] .at-reader-overlay-backdrop {
+  background: rgba(28, 24, 20, 0.24);
+}
+
+/* Reader Mobile Sheet Header (hidden on desktop, sleek grab bar + Done on <= 640px) */
+.atelier-reader-root .at-reader-sheet-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--rd-border);
+  position: relative;
+}
+
+.atelier-reader-root .at-reader-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--rd-border);
+  margin: 0 auto;
+}
+
+
+.atelier-reader-root .at-reader-sheet-close {
+  appearance: none;
+  border: 1px solid var(--rd-border);
+  background: transparent;
+  color: var(--rd-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  height: auto;
+  padding: 5px 12px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Subtle Reader Tap-Zone Edge Pulse */
+@keyframes at-tap-zone-flash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.atelier-reader-root .at-reader-tap-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.atelier-reader-root .at-reader-tap-flash.is-flashing {
+  animation: at-tap-zone-flash 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.atelier-reader-root .at-reader-tap-flash[data-tap-zone="prev"] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--rd-accent, #d9844e) 18%, transparent) 0%,
+    transparent 22%
+  );
+}
+
+.atelier-reader-root .at-reader-tap-flash[data-tap-zone="next"] {
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--rd-accent, #d9844e) 18%, transparent) 0%,
+    transparent 22%
+  );
+}
+
+.atelier-reader-root .at-reader-tap-flash[data-tap-zone="center"] {
+  background: radial-gradient(
+    ellipse 52% 36% at 50% 50%,
+    color-mix(in srgb, var(--rd-accent, #d9844e) 10%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+
+@keyframes at-reader-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 2. BASELINE ACCESSIBILITY, FOCUS-VISIBLE & >= 24px TARGETS ---------- */
+.atelier-studio-root :is(
+  .at-gal-star-btn,
+  .at-gal-select-check,
+  .at-gal-vid-play-btn,
+  .at-bm-dock-btn,
+  .at-bm-star-btn,
+  .at-book-edit-btn,
+  .at-card-edit-btn,
+  .at-pin-thumb-btn,
+  .at-cell-add
+),
+.atelier-reader-root :is(.at-reader-icon-btn, .at-reader-nav-btn, .at-reader-sheet-close),
+dialog.at-gallery-lightbox :is(.at-action-btn, .at-mini-btn),
+dialog.at-bm-peek-dialog .at-bm-peek-close,
+.modal.atelier-modal .modal-close-button {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+/* Keyboard :focus-visible parity across Studio, Reader, Modals & Dialogs */
+.atelier-studio-root :is(button, a, [role="option"], [role="button"], summary):focus-visible,
+.atelier-reader-root :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible,
+dialog.at-gallery-lightbox :is(button, a, input, select, [tabindex]):focus-visible,
+dialog.at-bm-peek-dialog :is(button, a, input, select, [tabindex]):focus-visible,
+dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.atelier-reader-root :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--rd-accent, #d9844e);
+}
+
+/* Ensure hover-revealed secondary actions also surface cleanly on keyboard :focus-within */
+.at-focus-item:focus-within .at-focus-play,
+.at-focus-item:focus-within .at-overdue-btn,
+.at-focus-item:focus-within .at-sub-add-trigger,
+.at-subtask-item:focus-within .at-sub-prom-btn,
+.at-cal-cell:focus-within .at-cell-add,
+.at-week-col-head:focus-within .at-cell-add,
+.at-home-proj-card:focus-within .at-proj-edit-btn,
+.at-home-proj-card:focus-within .at-proj-add-btn,
+.at-proj-card:focus-within .at-proj-edit-btn,
+.at-masonry-card:focus-within .at-gal-vid-progress {
+  opacity: 1;
+}
+
+/* ---------- 3. HOVER-FREE CALM ACTIONS ON TOUCH / COARSE POINTERS ---------- */
+@media (hover: none), (pointer: coarse) {
+  /* Task row secondary actions & subtask actions stay calmly visible */
+  .atelier-studio-root .at-focus-item .at-focus-play,
+  .atelier-studio-root .at-focus-item .at-overdue-btn,
+  .atelier-studio-root .at-focus-item .at-sub-add-trigger,
+  .atelier-studio-root .at-subtask-item .at-sub-prom-btn {
+    opacity: 0.88;
+  }
+
+  /* Calendar cell quick-add, Project card actions, Content card & Books card tools */
+  .atelier-studio-root .at-cal-cell .at-cell-add,
+  .atelier-studio-root .at-week-col-head .at-cell-add,
+  .atelier-studio-root .at-home-proj-card .at-proj-edit-btn,
+  .atelier-studio-root .at-home-proj-card .at-proj-add-btn,
+  .atelier-studio-root .at-proj-card .at-proj-edit-btn,
+  .atelier-studio-root .at-story-card .at-pin-thumb-btn,
+  .atelier-studio-root .at-story-card .at-card-edit-btn,
+  .atelier-studio-root .at-board-item .at-board-edit-btn {
+    opacity: 0.88;
+  }
+
+  .atelier-studio-root .at-book-grid.at-books-mode-grid .at-book-card-tools {
+    background: rgba(11, 11, 14, 0.72);
+    border-color: rgba(244, 238, 228, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .atelier-studio-root .at-book-grid.at-books-mode-grid .at-book-card-tools .at-book-edit-btn {
+    opacity: 0.94;
+    pointer-events: auto;
+  }
+
+  /* Bookmarks floating hover dock -> calm inline touch bar (never covers domain/title) */
+  .atelier-studio-root .at-bm-card .at-bm-hover-dock {
+    position: static;
+    top: auto;
+    right: auto;
+    align-self: flex-end;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    margin-top: 2px;
+    background: rgba(244, 238, 228, 0.045);
+    border-color: rgba(244, 238, 228, 0.12);
+    box-shadow: none;
+  }
+
+  .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-card .at-bm-hover-dock {
+    transform: none;
+  }
+
+  .atelier-studio-root .at-bm-card:hover .at-bm-rest-signals,
+  .atelier-studio-root .at-bm-card:focus-within .at-bm-rest-signals {
+    opacity: 1;
+  }
+
+  .theme-light .atelier-studio-root .at-bm-card .at-bm-hover-dock {
+    background: #f6f3ee;
+    border-color: rgba(34, 28, 22, 0.14);
+  }
+
+  .theme-light .atelier-studio-root .at-bm-card .at-bm-dock-btn {
+    color: #463e37;
+  }
+
+  /* Gallery card overlays, star, select & video play buttons stay calmly reachable */
+  .atelier-studio-root .at-masonry-card .at-masonry-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 13, 0.84) 76%);
+    padding: 18px 8px 8px;
+  }
+
+  .atelier-studio-root .at-masonry-card .at-gal-star-btn,
+  .atelier-studio-root .at-masonry-card .at-gal-select-check {
+    opacity: 0.94;
+    pointer-events: auto;
+  }
+
+  .atelier-studio-root .at-masonry-card .at-gal-vid-play-btn:not(.is-playing) {
+    display: inline-flex;
+    opacity: 0.96;
+    pointer-events: auto;
+  }
+
+  .atelier-studio-root .at-masonry-card .at-gal-vid-play-btn.is-playing {
+    display: inline-flex;
+    opacity: 0.62;
+    pointer-events: auto;
+  }
+
+  .atelier-studio-root .at-masonry-card .at-gal-vid-progress {
+    opacity: 0.85;
+  }
+
+  /* Keep top-left motion badge cleanly clear of 44x44 touch select checkbox & star button in every state */
+  .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-badge,
+  .atelier-studio-root .at-masonry-card:not(.kind-audio):hover .at-masonry-badge,
+  .atelier-studio-root .at-masonry-card:not(.kind-audio):focus-within .at-masonry-badge,
+  .atelier-studio-root .at-masonry-card:not(.kind-audio).is-selected .at-masonry-badge,
+  .atelier-studio-root .at-masonry-grid.is-select-mode .at-masonry-card:not(.kind-audio) .at-masonry-badge {
+    left: 56px;
+    top: 17px;
+    transform: none;
+    padding: 3px 7px;
+    font-size: 9.5px;
+    max-width: calc(100% - 112px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .atelier-studio-root .at-masonry-grid.is-select-mode .at-masonry-card.kind-audio .at-masonry-badge,
+  .atelier-studio-root .at-masonry-card.kind-audio:hover .at-masonry-badge,
+  .atelier-studio-root .at-masonry-card.kind-audio.is-selected .at-masonry-badge {
+    margin-left: 0;
+  }
+
+  /* Avoid sticky hover scale traps on touch taps */
+  .atelier-studio-root .at-masonry-card:hover,
+  .atelier-studio-root .at-story-card:hover,
+  .atelier-studio-root .at-home-proj-card:hover,
+  .atelier-studio-root .at-bm-card:hover {
+    transform: none;
+  }
+
+  .atelier-studio-root .at-masonry-card:hover .at-masonry-img,
+  .atelier-studio-root .at-masonry-card:hover .at-masonry-video {
+    transform: none;
+  }
+}
+
+/* ---------- 4. COARSE POINTER TOUCH TARGET ERGONOMICS (min 44px) ---------- */
+@media (pointer: coarse) {
+  .atelier-studio-root .at-tab-btn,
+  .atelier-studio-root .at-topbar .at-cfg-btn,
+  .atelier-studio-root .at-topbar .at-action-btn,
+  .atelier-studio-root .at-cal-toolbar .at-cal-nav-ico-btn,
+  .atelier-studio-root .at-bm-tools-btn,
+  .atelier-studio-root .at-bm-rand-btn,
+  .atelier-studio-root .at-bm-dock-btn,
+  .atelier-studio-root .at-bm-star-btn,
+  .atelier-studio-root .at-gal-star-btn,
+  .atelier-studio-root .at-gal-select-check,
+  .atelier-studio-root .at-gal-vid-play-btn,
+  .atelier-studio-root .at-gal-board-del,
+  .atelier-studio-root .at-book-edit-btn,
+  .atelier-studio-root .at-card-edit-btn,
+  .atelier-studio-root .at-pin-thumb-btn,
+  .atelier-studio-root .at-sel-box,
+  .atelier-studio-root .at-tip-dismiss,
+  .atelier-reader-root .at-reader-icon-btn,
+  .atelier-reader-root .at-reader-nav-btn,
+  .atelier-reader-root .at-reader-seg,
+  .atelier-reader-root .at-reader-swatch,
+  .atelier-reader-root .at-reader-toc-item,
+  .atelier-reader-root .at-reader-sheet-close,
+  .atelier-reader-root .at-reader-quiet-hud,
+  .at-hl-popover .at-hl-pop-btn,
+  dialog.at-bm-peek-dialog .at-bm-peek-close,
+  dialog.at-epub-lightbox .at-epub-lb-close,
+  dialog.at-gallery-lightbox .at-action-btn,
+  dialog.at-gallery-lightbox .at-mini-btn,
+  .modal.atelier-modal .modal-close-button {
+    min-block-size: 44px !important;
+    min-inline-size: 44px !important;
+    height: auto !important;
+    width: auto !important;
+    box-sizing: border-box;
+  }
+
+  /* Keep task check circles visually refined (20px ring) inside a 44x44 touch hit box */
+  .atelier-studio-root .at-check-btn:not(.at-proj-next-chk):not(.at-sub-chk) {
+    position: relative;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    margin: -12px 0 -12px -12px;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .atelier-studio-root .at-check-btn:not(.at-proj-next-chk):not(.at-sub-chk)::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.75px solid var(--at-faint);
+    background: transparent;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+
+  .atelier-studio-root .at-check-btn.urgent:not(.at-proj-next-chk):not(.at-sub-chk)::after {
+    border-color: var(--at-accent);
+    box-shadow: 0 0 0 3px var(--at-accent-soft);
+  }
+
+  .atelier-studio-root .at-focus-item.at-completing .at-check-btn:not(.at-proj-next-chk):not(.at-sub-chk)::after {
+    background: var(--at-accent);
+    border-color: var(--at-accent);
+  }
+
+  /* Highlight color dots: 44x44 hit target with clean 24px centered swatch */
+  .at-hl-popover .at-hl-dot {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    width: auto;
+    height: auto;
+    padding: 10px;
+    background-clip: content-box;
+    border-color: transparent;
+  }
+
+  /* Comfortable vertical touch height on Reader scrubber rail */
+  .atelier-reader-root .at-scrub-rail {
+    min-block-size: 44px;
+  }
+
+  .atelier-reader-root .at-reader-scrubber {
+    min-block-size: 32px;
+  }
+
+  /* Settings & modal toggle switches */
+  .atelier-settings-root .checkbox-container {
+    min-block-size: 30px;
+    min-inline-size: 48px;
+  }
+
+  /* Match 44px vertical touch target height across topbar search pill & timer pill */
+  .atelier-studio-root .at-topbar .at-timer-pill {
+    min-block-size: 44px;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap input.at-search-input {
+    min-block-size: 44px;
+    height: 44px !important;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    min-block-size: 40px;
+    min-inline-size: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ---------- 4b. COLLAPSED TOPBAR SEARCH SINGLE-PILL POLISH (<= 1040px) ---------- */
+@media (max-width: 1040px) {
+  .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
+    width: 56px;
+    min-width: 56px;
+    color: transparent !important;
+  }
+
+  .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder {
+    color: transparent;
+  }
+
+  .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 4px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill:hover,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--at-accent);
+  }
+}
+
+@container at-studio (max-width: 1050px) {
+  .at-search-wrap:not(:focus-within) input.at-search-input,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
+    width: 56px;
+    min-width: 56px;
+    color: transparent !important;
+  }
+
+  .at-search-wrap:not(:focus-within) input.at-search-input::placeholder,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder {
+    color: transparent !important;
+  }
+
+  .at-search-wrap:not(:focus-within) .at-cmd-pill,
+  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 4px !important;
+    border-radius: 999px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    line-height: 1;
+  }
+}
+
+/* ---------- 4B. GUARANTEED 2-ROW MOBILE HEADER (<= 768px, 5-space & 9-space parity) ---------- */
+@media (max-width: 768px) {
+  .atelier-studio-root .at-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 8px;
+    column-gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-topbar > :empty {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar > .at-brand {
+    order: 1;
+    flex: 0 0 auto;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-topbar > .at-top-actions {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: safe flex-end;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-topbar > .at-top-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar > .at-top-actions > * {
+    flex-shrink: 0;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap,
+  .atelier-studio-root .at-topbar .at-search-wrap input.at-search-input,
+  .atelier-studio-root .at-topbar .at-timer-pill,
+  .atelier-studio-root .at-topbar .at-action-btn,
+  .atelier-studio-root .at-topbar .at-profile-btn,
+  .atelier-studio-root .at-topbar .at-customize-btn,
+  .atelier-studio-root .at-topbar .at-cfg-btn {
+    height: 38px;
+    min-height: 38px;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-topbar > .at-tabs-shell {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-topbar .at-tabs {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    padding: 4px 12px 4px 4px;
+    scroll-padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-topbar .at-tabs::after {
+    content: "";
+    flex: 0 0 8px;
+  }
+
+  .atelier-studio-root .at-topbar .at-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-tab-btn {
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+@container at-studio (max-width: 768px) {
+  .at-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 8px;
+    column-gap: 8px;
+    max-width: 100%;
+  }
+
+  .at-topbar > :empty {
+    display: none;
+  }
+
+  .at-topbar > .at-brand {
+    order: 1;
+    flex: 0 0 auto;
+    min-height: 38px;
+  }
+
+  .at-topbar > .at-top-actions {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: safe flex-end;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+
+  .at-topbar > .at-tabs-shell {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .at-topbar .at-tabs {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 12px 4px 4px;
+    scroll-padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .at-topbar .at-tabs::after {
+    content: "";
+    flex: 0 0 8px;
+  }
+}
+
+/* ---------- 5. NARROW MOBILE VIEWPORTS (<= 640px, iPhone 390x844 & 430x932) ---------- */
+@media (max-width: 640px) {
+  /* Studio Shell & Topbar */
+  .atelier-studio-shell {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(96px, calc(96px + env(safe-area-inset-bottom)));
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-topbar .at-brand-name {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-timer-pill {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .atelier-studio-root .at-topbar input.at-search-input:focus {
+    width: min(192px, calc(100vw - 48px));
+  }
+
+  .atelier-studio-root .at-search-drop {
+    right: 0;
+    left: auto;
+    width: min(310px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+  }
+
+  .atelier-studio-root .at-sec-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin: 20px 0 12px;
+  }
+
+  .atelier-studio-root .at-sec-head .at-top-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  /* Single-column stacking across Home, Tasks/Calendar, Content, Library, Bookmarks & Homelab */
+  .atelier-studio-root .at-brief-bar,
+  .atelier-studio-root .at-brief-bar.at-brief-two,
+  .atelier-studio-root .at-spread,
+  .atelier-studio-root .at-library-row,
+  .atelier-studio-root .at-visual-grid,
+  .atelier-studio-root .at-filmstrip,
+  .atelier-studio-root .at-home-projects-grid,
+  .atelier-studio-root .at-shell.at-arch-builder .at-home-projects-grid,
+  .atelier-studio-root .at-shell.at-arch-minimal .at-home-projects-grid,
+  .atelier-studio-root .at-shell.at-arch-writer .at-spread.writer-desk,
+  .atelier-studio-root .at-projects-overview-grid,
+  .atelier-studio-root .at-cal-layout,
+  .atelier-studio-root .at-day-layout,
+  .atelier-studio-root .at-week-grid,
+  .atelier-studio-root .at-year-grid,
+  .atelier-studio-root .at-board-cols,
+  .atelier-studio-root .at-book-grid,
+  .atelier-studio-root .at-book-grid.at-books-grid-two,
+  .atelier-studio-root .at-books-starter-grid,
+  .atelier-studio-root .at-bookmarks-grid,
+  .atelier-studio-root .at-bookmarks-grid.is-compact,
+  .atelier-studio-root .at-apps-grid,
+  .atelier-studio-root .at-apps-grid-clean,
+  .atelier-studio-root .at-vitals-grid,
+  .atelier-studio-root .at-kpi-grid,
+  .atelier-studio-root .at-homelab-pulse-row,
+  .atelier-studio-root .at-ha-sensor-grid,
+  .atelier-studio-root .at-planify-layout,
+  .atelier-studio-root .at-books-layout,
+  .atelier-studio-root .at-bm-layout,
+  .atelier-studio-root .at-homelab-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Home Hero & Panels */
+  .atelier-studio-root .at-hero {
+    padding: 18px 16px 20px;
+    min-height: 210px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-hero-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-hero-body {
+    margin: 18px 0 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-hero-title {
+    font-size: clamp(1.5rem, 6.8vw, 2.05rem);
+    overflow-wrap: break-word;
+  }
+
+  .atelier-studio-root .at-hero-quote {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .atelier-studio-root .at-echo-ref {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 5px;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .atelier-studio-root .at-echo-ref .at-btn-lbl {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .atelier-studio-root .at-echo-ref .at-ico,
+  .atelier-studio-root .at-echo-ref .at-btn-ico {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .atelier-studio-root .at-panel {
+    padding: 16px 14px;
+    border-radius: 14px;
+    min-inline-size: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-panel-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-streak-strip {
+    gap: 3px;
+  }
+
+  .atelier-studio-root .at-streak-cell {
+    font-size: 8.5px;
+    border-radius: 4px;
+  }
+
+  .atelier-studio-root .at-focus-item {
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  .atelier-studio-root .at-focus-left {
+    min-inline-size: 0;
+    flex: 1 1 0;
+  }
+
+  .atelier-studio-root .at-echo-whisper {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-echo-whisper-q {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+
+  .atelier-studio-root .at-echo-whisper-src {
+    white-space: normal;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .atelier-studio-root .at-tip-whisper {
+    border-radius: 12px;
+    padding: 8px 12px;
+    align-items: flex-start;
+  }
+
+  /* Tasks, Planify & Calendar */
+  .atelier-studio-root .at-planify-sidebar,
+  .atelier-studio-root .at-books-sidebar,
+  .atelier-studio-root .at-bm-sidebar {
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .atelier-studio-root .at-planify-layout input.at-task-filter-inp,
+  .atelier-studio-root .at-planify-layout input.at-task-filter-inp:focus {
+    flex: 1 1 140px;
+    width: auto;
+    min-inline-size: 0;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-inline-add {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-inline-input {
+    min-inline-size: 0;
+    flex: 1 1 160px;
+  }
+
+  .atelier-studio-root .at-cal-toolbar {
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-cal-toolbar .at-seg-group {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .atelier-studio-root .at-cal-toolbar .at-seg-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-cal-dow {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .atelier-studio-root .at-cal-cell {
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .atelier-studio-root .at-timegrid .at-hour-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-timegrid-overlay,
+  .atelier-studio-root .at-timegrid .at-hour-row::after {
+    left: 50px;
+    right: 4px;
+  }
+
+  .atelier-studio-root .at-week-tg {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Floating Tasks Batch Bar */
+  .atelier-studio-root .at-batch-bar {
+    left: 8px;
+    right: 8px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    transform: none;
+    max-width: calc(100vw - 16px);
+    border-radius: 16px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  /* Content Studio */
+  .atelier-studio-root .at-studio-toolbar,
+  .atelier-studio-root .at-studio-filters,
+  .atelier-studio-root .at-studio-filter-right {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-studio-search,
+  .atelier-studio-root input.at-lib-search {
+    width: 100%;
+    max-width: 100%;
+    min-inline-size: 0;
+    flex: 1 1 100%;
+  }
+
+  .atelier-studio-root .at-channel-strip,
+  .atelier-studio-root .at-stage-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-channel-strip::-webkit-scrollbar,
+  .atelier-studio-root .at-stage-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-channel-chip,
+  .atelier-studio-root .at-stage-chip {
+    flex-shrink: 0;
+  }
+
+  .atelier-studio-root .at-triage-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px;
+  }
+
+  .atelier-studio-root .at-triage-thumb {
+    width: 64px;
+    height: 42px;
+  }
+
+  /* Library / Books */
+  .atelier-studio-root .at-books-stage {
+    border-radius: 14px;
+    min-inline-size: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-books-stage-bar .at-top-actions {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-book-grid.at-books-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .atelier-studio-root .at-book-grid.at-books-mode-list .at-thread {
+    width: 100%;
+    flex: none;
+  }
+
+  .atelier-studio-root .at-books-welcome {
+    padding: 18px 16px;
+  }
+
+  .atelier-studio-root .at-review-card {
+    padding: 18px 16px;
+  }
+
+  /* Gallery Header, Boards, Filter Bar, Batch Bar & Lightbox */
+  .atelier-studio-root .at-gal-header-acts {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-gal-boards-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .atelier-studio-root .at-gal-boards-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-gal-board-chip {
+    flex-shrink: 0;
+  }
+
+  .atelier-studio-root .at-gal-board-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-gal-filter-bar,
+  .atelier-studio-root .at-gal-filter-left,
+  .atelier-studio-root .at-gal-filter-right {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .atelier-studio-root .at-gal-folder-select {
+    max-width: 100%;
+    flex: 1 1 130px;
+  }
+
+  .atelier-studio-root .at-gal-new-board-inp {
+    width: 150px;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-gal-batch-host.is-open {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-gal-batch-bar {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 14px;
+    padding: 9px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-gal-batch-bar input,
+  .atelier-studio-root .at-gal-batch-bar select {
+    min-inline-size: 0;
+    max-width: 100%;
+    flex: 1 1 110px;
+  }
+
+  dialog.at-gallery-lightbox {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 14px;
+    margin: auto;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-frame {
+    min-width: 0;
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+    gap: 10px;
+    box-sizing: border-box;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-el {
+    max-width: 100%;
+    max-height: 46dvh;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-audio {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-foot {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  dialog.at-gallery-lightbox .at-gal-lb-hints {
+    display: none;
+  }
+
+  /* Bookmarks */
+  .atelier-studio-root .at-bm-header-acts {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .atelier-studio-root .at-bm-filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-bm-search-group {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-bm-stage input.at-lib-search {
+    width: auto !important;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-card {
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-top,
+  .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-body {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-tags {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  dialog.at-bm-peek-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-left: none !important;
+  }
+
+  dialog.at-bm-peek-dialog .at-bm-peek-head {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  dialog.at-bm-peek-dialog .at-bm-peek-foot {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* Homelab & Memos */
+  .atelier-studio-root .at-sync-banner,
+  .atelier-studio-root .at-memo-composer,
+  .atelier-studio-root .at-memo-card {
+    padding: 12px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-studio-root .at-memo-composer-foot,
+  .atelier-studio-root .at-memo-head,
+  .atelier-studio-root .at-memo-foot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-pre-box {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Floating Focus Bar & Undo Toast on mobile */
+  .at-focus-mini-bar {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 16px);
+    border-radius: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+  }
+
+  .at-undo-toast {
+    left: 12px;
+    right: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+
+  /* Native EPUB Reader Mobile Layout */
+  .atelier-reader-root .at-reader-bar {
+    flex-wrap: wrap;
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    gap: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-reader-root .at-reader-title-wrap {
+    order: -1;
+    flex: 1 0 100%;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .atelier-reader-root .at-reader-book-title {
+    max-width: 62%;
+    font-size: 12.5px;
+  }
+
+  .atelier-reader-root .at-reader-chapter-sub {
+    max-width: 36%;
+    font-size: 10.5px;
+  }
+
+  .atelier-reader-root .at-reader-bar-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    gap: 5px;
+  }
+
+  .atelier-reader-root .at-reader-bar-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-reader-root .at-reader-icon-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+
+  .atelier-reader-root .at-reader-stage {
+    padding: 24px 18px 80px;
+  }
+
+  .atelier-reader-root .at-reader-body {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .atelier-reader-root .at-reader-body table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .atelier-reader-root .at-reader-body pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .atelier-reader-root .at-reader-footer {
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .atelier-reader-root .at-reader-scrub-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 2px;
+    min-inline-size: 0;
+    flex: 1 1 0;
+    max-width: 100%;
+  }
+
+  .atelier-reader-root .at-scrub-rail {
+    min-inline-size: 0;
+    width: 100%;
+  }
+
+  .atelier-reader-root .at-reader-footer-meta {
+    text-align: center;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Mobile Reader Backdrop (covers full reader for both drawer and Aa bottom sheet) */
+  .atelier-reader-root .at-reader-overlay-backdrop {
+    top: 0;
+    z-index: 45;
+    background: rgba(8, 8, 12, 0.48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .atelier-reader-root .at-reader-overlay-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+  }
+
+  /* Aa Appearance Popover -> Sleek Docked Bottom Sheet on <= 640px */
+  .atelier-reader-root .at-reader-appear-pop {
+    position: fixed;
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: calc(100vw - 16px);
+    max-height: 75dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 18px;
+    padding: 12px 14px max(16px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    box-shadow: 0 -14px 42px rgba(0, 0, 0, 0.48);
+    transform-origin: bottom center;
+    z-index: 50;
+  }
+
+  .atelier-reader-root .at-reader-appear-pop.open {
+    animation: at-reader-sheet-up 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atelier-reader-root .at-reader-sheet-bar {
+    display: flex;
+  }
+
+  .atelier-reader-root .at-reader-appear-pop .at-reader-seg-row {
+    flex-wrap: wrap;
+  }
+
+  .atelier-reader-root .at-reader-appear-pop .at-reader-theme-row.five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  /* Reader Slide-Over Drawer on <= 640px */
+  .atelier-reader-root .at-reader-drawer {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(100vw, 360px);
+    max-width: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+    z-index: 50;
+  }
+
+  .atelier-reader-root .at-reader-drawer-head {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .atelier-reader-root .at-reader-drawer-head .at-seg-group {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-inline-size: 0;
+    max-width: 100%;
+  }
+
+  .atelier-reader-root .at-reader-drawer-head .at-seg-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Selection & Footnote Popovers + Quiet HUD + TTS Bar */
+  .at-hl-popover {
+    min-width: 0;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+  }
+
+  .at-hl-popover .at-hl-pop-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .atelier-reader-root .at-reader-quiet-hud {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .atelier-reader-root .at-tts-bar {
+    max-width: calc(100vw - 16px);
+    flex-wrap: wrap;
+    justify-content: center;
+    bottom: max(64px, calc(56px + env(safe-area-inset-bottom)));
+  }
+
+  /* Modals on narrow screens */
+  .modal.atelier-modal > .modal-content,
+  .modal.atelier-modal > .modal-content.at-guided-modal,
+  .modal.atelier-modal > .modal-content.at-task-modal {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+  }
+
+  .modal.atelier-modal .at-ed-meta-grid,
+  .modal.atelier-modal .at-ob-grid,
+  .modal.atelier-modal .at-project-modal .at-modal-row,
+  .modal.atelier-modal .at-upload-item-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-studio-root .at-space-guide-bar {
+    padding-left: 0;
+  }
+}
+
+/* Collapse Atelier mobile drawers/popovers cleanly while Onboarding / Guided Tour / Setup is active */
+@media (max-width: 768px) {
+  body.at-mobile-setup-open .atelier-reader-root .at-reader-drawer,
+  body.at-mobile-setup-open .atelier-reader-root .at-reader-overlay-backdrop,
+  body.at-mobile-setup-open .atelier-studio-root .at-dg-pop .at-dg-menu,
+  body.at-mobile-setup-open .atelier-studio-root .at-display-wrap .at-display-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ---------- 6. CONTAINER QUERY PARITY (<= 640px split-pane & narrow frames) ---------- */
+@container at-studio (max-width: 640px) {
+  .atelier-studio-shell {
+    padding: max(14px, env(safe-area-inset-top)) 14px max(96px, calc(96px + env(safe-area-inset-bottom)));
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .at-sec-head,
+  .at-sec-head .at-top-actions,
+  .at-panel-head,
+  .at-gal-header-acts,
+  .at-gal-board-header,
+  .at-gal-filter-bar,
+  .at-gal-filter-left,
+  .at-gal-filter-right,
+  .at-bm-header-acts,
+  .at-bm-filter-bar {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .at-tabs,
+  .at-gal-boards-strip,
+  .at-channel-strip,
+  .at-stage-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .at-tabs::-webkit-scrollbar,
+  .at-gal-boards-strip::-webkit-scrollbar,
+  .at-channel-strip::-webkit-scrollbar,
+  .at-stage-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .at-brief-bar,
+  .at-brief-bar.at-brief-two,
+  .at-spread,
+  .at-library-row,
+  .at-visual-grid,
+  .at-filmstrip,
+  .at-home-projects-grid,
+  .at-projects-overview-grid,
+  .at-cal-layout,
+  .at-day-layout,
+  .at-week-grid,
+  .at-year-grid,
+  .at-board-cols,
+  .at-book-grid,
+  .at-book-grid.at-books-grid-two,
+  .at-books-starter-grid,
+  .at-bookmarks-grid,
+  .at-bookmarks-grid.is-compact,
+  .at-apps-grid,
+  .at-apps-grid-clean,
+  .at-vitals-grid,
+  .at-kpi-grid,
+  .at-homelab-pulse-row,
+  .at-ha-sensor-grid,
+  .at-planify-layout,
+  .at-books-layout,
+  .at-bm-layout,
+  .at-homelab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .at-book-grid.at-books-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .at-cal-grid {
+    gap: 3px;
+  }
+
+  .at-cal-cell {
+    min-height: 52px;
+    padding: 4px;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .at-triage-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .at-hero {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .at-hero-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .at-hero-quote {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .at-echo-ref {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 5px;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0;
+    white-space: normal !important;
+    text-align: left;
+  }
+
+  .at-echo-ref .at-btn-lbl {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .at-echo-ref .at-ico,
+  .at-echo-ref .at-btn-ico {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .at-echo-whisper {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .at-echo-whisper-q {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+
+  .at-echo-whisper-src {
+    white-space: normal;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container at-reader (max-width: 640px) {
+  .at-reader-bar {
+    flex-wrap: wrap;
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    gap: 6px;
+  }
+
+  .at-reader-title-wrap {
+    order: -1;
+    flex: 1 0 100%;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .at-reader-bar-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    gap: 5px;
+  }
+
+  .at-reader-bar-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .at-reader-stage {
+    padding: 24px 18px 80px;
+  }
+
+  .at-reader-footer {
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .at-reader-scrub-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 2px;
+    min-inline-size: 0;
+    flex: 1 1 0;
+  }
+
+  .at-scrub-rail {
+    min-inline-size: 0;
+    width: 100%;
+  }
+
+  .at-reader-appear-pop {
+    position: fixed;
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: calc(100vw - 16px);
+    max-height: 75dvh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 12px 14px max(16px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    z-index: 50;
+  }
+
+  .at-reader-sheet-bar {
+    display: flex;
+  }
+
+  .at-reader-drawer {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(100vw, 360px);
+    max-width: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+    z-index: 50;
+  }
+
+  .at-reader-overlay-backdrop {
+    top: 0;
+    z-index: 45;
+  }
+
+  .at-reader-overlay-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+
+/* ---------- 7. GALLERY MOBILE MASONRY (2-col <= 600px, 1-col <= 340px) ---------- */
+@media (max-width: 600px) {
+  .atelier-studio-root .at-masonry-grid,
+  .atelier-studio-root .at-masonry-grid.cols-3,
+  .atelier-studio-root .at-masonry-grid.cols-4,
+  .atelier-studio-root .at-masonry-grid.cols-5 {
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  .atelier-studio-root .at-masonry-card {
+    margin: 0 0 10px;
+    border-radius: 12px;
+  }
+
+  /* Keep short mobile video cards spacious enough that centered 44px play button stays clear of top & bottom chrome */
+  .atelier-studio-root .at-masonry-card.kind-video .at-masonry-video {
+    min-height: 164px;
+  }
+
+  .atelier-studio-root .at-masonry-card.kind-video .at-gal-vid-play-btn {
+    top: 52%;
+  }
+
+  /* Compact bottom overlay on narrow 2-col cards; hide overlay during batch select mode (Batch Bar owns actions) */
+  .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay {
+    padding: 10px 7px 6px;
+    gap: 4px;
+  }
+
+  .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
+    min-block-size: 24px !important;
+    min-inline-size: 24px;
+    padding: 2px 5px !important;
+  }
+
+  .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-mini-btn {
+    min-block-size: 24px;
+    padding: 2px 7px;
+    font-size: 10px;
+  }
+
+  .atelier-studio-root .at-masonry-grid.is-select-mode .at-masonry-card:not(.kind-audio) .at-masonry-overlay {
+    display: none;
+  }
+}
+
+@container at-studio (max-width: 600px) {
+  .at-masonry-grid,
+  .at-masonry-grid.cols-3,
+  .at-masonry-grid.cols-4,
+  .at-masonry-grid.cols-5 {
+    column-count: 2 !important;
+    column-gap: 10px;
+  }
+
+  .at-masonry-card {
+    margin: 0 0 10px;
+    border-radius: 12px;
+  }
+
+  .at-masonry-card.kind-video .at-masonry-video {
+    min-height: 164px;
+  }
+
+  .at-masonry-card.kind-video .at-gal-vid-play-btn {
+    top: 52%;
+  }
+
+  .at-masonry-card:not(.kind-audio) .at-masonry-overlay {
+    padding: 10px 7px 6px;
+    gap: 4px;
+  }
+
+  .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
+    min-block-size: 24px !important;
+    min-inline-size: 24px !important;
+    padding: 2px 5px !important;
+  }
+
+  .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-mini-btn {
+    min-block-size: 24px;
+    padding: 2px 7px;
+    font-size: 10px;
+  }
+
+  .at-masonry-grid.is-select-mode .at-masonry-card:not(.kind-audio) .at-masonry-overlay {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .atelier-studio-root .at-masonry-grid,
+  .atelier-studio-root .at-masonry-grid.cols-3,
+  .atelier-studio-root .at-masonry-grid.cols-4,
+  .atelier-studio-root .at-masonry-grid.cols-5 {
+    column-count: 1 !important;
+  }
+}
+
+@container at-studio (max-width: 340px) {
+  .at-masonry-grid,
+  .at-masonry-grid.cols-3,
+  .at-masonry-grid.cols-4,
+  .at-masonry-grid.cols-5 {
+    column-count: 1 !important;
+  }
+}
+
+
+/* ---------- 8. FORCED-COLORS & REDUCED-MOTION ACCESSIBILITY ---------- */
+@media (forced-colors: active) {
+  .atelier-studio-root :is(button, a, [role="option"], [role="button"], summary):focus-visible,
+  .atelier-reader-root :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible,
+  dialog.at-gallery-lightbox :is(button, a, input, select, [tabindex]):focus-visible,
+  dialog.at-bm-peek-dialog :is(button, a, input, select, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .atelier-studio-root .at-tab-btn.active,
+  .atelier-reader-root .at-reader-icon-btn.active,
+  .atelier-reader-root .at-reader-seg.active {
+    border: 2px solid Highlight !important;
+  }
+
+  .atelier-reader-root .at-reader-appear-pop,
+  .atelier-reader-root .at-reader-drawer {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-reader-root .at-reader-stage {
+    scroll-behavior: auto;
+  }
+
+  .atelier-reader-root .at-reader-tap-flash,
+  .atelier-reader-root .at-reader-tap-flash.is-flashing,
+  .atelier-reader-root .at-reader-appear-pop,
+  .atelier-reader-root .at-reader-appear-pop.open,
+  .atelier-reader-root .at-reader-drawer,
+  .atelier-reader-root .at-reader-overlay-backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

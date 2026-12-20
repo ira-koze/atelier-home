@@ -1,0 +1,410 @@
+/* ==========================================================================
+   THE ATELIER — Wave 16/31 · Weather widget that grows into its tile
+   Narrow 3x1/4x1: pill · Wide 12x1/8x1: now + hourly · 6x2/8x2: now + hourly + 5-day ·
+   Tall 4x3/6x3: full stack · Unconfigured: warm "Choose your city →" card.
+   Driven by the tile's `at-widget` container + data-wx-rows. 0 :has() · unlayered
+   ========================================================================== */
+
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "hero" "meta";
+  align-content: space-between;
+  gap: 8px 18px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) > .at-wx-head {
+  grid-area: head;
+  margin: 0;
+  min-width: 0;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) > .at-wx-hero {
+  grid-area: hero;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) > .at-wx-meta {
+  grid-area: meta;
+  margin: 0;
+  min-width: 0;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive > .at-wx-hourly,
+.atelier-studio-root .at-wx-widget.is-adaptive > .at-wx-daily {
+  display: none;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) > .at-wx-hourly {
+  grid-area: hourly;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) > .at-wx-daily {
+  grid-area: daily;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive .at-wx-meta-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive .at-wx-hero-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive .at-wx-temp {
+  white-space: nowrap;
+}
+
+/* ---- Narrow 3x1 / 4x1 micro pill: zero glyph/temp overlap, zero empty meta track ---- */
+.atelier-studio-root .at-bento-widget[data-widget-type="weather"][data-size-class="micro"] .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup) {
+  grid-template-areas: "head" "hero";
+  align-content: center;
+  gap: 6px;
+}
+
+@container at-widget (max-width: 280px) {
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-hero {
+    gap: 9px;
+  }
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-glyph-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-glyph-wrap .at-wx-glyph {
+    width: 25px;
+    height: 25px;
+  }
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-temp {
+    font-size: clamp(1.32rem, 10cqi, 1.75rem);
+  }
+  .atelier-studio-root .at-bento-widget[data-widget-type="weather"] .at-wx-cond {
+    font-size: 11.5px;
+  }
+}
+
+/* ---- Hourly strip: cells that don't fit wrap into a hidden second line ---- */
+.atelier-studio-root .at-wx-hourly {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: flex-start;
+  gap: 0 4px;
+  height: 66px;
+  overflow: hidden;
+  min-width: 0;
+  padding: 6px 6px;
+  border-radius: 12px;
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.06);
+  box-sizing: border-box;
+}
+.atelier-studio-root .at-wx-hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 38px;
+  height: 52px;
+  font-variant-numeric: tabular-nums;
+}
+.atelier-studio-root .at-wx-hour-t {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(244, 238, 228, 0.54);
+  text-transform: lowercase;
+}
+.atelier-studio-root .at-wx-hour:first-child .at-wx-hour-t {
+  color: var(--at-accent, #d9844e);
+  text-transform: none;
+}
+.atelier-studio-root .at-wx-hour-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+}
+.atelier-studio-root .at-wx-hour-v {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--at-ink, #f4f0e8);
+}
+.atelier-studio-root .at-wx-hour-p {
+  display: none;
+}
+
+/* ---- 5-day list with range bars ---- */
+.atelier-studio-root .at-wx-daily {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.atelier-studio-root .at-wx-day {
+  display: grid;
+  grid-template-columns: 42px 18px 30px minmax(28px, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.atelier-studio-root .at-wx-day-n {
+  font-weight: 600;
+  color: rgba(244, 238, 228, 0.8);
+  white-space: nowrap;
+}
+.atelier-studio-root .at-wx-day-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.atelier-studio-root .at-wx-day-lo {
+  text-align: right;
+  color: rgba(244, 238, 228, 0.48);
+}
+.atelier-studio-root .at-wx-day-hi {
+  color: var(--at-ink, #f4f0e8);
+  font-weight: 600;
+}
+.atelier-studio-root .at-wx-day-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(244, 238, 228, 0.09);
+  overflow: hidden;
+}
+.atelier-studio-root .at-wx-day-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6c9bd2, #e0a938 70%, #d9844e);
+}
+
+/* ---- Adaptive Resize Tiers ---- */
+
+/* Wide 1-row strip (6x1 / 8x1 / 12x1 >= 520px): [city / now] [hourly ……] */
+@container at-widget (min-width: 520px) {
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="1"] {
+    grid-template-columns: minmax(175px, 31%) minmax(0, 1fr);
+    grid-template-areas: "head hourly" "hero hourly";
+    align-content: center;
+    align-items: center;
+    gap: 6px 18px;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="1"] > .at-wx-hourly {
+    display: flex;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="1"] > .at-wx-meta {
+    display: none;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="1"] .at-wx-acts {
+    margin-left: auto;
+  }
+}
+
+/* 2-row & 3-row vertical stack (tall 4x3 / 6x3 & square 4x2 / 5x2): show hourly (+ 5-day at 3r) */
+@container at-widget (min-width: 220px) {
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="2"] {
+    grid-template-areas: "head" "hero" "hourly" "meta";
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="2"] > .at-wx-hourly,
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] > .at-wx-hourly {
+    display: flex;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] {
+    grid-template-areas: "head" "hero" "hourly" "daily" "meta";
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.has-wx-hourly):not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] {
+    grid-template-areas: "head" "hero" "daily" "meta";
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] > .at-wx-daily {
+    display: flex;
+  }
+}
+
+/* Compact 5-day row columns on narrow tall 4x3 tiles (< 340px) */
+@container at-widget (max-width: 340px) {
+  .atelier-studio-root .at-wx-day {
+    grid-template-columns: 36px 16px 26px minmax(20px, 1fr) 26px;
+    gap: 5px;
+    font-size: 11.2px;
+  }
+}
+
+/* Wide 2-row & 3-row (6x2 / 8x2 / 6x3 / 8x3 >= 580px): now + hourly left, 5-day right */
+@container at-widget (min-width: 580px) {
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="2"],
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-hourly.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] {
+    grid-template-columns: minmax(0, 1fr) minmax(212px, 41%);
+    grid-template-areas: "head head" "hero daily" "hourly daily" "meta daily";
+    align-content: stretch;
+    align-items: center;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.has-wx-hourly):not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="2"],
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.has-wx-hourly):not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] {
+    grid-template-columns: minmax(0, 1fr) minmax(212px, 41%);
+    grid-template-areas: "head head" "hero daily" "meta daily";
+    align-content: stretch;
+    align-items: center;
+  }
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="2"] > .at-wx-daily,
+  .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.has-wx-daily:not(.is-wx-compact):not(.is-wx-setup)[data-wx-rows="3"] > .at-wx-daily {
+    display: flex;
+    align-self: stretch;
+    padding-left: 18px;
+    border-left: 1px solid rgba(244, 238, 228, 0.08);
+  }
+}
+
+/* ---- Setup invitation: warm inline "Choose your city →" card at every size ---- */
+.atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive.is-wx-setup {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.atelier-studio-root .at-wx-setup-title-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.atelier-studio-root .at-wx-setup-mini-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 26%, transparent);
+  flex-shrink: 0;
+}
+.atelier-studio-root .at-wx-setup-cue {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--at-accent, #d9844e);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup:not([data-wx-rows="1"]) .at-wx-setup-cue,
+.atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup:not([data-wx-rows="1"]) .at-wx-setup-mini-glyph {
+  display: none;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive .at-wx-invite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(244, 238, 228, 0.03)) 0%, rgba(244, 238, 228, 0.02) 100%);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(244, 238, 228, 0.07));
+  text-align: center;
+}
+.atelier-studio-root .at-wx-invite-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--at-ink, #f4f0e8);
+  letter-spacing: -0.01em;
+}
+.atelier-studio-root .at-wx-invite-copy {
+  max-width: 30ch;
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: rgba(244, 238, 228, 0.56);
+}
+.atelier-studio-root .at-wx-widget.is-adaptive[data-wx-rows="1"] .at-wx-invite {
+  display: none;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup .at-wx-setup {
+  padding: 5px 6px;
+  border-radius: 10px;
+  background: rgba(244, 238, 228, 0.035);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+}
+.atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup .at-wx-city-inp {
+  height: 28px;
+  border: 0;
+  background: transparent;
+  padding: 0 6px;
+  box-shadow: none;
+}
+.atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup .at-wx-set-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Calm while the tile is being dragged/resized: no layout animation fights the pointer. */
+.atelier-studio-root .at-bento-grid .at-bento-widget.is-resizing .at-wx-widget *,
+.atelier-studio-root .at-bento-grid .at-bento-widget.is-dragging .at-wx-widget * {
+  transition: none;
+}
+
+/* ---- Warm Parchment (.theme-light) Parity ---- */
+.theme-light .atelier-studio-root .at-wx-hourly {
+  background: rgba(42, 36, 29, 0.038);
+  border-color: rgba(42, 36, 29, 0.08);
+}
+.theme-light .atelier-studio-root .at-wx-hour-t,
+.theme-light .atelier-studio-root .at-wx-day-lo,
+.theme-light .atelier-studio-root .at-wx-invite-copy {
+  color: rgba(42, 36, 29, 0.58);
+}
+.theme-light .atelier-studio-root .at-wx-hour:first-child .at-wx-hour-t,
+.theme-light .atelier-studio-root .at-wx-setup-cue {
+  color: var(--at-accent, #b8622c);
+}
+.theme-light .atelier-studio-root .at-wx-hour-v,
+.theme-light .atelier-studio-root .at-wx-day-hi,
+.theme-light .atelier-studio-root .at-wx-day-n,
+.theme-light .atelier-studio-root .at-wx-invite-title {
+  color: #1f1a14;
+}
+.theme-light .atelier-studio-root .at-wx-day-bar {
+  background: rgba(42, 36, 29, 0.1);
+}
+.theme-light .atelier-studio-root .at-wx-s-muted {
+  stroke: #463e37;
+  stroke-opacity: 0.72;
+}
+.theme-light .atelier-studio-root .at-bento-widget .at-wx-widget.is-adaptive > .at-wx-daily {
+  border-left-color: rgba(34, 28, 22, 0.1);
+}
+.theme-light .atelier-studio-root .at-wx-widget.is-adaptive .at-wx-invite {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #b8622c) 8%, #ffffff) 0%, #faf6ef 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 22%, rgba(34, 28, 22, 0.1));
+}
+.theme-light .atelier-studio-root .at-wx-widget.is-adaptive.is-wx-setup .at-wx-setup {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.13);
+}
+
+/* ---- Glyph Sizing (high specificity) ---- */
+.atelier-studio-root .at-bento-widget .at-wx-widget .at-wx-hour-g .at-wx-glyph,
+.atelier-studio-root .at-bento-widget .at-wx-widget .at-wx-setup-mini-glyph .at-wx-glyph {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget .at-wx-day-g .at-wx-glyph {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.atelier-studio-root .at-bento-widget .at-wx-widget .at-wx-invite-glyph .at-wx-glyph {
+  width: 34px;
+  height: 34px;
+}

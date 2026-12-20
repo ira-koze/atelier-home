@@ -1,0 +1,368 @@
+/* ==========================================================================
+   THE ATELIER — Modular Spaces & Single-Space Chrome (29c-modular-spaces.css)
+   Sorted < 30 so 30-experience-layer.css loads last. Uses explicit state classes only.
+   Adapts topbar geometry cleanly when a user runs 1 standalone space vs
+   multiple spaces, with Dark Noir + Warm Parchment (.theme-light) + mobile.
+   ========================================================================== */
+
+.atelier-studio-root .at-topbar.is-single-space {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.atelier-studio-root .at-topbar.is-single-space > .at-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.atelier-studio-root .at-topbar .at-brand-sep {
+  color: rgba(244, 238, 228, 0.28);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0 1px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-topbar .at-brand-space {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(244, 238, 228, 0.88);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.atelier-studio-root .at-topbar.is-single-space > .at-top-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+
+/* Warm Parchment (.theme-light) parity */
+.theme-light .atelier-studio-root .at-topbar .at-brand-sep {
+  color: rgba(34, 28, 22, 0.28);
+}
+
+.theme-light .atelier-studio-root .at-topbar .at-brand-space {
+  color: #1c1917;
+}
+
+/* Narrow / Mobile (390x844) single-space chrome: single-row, zero overflow */
+@container at-studio (max-width: 640px) {
+  .atelier-studio-root .at-topbar.is-single-space {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-topbar.is-single-space > .at-brand {
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-topbar.is-single-space > .at-brand.is-live {
+    justify-content: flex-start;
+  }
+
+  .atelier-studio-root .at-topbar .at-brand-space {
+    max-width: 118px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .atelier-studio-root .at-topbar.is-single-space .at-brand-name {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar.is-single-space .at-brand-sep {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar.is-single-space .at-brand-space {
+    max-width: 150px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-topbar.is-single-space,
+  .atelier-studio-root .at-topbar .at-brand-space {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   PALETTE & LOOK STUDIO — Strictly Scoped to Atelier Surfaces Only
+   (.atelier-studio-root, .atelier-reader-root, .atelier-settings-root, .atelier-modal)
+   Zero leaks into Obsidian's global modal chrome, nav rail, or third-party tabs.
+   ========================================================================== */
+
+/* Dynamic Accent Harmony (Light & Dark parity with any user hex) */
+.atelier-studio-root .at-brand-mark {
+  background: var(--at-accent, #d9844e);
+  box-shadow: 0 0 12px var(--at-accent-glow, rgba(217, 132, 78, 0.55));
+}
+
+
+.atelier-studio-root .at-sec-link {
+  color: var(--at-accent-ink, var(--at-accent, #d9844e)) !important;
+}
+
+.theme-light .atelier-studio-root .at-ico.is-accent .at-ico-accent,
+.theme-light .atelier-studio-root .at-live-timer:hover .at-ico .at-ico-accent,
+.theme-light .atelier-studio-root .at-live-timer.running .at-ico .at-ico-accent,
+.theme-light .atelier-reader-root .at-ico.is-accent .at-ico-accent {
+  stroke: var(--at-accent, #a85622);
+}
+
+.theme-light .atelier-studio-root .at-ico.is-accent circle.at-ico-accent[fill="currentColor"],
+.theme-light .atelier-studio-root .at-live-timer:hover .at-ico circle.at-ico-accent[fill="currentColor"],
+.theme-light .atelier-studio-root .at-live-timer.running .at-ico circle.at-ico-accent[fill="currentColor"],
+.theme-light .atelier-reader-root .at-ico.is-accent circle.at-ico-accent[fill="currentColor"] {
+  fill: var(--at-accent, #a85622);
+  stroke: none;
+}
+
+/* ---------- SURFACE TONES (Dark & Warm Parchment Light) ---------- */
+
+/* Noir ("obsidian"): deeper OLED obsidian dark / crisp gallery alabaster light */
+.atelier-studio-root[data-at-surface="obsidian"],
+.atelier-reader-root[data-at-surface="obsidian"],
+.atelier-modal[data-at-surface="obsidian"] {
+  --at-bg: #050507;
+  --at-surface: #0d0d11;
+  --at-surface-2: #14141a;
+  --at-border: rgba(244, 244, 248, 0.085);
+  --at-border-strong: rgba(244, 244, 248, 0.16);
+  --at-ink: #f6f6f8;
+  --at-muted: #9b9ba6;
+  --at-faint: #6c6c77;
+  background-color: var(--at-bg);
+}
+
+
+.theme-light .atelier-studio-root[data-at-surface="obsidian"],
+.theme-light .atelier-reader-root[data-at-surface="obsidian"],
+.theme-light .atelier-modal[data-at-surface="obsidian"] {
+  --at-bg: #f6f7f9;
+  --at-surface: #ffffff;
+  --at-surface-2: #eceef2;
+  --at-border: rgba(20, 22, 28, 0.11);
+  --at-border-strong: rgba(20, 22, 28, 0.2);
+  --at-ink: #14161c;
+  --at-muted: #5c616e;
+  --at-faint: #7d8392;
+  background-color: var(--at-bg);
+}
+
+/* Slate ("slate"): architectural midnight blue-slate dark / cool drafting paper light */
+.atelier-studio-root[data-at-surface="slate"],
+.atelier-reader-root[data-at-surface="slate"],
+.atelier-modal[data-at-surface="slate"] {
+  --at-bg: #0c1017;
+  --at-surface: #131924;
+  --at-surface-2: #1b2332;
+  --at-border: rgba(214, 226, 244, 0.1);
+  --at-border-strong: rgba(214, 226, 244, 0.18);
+  --at-ink: #edf2f9;
+  --at-muted: #98a6bb;
+  --at-faint: #69788f;
+  background-color: var(--at-bg);
+}
+
+
+.theme-light .atelier-studio-root[data-at-surface="slate"],
+.theme-light .atelier-reader-root[data-at-surface="slate"],
+.theme-light .atelier-modal[data-at-surface="slate"] {
+  --at-bg: #f1f4f8;
+  --at-surface: #ffffff;
+  --at-surface-2: #e5ebf2;
+  --at-border: rgba(24, 38, 60, 0.12);
+  --at-border-strong: rgba(24, 38, 60, 0.21);
+  --at-ink: #151e2c;
+  --at-muted: #556377;
+  --at-faint: #76859b;
+  background-color: var(--at-bg);
+}
+
+/* Warm ("warm"): espresso-mahogany studio dark / sun-warmed cream linen light */
+.atelier-studio-root[data-at-surface="warm"],
+.atelier-reader-root[data-at-surface="warm"],
+.atelier-modal[data-at-surface="warm"] {
+  --at-bg: #110e0b;
+  --at-surface: #1a1511;
+  --at-surface-2: #241d17;
+  --at-border: rgba(248, 232, 210, 0.11);
+  --at-border-strong: rgba(248, 232, 210, 0.2);
+  --at-ink: #f7efe4;
+  --at-muted: #b3a492;
+  --at-faint: #817262;
+  background-color: var(--at-bg);
+}
+
+
+.theme-light .atelier-studio-root[data-at-surface="warm"],
+.theme-light .atelier-reader-root[data-at-surface="warm"],
+.theme-light .atelier-modal[data-at-surface="warm"] {
+  --at-bg: #f4ede0;
+  --at-surface: #fdfaf3;
+  --at-surface-2: #eae0cc;
+  --at-border: rgba(54, 38, 20, 0.13);
+  --at-border-strong: rgba(54, 38, 20, 0.22);
+  --at-ink: #221911;
+  --at-muted: #6f5f4e;
+  --at-faint: #8d7c6a;
+  background-color: var(--at-bg);
+}
+
+/* ---------- CORNER RADIUS SCALE (Balanced leaves existing defaults untouched) ---------- */
+
+.atelier-studio-root[data-at-radius="sharp"],
+.atelier-reader-root[data-at-radius="sharp"],
+.atelier-modal[data-at-radius="sharp"] {
+  --at-radius-xs: 3px;
+  --at-radius-sm: 4px;
+  --at-radius-md: 6px;
+  --at-radius-lg: 8px;
+  --at-radius-xl: 10px;
+}
+
+.atelier-studio-root[data-at-radius="balanced"],
+.atelier-reader-root[data-at-radius="balanced"],
+.atelier-modal[data-at-radius="balanced"] {
+  --at-radius-xs: 6px;
+  --at-radius-sm: 8px;
+  --at-radius-md: 12px;
+  --at-radius-lg: 16px;
+  --at-radius-xl: 20px;
+}
+
+.atelier-studio-root[data-at-radius="soft"],
+.atelier-reader-root[data-at-radius="soft"],
+.atelier-modal[data-at-radius="soft"] {
+  --at-radius-xs: 10px;
+  --at-radius-sm: 14px;
+  --at-radius-md: 18px;
+  --at-radius-lg: 22px;
+  --at-radius-xl: 26px;
+}
+
+.atelier-studio-root[data-at-radius="sharp"] .at-bento-widget,
+.atelier-studio-root[data-at-radius="sharp"] .at-panel,
+.atelier-studio-root[data-at-radius="sharp"] .at-bm-card,
+.atelier-studio-root[data-at-radius="sharp"] .at-book-card,
+.atelier-studio-root[data-at-radius="sharp"] .at-gal-card,
+.atelier-studio-root[data-at-radius="sharp"] .at-memo-card,
+.atelier-studio-root[data-at-radius="sharp"] .at-content-card,
+.atelier-modal[data-at-radius="sharp"] {
+  border-radius: var(--at-radius-lg, 8px);
+}
+
+
+.atelier-studio-root[data-at-radius="sharp"] .at-btn,
+.atelier-studio-root[data-at-radius="sharp"] .at-mini-btn,
+.atelier-studio-root[data-at-radius="sharp"] .at-action-btn,
+.atelier-studio-root[data-at-radius="sharp"] .at-seg-group,
+.atelier-studio-root[data-at-radius="sharp"] .at-seg-btn,
+.atelier-studio-root[data-at-radius="sharp"] .at-tabs,
+.atelier-studio-root[data-at-radius="sharp"] .at-tab-btn,
+.atelier-studio-root[data-at-radius="sharp"] .at-cmd-pill {
+  border-radius: var(--at-radius-sm, 4px);
+}
+
+.atelier-studio-root[data-at-radius="soft"] .at-bento-widget,
+.atelier-studio-root[data-at-radius="soft"] .at-panel,
+.atelier-studio-root[data-at-radius="soft"] .at-bm-card,
+.atelier-studio-root[data-at-radius="soft"] .at-book-card,
+.atelier-studio-root[data-at-radius="soft"] .at-gal-card,
+.atelier-studio-root[data-at-radius="soft"] .at-memo-card,
+.atelier-studio-root[data-at-radius="soft"] .at-content-card,
+.atelier-modal[data-at-radius="soft"] {
+  border-radius: var(--at-radius-lg, 22px);
+}
+
+
+.atelier-studio-root[data-at-radius="soft"] .at-btn,
+.atelier-studio-root[data-at-radius="soft"] .at-mini-btn,
+.atelier-studio-root[data-at-radius="soft"] .at-seg-group {
+  border-radius: var(--at-radius-md, 18px);
+}
+
+/* ---------- DENSITY SCALE (Comfortable leaves existing defaults untouched) ---------- */
+
+.atelier-studio-root[data-at-density="compact"] {
+  --at-gap-grid: 10px;
+  --at-pad-card: 12px;
+}
+
+.atelier-studio-root[data-at-density="compact"] .atelier-studio-shell {
+  padding: 16px 20px 104px;
+}
+
+.atelier-studio-root[data-at-density="compact"] .at-topbar {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.atelier-studio-root[data-at-density="compact"] .at-bento-grid {
+  gap: 10px;
+}
+
+.atelier-studio-root[data-at-density="compact"] .at-bento-widget {
+  padding: 12px 13px;
+}
+
+.atelier-studio-root[data-at-density="compact"] .at-panel {
+  padding: 13px 14px;
+}
+
+.atelier-studio-root[data-at-density="comfortable"] {
+  --at-gap-grid: 14px;
+  --at-pad-card: 16px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] {
+  --at-gap-grid: 18px;
+  --at-pad-card: 20px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] .atelier-studio-shell {
+  padding: 30px 34px 144px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] .at-topbar {
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] .at-bento-grid {
+  gap: 18px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] .at-bento-widget {
+  padding: 19px 20px;
+}
+
+.atelier-studio-root[data-at-density="spacious"] .at-panel {
+  padding: 20px 22px;
+}
+
+@container at-studio (max-width: 640px) {
+  .atelier-studio-root[data-at-density="spacious"] .atelier-studio-shell,
+  .atelier-studio-root[data-at-density="compact"] .atelier-studio-shell {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

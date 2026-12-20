@@ -1,0 +1,851 @@
+/* ==========================================================================
+   SCROLL EDGE FADE & VIEWPORT BLEND SYSTEM (the storefront craft)
+   Effortless 4-stop perceptual alpha-mask dissolve for horizontal & vertical
+   rails, responsive sidebars, timegrids, drawers, modals & the EPUB Reader.
+   - Zero relational pseudo-class selectors (full Electron + mobile WebView compatibility).
+   - Pure alpha masking blends into any surface (Obsidian Noir, Warm Parchment
+     Light, Sepia/Night Reader themes) without frosted blur or box seams.
+   - Registered @property tokens smoothly glide edge fades in/out on scroll.
+   ========================================================================== */
+
+@property --at-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --at-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --at-fade-t {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --at-fade-b {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --at-fade-la {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --at-fade-ra {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --at-fade-ta {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --at-fade-ba {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* ---------- 1. STATIONARY MASK SHELL & SIZE TIERS ---------- */
+  .at-rail-shell,
+  [data-at-fade-direct="true"] {
+    --at-edge-fade-x: clamp(32px, 5.5vw, 56px);
+    --at-edge-fade-y: 44px;
+  }
+
+  .at-rail-shell[data-fade-size="rail"],
+  [data-at-fade-direct="true"][data-fade-size="rail"] {
+    --at-edge-fade-x: clamp(36px, 6vw, 64px);
+    --at-edge-fade-y: 48px;
+  }
+
+  .at-rail-shell[data-fade-size="tabs"],
+  [data-at-fade-direct="true"][data-fade-size="tabs"] {
+    --at-edge-fade-x: clamp(28px, 5vw, 44px);
+    --at-edge-fade-y: 28px;
+  }
+
+  .at-rail-shell[data-fade-size="sidebar"],
+  [data-at-fade-direct="true"][data-fade-size="sidebar"] {
+    --at-edge-fade-x: clamp(28px, 5vw, 42px);
+    --at-edge-fade-y: 44px;
+  }
+
+  .at-rail-shell[data-fade-size="drawer"],
+  [data-at-fade-direct="true"][data-fade-size="drawer"] {
+    --at-edge-fade-x: 34px;
+    --at-edge-fade-y: 44px;
+  }
+
+  .at-rail-shell[data-fade-size="compact"],
+  [data-at-fade-direct="true"][data-fade-size="compact"] {
+    --at-edge-fade-x: clamp(24px, 4.5vw, 38px);
+    --at-edge-fade-y: 28px;
+  }
+
+  .at-rail-shell[data-fade-size="reader"],
+  [data-at-fade-direct="true"][data-fade-size="reader"] {
+    --at-edge-fade-x: clamp(36px, 5vw, 56px);
+    --at-edge-fade-y: clamp(46px, 7.5vh, 70px);
+  }
+
+  .at-rail-shell[data-fade-size="stage"],
+  [data-at-fade-direct="true"][data-fade-size="stage"] {
+    --at-edge-fade-y: 68px;
+  }
+
+  .at-rail-shell[data-fade-size="micro"],
+  [data-at-fade-direct="true"][data-fade-size="micro"] {
+    --at-edge-fade-y: 16px;
+  }
+
+.at-rail-shell {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.at-rail-shell.at-rail-y,
+.at-rail-shell.at-rail-auto {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.at-rail-shell > .at-rail-mask {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: none;
+  -webkit-mask-image: none;
+  transition:
+    --at-fade-l 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-r 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-t 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-b 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-la 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ra 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ta 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ba 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at-rail-shell.at-rail-y > .at-rail-mask,
+.at-rail-shell.at-rail-auto > .at-rail-mask {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* Tracks inside a stationary mask never carry a mask themselves (prevents Blink eviction) */
+.at-rail-shell [data-at-rail-track] {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* Keep keyboard-focused items clear of feathered edges */
+.at-rail-shell[data-fade-axis="x"] [data-at-rail-track],
+[data-at-fade-direct="true"][data-fade-axis="x"] {
+  scroll-padding-inline: var(--at-edge-fade-x, 28px);
+}
+
+.at-rail-shell[data-fade-axis="y"] [data-at-rail-track],
+[data-at-fade-direct="true"][data-fade-axis="y"] {
+  scroll-padding-block: var(--at-edge-fade-y, 28px);
+}
+
+/* Direct inner scroll surfaces (drawers, modals, strips, reader stage) */
+[data-at-fade-direct="true"] {
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  transition:
+    --at-fade-l 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-r 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-t 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-b 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-la 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ra 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ta 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    --at-fade-ba 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. DIRECTIONAL EDGE TOKEN STATES ---------- */
+  .at-rail-shell[data-fade-left="true"] > .at-rail-mask,
+  [data-at-fade-direct="true"][data-fade-left="true"] {
+    --at-fade-l: var(--at-edge-fade-x);
+    --at-fade-la: 0;
+  }
+
+  .at-rail-shell[data-fade-right="true"] > .at-rail-mask,
+  [data-at-fade-direct="true"][data-fade-right="true"] {
+    --at-fade-r: var(--at-edge-fade-x);
+    --at-fade-ra: 0;
+  }
+
+  .at-rail-shell[data-fade-top="true"] > .at-rail-mask,
+  [data-at-fade-direct="true"][data-fade-top="true"] {
+    --at-fade-t: var(--at-edge-fade-y);
+    --at-fade-ta: 0;
+  }
+
+  .at-rail-shell[data-fade-bottom="true"] > .at-rail-mask,
+  [data-at-fade-direct="true"][data-fade-bottom="true"] {
+    --at-fade-b: var(--at-edge-fade-y);
+    --at-fade-ba: 0;
+  }
+
+/* ---------- 3. 4-STOP PERCEPTUAL ALPHA MASKS (EXACT SHOP CURVE) ---------- */
+/* Horizontal X feather (0 -> 0.30 @ 30% -> 0.75 @ 65% -> 1.0 @ 100%) */
+.at-rail-shell[data-fade-axis="x"][data-fade-overflow="true"] > .at-rail-mask,
+[data-at-fade-direct="true"][data-fade-axis="x"][data-fade-overflow="true"] {
+  mask-image: linear-gradient(
+    to right,
+    rgb(0 0 0 / var(--at-fade-la)) 0%,
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-la) * 0.7)) calc(var(--at-fade-l) * 0.3),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-la) * 0.25)) calc(var(--at-fade-l) * 0.65),
+    #000 var(--at-fade-l),
+    #000 calc(100% - var(--at-fade-r)),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ra) * 0.25)) calc(100% - (var(--at-fade-r) * 0.65)),
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ra) * 0.7)) calc(100% - (var(--at-fade-r) * 0.3)),
+    rgb(0 0 0 / var(--at-fade-ra)) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgb(0 0 0 / var(--at-fade-la)) 0%,
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-la) * 0.7)) calc(var(--at-fade-l) * 0.3),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-la) * 0.25)) calc(var(--at-fade-l) * 0.65),
+    #000 var(--at-fade-l),
+    #000 calc(100% - var(--at-fade-r)),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ra) * 0.25)) calc(100% - (var(--at-fade-r) * 0.65)),
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ra) * 0.7)) calc(100% - (var(--at-fade-r) * 0.3)),
+    rgb(0 0 0 / var(--at-fade-ra)) 100%
+  );
+}
+
+/* Vertical Y feather (0 -> 0.30 @ 30% -> 0.75 @ 65% -> 1.0 @ 100%) */
+.at-rail-shell[data-fade-axis="y"][data-fade-overflow="true"] > .at-rail-mask,
+[data-at-fade-direct="true"][data-fade-axis="y"][data-fade-overflow="true"] {
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / var(--at-fade-ta)) 0%,
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ta) * 0.7)) calc(var(--at-fade-t) * 0.3),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ta) * 0.25)) calc(var(--at-fade-t) * 0.65),
+    #000 var(--at-fade-t),
+    #000 calc(100% - var(--at-fade-b)),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ba) * 0.25)) calc(100% - (var(--at-fade-b) * 0.65)),
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ba) * 0.7)) calc(100% - (var(--at-fade-b) * 0.3)),
+    rgb(0 0 0 / var(--at-fade-ba)) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / var(--at-fade-ta)) 0%,
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ta) * 0.7)) calc(var(--at-fade-t) * 0.3),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ta) * 0.25)) calc(var(--at-fade-t) * 0.65),
+    #000 var(--at-fade-t),
+    #000 calc(100% - var(--at-fade-b)),
+    rgb(0 0 0 / calc(0.75 + var(--at-fade-ba) * 0.25)) calc(100% - (var(--at-fade-b) * 0.65)),
+    rgb(0 0 0 / calc(0.3 + var(--at-fade-ba) * 0.7)) calc(100% - (var(--at-fade-b) * 0.3)),
+    rgb(0 0 0 / var(--at-fade-ba)) 100%
+  );
+}
+
+/* Zero phantom fade when content fits or when a fixed popover is open inside */
+.at-rail-shell[data-fade-overflow="false"] > .at-rail-mask,
+.at-rail-shell[data-fade-paused="true"] > .at-rail-mask,
+[data-at-fade-direct="true"][data-fade-overflow="false"],
+[data-at-fade-direct="true"][data-fade-paused="true"] {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* ---------- 4. TOPBAR NAV CAPSULE SHELL (.at-tabs-shell) ---------- */
+.atelier-studio-root .at-tabs-shell {
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-tabs-shell > .at-rail-mask {
+  border-radius: 999px;
+}
+
+.atelier-studio-root .at-tabs-shell .at-tabs {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.theme-light .atelier-studio-root .at-tabs-shell {
+  background: #efeae2;
+  border-color: rgba(34, 28, 22, 0.12);
+}
+
+/* Profile Scope Capsule Shell (.at-prof-scope-shell) */
+.atelier-studio-root .at-prof-scope-shell {
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.55);
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.09));
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-prof-scope-shell > .at-rail-mask {
+  border-radius: 999px;
+}
+
+.atelier-studio-root .at-prof-scope-shell .at-prof-scope-bar {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 999px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.theme-light .atelier-studio-root .at-prof-scope-shell {
+  background: rgba(34, 28, 22, 0.05);
+  border-color: rgba(34, 28, 22, 0.1);
+}
+
+/* ---------- 5. RESPONSIVE SIDEBAR SHELLS (VERTICAL DESKTOP <-> HORIZONTAL MOBILE) ---------- */
+.atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+.atelier-studio-root .at-books-sidebar.at-sidebar-shell,
+.atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell > .at-rail-mask {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-sidebar-track {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 1px;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-books-sidebar.at-sidebar-shell .at-sidebar-track {
+  gap: 3px;
+}
+
+.atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+  position: relative;
+  bottom: auto;
+  margin-top: 6px;
+}
+
+/* ---------- 6. HORIZONTAL RAIL SHELLS (HOME BOOKS, KANBAN, GALLERY, TAGS) ---------- */
+.atelier-studio-root .at-books-rail-shell,
+.atelier-studio-root .at-board-rail-shell,
+.atelier-studio-root .at-strip-rail-shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-gal-group-rail-shell {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-bm-tag-rail-shell {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Calendar Day & Week Timegrid vertical shells */
+.atelier-studio-root .at-timegrid-rail-shell,
+.atelier-studio-root .at-week-tg-rail-shell {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Topbar Search Dropdown outer frame stays crisp; inner hits dissolve */
+.atelier-studio-root .at-search-drop.at-search-drop-framed {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.atelier-studio-root .at-search-drop-framed .at-search-drop-track {
+  max-height: 276px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+}
+
+/* Template Studio preview frame stays crisp; inner page dissolves */
+.at-ed-page.at-ed-page-framed {
+  overflow: hidden;
+  padding: 0;
+}
+
+.at-ed-page.at-ed-page-framed .at-ed-page-track {
+  max-height: 440px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+
+/* ---------- 7. STUDIO & NOTE PAGE TOP/BOTTOM SCROLL DISSOLVES ---------- */
+/* Velvety 7-stop perceptual ease curve + continuous proportional scroll opacity
+   (--at-vp-op: 0 -> 1) anchored at height:0 sticky wrappers (0px layout impact
+   in both flex & block containers, immune to flex-shrink shifting). */
+  .atelier-studio-root .at-top-scroll-blur {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 0;
+    flex-shrink: 0;
+    margin: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 25;
+    user-select: none;
+    opacity: var(--at-vp-op, 0);
+    transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+  }
+
+  .atelier-studio-root .at-top-scroll-blur[data-visible="false"] {
+    opacity: 0;
+  }
+
+  .atelier-studio-root .at-tsb-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(54px, 8vh, 78px);
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 13, 1) 0%,
+      rgba(11, 11, 13, 0.94) 16%,
+      rgba(11, 11, 13, 0.78) 34%,
+      rgba(11, 11, 13, 0.50) 56%,
+      rgba(11, 11, 13, 0.22) 76%,
+      rgba(11, 11, 13, 0.05) 90%,
+      transparent 100%
+    );
+  }
+
+.theme-light .atelier-studio-root .at-tsb-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 243, 238, 1) 0%,
+    rgba(246, 243, 238, 0.95) 16%,
+    rgba(246, 243, 238, 0.78) 34%,
+    rgba(246, 243, 238, 0.50) 56%,
+    rgba(246, 243, 238, 0.22) 76%,
+    rgba(246, 243, 238, 0.05) 90%,
+    transparent 100%
+  );
+}
+
+/* Upgrade BottomScrollBlur to generous velvety 7-stop curve + proportional auto-hide */
+  .atelier-studio-root .at-bottom-scroll-blur {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 0;
+    flex-shrink: 0;
+    margin: 0;
+    overflow: visible;
+    display: block;
+    opacity: var(--at-vp-op, 0);
+    transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+  }
+
+  .atelier-studio-root .at-bottom-scroll-blur[data-visible="false"] {
+    opacity: 0;
+  }
+
+  .atelier-studio-root .at-bsb-scrim {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: clamp(66px, 10vh, 96px);
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 13, 1) 0%,
+      rgba(11, 11, 13, 0.95) 16%,
+      rgba(11, 11, 13, 0.78) 36%,
+      rgba(11, 11, 13, 0.48) 58%,
+      rgba(11, 11, 13, 0.20) 78%,
+      rgba(11, 11, 13, 0.05) 91%,
+      transparent 100%
+    );
+  }
+
+  .atelier-studio-root .at-bsb-horizon {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+.theme-light .atelier-studio-root .at-bsb-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(246, 243, 238, 1) 0%,
+    rgba(246, 243, 238, 0.96) 16%,
+    rgba(246, 243, 238, 0.78) 36%,
+    rgba(246, 243, 238, 0.48) 58%,
+    rgba(246, 243, 238, 0.20) 78%,
+    rgba(246, 243, 238, 0.05) 91%,
+    transparent 100%
+  );
+}
+
+/* Native Obsidian Markdown Note Pages (.view-content.at-note-leaf) top/bottom dissolves */
+.view-content.at-note-leaf {
+  background-color: #0e0e12 !important;
+  position: relative;
+}
+
+.view-content.at-note-leaf > .at-note-scroll-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 12;
+  user-select: none;
+  opacity: var(--at-vp-op, 0);
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.view-content.at-note-leaf > .at-note-scroll-blur[data-visible="false"] {
+  opacity: 0;
+}
+
+.view-content.at-note-leaf > .at-note-scroll-blur.is-top {
+  top: 0;
+  height: clamp(48px, 7.5vh, 72px);
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 18, 1) 0%,
+    rgba(14, 14, 18, 0.92) 18%,
+    rgba(14, 14, 18, 0.70) 40%,
+    rgba(14, 14, 18, 0.38) 64%,
+    rgba(14, 14, 18, 0.12) 84%,
+    transparent 100%
+  );
+}
+
+.view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
+  bottom: 0;
+  height: clamp(58px, 9vh, 88px);
+  background: linear-gradient(
+    to top,
+    rgba(14, 14, 18, 1) 0%,
+    rgba(14, 14, 18, 0.94) 18%,
+    rgba(14, 14, 18, 0.72) 40%,
+    rgba(14, 14, 18, 0.40) 64%,
+    rgba(14, 14, 18, 0.14) 84%,
+    transparent 100%
+  );
+}
+
+body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 243, 238, 1) 0%,
+    rgba(246, 243, 238, 0.94) 18%,
+    rgba(246, 243, 238, 0.72) 40%,
+    rgba(246, 243, 238, 0.40) 64%,
+    rgba(246, 243, 238, 0.14) 84%,
+    transparent 100%
+  );
+}
+
+body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(246, 243, 238, 1) 0%,
+    rgba(246, 243, 238, 0.95) 18%,
+    rgba(246, 243, 238, 0.74) 40%,
+    rgba(246, 243, 238, 0.42) 64%,
+    rgba(246, 243, 238, 0.15) 84%,
+    transparent 100%
+  );
+}
+
+/* ---------- 8. SPLIT-PANE (@container) & MOBILE RESPONSIVE PARITY ---------- */
+@media (max-width: 1120px) {
+  .atelier-studio-root .at-tabs-shell {
+    padding: 3px;
+  }
+}
+
+@container at-studio (max-width: 1120px) {
+  .atelier-studio-root .at-tabs-shell {
+    padding: 3px;
+  }
+}
+
+@media (max-width: 900px) {
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-books-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell,
+  .atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell > .at-rail-mask {
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-sidebar-track {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 0;
+  }
+
+  .atelier-studio-root .at-sidebar-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-nav {
+    width: auto !important;
+    min-width: 0;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    gap: 6px;
+    padding: 6px 11px;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-section,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-head-row,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-sep {
+    display: none !important;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+    position: static;
+    margin-top: 0;
+    padding: 0 0 0 6px;
+    border-top: none;
+    border-left: 1px solid var(--at-border);
+    background: transparent;
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@container at-studio (max-width: 900px) {
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-books-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell,
+  .atelier-studio-root .at-sidebar-shell > .at-sidebar-rail-shell > .at-rail-mask {
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-sidebar-track {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 0;
+  }
+
+  .atelier-studio-root .at-sidebar-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-nav {
+    width: auto !important;
+    min-width: 0;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    gap: 6px;
+    padding: 6px 11px;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-section,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-head-row,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-sep {
+    display: none !important;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+    position: static;
+    margin-top: 0;
+    padding: 0 0 0 6px;
+    border-top: none;
+    border-left: 1px solid var(--at-border);
+    background: transparent;
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .atelier-studio-root .at-tabs-shell {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+}
+
+@container at-studio (max-width: 900px) {
+  .atelier-studio-root .at-tabs-shell {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .atelier-studio-root .at-prof-scope-shell {
+    width: 100%;
+  }
+}
+
+@container at-studio (max-width: 680px) {
+  .atelier-studio-root .at-prof-scope-shell {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-tabs-shell {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    padding: 4px;
+  }
+
+  .atelier-studio-root .at-tabs-shell .at-tabs {
+    order: 0;
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- 9. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .at-rail-shell > .at-rail-mask,
+  [data-at-fade-direct="true"],
+  .atelier-studio-root .at-top-scroll-blur,
+  .atelier-studio-root .at-bottom-scroll-blur,
+  .view-content.at-note-leaf > .at-note-scroll-blur {
+    transition-duration: 0ms !important;
+  }
+}

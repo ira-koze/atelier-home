@@ -1,0 +1,999 @@
+/* ==========================================================================
+   THE ATELIER — Note Craft Bar, Clean Markdown Pills, Unified Export,
+   Smart Plugin Coexistence Guards & Standalone Micro-Blocks
+   File: 29k-note-craft-export.css (strictly < 30 so 30-experience-layer.css stays last)
+   - Zero relational pseudo-class selectors
+   - Dark Noir + Warm Parchment (.theme-light) + custom var(--at-accent*)
+   - Mobile 390x844 + prefers-reduced-motion + @media print
+   ========================================================================== */
+
+/* ==========================================================================
+   1. QUIET 1-LINE NOTE ACTION BAR (.at-note-craft-bar)
+   ========================================================================== */
+.at-note-craft-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 8px;
+  padding: 2px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  z-index: 4;
+}
+
+.at-note-craft-bar.is-plain-note {
+  justify-content: flex-end;
+}
+
+.at-note-craft-bar.is-inline-with-cover {
+  width: auto;
+  flex: 0 1 auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  min-height: 24px;
+  justify-content: flex-end;
+}
+
+.at-note-craft-bar.is-compact {
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.at-nc-ctx {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: rgba(244, 238, 228, 0.46);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-nc-ctx-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.at-nc-ctx-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-nc-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+
+.at-note-craft-bar button.at-nc-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.56) !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.at-note-craft-bar button.at-nc-btn:hover,
+.at-note-craft-bar button.at-nc-btn:focus-visible,
+.at-note-craft-bar button.at-nc-btn.is-open {
+  background: rgba(244, 238, 228, 0.065) !important;
+  border-color: rgba(244, 238, 228, 0.12) !important;
+  color: rgba(250, 245, 237, 0.92) !important;
+}
+
+.at-note-craft-bar button.at-nc-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e) !important;
+  outline-offset: 2px !important;
+}
+
+.at-note-craft-bar button.at-nc-btn.is-rich-view {
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.13)) !important;
+  border-color: var(--at-accent-border, rgba(217, 132, 78, 0.3)) !important;
+  color: var(--at-accent-ink, #f2b88c) !important;
+  font-weight: 550;
+}
+
+.at-note-craft-bar button.at-nc-btn.is-rich-view:hover,
+.at-note-craft-bar button.at-nc-btn.is-rich-view:focus-visible {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent) !important;
+  border-color: var(--at-accent, #d9844e) !important;
+  color: #fff6ee !important;
+}
+
+.at-note-craft-bar button.at-nc-btn.is-export {
+  opacity: 0.84;
+}
+
+.at-note-craft-bar:hover button.at-nc-btn.is-export,
+.at-note-craft-bar button.at-nc-btn.is-export:hover,
+.at-note-craft-bar button.at-nc-btn.is-export:focus-visible,
+.at-note-craft-bar button.at-nc-btn.is-export.is-open {
+  opacity: 1;
+}
+
+.at-nc-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+  transition: transform 140ms ease;
+}
+
+
+button.is-open .at-nc-chev {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   2. UNIFIED EXPORT POPOVER (.at-note-export-pop)
+   ========================================================================== */
+.at-note-export-pop {
+  position: fixed;
+  z-index: 9999;
+  width: 264px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: 13px;
+  background: #171615;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.985);
+  transition: opacity 120ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+.at-note-export-pop.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.at-nep-head {
+  padding: 5px 9px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.at-nep-kicker {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.42);
+}
+
+.at-nep-sep {
+  height: 1px;
+  margin: 5px 6px;
+  background: rgba(244, 238, 228, 0.08);
+}
+
+
+.at-note-export-pop button.at-nep-item {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  border-radius: 9px;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-align: left;
+  cursor: pointer;
+  color: #f4eee4 !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.at-note-export-pop button.at-nep-item:hover,
+.at-note-export-pop button.at-nep-item:focus-visible {
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.14)) !important;
+  border-color: var(--at-accent-border, rgba(217, 132, 78, 0.24)) !important;
+  outline: none !important;
+}
+
+.at-nep-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(244, 238, 228, 0.05);
+  color: rgba(244, 238, 228, 0.78);
+}
+
+.at-nep-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.at-nep-title {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #faf5ed;
+  line-height: 1.25;
+}
+
+.at-nep-sub {
+  font-size: 10.5px;
+  color: rgba(244, 238, 228, 0.48);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ==========================================================================
+   3. CLEAN MARKDOWN INLINE FIELD PILLS (.at-md-pill & .at-cm-human-field)
+   ========================================================================== */
+.at-md-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.055);
+  color: rgba(244, 238, 228, 0.76);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  font-size: 0.78em;
+  font-weight: 550;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.at-md-pill.is-due {
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.14));
+  border-color: var(--at-accent-border, rgba(217, 132, 78, 0.3));
+  color: var(--at-accent-ink, #f2b88c);
+}
+
+.at-md-pill.is-priority.is-high,
+.at-md-pill.is-priority.is-urgent,
+.at-md-pill.is-priority.is-p1 {
+  background: rgba(209, 91, 107, 0.14);
+  border-color: rgba(209, 91, 107, 0.34);
+  color: #f3a1ac;
+}
+
+.at-md-pill.is-priority.is-medium,
+.at-md-pill.is-priority.is-p2 {
+  background: rgba(201, 162, 94, 0.14);
+  border-color: rgba(201, 162, 94, 0.32);
+  color: #e6c687;
+}
+
+.at-md-pill.is-completion {
+  background: rgba(111, 166, 138, 0.14);
+  border-color: rgba(111, 166, 138, 0.32);
+  color: #9ad1b4;
+}
+
+.at-md-pill.is-est,
+.at-md-pill.is-time,
+.at-md-pill.is-repeat {
+  color: rgba(244, 238, 228, 0.66);
+}
+
+.cm-line .at-cm-human-field {
+  font-size: 0.88em;
+  opacity: 0.74;
+  color: var(--at-accent-ink, #e8b38c);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. SMART PLUGIN COEXISTENCE YIELD GUARDS
+   ========================================================================== */
+body.at-yield-banners .at-note-cover-backdrop,
+body.at-yield-banners .at-note-cover-wrap {
+  display: none !important;
+}
+
+body.at-yield-banners .cm-sizer.at-has-cover-pad,
+body.at-yield-banners .markdown-preview-sizer.at-has-cover-pad {
+  padding-top: 0 !important;
+}
+
+body.at-yield-editing-toolbar .at-note-craft-bar.is-standalone {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   5. STANDALONE COMPOSABLE MICRO-BLOCKS (day-arc, focus-timer, clock)
+   ========================================================================== */
+.at-note-widget.at-nw-micro {
+  background: rgba(244, 238, 228, 0.024);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin: 8px 0 14px;
+  box-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+}
+
+
+.at-nw-micro .at-db-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.at-micro-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.at-micro-lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.at-micro-kicker {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.44);
+}
+
+.at-micro-next {
+  font-size: 12px;
+  font-weight: 550;
+  color: #f4eee4;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-micro-next.is-live {
+  color: var(--at-accent-ink, #f2b88c);
+}
+
+.at-micro-muted {
+  font-size: 12px;
+  color: rgba(244, 238, 228, 0.5);
+}
+
+
+.at-nw-micro button.at-micro-link-btn,
+.at-nw-micro button.at-micro-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 25px;
+  min-height: 0;
+  padding: 0 9px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.12) !important;
+  background: rgba(244, 238, 228, 0.04) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.78) !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.at-nw-micro button.at-micro-link-btn:hover,
+.at-nw-micro button.at-micro-btn:hover {
+  background: rgba(244, 238, 228, 0.09) !important;
+  border-color: rgba(244, 238, 228, 0.2) !important;
+  color: #faf5ed !important;
+}
+
+.at-nw-micro button.at-micro-btn.is-accent {
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.16)) !important;
+  border-color: var(--at-accent-border, rgba(217, 132, 78, 0.36)) !important;
+  color: var(--at-accent-ink, #f2b88c) !important;
+}
+
+.at-nw-micro button.at-micro-btn.is-icon {
+  width: 25px;
+  padding: 0;
+}
+
+.at-micro-arc-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.065);
+  overflow: visible;
+  margin-bottom: 6px;
+}
+
+.at-micro-arc-seg {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  opacity: 0.72;
+}
+
+.at-micro-arc-seg.is-event {
+  background: #6b96d6;
+}
+
+.at-micro-arc-seg.is-spotlight {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--at-accent-border, rgba(217, 132, 78, 0.45));
+}
+
+.at-micro-arc-seg.is-past {
+  opacity: 0.32;
+}
+
+.at-micro-arc-now {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--at-accent, #d9844e);
+  box-shadow: 0 0 8px var(--at-accent-glow, rgba(217, 132, 78, 0.5));
+  pointer-events: none;
+}
+
+.at-micro-arc-ticks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(244, 238, 228, 0.36);
+  font-variant-numeric: tabular-nums;
+}
+
+.at-micro-focus-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.at-micro-focus-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f6f1e9;
+}
+
+.at-micro-focus-readout.running {
+  color: var(--at-accent-ink, #f2b88c);
+}
+
+.at-micro-focus-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.at-micro-clock-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.at-micro-clock-time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #faf5ed;
+}
+
+.at-micro-clock-date {
+  font-size: 12.5px;
+  color: rgba(244, 238, 228, 0.58);
+}
+
+.at-micro-clock-tz,
+.at-micro-clock-wx {
+  font-size: 12px;
+  color: rgba(244, 238, 228, 0.52);
+  padding-left: 10px;
+  border-left: 1px solid rgba(244, 238, 228, 0.1);
+}
+
+
+/* ==========================================================================
+   6. WARM PARCHMENT LIGHT THEME (.theme-light)
+   ========================================================================== */
+body.theme-light .at-nc-ctx {
+  color: rgba(34, 28, 22, 0.56);
+}
+
+body.theme-light .at-note-craft-bar button.at-nc-btn {
+  color: rgba(34, 28, 22, 0.62) !important;
+}
+
+body.theme-light .at-note-craft-bar button.at-nc-btn:hover,
+body.theme-light .at-note-craft-bar button.at-nc-btn:focus-visible,
+body.theme-light .at-note-craft-bar button.at-nc-btn.is-open {
+  background: rgba(34, 28, 22, 0.06) !important;
+  border-color: rgba(34, 28, 22, 0.14) !important;
+  color: #1c1917 !important;
+}
+
+body.theme-light .at-note-craft-bar button.at-nc-btn.is-rich-view {
+  background: var(--at-accent-soft, rgba(168, 86, 34, 0.11)) !important;
+  border-color: var(--at-accent-border, rgba(168, 86, 34, 0.32)) !important;
+  color: var(--at-accent-ink, #934a1c) !important;
+}
+
+body.theme-light .at-note-craft-bar button.at-nc-btn.is-rich-view:hover,
+body.theme-light .at-note-craft-bar button.at-nc-btn.is-rich-view:focus-visible {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 18%, transparent) !important;
+  border-color: var(--at-accent, #b8622c) !important;
+  color: #6f340f !important;
+}
+
+body.theme-light .at-note-export-pop {
+  background: #fdfbf7;
+  border-color: rgba(34, 28, 22, 0.14);
+  box-shadow: 0 16px 36px rgba(34, 28, 22, 0.16), 0 2px 6px rgba(34, 28, 22, 0.08);
+}
+
+body.theme-light .at-nep-kicker {
+  color: rgba(34, 28, 22, 0.48);
+}
+
+body.theme-light .at-nep-sep {
+  background: rgba(34, 28, 22, 0.09);
+}
+
+body.theme-light .at-note-export-pop button.at-nep-item {
+  color: #1c1917 !important;
+}
+
+body.theme-light .at-nep-ico {
+  background: rgba(34, 28, 22, 0.05);
+  color: rgba(34, 28, 22, 0.72);
+}
+
+body.theme-light .at-nep-title {
+  color: #1c1917;
+}
+
+body.theme-light .at-nep-sub {
+  color: rgba(34, 28, 22, 0.56);
+}
+
+body.theme-light .at-md-pill {
+  background: rgba(34, 28, 22, 0.055);
+  border-color: rgba(34, 28, 22, 0.13);
+  color: rgba(34, 28, 22, 0.76);
+}
+
+body.theme-light .at-md-pill.is-due {
+  background: var(--at-accent-soft, rgba(168, 86, 34, 0.12));
+  border-color: var(--at-accent-border, rgba(168, 86, 34, 0.32));
+  color: var(--at-accent-ink, #934a1c);
+}
+
+body.theme-light .at-md-pill.is-priority.is-high,
+body.theme-light .at-md-pill.is-priority.is-urgent,
+body.theme-light .at-md-pill.is-priority.is-p1 {
+  background: rgba(186, 56, 74, 0.1);
+  border-color: rgba(186, 56, 74, 0.28);
+  color: #9e2a3b;
+}
+
+body.theme-light .at-md-pill.is-priority.is-medium,
+body.theme-light .at-md-pill.is-priority.is-p2 {
+  background: rgba(166, 122, 42, 0.12);
+  border-color: rgba(166, 122, 42, 0.3);
+  color: #845e19;
+}
+
+body.theme-light .at-md-pill.is-completion {
+  background: rgba(66, 128, 96, 0.11);
+  border-color: rgba(66, 128, 96, 0.3);
+  color: #2c6e4d;
+}
+
+body.theme-light .cm-line .at-cm-human-field {
+  color: var(--at-accent-ink, #934a1c);
+}
+
+body.theme-light .at-note-widget.at-nw-micro {
+  background: rgba(255, 253, 249, 0.86);
+  border-color: rgba(34, 28, 22, 0.11);
+}
+
+body.theme-light .at-micro-kicker,
+body.theme-light .at-micro-arc-ticks {
+  color: rgba(34, 28, 22, 0.48);
+}
+
+body.theme-light .at-micro-next,
+body.theme-light .at-micro-focus-readout,
+body.theme-light .at-micro-clock-time {
+  color: #1c1917;
+}
+
+body.theme-light .at-micro-muted,
+body.theme-light .at-micro-clock-date,
+body.theme-light .at-micro-clock-tz,
+body.theme-light .at-micro-clock-wx {
+  color: rgba(34, 28, 22, 0.58);
+}
+
+body.theme-light .at-micro-clock-tz,
+body.theme-light .at-micro-clock-wx {
+  border-left-color: rgba(34, 28, 22, 0.12);
+}
+
+body.theme-light .at-micro-arc-track {
+  background: rgba(34, 28, 22, 0.08);
+}
+
+body.theme-light .at-nw-micro button.at-micro-link-btn,
+body.theme-light .at-nw-micro button.at-micro-btn {
+  background: rgba(34, 28, 22, 0.04) !important;
+  border-color: rgba(34, 28, 22, 0.14) !important;
+  color: rgba(34, 28, 22, 0.78) !important;
+}
+
+body.theme-light .at-nw-micro button.at-micro-btn.is-accent {
+  background: var(--at-accent-soft, rgba(168, 86, 34, 0.13)) !important;
+  border-color: var(--at-accent-border, rgba(168, 86, 34, 0.34)) !important;
+  color: var(--at-accent-ink, #934a1c) !important;
+}
+
+/* ==========================================================================
+   6B. NOTE TAG PLACEMENT & BOTTOM CARD (.at-note-bottom-card)
+   ========================================================================== */
+[data-at-note-tags="bottom-card"] .markdown-preview-view .markdown-preview-section a.tag,
+[data-at-note-tags="hidden"] .markdown-preview-view .markdown-preview-section a.tag,
+[data-at-note-tags="bottom-card"] .markdown-preview-view .markdown-preview-section p.at-tag-only-line,
+[data-at-note-tags="hidden"] .markdown-preview-view .markdown-preview-section p.at-tag-only-line,
+[data-at-note-tags="bottom-card"] .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.cm-active) .cm-hashtag,
+[data-at-note-tags="hidden"] .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.cm-active) .cm-hashtag,
+[data-at-note-tags="bottom-card"] .at-props-bar .at-prop-pill[data-prop-id="tags"],
+[data-at-note-tags="bottom-card"] .at-props-bar .at-prop-pill[data-prop-key="tags"],
+[data-at-note-tags="hidden"] .at-props-bar .at-prop-pill[data-prop-id="tags"],
+[data-at-note-tags="hidden"] .at-props-bar .at-prop-pill[data-prop-key="tags"],
+body [data-at-note-tags="bottom-card"] .metadata-container .metadata-properties .metadata-property[data-property-key="tags"]:not(:focus-within),
+body [data-at-note-tags="bottom-card"] .metadata-container .metadata-properties .metadata-property[data-property-key="tag"]:not(:focus-within),
+body [data-at-note-tags="hidden"] .metadata-container .metadata-properties .metadata-property[data-property-key="tags"]:not(:focus-within),
+body [data-at-note-tags="hidden"] .metadata-container .metadata-properties .metadata-property[data-property-key="tag"]:not(:focus-within) {
+  display: none;
+}
+
+.at-note-bottom-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 28px 0 10px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(244, 238, 228, 0.024);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  user-select: none;
+}
+
+.at-nbc-left,
+.at-nbc-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.at-nbc-left {
+  gap: 6px;
+  flex: 1 1 200px;
+}
+
+.at-nbc-tags {
+  gap: 5px;
+}
+
+.at-note-bottom-card button.at-nbc-tag-pill,
+.at-note-bottom-card button.at-nbc-tag-more,
+.at-note-bottom-card button.at-nbc-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  border-radius: 999px;
+  background-image: none;
+  box-shadow: none;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.at-note-bottom-card button.at-nbc-tag-pill,
+.at-note-bottom-card button.at-nbc-tag-more {
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 24%, rgba(244, 238, 228, 0.08));
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(244, 238, 228, 0.02));
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 76%, #f4eee4);
+  font-size: 11px;
+  font-weight: 530;
+}
+
+.at-note-bottom-card button.at-nbc-tag-more {
+  border-color: rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.04);
+  color: rgba(244, 238, 228, 0.62);
+}
+
+.at-note-bottom-card button.at-nbc-tag-pill:hover,
+.at-note-bottom-card button.at-nbc-tag-pill:focus-visible,
+.at-note-bottom-card button.at-nbc-tag-more:hover,
+.at-note-bottom-card button.at-nbc-tag-more:focus-visible {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  color: #fff3e6;
+}
+
+.at-nbc-meta {
+  font-size: 11.5px;
+  color: rgba(244, 238, 228, 0.44);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-nbc-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.at-note-bottom-card button.at-nbc-btn {
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.04);
+  color: rgba(244, 238, 228, 0.78);
+  font-size: 11.5px;
+  font-weight: 540;
+  white-space: nowrap;
+}
+
+.at-note-bottom-card button.at-nbc-btn:hover,
+.at-note-bottom-card button.at-nbc-btn:focus-visible {
+  background: rgba(244, 238, 228, 0.095);
+  border-color: rgba(244, 238, 228, 0.22);
+  color: #faf5ed;
+}
+
+.at-note-bottom-card button.at-nbc-btn:active {
+  transform: scale(0.97);
+}
+
+.at-note-bottom-card button.at-nbc-btn:focus-visible,
+.at-note-bottom-card button.at-nbc-tag-pill:focus-visible,
+.at-note-bottom-card button.at-nbc-tag-more:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.at-note-bottom-card button.at-nbc-btn.is-copy.is-copied {
+  background: rgba(94, 179, 129, 0.16);
+  border-color: rgba(94, 179, 129, 0.42);
+  color: #a9e5c2;
+}
+
+body.theme-light .at-note-bottom-card {
+  background: rgba(34, 28, 22, 0.028);
+  border-color: rgba(34, 28, 22, 0.11);
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-tag-pill {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 9%, rgba(34, 28, 22, 0.02));
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 24%, rgba(34, 28, 22, 0.09));
+  color: color-mix(in srgb, var(--at-accent, #b8622c) 82%, #2a180d);
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-tag-more {
+  background: rgba(34, 28, 22, 0.045);
+  border-color: rgba(34, 28, 22, 0.12);
+  color: rgba(34, 28, 22, 0.62);
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-tag-pill:hover,
+body.theme-light .at-note-bottom-card button.at-nbc-tag-pill:focus-visible,
+body.theme-light .at-note-bottom-card button.at-nbc-tag-more:hover,
+body.theme-light .at-note-bottom-card button.at-nbc-tag-more:focus-visible {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 18%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 45%, transparent);
+  color: #5e2c0e;
+}
+
+body.theme-light .at-nbc-meta {
+  color: rgba(34, 28, 22, 0.54);
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(34, 28, 22, 0.14);
+  color: rgba(34, 28, 22, 0.78);
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-btn:hover,
+body.theme-light .at-note-bottom-card button.at-nbc-btn:focus-visible {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.24);
+  color: #1c1917;
+}
+
+body.theme-light .at-note-bottom-card button.at-nbc-btn.is-copy.is-copied {
+  background: rgba(45, 134, 83, 0.12);
+  border-color: rgba(45, 134, 83, 0.36);
+  color: #1f643d;
+}
+
+/* ==========================================================================
+   7. MOBILE ERGONOMICS (390x844) & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 600px) {
+  .at-note-craft-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .at-note-craft-bar.is-inline-with-cover .at-nc-ctx {
+    display: none;
+  }
+
+  .at-note-craft-bar button.at-nc-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .at-note-bottom-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .at-note-bottom-card button.at-nbc-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .at-note-bottom-card button.at-nbc-tag-pill,
+  .at-note-bottom-card button.at-nbc-tag-more {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+
+  .at-note-export-pop {
+    width: min(280px, calc(100vw - 24px));
+  }
+
+  .at-note-export-pop button.at-nep-item {
+    padding: 9px 10px;
+  }
+
+  .at-nw-micro button.at-micro-btn,
+  .at-nw-micro button.at-micro-link-btn {
+    height: 30px;
+    padding: 0 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-note-craft-bar button.at-nc-btn,
+  .at-note-bottom-card button.at-nbc-btn,
+  .at-note-bottom-card button.at-nbc-tag-pill,
+  .at-note-bottom-card button.at-nbc-tag-more,
+  .at-nc-chev,
+  .at-note-export-pop,
+  .at-note-export-pop button.at-nep-item,
+  .at-nw-micro button.at-micro-link-btn,
+  .at-nw-micro button.at-micro-btn {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   8. CLEAN PRINT / PDF RULES (STRIP ALL UI CHROME)
+   ========================================================================== */
+@media print {
+  .at-note-craft-bar,
+  .at-note-bottom-card,
+  .at-sticky-jot,
+  .at-note-export-pop,
+  .at-note-cover-controls,
+  .at-note-cover-wrap.is-empty,
+  .at-book-note-bar,
+  .at-note-canvas-bar,
+  .at-daily-scaffold-bar,
+  .at-legacy-banner,
+  .at-focus-mini-bar,
+  .at-reminder-pill-host,
+  .at-nw-micro button.at-micro-link-btn,
+  .at-micro-focus-acts {
+    display: none !important;
+  }
+
+  .at-md-pill {
+    background: #f5f2ec !important;
+    border-color: #d6d0c6 !important;
+    color: #292524 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

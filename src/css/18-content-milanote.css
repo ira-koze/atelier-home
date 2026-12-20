@@ -1,0 +1,1657 @@
+/* ==========================================================================
+   THE ATELIER — Wave 13 Milanote Creative Boards & Slide-Over Script Inspector
+   (18-content-milanote.css — auto-globbed after 17-bookmarks-cosmos.css)
+   Invariants:
+   - Zero unsupported relational pseudo-class selectors (cross-platform WebView safe)
+   - Right-docked 440px Slide-Over Script Inspector Drawer (Obsidian Noir &
+     Warm Parchment .theme-light parity)
+   - Lightweight Milanote 1-Click Creative Board template strip & drawer
+   - Calm Shot-List Progress Hairline on Content cards (0 clutter when 0 shots)
+   - Split-Pane 960x840 (@container at-studio) + Mobile 390x844 zero-overflow
+   - 44px coarse-pointer touch targets + :focus-visible + prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------- 1. STORYBOARDS BAR & INLINE MILANOTE CREATOR STRIP ---------- */
+.atelier-studio-root .at-studio-filters.at-canvases-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-milanote-creator-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 4px 0 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(244, 238, 228, 0.036), rgba(244, 238, 228, 0.018));
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  animation: atMilanoteStripIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes atMilanoteStripIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  .at-milanote-strip-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .at-milanote-strip-titles {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-width: 0;
+  }
+
+  .at-milanote-lead {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #a9a299;
+    margin: 0;
+  }
+
+  /* 4-Template Visual Blueprint Grid */
+  .at-milanote-tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+
+dialog.at-content-inspector-drawer .at-milanote-tpl-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.at-milanote-tpl-grid.is-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.at-milanote-tpl-grid.is-compact button.at-milanote-tpl-card {
+  padding: 8px 10px;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.at-milanote-tpl-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 6px;
+  border-radius: 8px;
+  background: rgba(10, 10, 14, 0.65);
+  border: 1px solid rgba(244, 238, 228, 0.07);
+}
+
+.at-milanote-tpl-svg {
+  display: block;
+  width: 100%;
+  max-width: 88px;
+  height: auto;
+}
+
+.at-milanote-tpl-svg .at-mt-accent {
+  fill: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
+  stroke: var(--at-accent, #d9844e);
+  stroke-width: 1.25;
+}
+
+.at-milanote-tpl-svg .at-mt-accent-soft {
+  fill: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  stroke: color-mix(in srgb, var(--at-accent, #d9844e) 72%, transparent);
+  stroke-width: 1.15;
+}
+
+.at-milanote-tpl-svg .at-mt-card {
+  fill: rgba(244, 238, 228, 0.06);
+  stroke: rgba(244, 238, 228, 0.24);
+  stroke-width: 1.1;
+}
+
+.at-milanote-tpl-svg .at-mt-group {
+  fill: rgba(244, 238, 228, 0.03);
+  stroke: rgba(244, 238, 228, 0.22);
+  stroke-width: 1.1;
+  stroke-dasharray: 2.5 2;
+}
+
+.at-milanote-tpl-svg .at-mt-edge {
+  stroke: var(--at-accent, #d9844e);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.at-milanote-tpl-svg .at-mt-line {
+  stroke: rgba(244, 238, 228, 0.34);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+  .at-milanote-tpl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .at-milanote-tpl-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .at-milanote-tpl-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f4f0e8;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .at-milanote-tpl-badge {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(244, 238, 228, 0.07);
+    color: #b4ada4;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+button.at-milanote-tpl-card.active .at-milanote-tpl-badge {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  color: #f6cca2;
+}
+
+  .at-milanote-tpl-desc {
+    font-size: 11px;
+    line-height: 1.38;
+    color: #9e978e;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Milanote Fields & Attachment Pickers */
+  .at-milanote-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .at-milanote-attach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .at-milanote-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+.at-milanote-field label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a9a299;
+}
+
+.atelier-studio-root .at-milanote-title-inp,
+.atelier-studio-root .at-milanote-gallery-sel,
+.atelier-studio-root .at-milanote-bookmark-sel,
+.atelier-studio-root .at-milanote-script-sel,
+dialog.at-content-inspector-drawer .at-milanote-title-inp,
+dialog.at-content-inspector-drawer .at-milanote-gallery-sel,
+dialog.at-content-inspector-drawer .at-milanote-bookmark-sel,
+dialog.at-content-inspector-drawer .at-milanote-script-sel {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: #1a1a21;
+  color: #f4f0e8;
+  font-size: 12.5px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.at-milanote-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.at-milanote-summary {
+  font-size: 11.5px;
+  color: #a8a198;
+  min-width: 0;
+}
+
+/* ---------- 1B. CONTENT CARD SECONDARY CONTROLS CONTRAST (+ Board & Teleprompter) ---------- */
+.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 4px 10px;
+  min-height: 26px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.1;
+  background: rgba(217, 132, 78, 0.1) !important;
+  border: 1px solid rgba(217, 132, 78, 0.32) !important;
+  color: #f3c499 !important;
+  transition: opacity 150ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
+  background: rgba(217, 132, 78, 0.2) !important;
+  border-color: rgba(217, 132, 78, 0.6) !important;
+  color: #ffe8d1 !important;
+}
+
+.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
+  background: rgba(244, 238, 228, 0.085) !important;
+  border: 1px solid rgba(244, 238, 228, 0.22) !important;
+  color: rgba(244, 238, 228, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, rgba(28, 24, 24, 0.92)) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent) !important;
+  color: #ffe4c6 !important;
+}
+
+.atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
+  height: auto;
+  box-sizing: border-box;
+  background: rgba(244, 238, 228, 0.075) !important;
+  border: 1px solid rgba(244, 238, 228, 0.18) !important;
+  color: rgba(244, 238, 228, 0.84) !important;
+}
+
+.atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, transparent) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent) !important;
+  color: #ffe4c6 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn,
+  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
+    opacity: 0.88;
+  }
+
+  .atelier-studio-root .at-content-stage .at-story-card:hover .at-story-foot button.at-card-tp-btn,
+  .atelier-studio-root .at-content-stage .at-story-card:focus-within .at-story-foot button.at-card-tp-btn,
+  .atelier-studio-root .at-content-stage .at-story-card:hover .at-story-foot button.at-story-foot-link,
+  .atelier-studio-root .at-content-stage .at-story-card:focus-within .at-story-foot button.at-story-foot-link {
+    opacity: 1;
+  }
+
+  .atelier-studio-root .at-content-stage .at-board-item .at-board-item-head .at-board-head-acts,
+  .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
+    opacity: 0.82;
+  }
+
+  .atelier-studio-root .at-content-stage .at-board-item:hover .at-board-item-head .at-board-head-acts,
+  .atelier-studio-root .at-content-stage .at-board-item:focus-within .at-board-item-head .at-board-head-acts,
+  .atelier-studio-root .at-content-stage .at-board-item:hover .at-board-card-foot button.at-board-tp-foot,
+  .atelier-studio-root .at-content-stage .at-board-item:focus-within .at-board-card-foot button.at-board-tp-foot {
+    opacity: 1;
+  }
+}
+
+/* ---------- 2. CALM SHOT-LIST PROGRESS HAIRLINE ON CONTENT CARDS ---------- */
+.at-card-shot-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.at-board-item .at-card-shot-progress {
+  margin: 6px 0 4px;
+  gap: 7px;
+}
+
+  .at-card-shot-track {
+    flex: 1 1 0;
+    height: 2.5px;
+    border-radius: 999px;
+    background: rgba(244, 238, 228, 0.11);
+    overflow: hidden;
+    min-width: 40px;
+  }
+
+  .at-card-shot-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--at-accent, #d9844e);
+    transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  }
+
+  .at-card-shot-progress.is-complete .at-card-shot-fill {
+    background: #6fa884;
+  }
+
+  .at-card-shot-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--at-muted, #9b958d);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 140ms ease;
+  }
+
+.at-card-shot-progress.is-complete .at-card-shot-label {
+  color: #8bc4a0;
+}
+
+.at-card-shot-progress:hover .at-card-shot-label {
+  color: var(--at-ink, #f4f0e8);
+}
+
+/* ---------- 3. RIGHT-DOCKED 440px SLIDE-OVER SCRIPT INSPECTOR DRAWER ---------- */
+@keyframes atContentDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+dialog.at-content-inspector-drawer::backdrop {
+  background: rgba(7, 7, 10, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+dialog.at-content-inspector-drawer .at-ci-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100dvh;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+dialog.at-content-inspector-drawer .at-ci-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 14px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-head-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+dialog.at-content-inspector-drawer .at-modal-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
+}
+
+dialog.at-content-inspector-drawer .at-ci-close-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.04);
+  color: #c7c0b7;
+  box-shadow: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-close-btn:hover {
+  background: rgba(244, 238, 228, 0.11);
+  color: #ffffff;
+}
+
+dialog.at-content-inspector-drawer .at-ci-head-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+dialog.at-content-inspector-drawer .at-ci-meta-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-quick-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Scrollable Body */
+dialog.at-content-inspector-drawer .at-ci-body {
+  flex: 1 1 auto;
+  padding: 15px 20px 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-inline-size: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-field > label,
+dialog.at-content-inspector-drawer .at-ci-card-label,
+dialog.at-content-inspector-drawer .at-ci-link-existing > label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #aba49b;
+}
+
+dialog.at-content-inspector-drawer .at-ci-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-title-inp {
+  font-size: 14px;
+  height: 37px;
+  font-weight: 500;
+}
+
+/* Cards inside Drawer (Stage, Shot List, Milanote Canvas) */
+dialog.at-content-inspector-drawer .at-ci-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: rgba(244, 238, 228, 0.028);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+dialog.at-content-inspector-drawer .at-ci-card-head,
+dialog.at-content-inspector-drawer .at-ci-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Quiet Synced Stage <select> (Pass 1 accessible select.nth(2)) */
+dialog.at-content-inspector-drawer .at-ci-stage-sync-sel {
+  width: auto;
+  max-width: 148px;
+  height: 24px;
+  padding: 0 22px 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background-color: rgba(244, 238, 228, 0.04);
+  color: #bfb8ae;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Tactile Stage Pills */
+dialog.at-content-inspector-drawer .at-ci-stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+dialog.at-content-inspector-drawer button.at-ci-stage-pill {
+  appearance: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.035) !important;
+  box-shadow: none !important;
+  color: #c2bbb1;
+  font-size: 11.5px;
+  font-weight: 500;
+  height: auto;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+dialog.at-content-inspector-drawer button.at-ci-stage-pill:hover {
+  color: #ffffff;
+  border-color: rgba(244, 238, 228, 0.28);
+}
+
+dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
+  color: #fad3ad;
+  font-weight: 600;
+}
+
+dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
+  background: rgba(111, 168, 132, 0.22) !important;
+  border-color: rgba(111, 168, 132, 0.56);
+  color: #b7e5c7;
+}
+
+/* Date Control Container inside Drawer */
+dialog.at-content-inspector-drawer .at-ci-date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Inline Shot List / Checklist */
+dialog.at-content-inspector-drawer .at-ci-shot-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #a9a299;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.06);
+  white-space: nowrap;
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  background: linear-gradient(90deg, var(--at-accent, #d9844e), #f1bb85);
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 210px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-empty {
+  font-size: 12px;
+  color: #8f887f;
+  line-height: 1.45;
+  padding: 2px 0;
+}
+
+dialog.at-content-inspector-drawer label.at-ci-shot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #eae4da;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  transition: background 130ms ease;
+}
+
+dialog.at-content-inspector-drawer label.at-ci-shot-row:hover {
+  background: rgba(244, 238, 228, 0.05);
+}
+
+dialog.at-content-inspector-drawer label.at-ci-shot-row.is-done .at-ci-shot-text {
+  text-decoration: line-through;
+  color: #8b857d;
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-text {
+  flex: 1 1 0;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* Strictly bounded 16x16 checkboxes (Pass 1 chkMetrics invariant: w <= 26px) */
+dialog.at-content-inspector-drawer input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  max-width: 16px;
+  min-height: 16px;
+  max-height: 16px;
+  margin: 1px 0 0 0 !important;
+  padding: 0 !important;
+  accent-color: var(--at-accent, #d9844e);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-add-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+dialog.at-content-inspector-drawer .at-ci-shot-add-inp {
+  flex: 1 1 0;
+  height: 32px;
+  font-size: 12.5px;
+}
+
+/* Paired Production Canvas & Inline Milanote Host */
+
+dialog.at-content-inspector-drawer .at-ci-paired-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-paired-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6f2ea;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+dialog.at-content-inspector-drawer .at-ci-milanote-host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+dialog.at-content-inspector-drawer .at-ci-link-existing {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(244, 238, 228, 0.09);
+}
+
+/* Pin Row & Canonical Location Bar (Pass 1 .at-script-move-toggle <= 32px height!) */
+dialog.at-content-inspector-drawer label.at-ci-pin-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #dfd9cf;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+dialog.at-content-inspector-drawer .at-ci-loc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(244, 238, 228, 0.03);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  min-width: 0;
+}
+
+dialog.at-content-inspector-drawer .at-script-loc-path {
+  font-size: 11px;
+  color: #9e978e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+dialog.at-content-inspector-drawer .at-script-move-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  max-height: 28px;
+  color: #e6dfd5;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Progressive Disclosure: Series & Tags */
+dialog.at-content-inspector-drawer details.at-ci-details {
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  background: rgba(244, 238, 228, 0.02);
+  overflow: hidden;
+}
+
+dialog.at-content-inspector-drawer summary.at-ci-details-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d8d1c7;
+  cursor: pointer;
+  user-select: none;
+}
+
+dialog.at-content-inspector-drawer summary.at-ci-details-sum::-webkit-details-marker {
+  display: none;
+}
+
+dialog.at-content-inspector-drawer summary.at-ci-details-sum:hover {
+  background: rgba(244, 238, 228, 0.04);
+  color: #ffffff;
+}
+
+dialog.at-content-inspector-drawer .at-ci-details-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+dialog.at-content-inspector-drawer .at-ci-details-caret {
+  color: var(--at-muted, #9b958d);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), color 140ms ease;
+}
+
+dialog.at-content-inspector-drawer details.at-ci-details[open] > summary.at-ci-details-sum .at-ci-details-caret {
+  transform: rotate(90deg);
+  color: var(--at-accent, #d9844e);
+}
+
+dialog.at-content-inspector-drawer details.at-ci-details[open] > summary.at-ci-details-sum {
+  border-bottom: 1px solid rgba(244, 238, 228, 0.08);
+}
+
+dialog.at-content-inspector-drawer .at-ci-details-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Buttons & Sticky Footer inside Drawer */
+dialog.at-content-inspector-drawer .at-action-btn,
+dialog.at-content-inspector-drawer .at-mini-btn,
+dialog.at-content-inspector-drawer .at-sec-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(244, 238, 228, 0.06) !important;
+  border: 1px solid rgba(244, 238, 228, 0.14) !important;
+  color: #e8e2d8 !important;
+  border-radius: 9px;
+  box-shadow: none;
+  box-sizing: border-box;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+dialog.at-content-inspector-drawer .at-action-btn {
+  padding: 6px 12px;
+  min-height: 31px;
+  height: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+dialog.at-content-inspector-drawer .at-mini-btn {
+  padding: 5px 10px;
+  min-height: 28px;
+  height: auto;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+dialog.at-content-inspector-drawer .at-sec-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #c9c2b8 !important;
+  height: auto;
+  padding: 3px 6px;
+  font-size: 11.5px;
+}
+
+dialog.at-content-inspector-drawer .at-action-btn:hover,
+dialog.at-content-inspector-drawer .at-mini-btn:hover {
+  background: rgba(244, 238, 228, 0.11) !important;
+  border-color: rgba(244, 238, 228, 0.24) !important;
+  color: #ffffff !important;
+}
+
+dialog.at-content-inspector-drawer .at-sec-link:hover {
+  color: #ffffff !important;
+}
+
+dialog.at-content-inspector-drawer .at-action-btn.accent,
+dialog.at-content-inspector-drawer button.mod-cta {
+  background: var(--at-accent, #d9844e) !important;
+  border: 1px solid var(--at-accent, #d9844e) !important;
+  color: #14110e !important;
+  font-weight: 600;
+  height: auto;
+  min-height: 31px;
+  padding: 7px 14px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
+  background: rgba(214, 90, 90, 0.12) !important;
+  border-color: rgba(214, 90, 90, 0.36) !important;
+  color: #f0a4a4 !important;
+}
+
+dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger:hover {
+  background: rgba(214, 90, 90, 0.22) !important;
+  color: #ffffff !important;
+}
+
+dialog.at-content-inspector-drawer .at-ci-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 20px;
+  flex-shrink: 0;
+}
+
+dialog.at-content-inspector-drawer .at-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 4. FOCUS-VISIBLE ACCESSIBILITY ---------- */
+.atelier-studio-root :is(
+  .at-milanote-tpl-card,
+  .at-milanote-strip-toggle,
+  .at-milanote-title-inp,
+  .at-milanote-gallery-sel,
+  .at-milanote-bookmark-sel,
+  .at-milanote-script-sel,
+  .at-milanote-submit-btn,
+  button.at-story-foot-link
+):focus-visible,
+dialog.at-content-inspector-drawer :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+/* ---------- 5. WARM PARCHMENT (.theme-light) FULL PARITY ---------- */
+.theme-light .atelier-studio-root .at-milanote-creator-strip {
+  background: #faf7f2;
+  border-color: rgba(34, 28, 22, 0.12);
+  box-shadow: 0 8px 24px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root button.at-milanote-tpl-card:hover,
+.theme-light dialog.at-content-inspector-drawer button.at-milanote-tpl-card:hover {
+  background: #f5f1ea;
+  border-color: rgba(34, 28, 22, 0.25);
+}
+
+.theme-light .at-milanote-tpl-thumb {
+  background: #f3eee6;
+  border-color: rgba(34, 28, 22, 0.09);
+}
+
+.theme-light .at-milanote-tpl-svg .at-mt-card {
+  fill: #ffffff;
+  stroke: rgba(34, 28, 22, 0.24);
+}
+
+.theme-light .at-milanote-tpl-svg .at-mt-group {
+  fill: rgba(34, 28, 22, 0.03);
+  stroke: rgba(34, 28, 22, 0.24);
+}
+
+.theme-light .at-milanote-tpl-svg .at-mt-line {
+  stroke: rgba(34, 28, 22, 0.32);
+}
+
+.theme-light .at-milanote-tpl-name {
+  color: #1c1917;
+}
+
+.theme-light .at-milanote-tpl-badge {
+  background: rgba(34, 28, 22, 0.07);
+  color: #5f574f;
+}
+
+.theme-light button.at-milanote-tpl-card.active .at-milanote-tpl-badge {
+  background: rgba(184, 98, 44, 0.16);
+  color: #8f461a;
+}
+
+.theme-light .at-milanote-tpl-desc,
+.theme-light .at-milanote-lead,
+.theme-light .at-milanote-summary,
+.theme-light .at-milanote-field label {
+  color: #635b53;
+}
+
+.theme-light .atelier-studio-root .at-milanote-title-inp,
+.theme-light .atelier-studio-root .at-milanote-gallery-sel,
+.theme-light .atelier-studio-root .at-milanote-bookmark-sel,
+.theme-light .atelier-studio-root .at-milanote-script-sel,
+.theme-light dialog.at-content-inspector-drawer .at-milanote-title-inp,
+.theme-light dialog.at-content-inspector-drawer .at-milanote-gallery-sel,
+.theme-light dialog.at-content-inspector-drawer .at-milanote-bookmark-sel,
+.theme-light dialog.at-content-inspector-drawer .at-milanote-script-sel {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.18);
+  color: #1c1917;
+}
+
+.theme-light .at-card-shot-track {
+  background: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light .at-card-shot-label {
+  color: #665e56;
+}
+
+.theme-light .at-card-shot-progress.is-complete .at-card-shot-label {
+  color: #276840;
+}
+
+.theme-light dialog.at-content-inspector-drawer::backdrop {
+  background: rgba(28, 24, 20, 0.42);
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-head,
+.theme-light dialog.at-content-inspector-drawer .at-ci-foot {
+  border-color: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-title {
+  color: #1c1917;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-close-btn {
+  background: rgba(34, 28, 22, 0.05);
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #463e37;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-field > label,
+.theme-light dialog.at-content-inspector-drawer .at-ci-card-label,
+.theme-light dialog.at-content-inspector-drawer .at-ci-link-existing > label {
+  color: #5f574f;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-card,
+.theme-light dialog.at-content-inspector-drawer details.at-ci-details,
+.theme-light dialog.at-content-inspector-drawer .at-ci-loc-bar {
+  background: #f5f1ea;
+  border-color: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-stage-sync-sel {
+  background-color: #ffffff;
+  border-color: rgba(34, 28, 22, 0.16);
+  color: #463e37;
+}
+
+.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill {
+  background: #ffffff !important;
+  border-color: rgba(34, 28, 22, 0.16) !important;
+  color: #463e37 !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
+  background: rgba(184, 98, 44, 0.14) !important;
+  border-color: rgba(184, 98, 44, 0.45) !important;
+  color: #8f461a !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
+  background: rgba(66, 133, 91, 0.14) !important;
+  border-color: rgba(66, 133, 91, 0.42) !important;
+  color: #245e39 !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-shot-count {
+  background: rgba(34, 28, 22, 0.08);
+  color: #5a524a;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-shot-track {
+  background: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light dialog.at-content-inspector-drawer label.at-ci-shot-row,
+.theme-light dialog.at-content-inspector-drawer label.at-ci-pin-row,
+.theme-light dialog.at-content-inspector-drawer .at-script-move-toggle {
+  color: #292524;
+}
+
+.theme-light dialog.at-content-inspector-drawer label.at-ci-shot-row:hover {
+  background: rgba(34, 28, 22, 0.05);
+}
+
+.theme-light dialog.at-content-inspector-drawer label.at-ci-shot-row.is-done .at-ci-shot-text,
+.theme-light dialog.at-content-inspector-drawer .at-ci-shot-empty,
+.theme-light dialog.at-content-inspector-drawer .at-script-loc-path {
+  color: #6b635a;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-paired-name {
+  color: #1c1917;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-ci-link-existing {
+  border-top-color: rgba(34, 28, 22, 0.11);
+}
+
+.theme-light dialog.at-content-inspector-drawer summary.at-ci-details-sum {
+  color: #3d3630;
+}
+
+.theme-light dialog.at-content-inspector-drawer summary.at-ci-details-sum:hover {
+  background: rgba(34, 28, 22, 0.045);
+  color: #1c1917;
+}
+
+.theme-light dialog.at-content-inspector-drawer details.at-ci-details[open] > summary.at-ci-details-sum {
+  border-bottom-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-action-btn,
+.theme-light dialog.at-content-inspector-drawer .at-mini-btn {
+  background: #ffffff !important;
+  border-color: rgba(34, 28, 22, 0.16) !important;
+  color: #292524 !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-action-btn:hover,
+.theme-light dialog.at-content-inspector-drawer .at-mini-btn:hover {
+  background: #f5f1ea !important;
+  border-color: rgba(34, 28, 22, 0.26) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-sec-link {
+  color: #5f574f !important;
+}
+
+.theme-light dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
+  background: rgba(186, 56, 56, 0.09) !important;
+  border-color: rgba(186, 56, 56, 0.32) !important;
+  color: #8f2424 !important;
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
+  background: rgba(184, 98, 44, 0.09) !important;
+  border-color: rgba(184, 98, 44, 0.34) !important;
+  color: #8c4318 !important;
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
+  background: rgba(184, 98, 44, 0.17) !important;
+  border-color: rgba(184, 98, 44, 0.56) !important;
+  color: #6b310e !important;
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
+  background: #f9f5ee !important;
+  border-color: rgba(34, 28, 22, 0.22) !important;
+  color: #362f29 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
+  background: rgba(184, 98, 44, 0.14) !important;
+  border-color: rgba(184, 98, 44, 0.5) !important;
+  color: #873f15 !important;
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
+  background: #f9f5ee !important;
+  border-color: rgba(34, 28, 22, 0.2) !important;
+  color: #3d352e !important;
+}
+
+.theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
+  background: rgba(184, 98, 44, 0.14) !important;
+  border-color: rgba(184, 98, 44, 0.48) !important;
+  color: #873f15 !important;
+}
+
+/* ---------- 6. SPLIT-PANE 960x840 & MOBILE 390x844 ZERO-OVERFLOW PARITY ---------- */
+@container at-studio (max-width: 1040px) {
+  .at-milanote-tpl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1040px) {
+  .atelier-studio-root .at-milanote-tpl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container at-studio (max-width: 560px) {
+  .at-milanote-creator-strip {
+    padding: 12px 13px;
+    border-radius: 13px;
+  }
+  .at-milanote-tpl-grid,
+  .at-milanote-attach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-milanote-creator-strip {
+    padding: 12px 13px;
+    border-radius: 13px;
+  }
+
+  .atelier-studio-root .at-milanote-tpl-grid,
+  .atelier-studio-root .at-milanote-attach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dialog.at-content-inspector-drawer,
+  dialog.at-content-inspector-drawer.modal,
+  dialog.at-content-inspector-drawer.modal.atelier-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    border: none;
+  }
+
+  dialog.at-content-inspector-drawer .at-ci-head {
+    padding: 13px 14px 11px;
+  }
+
+  dialog.at-content-inspector-drawer .at-ci-body {
+    padding: 13px 14px 16px;
+  }
+
+  dialog.at-content-inspector-drawer .at-ci-foot {
+    padding: 11px 14px max(12px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+  }
+
+  dialog.at-content-inspector-drawer .at-ci-grid-2,
+  dialog.at-content-inspector-drawer .at-milanote-attach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dialog.at-content-inspector-drawer .at-milanote-tpl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  dialog.at-content-inspector-drawer .at-milanote-tpl-grid:not(.is-compact) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 7. COARSE POINTER 44px TOUCH TARGETS ---------- */
+@media (pointer: coarse) {
+  .atelier-studio-root .at-milanote-strip-toggle,
+  .atelier-studio-root .at-milanote-tpl-card,
+  .atelier-studio-root .at-milanote-submit-btn,
+  .atelier-studio-root .at-milanote-title-inp,
+  .atelier-studio-root .at-milanote-gallery-sel,
+  .atelier-studio-root .at-milanote-bookmark-sel,
+  .atelier-studio-root .at-milanote-script-sel,
+  .atelier-studio-root .at-card-shot-progress,
+  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link,
+  dialog.at-content-inspector-drawer .at-ci-close-btn,
+  dialog.at-content-inspector-drawer button.at-ci-stage-pill,
+  dialog.at-content-inspector-drawer label.at-ci-shot-row,
+  dialog.at-content-inspector-drawer label.at-ci-pin-row,
+  dialog.at-content-inspector-drawer .at-ci-inp,
+  dialog.at-content-inspector-drawer .at-ci-sel,
+  dialog.at-content-inspector-drawer .at-milanote-tpl-card,
+  dialog.at-content-inspector-drawer .at-milanote-title-inp,
+  dialog.at-content-inspector-drawer .at-milanote-gallery-sel,
+  dialog.at-content-inspector-drawer .at-milanote-bookmark-sel,
+  dialog.at-content-inspector-drawer summary.at-ci-details-sum,
+  dialog.at-content-inspector-drawer .at-action-btn,
+  dialog.at-content-inspector-drawer .at-mini-btn,
+  dialog.at-content-inspector-drawer button.mod-cta {
+    min-block-size: 44px;
+  }
+
+  dialog.at-content-inspector-drawer .at-ci-close-btn {
+    min-inline-size: 44px;
+  }
+}
+
+/* ---------- 8. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-milanote-creator-strip,
+  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link,
+  dialog.at-content-inspector-drawer,
+  dialog.at-content-inspector-drawer.modal,
+  dialog.at-content-inspector-drawer.modal.atelier-modal {
+    animation: none !important;
+  }
+
+  .atelier-studio-root button.at-milanote-tpl-card,
+  dialog.at-content-inspector-drawer button.at-milanote-tpl-card,
+  dialog.at-content-inspector-drawer button.at-ci-stage-pill,
+  dialog.at-content-inspector-drawer .at-ci-details-caret,
+  .at-card-shot-fill,
+  dialog.at-content-inspector-drawer .at-ci-shot-fill {
+    transition: none !important;
+  }
+}
+
+/* ---------- 9. CONTENT LEDGER LIST MODE & SNIPPET SPACING (reuses 29f-display-grammar.css) ---------- */
+.atelier-studio-root .at-content-stage .at-story-snippet {
+  margin-top: 4px;
+}
+
+/* Scannable 1-line Ledger List */
+.atelier-studio-root .at-content-ledger {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  border-top: 1px solid rgba(244, 238, 228, 0.08);
+}
+
+.atelier-studio-root .at-content-ledger .at-ledger-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto 58px auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.07);
+  border-left: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-content-ledger .at-ledger-row:hover,
+.atelier-studio-root .at-content-ledger .at-ledger-row:focus-visible {
+  background: rgba(244, 238, 228, 0.038);
+  outline: none;
+}
+
+.atelier-studio-root .at-content-ledger .at-ledger-row.kb-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(244, 238, 228, 0.03));
+  border-left-color: var(--at-accent, #d9844e);
+}
+
+.atelier-studio-root .at-ledger-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  color: rgba(244, 238, 228, 0.72);
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-ledger-stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: rgba(244, 238, 228, 0.36);
+}
+
+.atelier-studio-root .at-ledger-stage[data-stage="idea"] .at-ledger-stage-dot {
+  background: #9a8f82;
+}
+.atelier-studio-root .at-ledger-stage[data-stage="script"] .at-ledger-stage-dot {
+  background: #7aa2d4;
+}
+.atelier-studio-root .at-ledger-stage[data-stage="ready-to-shoot"] .at-ledger-stage-dot {
+  background: #d9844e;
+}
+.atelier-studio-root .at-ledger-stage[data-stage="ongoing"] .at-ledger-stage-dot {
+  background: #e2a856;
+}
+.atelier-studio-root .at-ledger-stage[data-stage="published"] .at-ledger-stage-dot {
+  background: #6fa884;
+}
+
+.atelier-studio-root .at-ledger-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-ledger-title {
+  font-size: 13.5px;
+  font-weight: 560;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-ledger-snippet {
+  font-size: 12px;
+  color: rgba(244, 238, 228, 0.46);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-ledger-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.56);
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-ledger-dur {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 238, 228, 0.58);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-ledger-dur.warn {
+  color: var(--at-accent, #d9844e);
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-ledger-board {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.atelier-studio-root button.at-ledger-board-btn {
+  appearance: none;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.04);
+  color: rgba(244, 238, 228, 0.74);
+  font-size: 11px;
+  font-weight: 540;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.atelier-studio-root button.at-ledger-board-btn:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  color: #fad3ad;
+}
+
+.atelier-studio-root .at-ledger-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  transition: opacity 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-studio-root .at-content-ledger .at-ledger-row .at-ledger-acts {
+    opacity: 0;
+  }
+  .atelier-studio-root .at-content-ledger .at-ledger-row:hover .at-ledger-acts,
+  .atelier-studio-root .at-content-ledger .at-ledger-row:focus-within .at-ledger-acts,
+  .atelier-studio-root .at-content-ledger .at-ledger-row.kb-active .at-ledger-acts {
+    opacity: 1;
+  }
+}
+
+.atelier-studio-root button.at-ledger-act {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.04);
+  color: rgba(244, 238, 228, 0.8);
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root button.at-ledger-act.at-ledger-tp,
+.atelier-studio-root button.at-ledger-act.at-ledger-edit {
+  width: 26px;
+  padding: 0;
+}
+
+.atelier-studio-root button.at-ledger-act:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  color: #fad3ad;
+}
+
+/* Warm Parchment Light Theme */
+.theme-light .atelier-studio-root .at-content-ledger {
+  border-top-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-content-ledger .at-ledger-row {
+  border-bottom-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-content-ledger .at-ledger-row:hover,
+.theme-light .atelier-studio-root .at-content-ledger .at-ledger-row:focus-visible {
+  background: rgba(34, 28, 22, 0.035);
+}
+
+.theme-light .atelier-studio-root .at-content-ledger .at-ledger-row.kb-active {
+  background: rgba(184, 98, 44, 0.08);
+  border-left-color: #b8622c;
+}
+
+.theme-light .atelier-studio-root .at-ledger-stage,
+.theme-light .atelier-studio-root .at-ledger-channel,
+.theme-light .atelier-studio-root .at-ledger-dur {
+  color: #6b6054;
+}
+
+.theme-light .atelier-studio-root .at-ledger-title {
+  color: #1e1a16;
+}
+
+.theme-light .atelier-studio-root .at-ledger-snippet {
+  color: #7c7063;
+}
+
+.theme-light .atelier-studio-root button.at-ledger-board-btn,
+.theme-light .atelier-studio-root button.at-ledger-act {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.15);
+  color: #3d352e;
+}
+
+.theme-light .atelier-studio-root button.at-ledger-board-btn:hover,
+.theme-light .atelier-studio-root button.at-ledger-act:hover {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.44);
+  color: #8f461a;
+}
+
+/* Narrow pane & Mobile 390x844 zero-overflow */
+@container at-studio (max-width: 820px) {
+  .at-content-ledger .at-ledger-row {
+    grid-template-columns: 96px minmax(0, 1fr) 52px auto;
+    gap: 8px;
+    padding: 8px 8px;
+  }
+  .at-ledger-snippet,
+  .at-ledger-channel,
+  .at-ledger-board {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-content-ledger .at-ledger-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .atelier-studio-root .at-ledger-stage,
+  .atelier-studio-root .at-ledger-snippet,
+  .atelier-studio-root .at-ledger-channel,
+  .atelier-studio-root .at-ledger-dur,
+  .atelier-studio-root .at-ledger-board {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root .at-content-ledger .at-ledger-row {
+    min-height: 48px;
+  }
+  .atelier-studio-root button.at-ledger-act {
+    min-height: 36px;
+  }
+  .atelier-studio-root button.at-ledger-act.at-ledger-tp,
+  .atelier-studio-root button.at-ledger-act.at-ledger-edit {
+    min-width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-content-ledger .at-ledger-row,
+  .atelier-studio-root button.at-ledger-board-btn,
+  .atelier-studio-root .at-ledger-acts,
+  .atelier-studio-root button.at-ledger-act {
+    transition: none !important;
+  }
+}

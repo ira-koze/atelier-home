@@ -1,0 +1,1471 @@
+/* ==========================================================================
+   THE ATELIER — Tasks Calm Flow & Things-3 Inline Editor Craft
+   (22-tasks-calm-flow.css — auto-globbed last for full cascade authority)
+   Invariants:
+   - Zero unsupported relational pseudo-class selectors (cross-platform WebView safe)
+   - One primary copper CTA per surface (whisper-quiet quick-add until typing)
+   - Progressive disclosure for Filter bar & Inline Task Editor trays/actions
+   - Aligned sidebar counts & zero label/count collisions
+   - Full Dark + Warm Parchment .theme-light parity + @container + Mobile 390x844
+   - 44px coarse-pointer targets + :focus-visible + prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------- 0. DEFENSIVE STATUS BAR NON-OVERLAP ---------- */
+.status-bar > .status-bar-item {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ---------- 1. SIDEBAR ALIGNMENT & ZERO LABEL/COUNT COLLISIONS ---------- */
+.atelier-studio-root .at-planify-sidebar .at-planify-nav {
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-planify-sidebar .at-planify-nav-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-planify-sidebar .at-planify-nav-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-planify-sidebar .at-planify-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 130ms ease;
+}
+
+.atelier-studio-root .at-side-proj-row-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  gap: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-studio-root .at-side-proj-row-main > .at-proj-more-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: rgba(20, 20, 26, 0.92);
+    border-color: rgba(244, 238, 228, 0.1);
+  }
+
+  .atelier-studio-root .at-side-proj-row:hover .at-side-proj-row-main .at-planify-count,
+  .atelier-studio-root .at-side-proj-row:focus-within .at-side-proj-row-main .at-planify-count {
+    opacity: 0;
+  }
+}
+
+/* ---------- 2. CALM EDITORIAL TASKS STAGE HEADER ---------- */
+  .atelier-studio-root .at-tasks-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(244, 238, 228, 0.08);
+  }
+
+  .atelier-studio-root .at-tasks-stage-title {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-tasks-stage-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 21px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(244, 238, 228, 0.055);
+    border: 1px solid rgba(244, 238, 228, 0.09);
+    color: var(--at-muted, #a69f96);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .atelier-studio-root .at-tasks-stage-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 0;
+  }
+
+.atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+  height: 30px;
+  min-height: 30px;
+  width: 146px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  box-shadow: none;
+  font-size: 12px;
+  transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background-color 140ms ease;
+}
+
+.atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp:focus {
+  width: 192px;
+  outline: none !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
+  background: rgba(244, 238, 228, 0.055) !important;
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-tasks-filter-toggle,
+.atelier-studio-root .at-tasks-view-menu-btn,
+.atelier-studio-root .at-new-section-hdr-btn,
+.atelier-studio-root .at-expand-all-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 540 !important;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  color: var(--at-muted, #a69f96) !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root .at-tasks-filter-toggle:hover,
+.atelier-studio-root .at-tasks-view-menu-btn:hover,
+.atelier-studio-root .at-new-section-hdr-btn:hover,
+.atelier-studio-root .at-expand-all-btn:hover {
+  background: rgba(244, 238, 228, 0.075) !important;
+  border-color: rgba(244, 238, 228, 0.18) !important;
+  color: var(--at-ink, #f4f0e8) !important;
+}
+
+.atelier-studio-root .at-tasks-filter-toggle.active,
+.atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
+.atelier-studio-root .at-tasks-view-menu-btn.active,
+.atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
+.atelier-studio-root .at-new-section-hdr-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 15%, rgba(24, 21, 19, 0.9)) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
+  color: #f6cfa9 !important;
+}
+
+.atelier-studio-root .at-tasks-view-menu-btn:focus-visible,
+.atelier-studio-root .at-tasks-filter-toggle:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.atelier-studio-root .at-filter-toggle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+  color: #fbe0c4;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.atelier-studio-root .at-tasks-stage-acts .at-add-task-cta {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 560;
+  gap: 5.5px;
+}
+
+/* ---------- 3. WHISPER-QUIET QUICK-ADD CAPTURE ROW ---------- */
+.atelier-studio-root .at-quickadd-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px 5px 4px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.08);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row:hover {
+  border-bottom-color: rgba(244, 238, 228, 0.16);
+}
+
+.atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row:focus-within,
+.atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row.has-draft {
+  background: rgba(244, 238, 228, 0.025);
+  border-color: rgba(244, 238, 228, 0.09);
+  border-bottom-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+}
+
+.atelier-studio-root .at-qa-lead-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--at-faint, #756e66);
+  transition: color 140ms ease;
+}
+
+.atelier-studio-root .at-qa-quiet-row:focus-within .at-qa-lead-ico,
+.atelier-studio-root .at-qa-quiet-row.has-draft .at-qa-lead-ico {
+  color: var(--at-accent, #d9844e);
+}
+
+.atelier-studio-root .at-qa-quiet-row .at-inline-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px !important;
+  min-height: 30px;
+  padding: 0 2px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--at-ink, #f4f0e8);
+  font-size: 13px;
+}
+
+.atelier-studio-root .at-qa-quiet-row .at-inline-input:focus {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.atelier-studio-root .at-qa-quiet-row .at-inline-input::placeholder {
+  color: var(--at-faint, #756e66);
+  opacity: 0.85;
+}
+
+.atelier-studio-root .at-qa-quiet-row .at-qa-submit-btn {
+  display: none;
+  flex-shrink: 0;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-qa-quiet-row .at-qa-submit-btn.is-ready {
+  display: inline-flex;
+}
+
+.atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  max-width: 132px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: rgba(244, 238, 228, 0.035);
+  box-shadow: none;
+  color: var(--at-muted, #9a938a);
+  font-size: 11px;
+  font-weight: 540;
+  flex-shrink: 0;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 140ms ease, border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.atelier-studio-root .at-qa-quiet-row:focus-within button.at-qa-list-btn,
+.atelier-studio-root .at-qa-quiet-row.has-draft button.at-qa-list-btn,
+.atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn.is-custom,
+.atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn:hover {
+  opacity: 1;
+  border-color: rgba(244, 238, 228, 0.16);
+  color: var(--at-ink, #f4f0e8);
+}
+.atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn.is-custom {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, transparent);
+  color: #f6cfa9;
+}
+.atelier-studio-root .at-qa-list-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.at-qa-list-popover {
+  position: fixed;
+  z-index: 1250;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  max-height: min(260px, 48vh);
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(20, 20, 26, 0.98);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 38%, rgba(244, 238, 228, 0.14));
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.68);
+  box-sizing: border-box;
+}
+.at-qa-list-opt {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(244, 238, 228, 0.82);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.at-qa-list-opt:hover,
+.at-qa-list-opt.is-active {
+  background: rgba(244, 238, 228, 0.085);
+  color: #ffffff;
+}
+.at-qa-list-opt.is-selected {
+  color: var(--at-accent, #d9844e);
+  font-weight: 600;
+}
+.at-qa-list-opt-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theme-light .at-qa-list-popover {
+  background: #fffdf9;
+  border-color: rgba(34, 28, 22, 0.15);
+  box-shadow: 0 16px 36px -10px rgba(34, 28, 22, 0.22);
+}
+.theme-light .at-qa-list-opt { color: #3a332c; }
+.theme-light .at-qa-list-opt:hover,
+.theme-light .at-qa-list-opt.is-active { background: rgba(34, 28, 22, 0.06); color: #1c1917; }
+.theme-light .atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn {
+  background: rgba(34, 28, 22, 0.045);
+  border-color: rgba(34, 28, 22, 0.12);
+  color: #5b524a;
+}
+.theme-light .atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn.is-custom {
+  color: #873e15;
+}
+
+/* ---------- 4. REVEALED FILTER STRIP ---------- */
+.atelier-studio-root .at-task-filter-strip.is-revealed {
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: rgba(244, 238, 228, 0.028);
+  border: 1px solid rgba(244, 238, 228, 0.075);
+}
+
+/* ---------- 5. THINGS-3 × LINEAR INLINE EXPANDED TASK CARD ---------- */
+.atelier-studio-root .at-focus-item.is-inline-expanded {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  cursor: default;
+  border-radius: 14px;
+  margin: 8px 0 10px;
+  background: linear-gradient(180deg, rgba(27, 27, 34, 0.98) 0%, rgba(21, 21, 27, 0.99) 100%);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 34%, rgba(244, 238, 228, 0.12));
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: visible;
+}
+
+.atelier-studio-root .at-task-inline-editor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 6px;
+  padding: 13px 15px 11px;
+}
+
+.atelier-studio-root .at-inline-ed-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+/* Kill Obsidian Things theme / core focus border & glow on inline stationery title */
+.atelier-studio-root .at-inline-ed-title,
+.atelier-studio-root .at-inline-ed-title:focus,
+.atelier-studio-root .at-inline-ed-title:focus-visible,
+.atelier-studio-root .at-composer-title,
+.atelier-studio-root .at-composer-title:focus,
+.atelier-studio-root .at-composer-title:focus-visible {
+  border: none;
+  outline: none !important;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 2px 0;
+  height: auto;
+  min-height: 24px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.atelier-studio-root .at-inline-ed-head-acts .at-inline-ed-icon-btn {
+  opacity: 0.62;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.atelier-studio-root .at-inline-ed-head-acts .at-inline-ed-icon-btn:hover,
+.atelier-studio-root .at-inline-ed-head-acts .at-inline-ed-icon-btn:focus-visible,
+.atelier-studio-root .at-inline-ed-head-acts .at-inline-ed-icon-btn.active {
+  opacity: 1;
+}
+
+/* Indented stationery body aligned razor-sharp with first letter of task title */
+.atelier-studio-root .at-inline-ed-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 27px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Borderless stationery Notes field */
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-note,
+.atelier-studio-root .at-task-composer-card .at-composer-note {
+  min-height: 24px;
+  padding: 2px 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  outline: none !important;
+  resize: none;
+  font-size: 12.75px;
+  line-height: 1.5;
+  color: var(--at-ink, #f4f0e8);
+  transition: background-color 140ms ease, padding 140ms ease;
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-note::placeholder,
+.atelier-studio-root .at-task-composer-card .at-composer-note::placeholder {
+  color: var(--at-faint, #756e66);
+  opacity: 0.78;
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-note:focus,
+.atelier-studio-root .at-task-composer-card .at-composer-note:focus {
+  padding: 5px 8px;
+  background: rgba(244, 238, 228, 0.032);
+  border: none;
+  box-shadow: none;
+  outline: none !important;
+}
+
+/* Borderless quiet Subtasks capture line (zero dashed box) */
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-subtasks {
+  padding: 0;
+  border-top: none;
+  gap: 4px;
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-subtasks.has-subs {
+  padding-top: 4px;
+  border-top: 1px solid rgba(244, 238, 228, 0.06);
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  outline: none !important;
+  font-size: 12.25px;
+  color: var(--at-ink, #f4f0e8);
+  transition: background-color 140ms ease, padding 140ms ease;
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp::placeholder {
+  color: var(--at-faint, #756e66);
+  opacity: 0.76;
+}
+
+.atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp:focus {
+  padding: 0 8px;
+  background: rgba(244, 238, 228, 0.035);
+  border: none;
+  box-shadow: none;
+  outline: none !important;
+}
+
+/* ---------- 6. CALM SINGLE-ROW SUMMARY CHIP BAR ---------- */
+.atelier-studio-root .at-inline-ed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-inline-ed-active-extras {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-inline-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.032);
+  box-shadow: none;
+  color: var(--at-muted, #a69f96);
+  font-family: var(--at-sans);
+  font-size: 11.5px;
+  font-weight: 540;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.atelier-studio-root .at-inline-chip:hover {
+  background: rgba(244, 238, 228, 0.075);
+  border-color: rgba(244, 238, 228, 0.18);
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-inline-chip.has-val {
+  color: var(--at-ink, #f4f0e8);
+  background: rgba(244, 238, 228, 0.055);
+  border-color: rgba(244, 238, 228, 0.14);
+}
+
+.atelier-studio-root .at-inline-chip.at-inline-chip-when.has-val {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 22, 20, 0.9));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  color: #f6cfa9;
+}
+
+.atelier-studio-root .at-inline-chip.is-open {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(24, 22, 20, 0.95));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 55%, transparent);
+  color: #f8d7b6;
+}
+
+.atelier-studio-root .at-inline-chip-list {
+  padding: 0 7px 0 9px;
+  cursor: default;
+}
+
+.atelier-studio-root .at-inline-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-inline-chip-sel {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none !important;
+  color: var(--at-ink, #f4f0e8);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 540;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 2px;
+  cursor: pointer;
+  width: auto;
+  field-sizing: content;
+  max-width: 148px;
+}
+
+.atelier-studio-root .at-section-task-inp {
+  border-color: rgba(244, 238, 228, 0.065) !important;
+  background: transparent !important;
+}
+
+.atelier-studio-root .at-section-task-inp:hover {
+  border-color: rgba(244, 238, 228, 0.14) !important;
+}
+
+.atelier-studio-root .at-section-task-inp:focus {
+  outline: none;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
+  background: rgba(244, 238, 228, 0.025) !important;
+}
+
+.atelier-studio-root .at-inline-chip-sep {
+  opacity: 0.42;
+  font-size: 11px;
+  margin: 0 1px;
+}
+
+.atelier-studio-root .at-inline-chip.at-inline-ed-pri.is-none {
+  padding: 0 7px;
+}
+
+.atelier-studio-root .at-inline-chip-details {
+  border-style: dashed;
+  border-color: rgba(244, 238, 228, 0.11);
+  background: transparent;
+}
+
+.atelier-studio-root .at-inline-chip-details.has-val,
+.atelier-studio-root .at-inline-chip-details.is-open {
+  border-style: solid;
+}
+
+.atelier-studio-root .at-inline-chip-chev {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-inline-chip-details.is-open .at-inline-chip-chev {
+  transform: rotate(180deg);
+}
+
+/* ---------- 7. PROGRESSIVE INSET TRAYS (SCHEDULE, TIME, DETAILS) ---------- */
+.atelier-studio-root .at-inline-tray-host {
+  display: none;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-inline-tray-host.is-open {
+  display: block;
+}
+
+.atelier-studio-root .at-inline-tray {
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(244, 238, 228, 0.028);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-inline-tray.is-open {
+  display: flex;
+}
+
+.atelier-studio-root .at-inline-tray-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-inline-tray-lbl {
+  font-size: 11px;
+  font-weight: 560;
+  color: var(--at-faint, #756e66);
+  min-width: 54px;
+  letter-spacing: 0.01em;
+}
+
+.atelier-studio-root .at-inline-tray-clear {
+  height: auto;
+  font-size: 11px !important;
+  color: var(--at-muted, #a69f96) !important;
+}
+
+/* Clean time range pair: suppress Chromium duplicate clock picker indicators */
+.atelier-studio-root .at-inline-ed-time-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.035);
+}
+
+.atelier-studio-root .at-inline-ed-time-pair .at-inline-ed-time {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  height: 24px;
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-inline-ed-time-pair .at-inline-ed-time::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+  .atelier-studio-root .at-inline-time-dash {
+    color: var(--at-faint, #756e66);
+    font-size: 11px;
+    user-select: none;
+  }
+
+  /* Structured 2-column Details grid */
+  .atelier-studio-root .at-inline-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-inline-det-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-inline-det-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+.atelier-studio-root .at-inline-det-field .at-inline-ed-date,
+.atelier-studio-root .at-inline-det-field .at-inline-ed-sel,
+.atelier-studio-root .at-inline-det-field .at-inline-ed-tags {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+}
+
+.atelier-studio-root .at-inline-det-clr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Tactile Circular Color Swatches */
+.atelier-studio-root .at-inline-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.atelier-studio-root .at-inline-color-auto {
+  appearance: none;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.04);
+  color: var(--at-muted, #a69f96);
+  font-size: 10.5px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.atelier-studio-root .at-inline-color-auto.is-active {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 55%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+  color: #f6cfa9;
+}
+
+.atelier-studio-root .at-inline-color-dot {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch-hex, #d9844e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.atelier-studio-root .at-inline-color-dot:hover {
+  transform: scale(1.14);
+}
+
+.atelier-studio-root .at-inline-color-dot.is-active {
+  box-shadow: 0 0 0 2px #17171d, 0 0 0 3.5px var(--swatch-hex, #d9844e);
+}
+
+.atelier-studio-root .at-inline-tray-details .at-inline-ed-history {
+  padding-top: 7px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(244, 238, 228, 0.06);
+  font-size: 10.5px;
+}
+
+/* ---------- 8. CLEAN FOOTER & OVERFLOW ACTIONS POPOVER MENU ---------- */
+.atelier-studio-root .at-inline-ed-foot {
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+.atelier-studio-root .at-inline-ed-foot-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  color: var(--at-muted, #a69f96);
+}
+
+.atelier-studio-root .at-inline-ed-foot-icon:hover,
+.atelier-studio-root .at-inline-ed-foot-icon.active {
+  background: rgba(244, 238, 228, 0.08);
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-inline-ed-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.atelier-studio-root .at-inline-ed-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 176px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(20, 20, 27, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-inline-ed-menu.is-open {
+  display: flex;
+}
+
+.atelier-studio-root .at-inline-menu-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  padding: 7px 9px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--at-ink, #f4f0e8);
+  font-family: var(--at-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.atelier-studio-root .at-inline-menu-item:hover {
+  background: rgba(244, 238, 228, 0.08);
+}
+
+.atelier-studio-root .at-inline-menu-item.is-danger {
+  color: #e8897b;
+}
+
+.atelier-studio-root .at-inline-menu-item.is-danger:hover {
+  background: rgba(224, 92, 92, 0.15);
+  color: #f8b4aa;
+}
+
+/* Soften bottom Memos Quick-Jot strip */
+.atelier-studio-root .at-tasks-quickjot-bar {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  background: transparent;
+  border-color: rgba(244, 238, 228, 0.065);
+  opacity: 0.78;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.atelier-studio-root .at-tasks-quickjot-bar:hover,
+.atelier-studio-root .at-tasks-quickjot-bar:focus-within {
+  opacity: 1;
+  border-color: rgba(244, 238, 228, 0.14);
+}
+
+/* Focus-visible clarity */
+.atelier-studio-root .at-inline-chip:focus-visible,
+.atelier-studio-root .at-inline-menu-item:focus-visible,
+.atelier-studio-root .at-inline-color-dot:focus-visible,
+.atelier-studio-root .at-inline-color-auto:focus-visible,
+.atelier-studio-root .at-tasks-filter-toggle:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+/* ---------- 9. WARM PARCHMENT (.theme-light) PARITY ---------- */
+.theme-light .atelier-studio-root .at-tasks-stage-head {
+  border-bottom-color: rgba(34, 30, 26, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-tasks-stage-count {
+  background: rgba(34, 30, 26, 0.055);
+  border-color: rgba(34, 30, 26, 0.1);
+  color: #6b6157;
+}
+
+.theme-light .atelier-studio-root .at-tasks-filter-toggle,
+.theme-light .atelier-studio-root .at-tasks-view-menu-btn,
+.theme-light .atelier-studio-root .at-new-section-hdr-btn,
+.theme-light .atelier-studio-root .at-expand-all-btn,
+.theme-light .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+  background: rgba(34, 30, 26, 0.035) !important;
+  border-color: rgba(34, 30, 26, 0.12) !important;
+  color: #5b524a !important;
+}
+
+.theme-light .atelier-studio-root .at-tasks-filter-toggle:hover,
+.theme-light .atelier-studio-root .at-tasks-view-menu-btn:hover,
+.theme-light .atelier-studio-root .at-new-section-hdr-btn:hover,
+.theme-light .atelier-studio-root .at-expand-all-btn:hover {
+  background: rgba(34, 30, 26, 0.07) !important;
+  color: #211d19 !important;
+}
+
+.theme-light .atelier-studio-root .at-tasks-filter-toggle.active,
+.theme-light .atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
+.theme-light .atelier-studio-root .at-tasks-view-menu-btn.active,
+.theme-light .atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
+.theme-light .atelier-studio-root .at-new-section-hdr-btn.active {
+  background: rgba(184, 98, 44, 0.12) !important;
+  border-color: rgba(184, 98, 44, 0.42) !important;
+  color: #8f461a !important;
+}
+
+.theme-light .atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row {
+  border-bottom-color: rgba(34, 30, 26, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row:focus-within,
+.theme-light .atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row.has-draft {
+  background: rgba(34, 30, 26, 0.025);
+  border-color: rgba(34, 30, 26, 0.1);
+  border-bottom-color: rgba(184, 98, 44, 0.5);
+}
+
+.theme-light .atelier-studio-root .at-task-filter-strip.is-revealed {
+  background: rgba(34, 30, 26, 0.03);
+  border-color: rgba(34, 30, 26, 0.09);
+}
+
+.theme-light .atelier-studio-root .at-focus-item.is-inline-expanded {
+  background: #fbf8f3;
+  border-color: rgba(184, 98, 44, 0.36);
+  box-shadow: 0 12px 30px -8px rgba(40, 30, 20, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-inline-chip {
+  background: rgba(34, 30, 26, 0.04);
+  border-color: rgba(34, 30, 26, 0.12);
+  color: #5b524a;
+}
+
+.theme-light .atelier-studio-root .at-inline-chip:hover {
+  background: rgba(34, 30, 26, 0.08);
+  color: #211d19;
+}
+
+.theme-light .atelier-studio-root .at-inline-chip.has-val {
+  color: #211d19;
+  background: rgba(34, 30, 26, 0.06);
+  border-color: rgba(34, 30, 26, 0.16);
+}
+
+.theme-light .atelier-studio-root .at-inline-chip.at-inline-chip-when.has-val,
+.theme-light .atelier-studio-root .at-inline-chip.is-open {
+  background: rgba(184, 98, 44, 0.13);
+  border-color: rgba(184, 98, 44, 0.44);
+  color: #8f461a;
+}
+
+.theme-light .atelier-studio-root .at-inline-chip-sel {
+  color: #211d19;
+}
+
+.theme-light .atelier-studio-root .at-inline-tray {
+  background: rgba(34, 30, 26, 0.03);
+  border-color: rgba(34, 30, 26, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-inline-ed-time-pair {
+  background: rgba(34, 30, 26, 0.035);
+  border-color: rgba(34, 30, 26, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-inline-ed-menu {
+  background: rgba(252, 249, 244, 0.98);
+  border-color: rgba(34, 30, 26, 0.14);
+  box-shadow: 0 14px 34px rgba(34, 26, 18, 0.16);
+}
+
+.theme-light .atelier-studio-root .at-inline-menu-item {
+  color: #26211c;
+}
+
+.theme-light .atelier-studio-root .at-inline-menu-item:hover {
+  background: rgba(34, 30, 26, 0.06);
+}
+
+.theme-light .atelier-studio-root .at-inline-menu-item.is-danger {
+  color: #b84237;
+}
+
+.theme-light .atelier-studio-root .at-inline-color-dot.is-active {
+  box-shadow: 0 0 0 2px #fbf8f3, 0 0 0 3.5px var(--swatch-hex, #d9844e);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-light .atelier-studio-root .at-side-proj-row-main > .at-proj-more-btn {
+    background: rgba(248, 244, 237, 0.94);
+    border-color: rgba(34, 30, 26, 0.12);
+  }
+}
+
+/* ---------- 10. RESPONSIVE (@container + MOBILE 390x844 + COARSE POINTER) ---------- */
+@media (max-width: 720px) {
+  .atelier-studio-root .at-inline-ed-body {
+    padding-left: 0;
+  }
+
+  .atelier-studio-root .at-inline-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+    width: 100%;
+    flex: 1 1 140px;
+  }
+
+  .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp:focus {
+    width: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root .at-inline-chip,
+  .atelier-studio-root .at-tasks-filter-toggle,
+  .atelier-studio-root .at-tasks-view-menu-btn,
+  .atelier-studio-root .at-expand-all-btn,
+  .atelier-studio-root .at-inline-ed-foot-icon,
+  .atelier-studio-root .at-inline-menu-item {
+    min-height: 40px;
+  }
+
+  .atelier-studio-root .at-inline-color-dot {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-qa-quiet-row .at-qa-submit-btn,
+  .atelier-studio-root .at-inline-chip,
+  .atelier-studio-root .at-inline-chip-chev,
+  .atelier-studio-root .at-inline-color-dot,
+  .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+    transition: none !important;
+  }
+
+  .at-memo-promo-bar,
+  .at-undo-countdown-bar {
+    animation: none !important;
+  }
+}
+
+/* ---------- 11. 5-SECOND PROMOTE / DEMOTE COUNTDOWN & 2-WAY LIFECYCLE FLOW ---------- */
+@keyframes at-promo-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.atelier-studio-root .at-memo-card.is-promoting,
+.atelier-studio-root .at-cal-memo-card.is-promoting {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, rgba(244, 238, 228, 0.14));
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 7%, rgba(20, 20, 26, 0.96));
+}
+
+.atelier-studio-root .at-memo-card.is-promoting .at-memo-body,
+.atelier-studio-root .at-memo-card.is-promoting .at-memo-head,
+.atelier-studio-root .at-cal-memo-card.is-promoting .at-cal-memo-body,
+.atelier-studio-root .at-cal-memo-card.is-promoting .at-cal-memo-meta {
+  opacity: 0.45;
+  transition: opacity 160ms ease;
+}
+
+.atelier-studio-root .at-memo-card.is-promoting .at-memo-card-actions {
+  display: none !important;
+}
+
+.atelier-studio-root .at-focus-item.is-demoting {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+  border-radius: 12px;
+  margin: 4px 0;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.12)) !important;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 8%, rgba(20, 20, 26, 0.96)) !important;
+}
+
+.atelier-studio-root .at-memo-promo-banner,
+.atelier-studio-root .at-task-demote-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, rgba(22, 20, 24, 0.94));
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 30%, transparent);
+  margin-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-task-demote-banner {
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 13px;
+}
+
+.atelier-studio-root .at-memo-promo-banner.is-compact {
+  padding: 6px 9px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+}
+
+  .atelier-studio-root .at-memo-promo-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: #f6cfa9;
+    font-size: 12px;
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .atelier-studio-root .at-memo-promo-cd {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .atelier-studio-root .at-memo-promo-acts {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+.atelier-studio-root .at-memo-promo-now {
+  height: auto;
+  font-size: 11.5px !important;
+  color: var(--at-muted, #a69f96) !important;
+}
+
+.atelier-studio-root .at-memo-promo-now:hover {
+  color: var(--at-ink, #f4f0e8) !important;
+}
+
+.atelier-studio-root .at-memo-promo-cancel {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 10px !important;
+  border-radius: 999px;
+  font-size: 11.5px !important;
+}
+
+.at-memo-promo-bar,
+.at-undo-countdown-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--at-accent, #d9844e);
+  transform-origin: left center;
+  animation: at-promo-drain var(--at-promo-ms, var(--at-cd-ms, 5000ms)) linear forwards;
+  pointer-events: none;
+}
+
+/* Enhanced Floating Countdown Toast */
+.at-undo-toast.is-countdown {
+  position: fixed;
+  overflow: hidden;
+  padding-bottom: 11px;
+}
+
+.at-undo-toast .at-undo-sec-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--at-muted, #a69f96);
+  font-size: 11.5px;
+  font-weight: 540;
+  height: auto;
+  padding: 4px 7px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.at-undo-toast .at-undo-sec-btn:hover {
+  color: var(--at-ink, #f4f0e8);
+  background: rgba(244, 238, 228, 0.08);
+}
+
+/* Calendar Day/Agenda Memo -> Task subtle trigger */
+.atelier-studio-root .at-cal-memo-meta {
+  font-size: 10.5px;
+  color: var(--at-faint, #756e66);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-cal-memo-promo-btn {
+  appearance: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.035);
+  box-shadow: none;
+  color: var(--at-muted, #a69f96);
+  font-size: 11px;
+  font-weight: 540;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 130ms ease, background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.atelier-studio-root .at-cal-memo-card:hover .at-cal-memo-promo-btn,
+.atelier-studio-root .at-cal-memo-promo-btn:hover,
+.atelier-studio-root .at-cal-memo-promo-btn:focus-visible {
+  opacity: 1;
+  color: #f6cfa9;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 45%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, transparent);
+}
+
+/* Quiet Lifecycle Flow Bar inside Task Inspector Modal & Calendar Event Edit Dialog */
+.atelier-modal .at-modal-flow-bar,
+dialog.at-event-edit-dialog .at-dlg-flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border-radius: 10px;
+  background: rgba(244, 238, 228, 0.025);
+  border: 1px solid rgba(244, 238, 228, 0.075);
+}
+
+.atelier-modal .at-modal-flow-lbl,
+dialog.at-event-edit-dialog .at-dlg-flow-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--at-faint, #756e66);
+}
+
+.atelier-modal .at-modal-flow-acts,
+dialog.at-event-edit-dialog .at-dlg-flow-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.atelier-modal .at-flow-pill,
+dialog.at-event-edit-dialog .at-flow-pill {
+  height: 26px !important;
+  min-height: 26px;
+  padding: 0 10px !important;
+  border-radius: 999px;
+  font-size: 11.5px !important;
+  font-weight: 540 !important;
+  border: 1px solid rgba(244, 238, 228, 0.11) !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  color: var(--at-muted, #a69f96) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.atelier-modal .at-flow-pill:hover,
+dialog.at-event-edit-dialog .at-flow-pill:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 22, 20, 0.9)) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) !important;
+  color: #f6cfa9 !important;
+}
+
+/* Warm Parchment Light Mode parity for 5s countdown & Flow bar */
+.theme-light .atelier-studio-root .at-memo-card.is-promoting,
+.theme-light .atelier-studio-root .at-cal-memo-card.is-promoting,
+.theme-light .atelier-studio-root .at-focus-item.is-demoting {
+  background: rgba(184, 98, 44, 0.06) !important;
+  border-color: rgba(184, 98, 44, 0.38) !important;
+}
+
+.theme-light .atelier-studio-root .at-memo-promo-banner {
+  background: rgba(184, 98, 44, 0.09);
+  border-color: rgba(184, 98, 44, 0.25);
+}
+
+.theme-light .atelier-studio-root .at-memo-promo-left {
+  color: #8f461a;
+}
+
+.theme-light .atelier-modal .at-modal-flow-bar,
+.theme-light dialog.at-event-edit-dialog .at-dlg-flow-strip {
+  background: rgba(34, 30, 26, 0.03);
+  border-color: rgba(34, 30, 26, 0.1);
+}
+
+.theme-light .atelier-modal .at-flow-pill,
+.theme-light dialog.at-event-edit-dialog .at-flow-pill {
+  background: rgba(34, 30, 26, 0.04) !important;
+  border-color: rgba(34, 30, 26, 0.12) !important;
+  color: #5b524a !important;
+}
+
+.theme-light .atelier-modal .at-flow-pill:hover,
+.theme-light dialog.at-event-edit-dialog .at-flow-pill:hover {
+  background: rgba(184, 98, 44, 0.12) !important;
+  border-color: rgba(184, 98, 44, 0.4) !important;
+  color: #8f461a !important;
+}
+
+/* Keep resize handle slim on 15m/30m compact calendar blocks so single clicks never get swallowed */
+.atelier-studio-root .at-event-chip.at-time-block.is-micro .at-block-resize-handle,
+.atelier-studio-root .at-event-chip.at-time-block.is-compact .at-block-resize-handle {
+  height: 4px;
+}

@@ -1,0 +1,243 @@
+/* ==========================================================================
+   THE ATELIER — Wave 16 · Highlights refinements
+   No colour-name chips (the edge already says it) · quiet tools · swipe review
+   0 :has()
+   ========================================================================== */
+
+.atelier-studio-root .at-hl-stream-card {
+  position: relative;
+}
+
+/* Stream tools whisper until you reach for them (always shown on touch). */
+@media (hover: hover) {
+  .atelier-studio-root .at-hl-stream-card .at-hl-stream-acts {
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .atelier-studio-root .at-hl-stream-card:hover .at-hl-stream-acts,
+  .atelier-studio-root .at-hl-stream-card:focus-within .at-hl-stream-acts {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Review: one row — Keep / Mastered / Snooze, then quiet tools to the right. */
+.atelier-studio-root .at-review-card .at-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.atelier-studio-root .at-review-sub-actions.is-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+.atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn {
+  height: 30px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(244, 238, 228, 0.58);
+}
+.atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn:hover {
+  background: rgba(244, 238, 228, 0.07);
+  color: rgba(244, 238, 228, 0.95);
+}
+.atelier-studio-root .at-review-kbd {
+  margin-left: 6px;
+  padding: 0 5px;
+  min-width: 16px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  font: 600 10px/15px ui-monospace, SFMono-Regular, Menlo, monospace;
+  opacity: 0.45;
+  text-align: center;
+}
+@media (hover: none) {
+  .atelier-studio-root .at-review-kbd {
+    display: none;
+  }
+}
+
+/* Swipe feedback */
+.atelier-studio-root .at-review-card.is-swipeable {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  will-change: transform;
+}
+.atelier-studio-root .at-review-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.atelier-studio-root .at-review-card.is-settling {
+  transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.atelier-studio-root .at-review-card.is-flying {
+  transition: transform 0.22s ease-in, opacity 0.22s ease-in;
+  opacity: 0;
+}
+.atelier-studio-root .at-review-swipe-badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.atelier-studio-root .at-review-card.swipe-keep .at-review-swipe-badge,
+.atelier-studio-root .at-review-card.swipe-snooze .at-review-swipe-badge,
+.atelier-studio-root .at-review-card.swipe-mastered .at-review-swipe-badge {
+  opacity: 1;
+}
+.atelier-studio-root .at-review-card.swipe-keep {
+  box-shadow: 0 0 0 1.5px rgba(82, 183, 136, calc(var(--swipe-p, 0) * 0.9)), 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.atelier-studio-root .at-review-card.swipe-keep .at-review-swipe-badge {
+  background: rgba(82, 183, 136, 0.18);
+  color: #7fd8ab;
+}
+.atelier-studio-root .at-review-card.swipe-snooze {
+  box-shadow: 0 0 0 1.5px rgba(108, 155, 210, calc(var(--swipe-p, 0) * 0.9)), 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.atelier-studio-root .at-review-card.swipe-snooze .at-review-swipe-badge {
+  background: rgba(108, 155, 210, 0.18);
+  color: #9cc0ea;
+}
+.atelier-studio-root .at-review-card.swipe-mastered {
+  box-shadow: 0 0 0 1.5px rgba(212, 168, 83, calc(var(--swipe-p, 0) * 0.9)), 0 24px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.atelier-studio-root .at-review-card.swipe-mastered .at-review-swipe-badge {
+  background: rgba(212, 168, 83, 0.18);
+  color: #e7c47c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-review-card.is-settling,
+  .atelier-studio-root .at-review-card.is-flying {
+    transition: none;
+  }
+}
+
+.theme-light .atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn {
+  color: rgba(42, 36, 29, 0.6);
+}
+.theme-light .atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn:hover {
+  background: rgba(42, 36, 29, 0.07);
+  color: #1f1a14;
+}
+
+/* ---- Add-a-quote composer: you write on the card it becomes ---- */
+dialog.at-add-quote-dialog .at-aq-card {
+  --aq-rail: #d9844e;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 14px 16px 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  border-left: 3px solid var(--aq-rail);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--aq-rail) 11%, rgba(24, 23, 29, 0.96)) 0%, rgba(20, 20, 26, 0.94) 75%);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+dialog.at-add-quote-dialog .at-aq-card textarea.at-lib-dlg-ta {
+  min-height: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  resize: vertical;
+  font-family: var(--at-font-serif, "Newsreader", Georgia, serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--at-ink, #f4f0e8);
+}
+dialog.at-add-quote-dialog .at-aq-card textarea.at-lib-dlg-ta:focus {
+  outline: none;
+  box-shadow: none;
+}
+dialog.at-add-quote-dialog .at-hl-swatch-grid.is-dots {
+  display: flex;
+  gap: 6px;
+}
+dialog.at-add-quote-dialog .at-hl-swatch-grid.is-dots .at-hl-swatch-pill {
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  padding: 0;
+  justify-content: center;
+  border-radius: 999px;
+}
+dialog.at-add-quote-dialog .at-hl-swatch-grid.is-dots .at-hl-swatch-pill > span:not(.at-hl-swatch-dot) {
+  display: none;
+}
+dialog.at-add-quote-dialog .at-hl-swatch-grid.is-dots .at-hl-swatch-pill.is-active {
+  box-shadow: 0 0 0 2px rgba(244, 238, 228, 0.85);
+}
+dialog.at-add-quote-dialog .at-aq-more {
+  align-self: flex-start;
+  margin: 2px 0 6px;
+  font-size: 12.5px;
+}
+dialog.at-add-quote-dialog .at-aq-kbd {
+  order: -1;
+  margin-right: auto;
+  font-family: inherit;
+  font-size: 11.5px;
+  border: 0;
+  background: none;
+  color: rgba(244, 238, 228, 0.42);
+  align-self: center;
+}
+.theme-light dialog.at-add-quote-dialog .at-aq-card {
+  border-color: rgba(42, 36, 29, 0.12);
+  border-left-color: var(--aq-rail);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--aq-rail) 9%, #fffdf9) 0%, #fffdf9 75%);
+}
+.theme-light dialog.at-add-quote-dialog .at-aq-card textarea.at-lib-dlg-ta {
+  color: #1f1a14;
+}
+.theme-light dialog.at-add-quote-dialog .at-aq-kbd {
+  color: rgba(42, 36, 29, 0.5);
+}
+.theme-light dialog.at-add-quote-dialog .at-hl-swatch-grid.is-dots .at-hl-swatch-pill.is-active {
+  box-shadow: 0 0 0 2px rgba(42, 36, 29, 0.72);
+}
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="amber"] { --aq-rail: #d9844e; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="gold"] { --aq-rail: #e0a938; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="sage"] { --aq-rail: #52b788; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="blue"] { --aq-rail: #5b9bd5; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="rose"] { --aq-rail: #d66a78; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="violet"] { --aq-rail: #9a74d8; }
+dialog.at-add-quote-dialog .at-aq-card[data-hl-color="underline"] { --aq-rail: #9b948a; }
+
+.atelier-studio-root .at-review-card > .at-review-swipe-badge {
+  position: absolute;
+  inset: 16px 18px auto auto;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+}
+.atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn.is-icon-only {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0;
+  gap: 0;
+}
+.atelier-studio-root .at-review-sub-actions.is-inline .at-mini-btn.is-icon-only > :not(svg):not(.at-icon):not([class*="icon"]) {
+  display: none;
+}

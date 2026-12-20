@@ -1,0 +1,787 @@
+/* ==========================================================================
+   THE ATELIER — Wave 16 · Immersive teleprompter stage (10t-teleprompter-stage.js)
+   Full-window dark stage · lyrics-style line focus with per-word fill ·
+   one floating control pill · settings sheet · controls fade while reading.
+   0 :has() · scoped to .at-tp-modal.is-tp-stage
+   ========================================================================== */
+
+@property --at-tp-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.modal.atelier-modal.at-tp-modal.is-tp-stage {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(120% 80% at 50% 0%, #121016 0%, #060508 62%) #060508;
+  box-shadow: none;
+  overflow: hidden;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage > .modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #121016 0%, #060508 62%) #060508;
+  color: rgba(255, 255, 255, 0.92);
+  color-scheme: dark;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage > .modal-close-button {
+  top: 18px;
+  right: 20px;
+  z-index: 12;
+  color: rgba(250, 246, 240, 0.72);
+  transition: opacity 320ms ease, color 160ms ease, background-color 160ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage > .modal-close-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- head (title · time · status) ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head.is-stage-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 64px 22px 28px;
+  border: 0;
+  background: linear-gradient(180deg, rgba(6, 5, 8, 0.92) 0%, rgba(6, 5, 8, 0.6) 60%, transparent 100%);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-title-box h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(250, 246, 240, 0.9);
+  font-family: var(--font-interface, -apple-system, system-ui, sans-serif);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head-acts {
+  gap: 10px;
+}
+
+/* ---- stage ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-stage-wrap.is-stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-prog-track {
+  top: 0;
+  height: 2px;
+  background: rgba(244, 238, 228, 0.06);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-stage-wrap.is-stage-wrap .at-tp-stage {
+  height: 100%;
+  max-height: none;
+  padding: 0 max(6vw, 32px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 72%, transparent 100%);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-stage::-webkit-scrollbar {
+  display: none;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-stage-wrap.is-stage-wrap .at-tp-content {
+  max-width: 30ch;
+  margin: 0 auto;
+  padding: 34vh 0 64vh;
+  font-family: var(--font-interface, -apple-system, "SF Pro Display", system-ui, sans-serif);
+  font-size: min(var(--at-tp-size, 40px), 9vw);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  color: rgba(255, 255, 255, 0.34);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-para {
+  margin: 0 0 0.85em;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-section {
+  margin: 1.8em 0 0.7em;
+  font-family: var(--font-interface, system-ui, sans-serif);
+  font-size: max(11px, 0.3em);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 70%, rgba(255, 255, 255, 0.5));
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-block.is-hook {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-eyebrow {
+  display: block;
+  margin-bottom: 0.6em;
+  font-size: max(11px, 0.28em);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-empty {
+  font-size: 0.6em;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* words: shared */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-word {
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  transition: color 260ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-word:hover {
+  background: none;
+  color: rgba(255, 255, 255, 0.82);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-punct {
+  color: inherit;
+}
+
+/* ---- Lyrics: line focus + per-word fill ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line {
+  display: block;
+  margin: 0 0 0.18em;
+  border-radius: 0;
+  color: rgba(255, 255, 255, 0.3);
+  transform-origin: left center;
+  transition: color 420ms ease, filter 420ms ease, opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-next {
+  color: rgba(255, 255, 255, 0.46);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-past {
+  color: rgba(255, 255, 255, 0.2);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-far {
+  filter: blur(1.2px);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-active-line {
+  color: rgba(255, 255, 255, 0.42);
+  filter: none;
+  transform: scale(1.015);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-active-line .at-tp-word.is-tp-spoken,
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line.is-tp-active-line .at-tp-word.is-tp-spoken + .at-tp-punct {
+  color: #ffffff;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-word.is-tp-current-word {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    #ffffff calc(var(--at-tp-fill) - 14%),
+    rgba(255, 255, 255, 0.42) calc(var(--at-tp-fill) + 14%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  --at-tp-fill: 114%;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-word.is-tp-current-word.is-filling {
+  animation: at-tp-word-fill var(--at-tp-wdur, 320ms) linear forwards;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-voice-paused .is-lyrics .at-tp-word.is-filling,
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-tp-paused .is-lyrics .at-tp-word.is-filling {
+  animation-play-state: paused;
+}
+@keyframes at-tp-word-fill {
+  from {
+    --at-tp-fill: -14%;
+  }
+  to {
+    --at-tp-fill: 114%;
+  }
+}
+
+/* ---- Classic: even text + reading line ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-content {
+  font-weight: 600;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.9);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-line {
+  display: inline;
+  color: inherit;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-word.is-tp-spoken {
+  color: rgba(255, 255, 255, 0.4);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-word.is-tp-current-word {
+  color: #ffffff;
+  box-shadow: inset 0 -0.08em 0 var(--at-accent, #d9844e);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-eyeline {
+  position: absolute;
+  top: 34%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 0;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-eyeline {
+  opacity: 1;
+  border-top: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-eyeline::before,
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-eyeline::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-eyeline::before {
+  left: 14px;
+  border-left: 9px solid var(--at-accent, #d9844e);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .is-classic .at-tp-eyeline::after {
+  right: 14px;
+  border-right: 9px solid var(--at-accent, #d9844e);
+}
+
+/* ---- floating control pill ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock.is-stage-dock {
+  position: absolute;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 11;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 6px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(24, 22, 28, 0.78);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-interface, -apple-system, system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, filter 140ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn.accent {
+  border-color: transparent;
+  background: var(--at-accent, #d9844e);
+  color: #16110d;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn.accent:hover:not(:disabled) {
+  background: var(--at-accent, #d9844e);
+  color: #16110d;
+  filter: brightness(1.07);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-play {
+  min-width: 92px;
+  justify-content: center;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-voice-btn {
+  gap: 7px;
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.06);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-voice-btn.is-voice-live {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  color: #fde4cb;
+  box-shadow: none;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-meter {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-voice-btn.is-voice-live .at-tp-meter {
+  display: inline-flex;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-meter > span {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.18);
+  transform-origin: bottom;
+  transition: transform 90ms linear;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-voice-btn.is-speaking .at-tp-meter > span {
+  background: #8fe3b4;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-pace {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn:hover,
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn.active {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-val {
+  min-width: 70px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.92);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-meta {
+  min-width: 70px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* ---- settings sheet ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 60px);
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(440px, calc(100vw - 24px));
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 18, 24, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-lbl {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-val {
+  min-width: 46px;
+  text-align: center;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg-btn {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.66);
+  cursor: pointer;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg-btn.active {
+  background: rgba(255, 255, 255, 0.92);
+  color: #141218;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-slider {
+  flex: 1 1 120px;
+  min-width: 100px;
+  accent-color: var(--at-accent, #d9844e);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-toggle {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-toggle.active {
+  background: var(--at-accent, #d9844e);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-toggle.active .at-tp-toggle-knob {
+  transform: translateX(16px);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-chip {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-chip:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-note {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.5);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-shortcuts-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-kbd-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-kbd-item kbd {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-monospace, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- reading: chrome steps back ---- */
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-immersed .at-tp-head.is-stage-head,
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-immersed > .modal-close-button {
+  opacity: 0;
+  pointer-events: none;
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-immersed .at-tp-dock.is-stage-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+}
+.modal.atelier-modal.at-tp-modal.is-tp-stage.is-immersed {
+  cursor: none;
+}
+
+/* ---- Warm Parchment (.theme-light): optical dark reading stage + crisp light-safe chrome ---- */
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage > .modal-close-button {
+  color: rgba(250, 246, 240, 0.78);
+  opacity: 0.9;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage > .modal-close-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 1;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-speak-badge {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(250, 246, 240, 0.86);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-status-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(250, 246, 240, 0.84);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-status-pill::before {
+  background: rgba(250, 246, 240, 0.55);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-status-pill.is-listening {
+  background: rgba(217, 132, 78, 0.22);
+  border-color: rgba(217, 132, 78, 0.52);
+  color: #fde3c8;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-status-pill.is-locked {
+  background: rgba(82, 183, 136, 0.22);
+  border-color: rgba(82, 183, 136, 0.52);
+  color: #a9ecc8;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-status-pill.is-fallback {
+  background: rgba(229, 136, 94, 0.18);
+  border-color: rgba(229, 136, 94, 0.45);
+  color: #ffd5bd;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-heard-pill {
+  color: rgba(250, 246, 240, 0.72);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head .at-seg-group {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head .at-seg-btn {
+  color: rgba(250, 246, 240, 0.74);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head .at-seg-btn.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head .at-sec-link {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head .at-sec-link:hover {
+  background: #ffffff;
+}
+/* Floating control pill uses Warm Ivory surface in .theme-light with crisp dark ink & copper primary CTA */
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-stage-btn.accent {
+  background: #b8622c;
+  color: #ffffff;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-voice-btn {
+  background: rgba(34, 28, 22, 0.06);
+  border-color: rgba(34, 28, 22, 0.11);
+  color: #2c2621;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-voice-btn:hover:not(:disabled) {
+  background: rgba(34, 28, 22, 0.11);
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-voice-btn.is-voice-live {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.44);
+  color: #8f4318;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-voice-btn.is-speaking .at-tp-meter > span {
+  background: #217a4d;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-sep {
+  background: rgba(34, 28, 22, 0.14);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn {
+  color: #463e37;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn:hover,
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-icon-btn.active {
+  background: rgba(34, 28, 22, 0.08);
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-val {
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-meta {
+  color: #6b635b;
+}
+/* Warm Parchment Settings sheet */
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet {
+  border-color: rgba(34, 28, 22, 0.14);
+  background: rgba(250, 248, 244, 0.97);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-lbl,
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-note,
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-shortcuts-hint {
+  color: #6b635b;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-val {
+  color: #1c1917;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg {
+  background: rgba(34, 28, 22, 0.07);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg-btn {
+  color: #575049;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-seg-btn.active {
+  background: #1c1917;
+  color: #faf8f4;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-toggle {
+  background: rgba(34, 28, 22, 0.28);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-chip {
+  border-color: rgba(34, 28, 22, 0.15);
+  background: #ffffff;
+  color: #2c2621;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-chip:hover {
+  background: #efeae2;
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-note {
+  border-top-color: rgba(34, 28, 22, 0.1);
+}
+.theme-light .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-kbd-item kbd {
+  border-color: rgba(34, 28, 22, 0.16);
+  background: #ffffff;
+  color: #2c2621;
+}
+
+/* ---- phone ---- */
+@media (max-width: 640px) {
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head.is-stage-head {
+    padding: 12px 52px 18px 16px;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-head-acts .at-seg-group {
+    display: none;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-stage-wrap.is-stage-wrap .at-tp-stage {
+    padding: 0 20px;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock.is-stage-dock {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    justify-content: space-between;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage.is-immersed .at-tp-dock.is-stage-dock {
+    transform: translateY(10px);
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-meta,
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock-sep {
+    display: none;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-dock .at-tp-play {
+    min-width: 0;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .at-tp-sheet-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-word.is-tp-current-word.is-filling {
+    animation: none;
+  }
+  .modal.atelier-modal.at-tp-modal.is-tp-stage .is-lyrics .at-tp-line {
+    transition: color 160ms ease;
+    transform: none;
+    filter: none;
+  }
+}

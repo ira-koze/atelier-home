@@ -1,0 +1,4122 @@
+/* ==========================================================================
+   THE ATELIER — Tasks & Calendar Editorial Craft & Flagship Timepiece System
+   (23-tasks-calendar-craft.css — auto-globbed after 22-tasks-calm-flow.css)
+   Invariants:
+   - Zero unsupported relational pseudo-class selectors (cross-platform safe)
+   - Scoped to Tasks (.at-planify-layout:not(.at-homelab-layout)) & Calendar
+     views so Home & Homelab surfaces remain untouched
+   - Open architectural Tasks stage + machined obsidian left dock sidebar
+   - Layered top-lit obsidian gradients, specular top hairlines & tabular nums
+   - Cohesive task ledgers, sculptural Kanban columns/cards & Projects grid
+   - Flagship Cron/Morgen-grade Day, Week, Month & Year calendar timepiece
+   - Atmospheric Ideal Week Frames & Smart Plan Day preview craft
+   - Full Obsidian Noir + Warm Parchment .theme-light parity
+   - Fluid @container at-tasks-stage + @container at-studio + 390x844 Mobile
+   - 44px coarse touch targets + :focus-visible + prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------- 1. CALENDAR & TASKS SUB-VIEW SWITCHER & PILL TOOLBAR ---------- */
+.atelier-studio-root .at-cal-toolbar {
+  row-gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 24, 31, 0.94) 0%, rgba(16, 16, 22, 0.98) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+.atelier-studio-root .at-cal-toolbar button.at-seg-btn,
+.atelier-studio-root .at-cal-toolbar .at-seg-btn {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 540;
+  letter-spacing: 0.005em;
+  color: rgba(244, 238, 228, 0.62);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-seg-btn:hover {
+  color: var(--at-ink, #f6f2ea);
+  background: rgba(244, 238, 228, 0.055);
+}
+
+.atelier-studio-root .at-cal-toolbar .at-seg-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, #191614);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  color: #fad3ad;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px -4px rgba(217, 132, 78, 0.35);
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn,
+.atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  background: rgba(244, 238, 228, 0.04) !important;
+  border: 1px solid rgba(244, 238, 228, 0.11) !important;
+  color: rgba(244, 238, 228, 0.82) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn:hover,
+.atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn:hover {
+  background: rgba(244, 238, 228, 0.085) !important;
+  border-color: rgba(244, 238, 228, 0.22) !important;
+  color: #faf6ef !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-cal-nav-ico-btn,
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-ico-btn {
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row) {
+  width: 32px;
+  min-width: 32px;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.04) !important;
+  border: 1px solid rgba(244, 238, 228, 0.11) !important;
+  color: rgba(244, 238, 228, 0.68) !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row):hover {
+  background: rgba(244, 238, 228, 0.09) !important;
+  border-color: rgba(244, 238, 228, 0.22) !important;
+  color: #faf6ef !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-cal-pane-toggle.active,
+.atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn.at-frames-toggle-btn.active,
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-plan-day-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181513) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
+  color: #fad3ad !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-phone-event-btn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 26%, #1f1713) 0%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 17%, #17120f) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent) !important;
+  color: #fbe0c4 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.14), 0 6px 16px -8px rgba(217, 132, 78, 0.45);
+}
+
+.atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-phone-event-btn:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 36%, #241914) 0%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 24%, #1a1410) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 76%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 2. TASKS OPEN ARCHITECTURAL CANVAS & MACHINED SIDEBAR DOCK ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar {
+  background: linear-gradient(180deg, rgba(22, 22, 28, 0.94) 0%, rgba(16, 16, 21, 0.97) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  border-radius: 16px;
+  padding: 11px 10px 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 14px 36px -14px rgba(0, 0, 0, 0.44);
+  max-height: calc(100vh - 140px);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar > .at-sidebar-rail-shell {
+  z-index: 4;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar .at-sidebar-track {
+  scroll-padding-bottom: 64px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-section {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: rgba(244, 238, 228, 0.36);
+  padding: 9px 10px 4px;
+  margin-top: 3px;
+  border-top: 1px solid rgba(244, 238, 228, 0.06);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav {
+  padding: 6.5px 10px;
+  border-radius: 10px;
+  font-size: 12.8px;
+  font-weight: 500;
+  color: rgba(244, 238, 228, 0.68);
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav:hover {
+  background: rgba(244, 238, 228, 0.05);
+  color: #f6f2ea;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(28, 22, 19, 0.92)) 0%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(21, 19, 22, 0.88)) 100%
+  );
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  box-shadow:
+    inset 2.5px 0 0 var(--at-accent, #d9844e),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: #fad8b8;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-count {
+  font-size: 11px;
+  font-weight: 550;
+  color: rgba(244, 238, 228, 0.42);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active .at-planify-count {
+  color: #f3ba86;
+  font-weight: 650;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-ctx-popover {
+  position: relative;
+  z-index: 8;
+  padding: 8px 9px;
+  gap: 5px;
+  border-radius: 12px;
+  background-color: #17171e;
+  background-image: linear-gradient(180deg, rgba(28, 28, 36, 0.98) 0%, rgba(19, 19, 25, 0.99) 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 42%, rgba(244, 238, 228, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 14px 32px -8px rgba(0, 0, 0, 0.52);
+  scroll-margin-bottom: 72px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-ctx-popover .at-vp-row {
+  scroll-margin-bottom: 72px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+  position: relative;
+  z-index: 3;
+  background-color: #101015;
+  background-image: linear-gradient(180deg, rgba(16, 16, 21, 0.94) 0%, #101015 28%);
+  border-top-color: rgba(244, 238, 228, 0.09);
+  padding: 8px 0 1px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer-new-list {
+  border-radius: 10px;
+  border-color: rgba(244, 238, 228, 0.17);
+  background: rgba(244, 238, 228, 0.038);
+  color: rgba(244, 238, 228, 0.78);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer-new-list:hover,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer-new-list.is-active {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, rgba(24, 20, 18, 0.9));
+  color: #fad3ad;
+}
+
+/* Liberate Right-Hand Tasks Stage from Box-in-Box Outer Frame (Books Reading Room Bar) */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  container-type: inline-size;
+  container-name: at-tasks-stage;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel > .at-panel-top {
+  gap: 12px;
+}
+
+/* ---------- 3. EDITORIAL SERIF STAGE HEADER & SLEEK PILL CONTROLS ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 2px 0 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.085);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-panel-head .at-panel-title {
+  margin: 0;
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: clamp(1.26rem, 2.2vw, 1.56rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.16;
+  color: var(--at-ink, #f6f2ea);
+}
+
+@supports (font-size: 1cqi) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-panel-head .at-panel-title {
+    font-size: clamp(1.26rem, 2.4cqi, 1.56rem);
+  }
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-count {
+  min-height: 22px;
+  padding: 0 9px;
+  background: rgba(244, 238, 228, 0.055);
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  color: var(--at-muted, #a69f96);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-task-filter-inp,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-filter-toggle,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-view-menu-btn,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-expand-all-btn,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta {
+  padding: 0 13px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(244, 238, 228, 0.04));
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 34%, rgba(244, 238, 228, 0.14));
+  color: var(--at-ink, #f4efe6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta:hover,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(244, 238, 228, 0.07));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent);
+  color: #ffffff;
+}
+
+.atelier-studio-root .at-tasks-view-popover {
+  width: 296px;
+  background: linear-gradient(180deg, rgba(25, 25, 33, 0.98) 0%, rgba(17, 17, 23, 0.99) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(244, 238, 228, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 46px -8px rgba(0, 0, 0, 0.62);
+}
+
+/* ---------- 4. ELEVATED QUICK-ADD, COMPOSER & PINNED TASKS BAND ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap {
+  margin-bottom: 4px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row {
+  padding: 5px 10px 5px 12px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(23, 23, 30, 0.72) 0%, rgba(17, 17, 23, 0.86) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px -12px rgba(0, 0, 0, 0.45);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row:hover {
+  border-color: rgba(244, 238, 228, 0.16);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row:focus-within,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row.has-draft {
+  background: linear-gradient(180deg, rgba(27, 26, 34, 0.9) 0%, rgba(20, 19, 26, 0.96) 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, rgba(244, 238, 228, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent),
+    0 12px 28px -12px rgba(0, 0, 0, 0.52);
+}
+
+/* Lock Quick-Add submit pill strictly display:none until draft is typed (zero 0px button footprint) */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row .at-qa-submit-btn:not(.is-ready),
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row .at-qa-submit-btn[hidden] {
+  display: none !important;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row .at-qa-submit-btn.is-ready:not([hidden]) {
+  display: inline-flex !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-task-composer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 16px;
+  padding: 15px 16px 13px;
+  background: linear-gradient(168deg, rgba(29, 28, 36, 0.96) 0%, rgba(18, 18, 24, 0.99) 100%);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.14));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 42px -12px rgba(0, 0, 0, 0.58);
+}
+
+/* Atmospheric Pinned Tasks Band */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-tasks-band {
+  position: relative;
+  margin: 2px 0 6px;
+  padding: 11px 12px 8px;
+  border-radius: 15px;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 32%, rgba(244, 238, 228, 0.1));
+  border-left: 3px solid var(--at-accent, #d9844e);
+  background:
+    radial-gradient(ellipse 62% 130% at 0% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent), transparent 72%),
+    linear-gradient(168deg, rgba(27, 24, 28, 0.92) 0%, rgba(17, 16, 21, 0.97) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 224, 0.08),
+    0 12px 30px -14px rgba(0, 0, 0, 0.52);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-band-head {
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-list {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-list .at-focus-item:not(.is-inline-expanded) {
+  padding: 9px 8px;
+  border-radius: 10px;
+  border-bottom-color: rgba(244, 238, 228, 0.06);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-list .at-focus-item:not(.is-inline-expanded):hover {
+  background: rgba(244, 238, 228, 0.045);
+  box-shadow: none;
+}
+
+/* ---------- 5. COHESIVE TASK LEDGERS, TACTILE CHECK RINGS & ROW CRAFT ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group {
+  margin-top: 6px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group:first-of-type {
+  margin-top: 2px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 8px;
+  margin-bottom: 4px;
+  border-bottom: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-head::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid rgba(244, 238, 228, 0.42);
+  border-bottom: 1.5px solid rgba(244, 238, 228, 0.42);
+  transform: rotate(-45deg);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) details.at-task-group[open] > .at-task-group-head::before {
+  transform: rotate(45deg);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 70%, rgba(244, 238, 228, 0.5));
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.64);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.055);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  color: var(--at-muted, #a69f96);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layered Obsidian Task Ledger Sheet */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) {
+  background: linear-gradient(180deg, rgba(22, 22, 29, 0.82) 0%, rgba(16, 16, 21, 0.92) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 10px 26px -14px rgba(0, 0, 0, 0.46);
+  overflow: visible;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded) {
+  padding: 10.5px 15px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.055);
+  transition: background-color 140ms ease, box-shadow 140ms ease, opacity 180ms ease;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded):first-child {
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded):last-child {
+  border-bottom: none;
+  border-bottom-left-radius: 13px;
+  border-bottom-right-radius: 13px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded):hover {
+  background: rgba(244, 238, 228, 0.032);
+}
+
+/* List Compact Density — higher specificity than Cozy ledger (0,9,0 > 0,8,0) so Compact visibly tightens every row */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list).at-tasks-compact > .at-focus-item:not(.is-inline-expanded) {
+  padding: 5px 12px;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-pinned-list.at-tasks-compact > .at-focus-item:not(.is-inline-expanded) {
+  padding: 5px 8px;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-focus-left {
+  gap: 8px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-check-btn {
+  width: 15px;
+  height: 15px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-focus-text {
+  font-size: 12.6px;
+  line-height: 1.3;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-focus-tag,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-tag-pill,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-pri-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-panel-top.is-tasks-compact .at-task-group {
+  margin-top: 2px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-panel-top.is-tasks-compact .at-task-group-head {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-projects-overview-grid.at-tasks-compact {
+  gap: 10px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-projects-overview-grid.at-tasks-compact .at-proj-card {
+  padding: 11px 13px;
+  gap: 6px;
+}
+
+/* Tactile Circular Check Rings across Tasks & Calendar Side Panels */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn,
+.atelier-studio-root .at-day-layout .at-check-btn,
+.atelier-studio-root .at-cal-layout .at-check-btn {
+  width: 18px;
+  height: 18px;
+  border-width: 1.6px;
+  border-color: rgba(244, 238, 228, 0.34);
+  background: rgba(244, 238, 228, 0.02);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.urgent,
+.atelier-studio-root .at-day-layout .at-check-btn.urgent,
+.atelier-studio-root .at-cal-layout .at-check-btn.urgent {
+  border-color: var(--at-accent, #d9844e);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 9%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn:hover,
+.atelier-studio-root .at-day-layout .at-check-btn:hover,
+.atelier-studio-root .at-cal-layout .at-check-btn:hover {
+  border-color: var(--at-accent, #d9844e);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  transform: scale(1.09);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-text {
+  font-size: 13.6px;
+  font-weight: 490;
+  letter-spacing: -0.005em;
+  color: #f4efe6;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-focus-text {
+  color: #ffffff;
+}
+
+/* Prevent flex compression of row action buttons/pills against ultra-long task titles (Split-Pane & Desktop) */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-focus-play,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-sub-add-trigger,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-hover-sched,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-overdue-btn,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-logbook-restore,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-subtask-pill,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-task-tag-pill,
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-task-note-link-chip,
+.atelier-studio-root .at-day-layout .at-focus-item .at-focus-play,
+.atelier-studio-root .at-day-layout .at-focus-item .at-overdue-btn,
+.atelier-studio-root .at-cal-layout .at-focus-item .at-focus-play,
+.atelier-studio-root .at-cal-layout .at-focus-item .at-overdue-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Whisper-Calm Progressive Disclosure Row Actions (Fine-Pointer Desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-focus-play,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-sub-add-trigger,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-hover-sched,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-logbook-restore,
+  .atelier-studio-root .at-day-layout .at-focus-item .at-focus-play,
+  .atelier-studio-root .at-cal-layout .at-focus-item .at-focus-play {
+    opacity: 0;
+    transition: opacity 140ms ease, background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-focus-play,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:focus-within .at-focus-play,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-sub-add-trigger,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:focus-within .at-sub-add-trigger,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-hover-sched,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:focus-within .at-hover-sched,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-logbook-restore,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:focus-within .at-logbook-restore,
+  .atelier-studio-root .at-day-layout .at-focus-item:hover .at-focus-play,
+  .atelier-studio-root .at-day-layout .at-focus-item:focus-within .at-focus-play,
+  .atelier-studio-root .at-cal-layout .at-focus-item:hover .at-focus-play,
+  .atelier-studio-root .at-cal-layout .at-focus-item:focus-within .at-focus-play {
+    opacity: 1;
+  }
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-inline-add {
+  padding: 6px 2px 4px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-task-inp {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.015);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-task-inp:hover {
+  border-color: rgba(244, 238, 228, 0.2);
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-task-inp:focus {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 60%, transparent);
+  background: rgba(24, 24, 31, 0.85);
+}
+
+/* Inline Expanded Task Stationery Elevation (harmonized with 22-tasks-calm-flow.css) */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item.is-inline-expanded {
+  margin: 8px -2px 10px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 65% 85% at 4% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 10%, transparent), transparent 65%),
+    linear-gradient(180deg, rgba(28, 27, 35, 0.98) 0%, rgba(19, 19, 25, 0.99) 100%);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 42%, rgba(244, 238, 228, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 18px 42px -12px rgba(0, 0, 0, 0.58);
+}
+
+/* Open-Canvas Empty State Card */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-home-empty-card {
+  border-radius: 16px;
+  padding: 24px 22px;
+  background: linear-gradient(168deg, rgba(24, 24, 31, 0.78) 0%, rgba(16, 16, 22, 0.9) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.44);
+}
+
+/* ---------- 6. SCULPTURAL KANBAN BOARD COLUMNS & DRAGGABLE CARDS ---------- */
+.atelier-studio-root .at-task-board {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  gap: 14px;
+  padding: 6px 2px 16px;
+}
+
+.atelier-studio-root .at-board-col {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  flex: 0 0 278px;
+  min-width: 256px;
+  max-width: 304px;
+  gap: 10px;
+  padding: 13px 12px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 24, 31, 0.9) 0%, rgba(16, 16, 22, 0.96) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 32px -14px rgba(0, 0, 0, 0.52);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.atelier-studio-root .at-board-col.is-urgent {
+  border-color: rgba(224, 92, 92, 0.34);
+  background:
+    radial-gradient(ellipse 80% 42% at 10% 0%, rgba(224, 92, 92, 0.1), transparent 72%),
+    linear-gradient(180deg, rgba(25, 23, 30, 0.92) 0%, rgba(16, 16, 22, 0.97) 100%);
+}
+
+.atelier-studio-root .at-board-col.drag-over {
+  border-color: var(--at-accent, #d9844e);
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent), transparent 75%),
+    linear-gradient(180deg, rgba(28, 25, 31, 0.94) 0%, rgba(18, 17, 23, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 224, 0.1),
+    0 0 0 1px color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent),
+    0 18px 36px -14px rgba(0, 0, 0, 0.58);
+}
+
+  .atelier-studio-root .at-board-col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 3px 9px;
+    border-bottom: 1px solid rgba(244, 238, 228, 0.075);
+  }
+
+  .atelier-studio-root .at-board-col-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #f4efe6;
+  }
+
+  .atelier-studio-root .at-board-col:not(.at-board-add-col) .at-board-col-title::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--at-accent, #d9844e);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  }
+
+  .atelier-studio-root .at-board-col.is-urgent .at-board-col-title::before {
+    background: #e06c6c;
+    box-shadow: 0 0 0 3px rgba(224, 108, 108, 0.22);
+  }
+
+  .atelier-studio-root .at-board-col[data-board-col="upcoming"] .at-board-col-title::before,
+  .atelier-studio-root .at-board-col[data-board-col="anytime"] .at-board-col-title::before {
+    background: #6c9bd2;
+    box-shadow: 0 0 0 3px rgba(108, 155, 210, 0.2);
+  }
+
+  .atelier-studio-root .at-board-col[data-board-col*="Done" i] .at-board-col-title::before {
+    background: #52b788;
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2);
+  }
+
+  .atelier-studio-root .at-board-col-cards {
+    display: flex;
+    flex-direction: column;
+    min-height: 24px;
+    gap: 9px;
+  }
+
+  .atelier-studio-root .at-board-card {
+    display: flex;
+    flex-direction: column;
+    cursor: grab;
+    gap: 8px;
+    padding: 12px 12px 11px;
+    border-radius: 12px;
+    background: linear-gradient(168deg, rgba(33, 32, 41, 0.92) 0%, rgba(21, 21, 28, 0.98) 100%);
+    border: 1px solid rgba(244, 238, 228, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.055),
+      0 6px 16px -8px rgba(0, 0, 0, 0.45);
+    transition:
+      transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 140ms ease,
+      box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atelier-studio-root .at-board-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, rgba(244, 238, 228, 0.16));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 14px 26px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .atelier-studio-root .at-board-card.is-select-mode {
+    cursor: pointer;
+  }
+
+  .atelier-studio-root .at-board-card.is-selected {
+    border-color: color-mix(in srgb, var(--at-accent, #d9844e) 70%, transparent);
+    background: linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(33, 32, 41, 0.94)) 0%,
+      color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(21, 21, 28, 0.98)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 224, 0.12),
+      0 0 0 1px color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
+  }
+
+  .atelier-studio-root .at-board-card-title {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    overflow-wrap: break-word;
+    font-size: 13.2px;
+    font-weight: 510;
+    line-height: 1.38;
+    color: #f6f2ea;
+  }
+
+  .atelier-studio-root .at-board-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px solid rgba(244, 238, 228, 0.065);
+  }
+
+.atelier-studio-root .at-board-move-sec {
+  max-width: 100%;
+  border: 1px solid var(--at-border);
+  color: var(--at-muted);
+  cursor: pointer;
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border-color: rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.045);
+  font-size: 10.8px;
+  font-weight: 540;
+}
+
+.atelier-studio-root .at-board-col-add-inp {
+  width: 100%;
+  padding: 0 9px;
+  border: 1px dashed rgba(244, 238, 228, 0.14);
+  color: var(--at-ink);
+  font-size: 12px;
+  box-sizing: border-box;
+  height: 32px;
+  border-radius: 10px;
+  border-color: rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.02);
+}
+
+.atelier-studio-root .at-board-add-col {
+  border-style: dashed;
+  background: rgba(244, 238, 228, 0.022);
+  border: 1px dashed rgba(244, 238, 228, 0.14);
+  box-shadow: none;
+}
+
+/* Compact Density for Kanban Board (unlayered so it cleanly overrides .at-board-col & .at-board-card) */
+.atelier-studio-root .at-task-board.at-tasks-compact {
+  gap: 10px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-col {
+  flex: 0 0 242px;
+  min-width: 224px;
+  max-width: 268px;
+  gap: 7px;
+  padding: 9px 9px 9px;
+  border-radius: 13px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-col-head {
+  padding: 1px 2px 6px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-col-title {
+  font-size: 12.2px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-col-cards {
+  gap: 5px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-card {
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-card-title {
+  font-size: 12.3px;
+  line-height: 1.3;
+}
+
+.atelier-studio-root .at-task-board.at-tasks-compact .at-board-col-add-inp {
+  height: 27px;
+  font-size: 11.4px;
+}
+
+.atelier-studio-root .at-board-add-col:hover,
+.atelier-studio-root .at-board-add-col:focus-within {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 45%, rgba(244, 238, 228, 0.18));
+  background: rgba(244, 238, 228, 0.036);
+}
+
+/* ---------- 7. PROJECTS OVERVIEW CARDS & EDITORIAL LOGBOOK ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-projects-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+  gap: 16px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 16px 18px 15px;
+  background: linear-gradient(168deg, rgba(27, 26, 34, 0.88) 0%, rgba(17, 17, 22, 0.96) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 24px -12px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    box-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background: radial-gradient(
+    ellipse 70% 72% at 6% 4%,
+    color-mix(in srgb, var(--proj-color, var(--at-accent, #d9844e)) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity 200ms ease;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card:hover {
+  transform: translateY(-2.5px);
+  border-color: color-mix(in srgb, var(--proj-color, var(--at-accent, #d9844e)) 46%, rgba(244, 238, 228, 0.16));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.085),
+    0 18px 36px -12px rgba(0, 0, 0, 0.6);
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card:hover::before {
+  opacity: 1;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card-title {
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #f6f2ea;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-logbook-group {
+  margin-bottom: 14px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-logbook-date {
+  padding: 2px 4px 8px;
+  border-bottom: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: rgba(244, 238, 228, 0.56);
+}
+
+/* ---------- 8. FLAGSHIP CALENDAR VIEWS (DAY / WEEK / MONTH / YEAR) ---------- */
+
+/* 8a. Shared Machined Timepiece Panel Shells */
+.atelier-studio-root .at-day-layout {
+  gap: 20px;
+  align-items: start;
+}
+
+.atelier-studio-root .at-day-grid-panel,
+.atelier-studio-root .at-day-side-panel,
+.atelier-studio-root .at-cal-layout > .at-panel,
+.atelier-studio-root .at-week-tg {
+  background: linear-gradient(180deg, rgba(21, 21, 28, 0.94) 0%, rgba(14, 14, 19, 0.98) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.095);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 42px -18px rgba(0, 0, 0, 0.58);
+}
+
+.atelier-studio-root .at-day-grid-panel .at-panel-head,
+.atelier-studio-root .at-day-side-panel .at-panel-head,
+.atelier-studio-root .at-cal-layout > .at-panel .at-cal-header,
+.atelier-studio-root .at-cal-layout > .at-panel .at-panel-head {
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.075);
+}
+
+.atelier-studio-root .at-day-grid-panel .at-panel-title,
+.atelier-studio-root .at-day-side-panel .at-panel-title,
+.atelier-studio-root .at-week-header .at-panel-title,
+.atelier-studio-root .at-cal-layout > .at-panel .at-panel-title,
+.atelier-studio-root .at-cal-header .at-panel-title {
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: clamp(1.2rem, 2.05vw, 1.46rem);
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  line-height: 1.18;
+  color: #f6f2ea !important;
+}
+
+.atelier-studio-root .at-day-grid-panel .at-panel-head .at-panel-meta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.05);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 8b. Day & Week Timegrid Hairlines, Tabular Gutters & Luminous Now Playhead */
+.atelier-studio-root .at-timegrid .at-hour-row {
+  border-top: 1px solid rgba(244, 238, 228, 0.068);
+}
+
+.atelier-studio-root .at-timegrid .at-hour-row::after {
+  border-top: 1px dashed rgba(244, 238, 228, 0.025);
+}
+
+.atelier-studio-root .at-timegrid .at-hour-label {
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  color: rgba(244, 238, 228, 0.42);
+  padding-right: 10px;
+  border-right: 1px solid rgba(244, 238, 228, 0.06);
+}
+
+.atelier-studio-root .at-timegrid .at-hour-row.interactive:hover {
+  background: rgba(244, 238, 228, 0.026);
+}
+
+.atelier-studio-root .at-timegrid-overlay .at-now-line,
+.atelier-studio-root .at-week-now-line {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #eb9b64 0%,
+    var(--at-accent, #d9844e) 65%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 45%, transparent) 100%
+  );
+  box-shadow: 0 0 12px rgba(217, 132, 78, 0.48);
+}
+
+.atelier-studio-root .at-timegrid-overlay .at-now-dot,
+.atelier-studio-root .at-week-now-line .at-now-dot {
+  width: 9px;
+  height: 9px;
+  top: -3.5px;
+  left: -4px;
+  background: #f3a670;
+  box-shadow:
+    0 0 0 3px rgba(217, 132, 78, 0.24),
+    0 0 12px rgba(217, 132, 78, 0.9);
+}
+
+.atelier-studio-root .at-now-badge {
+  top: -10px;
+  padding: 2px 7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #e7965f 0%, #d17c46 100%);
+  color: #15110d;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+}
+
+/* 8c. Dimensional Project-Colored & CalDAV Time Blocks (100% Color & Contrast Safe) */
+.atelier-studio-root .at-event-chip.at-time-block {
+  border-radius: 10px;
+  padding: 6px 10px 8px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 23%, rgba(26, 26, 33, 0.93)) 0%,
+    color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 14%, rgba(17, 17, 23, 0.96)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 42%, rgba(255, 255, 255, 0.07));
+  border-left: 3px solid var(--block-color, var(--at-accent, #d9844e));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 5px 14px -5px rgba(0, 0, 0, 0.46);
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    box-shadow 160ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-compact {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 8px 4px;
+  border-radius: 9px;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-micro {
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border-radius: 7px;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-micro .at-block-head {
+  flex: 0 0 auto;
+  max-width: 66%;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-micro .at-block-dur,
+.atelier-studio-root .at-event-chip.at-time-block.at-week-block .at-block-dur {
+  display: none;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block:hover,
+.atelier-studio-root .at-event-chip.at-time-block:focus-within {
+  transform: translateY(-1px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 31%, rgba(28, 28, 36, 0.95)) 0%,
+    color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 20%, rgba(19, 19, 26, 0.98)) 100%
+  );
+  border-color: color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 68%, rgba(255, 255, 255, 0.14));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 24px -8px rgba(0, 0, 0, 0.58),
+    0 0 0 1px color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 32%, transparent);
+}
+
+.atelier-studio-root .at-event-chip.at-time-block .at-block-time {
+  font-size: 10.2px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 52%, #ffffff);
+}
+
+.atelier-studio-root .at-event-chip.at-time-block .at-block-title {
+  font-size: 12.6px;
+  font-weight: 540;
+  color: #f8f4ed;
+  letter-spacing: -0.004em;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-compact .at-block-title {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-size: 12.2px;
+  line-height: 1.25;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-micro .at-block-time {
+  font-size: 10px;
+  line-height: 1.15;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.is-micro .at-block-title {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+  line-height: 1.15;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block .at-block-dur {
+  font-size: 9.8px;
+  font-weight: 560;
+  color: rgba(246, 240, 232, 0.66);
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.at-week-block {
+  border-radius: 8px;
+  padding: 3px 6px 5px;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.at-week-block.is-micro {
+  padding: 0 5px;
+  border-radius: 6px;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.at-week-block .at-block-time {
+  font-size: 9.8px;
+  line-height: 1.2;
+}
+
+.atelier-studio-root .at-event-chip.at-time-block.at-week-block .at-block-title {
+  font-size: 11.2px;
+}
+
+/* 8d. Week Timegrid Sticky Frosted Headers & Today Column Warm Wash */
+.atelier-studio-root .at-week-tg-head {
+  background: linear-gradient(180deg, rgba(24, 24, 32, 0.96) 0%, rgba(18, 18, 24, 0.98) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(244, 238, 228, 0.09);
+}
+
+.atelier-studio-root .at-week-tg-corner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right-color: rgba(244, 238, 228, 0.08);
+}
+
+.atelier-studio-root .at-week-tg-head .at-week-col.at-week-tg-colhead {
+  border-right-color: rgba(244, 238, 228, 0.07);
+  padding: 10px 8px 7px;
+}
+
+.atelier-studio-root .at-week-tg-head .at-week-col.at-week-tg-colhead.today {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(28, 22, 19, 0.9)) 0%,
+    color-mix(in srgb, var(--at-accent, #d9844e) 4%, transparent) 100%
+  );
+  box-shadow: inset 0 2px 0 var(--at-accent, #d9844e);
+}
+
+  .atelier-studio-root .at-week-tg-head .at-week-col.today .at-week-dow {
+    color: #f3b883;
+  }
+
+  .atelier-studio-root .at-week-tg-head .at-week-col.today .at-week-daynum {
+    color: #fff8f0;
+  }
+
+  .atelier-studio-root .at-week-tg-gutter {
+    background: rgba(12, 12, 17, 0.42);
+    border-right-color: rgba(244, 238, 228, 0.075);
+  }
+
+  .atelier-studio-root .at-week-tg-hour {
+    font-size: 9.8px;
+    font-weight: 560;
+    color: rgba(244, 238, 228, 0.4);
+    padding-right: 7px;
+  }
+
+  .atelier-studio-root .at-week-tg-col {
+    border-right-color: rgba(244, 238, 228, 0.065);
+  }
+
+  .atelier-studio-root .at-week-tg-col.today {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--at-accent, #d9844e) 6%, transparent) 0%,
+      color-mix(in srgb, var(--at-accent, #d9844e) 2%, transparent) 100%
+    );
+  }
+
+  .atelier-studio-root .at-week-tg-slot {
+    border-top-color: rgba(244, 238, 228, 0.06);
+  }
+
+  .atelier-studio-root .at-week-tg-slot::after {
+    border-top-color: rgba(244, 238, 228, 0.022);
+  }
+
+.atelier-studio-root .at-week-allday-chip {
+  border-radius: 6px;
+  padding: 2.5px 7px;
+  background: color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 14%, rgba(25, 25, 32, 0.9));
+  border: 1px solid color-mix(in srgb, var(--block-color, var(--at-accent, #d9844e)) 28%, transparent);
+  border-left: 2.5px solid var(--block-color, var(--at-accent, #d9844e));
+  font-size: 10.5px;
+  font-weight: 520;
+}
+
+.atelier-studio-root .at-week-allday-chip.caldav {
+  background: color-mix(in srgb, var(--block-color, #7c98e8) 16%, rgba(25, 25, 32, 0.9));
+  border-color: color-mix(in srgb, var(--block-color, #7c98e8) 32%, transparent);
+  border-left-color: var(--block-color, #7c98e8);
+}
+
+/* Week Agenda Sub-mode Elevation */
+.atelier-studio-root .at-week-grid .at-week-col {
+  background: linear-gradient(180deg, rgba(23, 23, 30, 0.9) 0%, rgba(16, 16, 22, 0.96) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.atelier-studio-root .at-week-grid .at-week-col.today {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(25, 23, 29, 0.94) 0%, rgba(16, 16, 22, 0.97) 100%);
+}
+
+/* 8e. Atmospheric Ideal Week Frames & Smart Plan Day Preview */
+.atelier-studio-root .at-frame-overlay {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px dashed color-mix(in srgb, var(--frame-color, #d9844e) 42%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--frame-color, #d9844e) 11%, transparent) 0%,
+    color-mix(in srgb, var(--frame-color, #d9844e) 4%, transparent) 100%
+  );
+  padding: 5px 9px;
+}
+
+.atelier-studio-root .at-frame-overlay:not(.is-week) {
+  border-left: 2.5px solid color-mix(in srgb, var(--frame-color, #d9844e) 68%, transparent);
+}
+
+  .atelier-studio-root .at-frame-label {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    font-size: 9.6px;
+    font-weight: 620;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--frame-color, #d9844e) 76%, #f4efe6);
+    opacity: 0.78;
+  }
+
+  .atelier-studio-root .at-frame-overlay:not(.is-week) .at-frame-label {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    color: color-mix(in srgb, var(--frame-color, #d9844e) 86%, #faf6ef);
+    background: color-mix(in srgb, var(--frame-color, #d9844e) 14%, rgba(16, 16, 22, 0.76));
+    border: 1px solid color-mix(in srgb, var(--frame-color, #d9844e) 32%, transparent);
+    opacity: 0.94;
+  }
+
+  .atelier-studio-root .at-morgen-plan-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 10px;
+    min-width: 0;
+    border-radius: 15px;
+    padding: 14px 16px;
+    background:
+      radial-gradient(ellipse 60% 110% at 0% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 15%, transparent), transparent 70%),
+      linear-gradient(168deg, rgba(28, 25, 31, 0.95) 0%, rgba(18, 17, 23, 0.98) 100%);
+    border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 42%, rgba(244, 238, 228, 0.12));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 224, 0.09),
+      0 14px 32px -12px rgba(0, 0, 0, 0.52);
+  }
+
+  .atelier-studio-root .at-mp-prop-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: rgba(244, 238, 228, 0.038);
+    border: 1px solid rgba(244, 238, 228, 0.085);
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+.atelier-studio-root .at-mp-prop-row:hover {
+  background: rgba(244, 238, 228, 0.062);
+  border-color: rgba(244, 238, 228, 0.14);
+}
+
+.atelier-studio-root .at-mp-tiny-btn {
+  appearance: none;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.05);
+  color: var(--at-ink, #f4f0e8);
+  font-size: 10.5px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  border-radius: 7px;
+  height: auto;
+  padding: 3px 7px;
+  box-sizing: border-box;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.atelier-studio-root .at-mp-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--at-accent, #d9844e) !important;
+  border: 1px solid var(--at-accent, #d9844e) !important;
+  color: #14110e !important;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 5px 14px;
+  height: auto;
+  min-height: 29px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -6px rgba(217, 132, 78, 0.55);
+}
+
+.atelier-studio-root .at-plan-preview-block {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  z-index: 4;
+  pointer-events: auto;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2px;
+  border-radius: 10px;
+  border: 1.5px dashed color-mix(in srgb, var(--at-accent, #d9844e) 82%, #fff);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--frame-color, #d9844e) 26%, rgba(24, 22, 30, 0.9)) 0%,
+    color-mix(in srgb, var(--frame-color, #d9844e) 16%, rgba(17, 16, 22, 0.94)) 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.atelier-studio-root .at-plan-preview-block.is-compact {
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 9px;
+  border-radius: 9px;
+}
+
+.atelier-studio-root .at-plan-preview-block.is-micro {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 9px;
+  border-radius: 7px;
+}
+
+/* 8f. Day & Month Companion Side Panel Polish */
+.atelier-studio-root .at-day-side-panel .at-cal-memo-card,
+.atelier-studio-root .at-cal-layout .at-cal-memo-card {
+  background: linear-gradient(168deg, rgba(28, 28, 36, 0.86) 0%, rgba(19, 19, 25, 0.94) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.atelier-studio-root .at-cal-layout > .at-panel .at-event-chip.caldav {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--block-color, #7c98e8) 20%, rgba(25, 25, 33, 0.92)) 0%,
+    color-mix(in srgb, var(--block-color, #7c98e8) 12%, rgba(17, 17, 23, 0.96)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--block-color, #7c98e8) 38%, rgba(255, 255, 255, 0.06));
+  border-left: 3px solid var(--block-color, #7c98e8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 8g. Month View Grid & Luminous Today Cell Halo */
+.atelier-studio-root .at-cal-grid {
+  gap: 7px;
+}
+
+.atelier-studio-root .at-cal-dow {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: rgba(244, 238, 228, 0.44);
+  padding: 2px 0 8px;
+}
+
+.atelier-studio-root .at-cal-cell {
+  min-height: 82px;
+  padding: 9px 9px 8px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(26, 26, 33, 0.72) 0%, rgba(18, 18, 24, 0.88) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.032);
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-cal-cell:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.14));
+  background: linear-gradient(180deg, rgba(31, 30, 39, 0.88) 0%, rgba(21, 21, 28, 0.95) 100%);
+}
+
+.atelier-studio-root .at-cal-cell.outside {
+  opacity: 0.34;
+  background: rgba(16, 16, 22, 0.45);
+}
+
+.atelier-studio-root .at-cal-cell.today {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 76%, transparent);
+  background:
+    radial-gradient(ellipse 85% 75% at 12% 8%, color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(31, 25, 24, 0.92) 0%, rgba(20, 18, 22, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 208, 0.16),
+    0 0 0 1px color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent),
+    0 10px 24px -10px rgba(217, 132, 78, 0.36);
+}
+
+.atelier-studio-root .at-cal-cell.today .at-cal-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  color: #14100d;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(217, 132, 78, 0.55);
+}
+
+.atelier-studio-root .at-cal-cell.selected {
+  border-color: var(--at-accent, #d9844e);
+  box-shadow:
+    0 0 0 1.5px var(--at-accent, #d9844e),
+    0 10px 24px -10px rgba(0, 0, 0, 0.52);
+}
+
+.atelier-studio-root .at-cal-mini-ev {
+  font-size: 10.2px;
+  font-weight: 510;
+  padding: 2.5px 6px;
+  border-radius: 5px;
+  background: rgba(244, 238, 228, 0.065);
+  border-left: 2.5px solid var(--at-accent, #d9844e);
+  color: #f3eee5;
+}
+
+.atelier-studio-root .at-cal-pill {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border: 1px solid rgba(217, 132, 78, 0.26);
+}
+
+.atelier-studio-root .at-cal-pill.note {
+  border-color: rgba(82, 183, 136, 0.28);
+}
+
+.atelier-studio-root .at-cal-pill.event {
+  border-color: rgba(124, 152, 232, 0.3);
+}
+
+/* 8h. Year View Mini-Month Architectural Cards */
+.atelier-studio-root .at-year-grid {
+  gap: 14px;
+}
+
+.atelier-studio-root .at-mini-month {
+  background: linear-gradient(168deg, rgba(25, 25, 32, 0.9) 0%, rgba(16, 16, 22, 0.96) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  border-radius: 16px;
+  padding: 14px 15px 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 26px -14px rgba(0, 0, 0, 0.48);
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 170ms ease;
+}
+
+.atelier-studio-root .at-mini-month:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 238, 228, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 32px -14px rgba(0, 0, 0, 0.58);
+}
+
+.atelier-studio-root .at-mini-month.current {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 52%, transparent);
+  background:
+    radial-gradient(ellipse 85% 48% at 15% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent), transparent 72%),
+    linear-gradient(168deg, rgba(27, 24, 30, 0.94) 0%, rgba(16, 16, 22, 0.98) 100%);
+}
+
+.atelier-studio-root .at-mini-month-title {
+  font-size: 1.02rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.atelier-studio-root .at-mini-month-title .at-panel-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.055);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-mini-day {
+  border-radius: 6px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.atelier-studio-root .at-mini-day.today {
+  background: var(--at-accent, #d9844e);
+  color: #14100d;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
+}
+
+/* ---------- 9. FOCUS-VISIBLE ACCESSIBILITY ---------- */
+.atelier-studio-root :is(
+  .at-cal-toolbar .at-seg-btn,
+  .at-planify-layout:not(.at-homelab-layout) .at-planify-nav,
+  .at-planify-layout:not(.at-homelab-layout) .at-check-btn,
+  .at-board-move-sec,
+  .at-cal-cell,
+  .at-mini-day,
+  .at-mp-tiny-btn
+):focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+/* ---------- 10. WARM PARCHMENT (.theme-light) FULL CRAFT PARITY ---------- */
+.theme-light .atelier-studio-root .at-cal-toolbar .at-seg-group {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%);
+  border-color: rgba(34, 28, 22, 0.13);
+  box-shadow: 0 4px 14px -6px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar button.at-seg-btn,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-seg-btn {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: #6b635a;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-seg-btn:hover {
+  background: rgba(34, 28, 22, 0.05);
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-seg-btn.active {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.36);
+  color: #8f461a;
+  box-shadow: none;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row) {
+  background: #ffffff !important;
+  border-color: rgba(34, 28, 22, 0.14) !important;
+  color: #36302a !important;
+  box-shadow: 0 2px 8px -4px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn:hover,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn:hover,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row):hover {
+  background: #f5efe6 !important;
+  border-color: rgba(34, 28, 22, 0.22) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-cal-pane-toggle.active,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn.at-frames-toggle-btn.active,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-plan-day-btn.active {
+  background: rgba(184, 98, 44, 0.13) !important;
+  border-color: rgba(184, 98, 44, 0.42) !important;
+  color: #8f461a !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-phone-event-btn {
+  background-color: #f6e7db !important;
+  background-image: linear-gradient(180deg, rgba(184, 98, 44, 0.16) 0%, rgba(184, 98, 44, 0.1) 100%) !important;
+  border-color: rgba(184, 98, 44, 0.44) !important;
+  color: #873e15 !important;
+  box-shadow: 0 3px 10px -4px rgba(184, 98, 44, 0.22);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-phone-event-btn:hover {
+  background-color: #f1dccb !important;
+  background-image: none !important;
+  border-color: rgba(184, 98, 44, 0.62) !important;
+  color: #6b2f0e !important;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, rgba(34, 28, 22, 0.12));
+  color: #7c3b16;
+  box-shadow: 0 1px 2px rgba(34, 28, 22, 0.04);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta:hover,
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta.is-active {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, #ffffff);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 54%, transparent);
+  color: #5c280b;
+}
+
+/* Light Mode: Tasks Sidebar Dock & Liberated Open Canvas */
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 16px -6px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-section {
+  color: #8a7f74;
+  border-top-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav {
+  color: #5b524a;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav:hover {
+  background: rgba(34, 28, 22, 0.045);
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active {
+  background: linear-gradient(90deg, rgba(184, 98, 44, 0.14) 0%, rgba(184, 98, 44, 0.06) 100%);
+  border-color: rgba(184, 98, 44, 0.34);
+  box-shadow: inset 2.5px 0 0 #b8622c;
+  color: #8f461a;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-count {
+  color: #8a7f74;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active .at-planify-count {
+  color: #8f461a;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-ctx-popover {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(184, 98, 44, 0.36);
+  box-shadow: 0 12px 28px -8px rgba(34, 28, 22, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+  background-color: #faf6f0;
+  background-image: linear-gradient(180deg, rgba(250, 246, 240, 0.94) 0%, #faf6f0 32%);
+  border-top-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer-new-list {
+  border-color: rgba(34, 28, 22, 0.18);
+  background: rgba(34, 28, 22, 0.03);
+  color: #4a423a;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-panel-head {
+  border-bottom-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-panel-head .at-panel-title,
+.theme-light .atelier-studio-root .at-day-grid-panel .at-panel-title,
+.theme-light .atelier-studio-root .at-day-side-panel .at-panel-title,
+.theme-light .atelier-studio-root .at-week-header .at-panel-title,
+.theme-light .atelier-studio-root .at-cal-layout > .at-panel .at-panel-title,
+.theme-light .atelier-studio-root .at-cal-header .at-panel-title {
+  color: #1c1917 !important;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.13);
+  box-shadow: 0 3px 10px -5px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row:focus-within,
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row.has-draft {
+  background: #ffffff;
+  border-color: rgba(184, 98, 44, 0.55);
+  box-shadow: 0 0 0 2px rgba(184, 98, 44, 0.14), 0 8px 20px -8px rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-task-composer-card,
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item.is-inline-expanded {
+  background: #ffffff;
+  border-color: rgba(184, 98, 44, 0.42);
+  box-shadow: 0 12px 30px -8px rgba(34, 28, 22, 0.13);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-tasks-band {
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(ellipse 62% 130% at 0% 0%, rgba(184, 98, 44, 0.11), transparent 72%),
+    linear-gradient(168deg, #fffdf9 0%, #faf3e8 100%);
+  border-color: rgba(184, 98, 44, 0.34);
+  border-left-color: #b8622c;
+  box-shadow: 0 8px 22px -10px rgba(34, 28, 22, 0.09);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-head::before {
+  border-color: rgba(34, 28, 22, 0.38);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) details.at-task-group[open] > .at-task-group-head::before {
+  border-color: #b8622c;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-lbl,
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-logbook-date {
+  color: #6b6157;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-cnt {
+  background: rgba(34, 28, 22, 0.06);
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #5f574f;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 16px -6px rgba(34, 28, 22, 0.06);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded) {
+  border-bottom-color: rgba(34, 28, 22, 0.075);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded):hover {
+  background: #faf6ef;
+  box-shadow: inset 2.5px 0 0 #b8622c;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-text {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item:hover .at-focus-text {
+  color: #14110f;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn,
+.theme-light .atelier-studio-root .at-day-layout .at-check-btn,
+.theme-light .atelier-studio-root .at-cal-layout .at-check-btn {
+  border-color: rgba(34, 28, 22, 0.32);
+  background: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.urgent,
+.theme-light .atelier-studio-root .at-day-layout .at-check-btn.urgent,
+.theme-light .atelier-studio-root .at-cal-layout .at-check-btn.urgent {
+  border-color: #b8622c;
+  background: rgba(184, 98, 44, 0.08);
+  box-shadow: 0 0 0 3px rgba(184, 98, 44, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn:hover,
+.theme-light .atelier-studio-root .at-day-layout .at-check-btn:hover,
+.theme-light .atelier-studio-root .at-cal-layout .at-check-btn:hover {
+  border-color: #b8622c;
+  background: rgba(184, 98, 44, 0.16);
+  box-shadow: 0 0 0 4px rgba(184, 98, 44, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-task-inp {
+  border-color: rgba(34, 28, 22, 0.16);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-section-task-inp:focus {
+  background: #ffffff;
+  border-color: #b8622c;
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-home-empty-card {
+  background-color: #ffffff;
+  background-image: linear-gradient(168deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 14px -6px rgba(34, 28, 22, 0.06);
+}
+
+/* Light Mode: Kanban Board & Projects Overview */
+.theme-light .atelier-studio-root .at-board-col {
+  background-color: #f6f1e8;
+  background-image: linear-gradient(180deg, #f6f1e8 0%, #efe9df 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 16px -8px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-board-col-head {
+  border-bottom-color: rgba(34, 28, 22, 0.09);
+}
+
+.theme-light .atelier-studio-root .at-board-col-title {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-board-card {
+  background-color: #ffffff;
+  background-image: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 3px 10px -4px rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-board-card:hover {
+  border-color: rgba(184, 98, 44, 0.44);
+  box-shadow: 0 12px 24px -10px rgba(34, 28, 22, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-board-card.is-selected {
+  border-color: rgba(184, 98, 44, 0.68);
+  background-color: #fff8f1;
+  background-image: linear-gradient(168deg, #fff8f1 0%, #fcf1e5 100%);
+  box-shadow: 0 0 0 1px rgba(184, 98, 44, 0.25);
+}
+
+.theme-light .atelier-studio-root .at-board-card-title {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-board-card-foot {
+  border-top-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-board-add-col {
+  background: rgba(34, 28, 22, 0.025);
+  border-color: rgba(34, 28, 22, 0.16);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card {
+  background-color: #ffffff;
+  background-image: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 14px -4px rgba(34, 28, 22, 0.06);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card:hover {
+  border-color: color-mix(in srgb, var(--proj-color, #b8622c) 46%, rgba(34, 28, 22, 0.16));
+  box-shadow: 0 14px 28px -10px rgba(34, 28, 22, 0.12);
+}
+
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card-title {
+  color: #1c1917;
+}
+
+/* Light Mode: Flagship Calendar Timepiece (Day / Week / Month / Year) */
+.theme-light .atelier-studio-root .at-day-grid-panel,
+.theme-light .atelier-studio-root .at-day-side-panel,
+.theme-light .atelier-studio-root .at-cal-layout > .at-panel,
+.theme-light .atelier-studio-root .at-week-tg {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.12);
+  box-shadow: 0 8px 26px -12px rgba(34, 28, 22, 0.09);
+}
+
+.theme-light .atelier-studio-root .at-day-grid-panel .at-panel-head,
+.theme-light .atelier-studio-root .at-day-side-panel .at-panel-head,
+.theme-light .atelier-studio-root .at-cal-layout > .at-panel .at-cal-header,
+.theme-light .atelier-studio-root .at-cal-layout > .at-panel .at-panel-head {
+  border-bottom-color: rgba(34, 28, 22, 0.09);
+}
+
+.theme-light .atelier-studio-root .at-day-grid-panel .at-panel-head .at-panel-meta {
+  background: rgba(34, 28, 22, 0.055);
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #5f574f;
+}
+
+.theme-light .atelier-studio-root .at-timegrid .at-hour-label {
+  color: #82786d;
+  border-right-color: rgba(34, 28, 22, 0.08);
+}
+
+.theme-light .atelier-studio-root .at-timegrid .at-hour-row {
+  border-top-color: rgba(34, 28, 22, 0.085);
+}
+
+.theme-light .atelier-studio-root .at-timegrid .at-hour-row::after {
+  border-top-color: rgba(34, 28, 22, 0.045);
+}
+
+.theme-light .atelier-studio-root .at-timegrid .at-hour-row.interactive:hover {
+  background: rgba(34, 28, 22, 0.03);
+}
+
+.theme-light .atelier-studio-root .at-event-chip.at-time-block {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--block-color, #b8622c) 17%, #ffffff) 0%,
+    color-mix(in srgb, var(--block-color, #b8622c) 11%, #fdfaf5) 100%
+  );
+  border-color: color-mix(in srgb, var(--block-color, #b8622c) 38%, rgba(34, 28, 22, 0.1));
+  border-left: 3px solid var(--block-color, #b8622c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 3px 10px -4px rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-event-chip.at-time-block:hover,
+.theme-light .atelier-studio-root .at-event-chip.at-time-block:focus-within {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--block-color, #b8622c) 24%, #ffffff) 0%,
+    color-mix(in srgb, var(--block-color, #b8622c) 16%, #fcf7ef) 100%
+  );
+  border-color: color-mix(in srgb, var(--block-color, #b8622c) 62%, rgba(34, 28, 22, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px -6px rgba(34, 28, 22, 0.15);
+}
+
+.theme-light .atelier-studio-root .at-event-chip.at-time-block .at-block-time {
+  color: color-mix(in srgb, var(--block-color, #b8622c) 78%, #1c1917);
+}
+
+.theme-light .atelier-studio-root .at-event-chip.at-time-block .at-block-title {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-event-chip.at-time-block .at-block-dur {
+  color: #5f574f;
+}
+
+.theme-light .atelier-studio-root .at-week-tg-head {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%);
+  border-bottom-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-week-tg-head .at-week-col.at-week-tg-colhead,
+.theme-light .atelier-studio-root .at-week-tg-col,
+.theme-light .atelier-studio-root .at-week-tg-corner,
+.theme-light .atelier-studio-root .at-week-tg-gutter {
+  border-right-color: rgba(34, 28, 22, 0.085);
+}
+
+.theme-light .atelier-studio-root .at-week-tg-gutter {
+  background: #faf6ef;
+}
+
+.theme-light .atelier-studio-root .at-week-tg-hour {
+  color: #82786d;
+}
+
+.theme-light .atelier-studio-root .at-week-tg-head .at-week-col.at-week-tg-colhead.today {
+  background: linear-gradient(180deg, rgba(184, 98, 44, 0.14) 0%, rgba(184, 98, 44, 0.02) 100%);
+  box-shadow: inset 0 2px 0 #b8622c;
+}
+
+.theme-light .atelier-studio-root .at-week-tg-head .at-week-col.today .at-week-dow,
+.theme-light .atelier-studio-root .at-week-tg-head .at-week-col.today .at-week-daynum {
+  color: #8f461a;
+}
+
+.theme-light .atelier-studio-root .at-week-tg-col.today {
+  background: rgba(184, 98, 44, 0.04);
+}
+
+.theme-light .atelier-studio-root .at-week-allday-chip {
+  background: color-mix(in srgb, var(--block-color, #b8622c) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--block-color, #b8622c) 30%, rgba(34, 28, 22, 0.08));
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-week-grid .at-week-col {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 14px -6px rgba(34, 28, 22, 0.06);
+}
+
+.theme-light .atelier-studio-root .at-frame-overlay {
+  border-color: color-mix(in srgb, var(--frame-color, #b8622c) 38%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--frame-color, #b8622c) 9%, transparent) 0%,
+    color-mix(in srgb, var(--frame-color, #b8622c) 3%, transparent) 100%
+  );
+}
+
+.theme-light .atelier-studio-root .at-frame-label {
+  color: color-mix(in srgb, var(--frame-color, #b8622c) 80%, #1c1917);
+  opacity: 0.85;
+}
+
+.theme-light .atelier-studio-root .at-frame-overlay:not(.is-week) .at-frame-label {
+  color: color-mix(in srgb, var(--frame-color, #b8622c) 88%, #1c1917);
+  background: color-mix(in srgb, var(--frame-color, #b8622c) 12%, rgba(255, 255, 255, 0.86));
+  border-color: color-mix(in srgb, var(--frame-color, #b8622c) 34%, transparent);
+  opacity: 0.96;
+}
+
+.theme-light .atelier-studio-root .at-day-side-panel .at-cal-memo-card,
+.theme-light .atelier-studio-root .at-cal-layout .at-cal-memo-card {
+  background: #faf6ef;
+  border-color: rgba(34, 28, 22, 0.1);
+  box-shadow: none;
+}
+
+.theme-light .atelier-studio-root .at-cal-layout > .at-panel .at-event-chip.caldav {
+  background: color-mix(in srgb, var(--block-color, #4f72d4) 12%, #ffffff);
+  border-color: color-mix(in srgb, var(--block-color, #4f72d4) 34%, rgba(34, 28, 22, 0.08));
+  border-left-color: var(--block-color, #4f72d4);
+  color: #1c1917;
+}
+
+/* Light Mode: Month Grid & Year Cards */
+.theme-light .atelier-studio-root .at-cal-dow {
+  color: #7c7166;
+}
+
+.theme-light .atelier-studio-root .at-cal-cell {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf7f2 100%);
+  border-color: rgba(34, 28, 22, 0.1);
+  box-shadow: none;
+}
+
+.theme-light .atelier-studio-root .at-cal-cell:hover {
+  background-color: #f5efe6;
+  background-image: none;
+  border-color: rgba(184, 98, 44, 0.42);
+}
+
+.theme-light .atelier-studio-root .at-cal-cell.outside {
+  background-color: #f4efe7;
+  background-image: none;
+  opacity: 0.48;
+}
+
+.theme-light .atelier-studio-root .at-cal-cell.today {
+  background-color: #fffdf9;
+  background-image: radial-gradient(ellipse 85% 75% at 12% 8%, rgba(184, 98, 44, 0.15), transparent 72%);
+  border-color: rgba(184, 98, 44, 0.7);
+  box-shadow: 0 8px 20px -10px rgba(184, 98, 44, 0.25);
+}
+
+.theme-light .atelier-studio-root .at-cal-cell.today .at-cal-num {
+  background: #b8622c;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(184, 98, 44, 0.35);
+}
+
+.theme-light .atelier-studio-root .at-cal-mini-ev {
+  background: rgba(34, 28, 22, 0.055);
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-mini-month {
+  background-color: #ffffff;
+  background-image: linear-gradient(168deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: 0 4px 16px -6px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-mini-month.current {
+  border-color: rgba(184, 98, 44, 0.48);
+  background-color: #ffffff;
+  background-image: radial-gradient(ellipse 85% 48% at 15% 0%, rgba(184, 98, 44, 0.12), transparent 72%);
+}
+
+.theme-light .atelier-studio-root .at-mini-month-title .at-panel-meta {
+  background: rgba(34, 28, 22, 0.06);
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #5f574f;
+}
+
+.theme-light .atelier-studio-root .at-mini-day.today {
+  background: #b8622c;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(184, 98, 44, 0.25);
+}
+
+/* ---------- 11. CONTAINER QUERIES (SPLIT-PANE 960x840) & MOBILE 390x844 ---------- */
+@container at-tasks-stage (max-width: 680px) {
+  .at-panel-head .at-tasks-stage-acts {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .at-projects-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container at-tasks-stage (max-width: 520px) {
+  .at-focus-list > .at-focus-item:not(.is-inline-expanded) {
+    flex-wrap: wrap;
+    row-gap: 7px;
+    column-gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .at-focus-list.at-tasks-compact > .at-focus-item:not(.is-inline-expanded) {
+    row-gap: 4px;
+    padding: 6px 10px;
+  }
+
+  .at-focus-list > .at-focus-item:not(.is-inline-expanded) > .at-focus-left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .at-focus-list > .at-focus-item:not(.is-inline-expanded) .at-focus-text {
+    white-space: normal;
+    line-height: 1.38;
+  }
+}
+
+@container at-studio (max-width: 1024px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .atelier-studio-root .at-day-layout {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .atelier-studio-root .at-day-layout {
+    gap: 16px;
+  }
+}
+
+@container at-studio (max-width: 900px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+    background-color: transparent;
+    background-image: none;
+    border-top: none;
+    padding: 0 0 0 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+    background-color: transparent;
+    background-image: none;
+    border-top: none;
+    padding: 0 0 0 6px;
+  }
+}
+
+@container at-studio (max-width: 760px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar {
+    max-height: none;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+    background: transparent;
+    border-top: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar {
+    max-height: none;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav.active {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer,
+  .theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-side-footer {
+    background: transparent;
+    border-top: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-planify-sidebar {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel {
+    padding: 0 0 18px;
+    gap: 12px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-projects-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded) {
+    flex-wrap: wrap;
+    row-gap: 7px;
+    column-gap: 8px;
+    padding: 11px 12px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list).at-tasks-compact > .at-focus-item:not(.is-inline-expanded) {
+    row-gap: 4px;
+    padding: 6px 10px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item:not(.is-inline-expanded) > .at-focus-left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-text {
+    white-space: normal;
+    line-height: 1.38;
+  }
+
+  .atelier-studio-root .at-day-grid-panel,
+  .atelier-studio-root .at-day-side-panel,
+  .atelier-studio-root .at-cal-layout > .at-panel,
+  .atelier-studio-root .at-week-tg {
+    border-radius: 15px;
+  }
+
+  .atelier-studio-root .at-cal-grid {
+    gap: 4px;
+  }
+
+  .atelier-studio-root .at-cal-cell {
+    min-height: 54px;
+    padding: 5px 4px;
+    border-radius: 9px;
+  }
+
+  .atelier-studio-root .at-cal-cell.today .at-cal-num {
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  .atelier-studio-root .at-morgen-plan-banner {
+    padding: 11px 12px;
+  }
+}
+
+/* ---------- 12. COARSE-POINTER TOUCH ERGONOMICS (44PX TARGETS) ---------- */
+@media (hover: none), (pointer: coarse) {
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-focus-play,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-sub-add-trigger,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-hover-sched,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item .at-logbook-restore,
+  .atelier-studio-root .at-day-layout .at-focus-item .at-focus-play,
+  .atelier-studio-root .at-cal-layout .at-focus-item .at-focus-play {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root .at-cal-toolbar .at-seg-btn {
+    min-block-size: 38px;
+    height: 38px;
+  }
+
+  .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn,
+  .atelier-studio-root .at-cal-toolbar .at-morgen-frames-grp > .at-action-btn,
+  .atelier-studio-root .at-cal-toolbar .at-frames-edit-btn,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-task-filter-inp,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-filter-toggle,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-view-menu-btn,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-expand-all-btn,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-tasks-stage-acts .at-add-task-cta {
+    min-block-size: 44px !important;
+    height: 44px !important;
+  }
+
+  .atelier-studio-root .at-cal-toolbar .at-top-actions > .at-action-btn.at-cal-nav-ico-btn,
+  .atelier-studio-root .at-cal-toolbar .at-cal-nav-ico-btn,
+  .atelier-studio-root .at-cal-toolbar .at-frames-edit-btn {
+    min-inline-size: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav {
+    min-block-size: 44px;
+  }
+
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn,
+  .atelier-studio-root .at-day-layout .at-check-btn,
+  .atelier-studio-root .at-cal-layout .at-check-btn {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ---------- 13. DECLUTTERED TASK INSPECTOR MODAL (THINGS 3 × LINEAR CRAFT) ---------- */
+.modal.atelier-modal.at-task-modal-shell {
+  width: min(544px, 92vw) !important;
+  max-width: 92vw !important;
+  max-height: min(86dvh, 700px) !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  border-radius: 17px !important;
+  background-color: #131318 !important;
+  background-image: linear-gradient(180deg, rgba(25, 25, 32, 0.98) 0%, rgba(15, 15, 20, 0.99) 100%) !important;
+  border: 1px solid rgba(244, 238, 228, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 28px 72px -12px rgba(0, 0, 0, 0.72) !important;
+  box-sizing: border-box;
+}
+
+.modal.atelier-modal.at-task-modal-shell > .modal-title:empty {
+  display: none !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell > .modal-close-button {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  z-index: 16;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: rgba(244, 238, 228, 0.56);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell > .modal-close-button:hover {
+  background: rgba(244, 238, 228, 0.08);
+  color: #f6f2ea;
+}
+
+.modal.atelier-modal.at-task-modal-shell > .modal-content.at-task-modal {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Compact Pinned Header (zero jargon, zero duplicate heading) */
+.modal.atelier-modal.at-task-modal-shell .at-tm-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 46px 10px 20px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.075);
+  background: rgba(244, 238, 228, 0.014);
+  box-sizing: border-box;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-proj-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--at-accent, #d9844e);
+  box-shadow: 0 0 0 2px rgba(244, 238, 228, 0.08);
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-context-label {
+  font-family: var(--at-sans);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  color: rgba(244, 238, 228, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-source-link {
+  padding: 4px 8px !important;
+  height: auto !important;
+  min-height: 26px !important;
+  border-radius: 7px !important;
+  font-size: 11.5px !important;
+  font-weight: 520 !important;
+  color: rgba(244, 238, 228, 0.56) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-source-link:hover {
+  color: #f6cfa9 !important;
+  background: rgba(244, 238, 228, 0.055) !important;
+}
+
+/* Cleanly Scrollable Body */
+.modal.atelier-modal.at-task-modal-shell .at-tm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+
+/* Editorial Title Input (borderless, zero boxy "TASK" chrome) */
+.modal.atelier-modal.at-task-modal-shell .at-tm-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp {
+  width: 100%;
+  height: auto !important;
+  min-height: 32px !important;
+  padding: 2px 0 8px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.08) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: var(--at-sans) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.018em !important;
+  line-height: 1.32 !important;
+  color: #f6f2ea !important;
+  transition: border-color 140ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp::placeholder {
+  color: rgba(244, 238, 228, 0.34);
+  font-weight: 500;
+}
+
+.modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp:hover {
+  border-bottom-color: rgba(244, 238, 228, 0.16) !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp:focus {
+  border-bottom-color: color-mix(in srgb, var(--at-accent, #d9844e) 68%, transparent) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Aligned 2-Column Due & Project Grid (exact pixel baseline alignment) */
+.modal.atelier-modal.at-task-modal-shell .at-tm-context {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-context-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-context-row .at-ed-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Remove visually hidden sync <input type="date"> from flex flow so Due & Project labels align to 0px */
+.modal.atelier-modal.at-task-modal-shell .at-ed-field > .at-sr-sync-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-context-row .at-ed-field > label {
+  font-size: 10px !important;
+  font-weight: 680 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase;
+  line-height: 1.2 !important;
+  color: rgba(244, 238, 228, 0.48) !important;
+  margin: 0 !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-ed-date-trigger,
+.modal.atelier-modal.at-task-modal-shell .at-tm-context-row select:not(.at-sr-sync-select) {
+  height: 35px !important;
+  min-height: 35px !important;
+  border-radius: 9px !important;
+  font-size: 12.5px !important;
+}
+
+/* Whisper-Quiet Quick-Date Strip */
+.modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-top: -1px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip {
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.46) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip:hover {
+  background: rgba(244, 238, 228, 0.055) !important;
+  color: rgba(244, 238, 228, 0.88) !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent) !important;
+  color: #f6cfa9 !important;
+  font-weight: 580 !important;
+}
+
+/* Calm Single-Row Property Strip */
+.modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill {
+  height: 27px !important;
+  min-height: 27px !important;
+  padding: 0 9px !important;
+  gap: 4.5px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(244, 238, 228, 0.09) !important;
+  background: rgba(244, 238, 228, 0.018) !important;
+  color: rgba(244, 238, 228, 0.56) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill:hover {
+  background: rgba(244, 238, 228, 0.06) !important;
+  border-color: rgba(244, 238, 228, 0.18) !important;
+  color: #f4eee4 !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill.has-val {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 20, 18, 0.9)) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, transparent) !important;
+  color: #fad3ad !important;
+  font-weight: 560 !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill.is-open {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, rgba(28, 21, 18, 0.95)) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 66%, transparent) !important;
+  color: #ffffff !important;
+}
+
+/* Slim Expandable Property Trays (zero nested bordered boxes) */
+.modal.atelier-modal.at-task-modal-shell .at-tm-tray-host {
+  margin-top: -3px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-meta-tray {
+  padding: 10px 12px;
+  gap: 7px;
+  border-radius: 11px;
+  background: rgba(244, 238, 228, 0.026);
+  border: 1px solid rgba(244, 238, 228, 0.095);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Ultra-Slim 1-Line Time Block Tray */
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-tray {
+  padding: 8px 10px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(14, 14, 19, 0.6);
+  box-sizing: border-box;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-pair:focus-within {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-inp {
+  width: auto !important;
+  min-width: 78px;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 2px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-variant-numeric: tabular-nums;
+  color: #f4eee4 !important;
+  color-scheme: dark;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-inp:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-inp::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-dash {
+  color: rgba(244, 238, 228, 0.38);
+  font-size: 11px;
+  user-select: none;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  margin: 0 !important;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.03);
+  color: rgba(244, 238, 228, 0.72) !important;
+  font-size: 11.5px !important;
+  font-weight: 520 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill:hover {
+  border-color: rgba(244, 238, 228, 0.22);
+  color: #f4eee4 !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill.is-checked {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  color: #fad3ad !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--at-accent, #d9844e);
+  cursor: pointer;
+}
+
+.modal.atelier-modal.at-task-modal-shell select.at-tm-phone-rem {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 24px 0 9px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  width: auto !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-clear {
+  margin-left: auto;
+  font-size: 11.5px !important;
+  padding: 3px 6px !important;
+  height: auto !important;
+  min-height: 24px !important;
+  color: rgba(244, 238, 228, 0.5) !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-time-clear:hover {
+  color: #f6cfa9 !important;
+}
+
+/* Calm Collapsible Subtasks Section */
+.modal.atelier-modal.at-task-modal-shell .at-modal-calm-details {
+  border-top: 1px solid rgba(244, 238, 228, 0.075);
+  padding-top: 9px;
+  margin-top: 2px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-modal-calm-summary {
+  font-size: 12px;
+  font-weight: 550;
+  color: rgba(244, 238, 228, 0.62);
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-modal-calm-summary:hover {
+  color: #f4eee4;
+}
+
+/* Pinned Sticky Footer + Upward More ⋯ Menu */
+.modal.atelier-modal.at-task-modal-shell .at-tm-foot {
+  position: relative;
+  z-index: 12;
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 11px 20px 13px !important;
+  border-top: 1px solid rgba(244, 238, 228, 0.08) !important;
+  background-color: #131318;
+  background-image: linear-gradient(180deg, rgba(19, 19, 25, 0.96) 0%, #111116 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-foot-left,
+.modal.atelier-modal.at-task-modal-shell .at-tm-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-foot-btn,
+.modal.atelier-modal.at-task-modal-shell .at-tm-cancel-btn {
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 530 !important;
+  background: rgba(244, 238, 228, 0.038) !important;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  color: rgba(244, 238, 228, 0.78) !important;
+  box-shadow: none !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-foot-btn:hover,
+.modal.atelier-modal.at-task-modal-shell .at-tm-cancel-btn:hover {
+  background: rgba(244, 238, 228, 0.08) !important;
+  border-color: rgba(244, 238, 228, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-btn {
+  width: 31px !important;
+  min-width: 31px !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  color: rgba(244, 238, 228, 0.68) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-btn:hover,
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-btn.active {
+  background: rgba(244, 238, 228, 0.085) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 45%, rgba(244, 238, 228, 0.18)) !important;
+  color: #fad3ad !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-menu {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 0;
+  z-index: 40;
+  min-width: 186px;
+  padding: 5px;
+  border-radius: 12px;
+  background-color: #181820;
+  background-image: linear-gradient(180deg, rgba(28, 28, 36, 0.99) 0%, rgba(18, 18, 24, 0.99) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.64);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-menu.is-open {
+  display: flex;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-item {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px !important;
+  height: auto !important;
+  min-height: 30px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.86) !important;
+  font-family: var(--at-sans);
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-more-item:hover {
+  background: rgba(244, 238, 228, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-del-btn {
+  height: auto !important;
+  padding: 4px 6px !important;
+  font-size: 12px !important;
+  font-weight: 520 !important;
+  color: rgba(232, 137, 123, 0.82) !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-del-btn:hover {
+  color: #f8b4aa !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell .at-tm-save-btn {
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 15px !important;
+  border-radius: 999px !important;
+  font-size: 12.2px !important;
+  font-weight: 600 !important;
+}
+
+.modal.atelier-modal.at-task-modal-shell :is(
+  .at-tm-source-link,
+  .at-tm-quick-sched .at-quick-chip,
+  .at-tm-prop-bar .at-meta-pill,
+  .at-tm-foot-btn,
+  .at-tm-more-btn,
+  .at-tm-more-item,
+  .at-tm-del-btn,
+  .at-tm-cancel-btn,
+  .at-tm-save-btn
+):focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+/* Warm Parchment (.theme-light) Parity for Decluttered Task Modal */
+.theme-light .modal.atelier-modal.at-task-modal-shell {
+  background-color: #faf8f4 !important;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf7f1 100%) !important;
+  border: 1px solid rgba(34, 28, 22, 0.15) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 64px -10px rgba(34, 28, 22, 0.2) !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell > .modal-close-button {
+  color: #575049;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell > .modal-close-button:hover {
+  background: rgba(34, 28, 22, 0.07);
+  color: #1c1917;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-head {
+  border-bottom-color: rgba(34, 28, 22, 0.09);
+  background: rgba(34, 28, 22, 0.02);
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-proj-dot {
+  box-shadow: 0 0 0 2px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-context-label {
+  color: #2a241e !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-source-link {
+  color: #6b6258 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-source-link:hover {
+  color: #8f461a !important;
+  background: rgba(34, 28, 22, 0.05) !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp {
+  color: #1c1917 !important;
+  border-bottom-color: rgba(34, 28, 22, 0.11) !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp::placeholder {
+  color: #9b9186;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell input.at-tm-title-inp:focus {
+  border-bottom-color: rgba(184, 98, 44, 0.65) !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-context-row .at-ed-field > label {
+  color: #5a524a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip {
+  color: #6f665c !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip:hover {
+  background: rgba(34, 28, 22, 0.055) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip.active {
+  background: rgba(184, 98, 44, 0.13) !important;
+  border-color: rgba(184, 98, 44, 0.36) !important;
+  color: #8f461a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill {
+  border-color: rgba(34, 28, 22, 0.12) !important;
+  background: rgba(34, 28, 22, 0.025) !important;
+  color: #5b524a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill:hover {
+  background: rgba(34, 28, 22, 0.065) !important;
+  border-color: rgba(34, 28, 22, 0.22) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill.has-val {
+  background: rgba(184, 98, 44, 0.12) !important;
+  border-color: rgba(184, 98, 44, 0.4) !important;
+  color: #8f461a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill.is-open {
+  background: rgba(184, 98, 44, 0.2) !important;
+  border-color: rgba(184, 98, 44, 0.62) !important;
+  color: #6b2f0e !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-meta-tray {
+  background: rgba(34, 28, 22, 0.028);
+  border-color: rgba(34, 28, 22, 0.11);
+  box-shadow: none;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-time-pair {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.15);
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-time-inp {
+  color: #1c1917 !important;
+  color-scheme: light;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-time-dash {
+  color: #8a7f74;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #4a423a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill.is-checked {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.42);
+  color: #8f461a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-time-clear {
+  color: #6b6258 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-modal-calm-details {
+  border-top-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-modal-calm-summary {
+  color: #5b524a;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-foot {
+  background-color: #f7f3ec;
+  background-image: linear-gradient(180deg, #faf7f1 0%, #f5efe6 100%);
+  border-top-color: rgba(34, 28, 22, 0.1) !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-foot-btn,
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-cancel-btn,
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-btn {
+  background: #ffffff !important;
+  border-color: rgba(34, 28, 22, 0.14) !important;
+  color: #36302a !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-foot-btn:hover,
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-cancel-btn:hover,
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-btn:hover,
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-btn.active {
+  background: #efe9df !important;
+  border-color: rgba(34, 28, 22, 0.24) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-menu {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
+  border-color: rgba(34, 28, 22, 0.14);
+  box-shadow: 0 16px 38px rgba(34, 26, 18, 0.16);
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-item {
+  color: #26211c !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-more-item:hover {
+  background: rgba(34, 28, 22, 0.06) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .modal.atelier-modal.at-task-modal-shell .at-tm-del-btn {
+  color: #b84237 !important;
+}
+
+/* Mobile 390x844 & Coarse-Pointer Ergonomics for Task Inspector Modal */
+@media (max-width: 640px) {
+  .modal.atelier-modal.at-task-modal-shell {
+    width: min(544px, 95vw) !important;
+    max-width: 95vw !important;
+    max-height: 88dvh !important;
+    border-radius: 15px !important;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-head {
+    padding: 10px 48px 10px 15px;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-body {
+    padding: 13px 15px 12px;
+    gap: 11px;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-context-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-foot {
+    padding: 10px 15px max(12px, env(safe-area-inset-bottom)) !important;
+    gap: 8px;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-foot-left,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-foot-right {
+    flex-wrap: wrap;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-foot-right {
+    margin-left: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .modal.atelier-modal.at-task-modal-shell .at-tm-head {
+    padding-right: 54px;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-foot-btn,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-more-btn,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-cancel-btn,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-save-btn,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill {
+    min-block-size: 40px !important;
+    height: auto !important;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-more-btn {
+    min-inline-size: 40px !important;
+    width: 40px !important;
+  }
+
+  .modal.atelier-modal.at-task-modal-shell .at-tm-more-item {
+    min-block-size: 42px !important;
+  }
+}
+
+/* ---------- 15. FULL-CARD EDITORIAL TASK ROWS (CALM TYPOGRAPHY, ZERO COLORED BLOBS) ---------- */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list) > .at-focus-item.at-task-card-row:not(.is-inline-expanded) {
+  display: block;
+  padding: 13px 16px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-pinned-list .at-focus-item.at-task-card-row:not(.is-inline-expanded) {
+  display: block;
+  padding: 11px 10px;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-gutter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-pin-badge {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-card-row .at-focus-text {
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13.8px;
+  font-weight: 510;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: #f4efe6;
+}
+
+.atelier-studio-root .at-inline-code {
+  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(244, 238, 228, 0.065);
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  color: #e9dcc9;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-card-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin: -3px 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-preview {
+  font-size: 12.2px;
+  line-height: 1.46;
+  color: rgba(226, 219, 208, 0.58);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-preview .at-inline-code {
+  font-size: 0.88em;
+  padding: 0 4px;
+  color: rgba(236, 226, 212, 0.8);
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-inline-link {
+  appearance: none;
+  display: inline;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 82%, #f4efe6);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-inline-link:hover {
+  color: var(--at-accent, #d9844e);
+  text-decoration-color: var(--at-accent, #d9844e);
+}
+
+/* Calm Typographic Metadata Row (Zero Loud Colored Blobs) */
+.atelier-studio-root .at-task-card-row .at-task-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-subtask-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 1px 0;
+  margin: 0;
+  min-height: 20px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(230, 223, 212, 0.68);
+  font-size: 11.4px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.atelier-studio-root .at-task-card-row .at-subtask-pill:hover {
+  background: transparent;
+  border-color: transparent;
+  color: #f4efe6;
+}
+
+.atelier-studio-root .at-task-card-row .at-subtask-pill.is-done {
+  background: transparent;
+  border-color: transparent;
+  color: #7cc99d;
+}
+
+.atelier-studio-root .at-task-card-row .at-sub-prog-track {
+  display: inline-block;
+  width: 24px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.13);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-task-card-row .at-sub-prog-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-task-card-row .at-subtask-pill.is-done .at-sub-prog-fill {
+  background: #6cc293;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-pri-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1.5px 7.5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 10.6px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+  color: rgba(230, 223, 212, 0.7);
+}
+
+.atelier-studio-root .at-task-card-row .at-est-badge,
+.atelier-studio-root .at-task-card-row .at-rec-badge,
+.atelier-studio-root .at-task-card-row .at-evening-badge,
+.atelier-studio-root .at-task-card-row .at-task-section-pill,
+.atelier-studio-root .at-task-card-row .at-task-note-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11.4px;
+  font-weight: 480;
+  font-variant-numeric: tabular-nums;
+  color: rgba(218, 210, 198, 0.56);
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-link-chip {
+  height: auto;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 82%, #f4efe6);
+}
+
+.atelier-studio-root .at-task-card-row .at-task-note-link-chip:hover {
+  color: var(--at-accent, #d9844e);
+  background: transparent;
+}
+
+.atelier-studio-root .at-task-card-row .at-deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 11.4px;
+  font-weight: 500;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-tag-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-height: 20px;
+  padding: 1px 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(208, 200, 188, 0.5);
+  font-size: 11.4px;
+  font-weight: 480;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.atelier-studio-root .at-task-card-row .at-task-tag-pill:hover,
+.atelier-studio-root .at-task-card-row .at-task-tag-pill.active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--at-accent, #d9844e);
+}
+
+.atelier-studio-root .at-task-card-row .at-task-tag-pill.active {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Compact Mode respects tighter rhythm & hides note preview */
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list:not(.at-pinned-list).at-tasks-compact > .at-focus-item.at-task-card-row:not(.is-inline-expanded) {
+  padding: 7px 12px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-card-row .at-task-card-body {
+  gap: 2px;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-card-row .at-focus-text {
+  -webkit-line-clamp: 1;
+  font-size: 12.8px;
+  line-height: 1.32;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-card-row .at-task-note-preview {
+  display: none;
+}
+
+.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel .at-focus-list.at-tasks-compact .at-task-card-row .at-task-meta-row {
+  gap: 4px 10px;
+  margin-top: 0;
+}
+
+/* Warm Parchment (.theme-light) Full-Card Editorial Parity */
+.theme-light .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-card-row .at-focus-text {
+  color: #1f1b17;
+}
+
+.theme-light .atelier-studio-root .at-inline-code {
+  background: rgba(45, 36, 27, 0.065);
+  border-color: rgba(45, 36, 27, 0.11);
+  color: #4b3d30;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-note-preview {
+  color: rgba(54, 45, 36, 0.66);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-note-preview .at-inline-code {
+  color: rgba(42, 34, 26, 0.84);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-note-inline-link {
+  color: #a65423;
+  text-decoration-color: rgba(166, 84, 35, 0.36);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-note-inline-link:hover {
+  color: #823d13;
+  text-decoration-color: #823d13;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-subtask-pill {
+  color: rgba(54, 45, 36, 0.72);
+  background: transparent;
+  border-color: transparent;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-subtask-pill:hover {
+  color: #1f1b17;
+  background: transparent;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-subtask-pill.is-done {
+  color: #246c44;
+  background: transparent;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-sub-prog-track {
+  background: rgba(45, 36, 27, 0.13);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-pri-badge.is-high {
+  background: transparent;
+  border-color: transparent;
+  color: #a6342b;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-pri-badge.is-medium {
+  background: transparent;
+  border-color: transparent;
+  color: #965020;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-pri-badge.is-low {
+  background: transparent;
+  border-color: transparent;
+  color: #355f8e;
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-est-badge,
+.theme-light .atelier-studio-root .at-task-card-row .at-rec-badge,
+.theme-light .atelier-studio-root .at-task-card-row .at-evening-badge,
+.theme-light .atelier-studio-root .at-task-card-row .at-task-section-pill {
+  background: transparent;
+  border-color: transparent;
+  color: rgba(58, 49, 40, 0.62);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-tag-pill {
+  background: transparent;
+  border-color: transparent;
+  color: rgba(66, 56, 46, 0.62);
+}
+
+.theme-light .atelier-studio-root .at-task-card-row .at-task-tag-pill:hover,
+.theme-light .atelier-studio-root .at-task-card-row .at-task-tag-pill.active {
+  background: transparent;
+  border-color: transparent;
+  color: #a65423;
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-task-card-row .at-task-card-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .atelier-studio-root .at-task-card-row .at-task-card-right {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .atelier-studio-root .at-task-card-row .at-task-card-right .at-focus-play,
+  .atelier-studio-root .at-task-card-row .at-task-card-right .at-sub-add-trigger,
+  .atelier-studio-root .at-task-card-row .at-task-card-right .at-hover-sched {
+    display: none;
+  }
+
+  .atelier-studio-root .at-task-card-row:focus-within .at-task-card-right .at-focus-play,
+  .atelier-studio-root .at-task-card-row:focus-within .at-task-card-right .at-sub-add-trigger,
+  .atelier-studio-root .at-task-card-row:focus-within .at-task-card-right .at-hover-sched {
+    display: inline-flex;
+  }
+
+  .atelier-studio-root .at-task-card-row .at-task-card-right:empty {
+    display: none;
+  }
+}
+
+/* ---------- 14. REDUCED MOTION ---------- */
+/* ---------- STREAMLINED TASKS & CALENDAR INLINE HEADER & TOOLBAR ---------- */
+.atelier-studio-root .at-sec-head.at-cal-head {
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.atelier-studio-root .at-cal-head-lead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-cal-head-lead .at-seg-group {
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-cal-head-lead .at-seg-group::-webkit-scrollbar {
+  display: none;
+}
+
+.atelier-studio-root .at-cal-toolbar {
+  justify-content: flex-end;
+  margin-top: -4px;
+  margin-bottom: 14px;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row) {
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.62;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-frames-edit-btn:not(.at-display-row):hover {
+  background: rgba(244, 238, 228, 0.07);
+  border-color: rgba(244, 238, 228, 0.12);
+  opacity: 1;
+}
+
+@container at-studio (max-width: 780px) {
+  .atelier-studio-root .at-cal-toolbar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 780px) {
+  .atelier-studio-root .at-cal-toolbar {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-cal-toolbar .at-seg-btn,
+  .atelier-studio-root .at-cal-toolbar .at-action-btn,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-planify-nav,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-quickadd-wrap .at-qa-quiet-row,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-task-group-head::before,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-focus-item,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card,
+  .atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-proj-card::before,
+  .atelier-studio-root .at-board-col,
+  .atelier-studio-root .at-board-card,
+  .atelier-studio-root .at-event-chip.at-time-block,
+  .atelier-studio-root .at-cal-cell,
+  .atelier-studio-root .at-mini-month,
+  .atelier-studio-root .at-mini-day,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-prop-bar .at-meta-pill,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-quick-sched .at-quick-chip,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-phone-pill,
+  .modal.atelier-modal.at-task-modal-shell .at-tm-more-item {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- 4-CONTROL STREAMLINED CALENDAR TOOLBAR & VIEW POPOVER ---------- */
+.atelier-studio-root .at-cal-head .at-cal-full-btn.is-icon {
+  width: 31px !important;
+  min-width: 31px !important;
+  height: 31px !important;
+  min-height: 31px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-action-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.82) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-cal-nav-ico-btn {
+  width: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  justify-content: center;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-cal-today-btn {
+  border-left: 1px solid rgba(244, 238, 228, 0.08) !important;
+  border-right: 1px solid rgba(244, 238, 228, 0.08) !important;
+  padding: 0 12px !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-action-btn:hover {
+  background: rgba(244, 238, 228, 0.08) !important;
+  color: #faf6ef !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  background: rgba(244, 238, 228, 0.04) !important;
+  border: 1px solid rgba(244, 238, 228, 0.11) !important;
+  color: rgba(244, 238, 228, 0.82) !important;
+  gap: 6px !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn:hover {
+  background: rgba(244, 238, 228, 0.085) !important;
+  border-color: rgba(244, 238, 228, 0.22) !important;
+  color: #faf6ef !important;
+}
+
+.atelier-studio-root .at-cal-toolbar .at-cal-view-wrap.is-open > .at-cal-view-btn,
+.atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181513) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
+  color: #fad3ad !important;
+}
+
+.atelier-studio-root .at-cal-view-menu {
+  width: 236px;
+  padding: 8px;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-cal-view-menu .at-display-row-meta.is-on {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--at-accent, #d9844e);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  box-shadow: 0 2px 8px -4px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-action-btn {
+  color: #36302a !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-cal-today-btn {
+  border-left-color: rgba(34, 28, 22, 0.09) !important;
+  border-right-color: rgba(34, 28, 22, 0.09) !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-action-btn:hover {
+  background: #f5efe6 !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn {
+  background: #ffffff !important;
+  border-color: rgba(34, 28, 22, 0.14) !important;
+  color: #36302a !important;
+  box-shadow: 0 2px 8px -4px rgba(34, 28, 22, 0.07);
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn:hover {
+  background: #f5efe6 !important;
+  border-color: rgba(34, 28, 22, 0.22) !important;
+  color: #1c1917 !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-view-wrap.is-open > .at-cal-view-btn,
+.theme-light .atelier-studio-root .at-cal-toolbar .at-cal-view-wrap > .at-cal-view-btn.is-active {
+  background: rgba(184, 98, 44, 0.13) !important;
+  border-color: rgba(184, 98, 44, 0.42) !important;
+  color: #8f461a !important;
+}
+
+.theme-light .atelier-studio-root .at-cal-view-menu .at-display-row-meta.is-on {
+  color: #8f461a;
+  background: rgba(184, 98, 44, 0.14);
+}
+
+@container at-studio (max-width: 560px) {
+  .at-cal-head-lead {
+    gap: 8px 10px;
+  }
+  .at-cal-head-lead .at-seg-group .at-seg-btn {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-studio-root .at-cal-head-lead {
+    gap: 8px 10px;
+  }
+  .atelier-studio-root .at-cal-head-lead .at-seg-group .at-seg-btn {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions {
+    width: 100%;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-cal-toolbar .at-cal-nav-cluster > .at-action-btn {
+    transition: none !important;
+  }
+}

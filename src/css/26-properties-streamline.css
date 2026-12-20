@@ -1,0 +1,1183 @@
+/* ==========================================================================
+   THE ATELIER — Streamlined Note Properties & Adaptive 2-Column Editor
+   File: 26-properties-streamline.css
+   - Accessible custom checkboxes inside Obsidian Properties (fixes invisible inputs)
+   - Content-first 1-row summary strip + inline quick-edit tray
+   - Responsive 2-column CSS Grid via @container queries (class/attribute driven)
+   - Smart tier disclosure (active / + empty / + system) & overflow guards
+   - Obsidian Noir Dark + Warm Parchment Light + Mobile + Reduced Motion
+   ========================================================================== */
+
+:root {
+  --at-prop-check-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'><polyline points='3.2 8.4 6.5 11.7 12.8 4.6'/></svg>");
+}
+
+/* ==========================================================================
+   1. ACCESSIBLE CUSTOM CHECKBOXES IN OBSIDIAN PROPERTIES
+   ========================================================================== */
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"],
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"],
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"],
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: inline-grid !important;
+  place-content: center !important;
+  inline-size: 16px !important;
+  block-size: 16px !important;
+  min-inline-size: 16px !important;
+  min-block-size: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 4.5px !important;
+  border: 1.5px solid rgba(244, 238, 228, 0.28) !important;
+  background: rgba(244, 238, 228, 0.04) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  cursor: pointer !important;
+  vertical-align: middle;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]::before,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]::before,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before {
+  content: "";
+  inline-size: 11px;
+  block-size: 11px;
+  background-color: #121110;
+  -webkit-mask: var(--at-prop-check-mask) no-repeat center / contain;
+  mask: var(--at-prop-check-mask) no-repeat center / contain;
+  transform: scale(0);
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:hover,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:hover,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:hover,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:hover {
+  border-color: rgba(217, 132, 78, 0.65) !important;
+  background: rgba(217, 132, 78, 0.08) !important;
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:checked,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:checked,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked {
+  background: var(--at-accent, #d9844e) !important;
+  border-color: var(--at-accent, #d9844e) !important;
+  box-shadow: 0 1px 4px rgba(217, 132, 78, 0.32) !important;
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:checked::before,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:checked::before,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked::before,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Override Obsidian's default checkbox ::after so we don't draw double checks */
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]::after,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]::after,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]::after,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:focus-visible,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:focus-visible,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:focus-visible,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e) !important;
+  outline-offset: 2px !important;
+}
+
+.markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:disabled,
+.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:disabled,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:disabled,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]::before,
+  .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]::before,
+  body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before,
+  body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ==========================================================================
+   2. STREAMLINED PROPERTIES CONTAINER STATES
+   (Matches 10-atelier-notes.css specificity cleanly for dark, light & cover glass)
+   ========================================================================== */
+.markdown-preview-view.atelier-note .metadata-container.at-props-enhanced,
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-enhanced,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-enhanced,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-enhanced {
+  position: relative;
+  container: at-meta / inline-size;
+  transition: background-color 160ms ease, border-color 160ms ease, padding 160ms ease;
+}
+
+/* Legible Obsidian Noir glass backing when floating over a full-bleed cover dissolve */
+.view-content.at-note-has-cover .markdown-preview-view.atelier-note .metadata-container.at-props-enhanced,
+.view-content.at-note-has-cover .markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-enhanced,
+body.at-style-all-notes .view-content.at-note-has-cover .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-enhanced,
+body.at-style-all-notes .view-content.at-note-has-cover .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-enhanced {
+  background: rgba(16, 16, 20, 0.76) !important;
+  border-color: rgba(244, 238, 228, 0.12) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Streamlined & compact modes when collapsed: slim 1-row editorial bar (~38px) */
+.markdown-preview-view.atelier-note .metadata-container.at-props-streamlined:not(.is-at-expanded),
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-streamlined:not(.is-at-expanded),
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-streamlined:not(.is-at-expanded),
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-streamlined:not(.is-at-expanded),
+.markdown-preview-view.atelier-note .metadata-container.at-props-compact:not(.is-at-expanded),
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-compact:not(.is-at-expanded),
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-compact:not(.is-at-expanded),
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-compact:not(.is-at-expanded) {
+  padding: 5px 10px !important;
+  margin-bottom: 14px !important;
+  border-radius: 11px !important;
+}
+
+.metadata-container.at-props-streamlined:not(.is-at-expanded) > .metadata-properties-heading,
+.metadata-container.at-props-streamlined:not(.is-at-expanded) > .metadata-content,
+.metadata-container.at-props-streamlined:not(.is-at-expanded) > .metadata-properties,
+.metadata-container.at-props-streamlined:not(.is-at-expanded) > .metadata-add-button,
+.metadata-container.at-props-streamlined:not(.is-at-expanded) > .at-props-footer,
+.metadata-container.at-props-compact:not(.is-at-expanded) > .metadata-properties-heading,
+.metadata-container.at-props-compact:not(.is-at-expanded) > .metadata-content,
+.metadata-container.at-props-compact:not(.is-at-expanded) > .metadata-properties,
+.metadata-container.at-props-compact:not(.is-at-expanded) > .metadata-add-button,
+.metadata-container.at-props-compact:not(.is-at-expanded) > .at-props-footer {
+  display: none !important;
+}
+
+/* Whisper-quiet mode for pure-plumbing notes (Daily, Weekly, Area, Task Lists) */
+.markdown-preview-view.atelier-note .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 2px 2px !important;
+  margin-bottom: 8px !important;
+}
+
+.metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded) .at-props-bar {
+  opacity: 0.62;
+  transition: opacity 140ms ease;
+}
+
+.metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded):hover .at-props-bar,
+.metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded):focus-within .at-props-bar {
+  opacity: 1;
+}
+
+/* Expanded streamlined or compact grid: hide duplicate native heading */
+.metadata-container.at-props-streamlined.is-at-expanded > .metadata-properties-heading,
+.metadata-container.at-props-compact.is-at-expanded > .metadata-properties-heading {
+  display: none !important;
+}
+
+.markdown-preview-view.atelier-note .metadata-container.at-props-streamlined.is-at-expanded,
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-streamlined.is-at-expanded,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-expanded,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-expanded,
+.markdown-preview-view.atelier-note .metadata-container.at-props-compact.is-at-expanded,
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-compact.is-at-expanded,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-compact.is-at-expanded,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-compact.is-at-expanded {
+  padding: 8px 12px 9px !important;
+  margin-bottom: 18px !important;
+  border-radius: 12px !important;
+}
+
+/* Unified 1-row footer grid inside .metadata-content: + Add property (left) | + empty / + system (right) */
+.metadata-container.at-props-streamlined.is-at-expanded > .metadata-content,
+.metadata-container.at-props-compact.is-at-expanded > .metadata-content {
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  row-gap: 7px;
+  column-gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+.metadata-container.at-props-enhanced > .metadata-content > .metadata-properties {
+  grid-column: 1 / -1;
+}
+
+.metadata-container.at-props-enhanced > .metadata-content > .metadata-add-button {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.metadata-container.at-props-enhanced > .metadata-content > .at-props-footer {
+  grid-column: 2;
+  justify-self: end;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.metadata-container.at-props-streamlined.is-at-expanded > .metadata-properties,
+.metadata-container.at-props-compact.is-at-expanded > .metadata-properties {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 238, 228, 0.065);
+}
+
+/* Strip Obsidian's default gray/black button fill from + Add property inside enhanced card */
+.markdown-preview-view.atelier-note .metadata-container.at-props-enhanced .metadata-add-button,
+.markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-enhanced .metadata-add-button,
+body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-enhanced .metadata-add-button,
+body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-enhanced .metadata-add-button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  height: auto !important;
+  padding: 2px 8px !important;
+  min-block-size: 24px !important;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   3. SUMMARY BAR & INTERACTIVE PILLS (.at-props-bar)
+   ========================================================================== */
+.at-props-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.at-props-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 26px;
+  min-inline-size: 0;
+}
+
+.at-props-pills {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+
+.at-props-quiet-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  box-sizing: border-box;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(244, 238, 228, 0.56);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px 4px;
+  margin: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.at-props-quiet-label:hover {
+  color: rgba(244, 238, 228, 0.9);
+  background: rgba(244, 238, 228, 0.05);
+}
+
+.at-props-quiet-sep {
+  opacity: 0.4;
+}
+
+
+.at-prop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: auto;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: rgba(244, 238, 228, 0.04);
+  color: rgba(244, 238, 228, 0.86);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 520;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.at-prop-pill:hover {
+  background: rgba(244, 238, 228, 0.085);
+  border-color: rgba(244, 238, 228, 0.16);
+  color: #f6f1e8;
+}
+
+.at-prop-pill:focus-visible,
+.at-props-toggle:focus-visible,
+.at-props-filter-chip:focus-visible,
+.at-props-tray-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.at-prop-pill.is-accent {
+  background: rgba(217, 132, 78, 0.14);
+  border-color: rgba(217, 132, 78, 0.32);
+  color: #f4c8a2;
+}
+
+.at-prop-pill.is-accent:hover {
+  background: rgba(217, 132, 78, 0.22);
+  border-color: rgba(217, 132, 78, 0.48);
+}
+
+.at-prop-pill.is-ok {
+  background: rgba(94, 179, 129, 0.13);
+  border-color: rgba(94, 179, 129, 0.3);
+  color: #a9e1be;
+}
+
+.at-prop-pill.is-ok:hover {
+  background: rgba(94, 179, 129, 0.2);
+  border-color: rgba(94, 179, 129, 0.45);
+}
+
+.at-prop-pill.is-warn {
+  background: rgba(230, 169, 77, 0.14);
+  border-color: rgba(230, 169, 77, 0.32);
+  color: #f4cf8b;
+}
+
+.at-prop-pill.is-warn:hover {
+  background: rgba(230, 169, 77, 0.22);
+  border-color: rgba(230, 169, 77, 0.48);
+}
+
+.at-prop-pill.is-muted {
+  background: rgba(244, 238, 228, 0.025);
+  border-color: rgba(244, 238, 228, 0.07);
+  color: rgba(244, 238, 228, 0.62);
+}
+
+.at-prop-pill.is-muted:hover {
+  background: rgba(244, 238, 228, 0.065);
+  color: rgba(244, 238, 228, 0.88);
+}
+
+.at-prop-pill.is-tray-open {
+  border-color: var(--at-accent, #d9844e);
+  box-shadow: 0 0 0 1px rgba(217, 132, 78, 0.22);
+}
+
+.at-prop-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+
+.at-prop-pill-caret {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.6;
+  margin-inline-start: 1px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at-prop-pill.is-tray-open .at-prop-pill-caret {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Expand / collapse toggle on trailing edge */
+.at-props-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: auto;
+  min-block-size: 24px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(244, 238, 228, 0.52);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.at-props-toggle:hover {
+  color: #f4eee4;
+  background: rgba(244, 238, 228, 0.055);
+  border-color: rgba(244, 238, 228, 0.08);
+}
+
+.at-props-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.065);
+  color: rgba(244, 238, 228, 0.72);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.at-props-chevron {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.72;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.metadata-container.is-at-expanded .at-props-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   4. INLINE QUICK-EDIT TRAY (Stage / Shelf / Production Checklist)
+   ========================================================================== */
+.at-props-tray {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(244, 238, 228, 0.035);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+}
+
+.at-props-tray.is-open {
+  display: flex;
+  animation: atPropsTrayIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+@keyframes atPropsTrayIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.at-props-tray-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.44);
+  margin-inline-end: 4px;
+}
+
+
+.at-props-tray-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: auto;
+  min-block-size: 25px;
+  padding: 2px 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.03);
+  color: rgba(244, 238, 228, 0.78);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 520;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.at-props-tray-btn:hover {
+  background: rgba(244, 238, 228, 0.09);
+  color: #f6f1e8;
+}
+
+.at-props-tray-btn.is-active {
+  background: rgba(217, 132, 78, 0.18);
+  border-color: rgba(217, 132, 78, 0.46);
+  color: #f7cfa8;
+}
+
+.at-props-tray-btn.is-checked {
+  background: rgba(94, 179, 129, 0.16);
+  border-color: rgba(94, 179, 129, 0.4);
+  color: #b5e8c8;
+}
+
+.at-props-tray-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 13px;
+  block-size: 13px;
+  border-radius: 3.5px;
+  border: 1.4px solid rgba(244, 238, 228, 0.34);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.at-props-tray-btn.is-checked .at-props-tray-check {
+  background: #5eb381;
+  border-color: #5eb381;
+  color: #0e1411;
+}
+
+.at-props-tray-btn.is-subtle {
+  background: transparent;
+  border-color: transparent;
+  color: rgba(244, 238, 228, 0.5);
+}
+
+.at-props-tray-btn.is-subtle:hover {
+  color: rgba(244, 238, 228, 0.88);
+  background: rgba(244, 238, 228, 0.06);
+}
+
+.at-props-tray-meta {
+  font-size: 11.5px;
+  color: rgba(244, 238, 228, 0.72);
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+}
+
+.at-props-tray-meta.is-readiness {
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.045);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  padding: 2px 9px;
+  font-size: 11px;
+}
+
+.at-props-tray-meta.is-warn {
+  background: rgba(230, 169, 77, 0.14);
+  border-color: rgba(230, 169, 77, 0.34);
+  color: #f4cf8b;
+}
+
+
+.at-props-tray-input {
+  height: auto;
+  min-block-size: 25px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.045);
+  color: #f4eee4;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+.at-props-tray-input.is-num {
+  inline-size: 68px;
+}
+
+.at-props-tray-input:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 1px;
+}
+
+/* Trailing group: optional Undo + Hygiene spark (✦ N) + Properties toggle */
+.at-props-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+
+.at-props-hygiene-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  height: auto;
+  min-block-size: 24px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 132, 78, 0.3);
+  background: rgba(217, 132, 78, 0.11);
+  color: #f4c8a2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.at-props-hygiene-btn:hover,
+.at-props-hygiene-btn.is-tray-open {
+  background: rgba(217, 132, 78, 0.22);
+  border-color: rgba(217, 132, 78, 0.52);
+  color: #fae0c8;
+}
+
+.at-props-hygiene-btn:focus-visible,
+.at-props-undo-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.at-props-hygiene-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.at-props-undo-btn {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-block-size: 24px;
+  padding: 2px 9px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 179, 129, 0.36);
+  background: rgba(94, 179, 129, 0.14);
+  color: #b5e8c8;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.at-props-undo-btn:hover {
+  background: rgba(94, 179, 129, 0.24);
+  border-color: rgba(94, 179, 129, 0.54);
+}
+
+/* Structured Metadata Hygiene Tray */
+.at-props-tray.is-hygiene-tray {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.at-props-hygiene-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.at-props-hygiene-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.at-props-hygiene-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(244, 238, 228, 0.025);
+}
+
+.at-props-hygiene-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.at-props-hygiene-lbl {
+  font-size: 12px;
+  font-weight: 540;
+  color: #f4eee4;
+}
+
+.at-props-hygiene-det {
+  font-size: 11px;
+  color: rgba(244, 238, 228, 0.52);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 100%;
+}
+
+
+/* ==========================================================================
+   5. ADAPTIVE 2-COLUMN EXPANDED PROPERTIES GRID & TIER FILTERING
+   ========================================================================== */
+.metadata-container.at-props-enhanced .metadata-properties {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 2px !important;
+}
+
+@container at-meta (inline-size >= 480px) {
+  .metadata-container.at-props-enhanced .metadata-properties {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 14px !important;
+    row-gap: 2px !important;
+  }
+
+  .metadata-container.at-props-enhanced .metadata-property[data-at-prop-span="full"] {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+.metadata-container.at-props-enhanced .metadata-property {
+  min-inline-size: 0;
+  min-block-size: 27px;
+  padding: 3px 6px !important;
+  gap: 8px !important;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.04) !important;
+  border-radius: 6px !important;
+}
+
+.metadata-container.at-props-enhanced .metadata-property-key {
+  flex: 0 0 96px !important;
+  min-inline-size: 76px !important;
+  font-size: 11.5px !important;
+  gap: 5px !important;
+}
+
+.metadata-container.at-props-enhanced .metadata-property-key-input {
+  font-size: 11.5px !important;
+}
+
+.metadata-container.at-props-enhanced .metadata-property-value {
+  min-inline-size: 0 !important;
+  font-size: 12px !important;
+  gap: 4px !important;
+}
+
+/* Overflow protection for huge URLs / base64 covers / multiline plots */
+.metadata-container.at-props-enhanced .metadata-property-value .metadata-input-longtext {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata-container.at-props-enhanced .metadata-property:focus-within .metadata-property-value .metadata-input-longtext {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+/* Sleeker, balanced multi-select pills (tags, platforms) */
+.metadata-container.at-props-enhanced .multi-select-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.metadata-container.at-props-enhanced .multi-select-pill {
+  font-size: 11px !important;
+  line-height: 1.38 !important;
+  padding: 1px 8px !important;
+}
+
+/* Tier visibility: tuck empty & system fields cleanly until toggled (never hide focused row) */
+.metadata-container.at-props-hide-empty:not(.is-at-show-empty) .metadata-property[data-at-prop-tier="empty"]:not(:focus-within) {
+  display: none !important;
+}
+
+.metadata-container.at-props-hide-system:not(.is-at-show-system) .metadata-property[data-at-prop-tier="system"]:not(:focus-within) {
+  display: none !important;
+}
+
+/* Subtle calm hierarchy when system/empty rows are revealed */
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="system"],
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="empty"] {
+  opacity: 0.72;
+}
+
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="system"]:hover,
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="system"]:focus-within,
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="empty"]:hover,
+.metadata-container.at-props-enhanced .metadata-property[data-at-prop-tier="empty"]:focus-within {
+  opacity: 1;
+}
+
+/* Quiet footer bar for + Empty / + System disclosure pills */
+.at-props-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(244, 238, 228, 0.045);
+}
+
+
+.at-props-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  min-block-size: 22px;
+  padding: 1px 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  background: rgba(244, 238, 228, 0.025);
+  color: rgba(244, 238, 228, 0.56);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  margin: 0;
+  box-shadow: none;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.at-props-filter-chip:hover {
+  color: #f4eee4;
+  background: rgba(244, 238, 228, 0.07);
+  border-color: rgba(244, 238, 228, 0.16);
+}
+
+.at-props-filter-chip.is-active {
+  background: rgba(217, 132, 78, 0.14);
+  border-color: rgba(217, 132, 78, 0.34);
+  color: #f4c8a2;
+}
+
+/* ==========================================================================
+   6. WARM PARCHMENT LIGHT MODE PARITY (body.theme-light)
+   ========================================================================== */
+body.theme-light .markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"],
+body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"],
+body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"],
+body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"] {
+  border-color: rgba(34, 28, 22, 0.28) !important;
+  background: rgba(34, 28, 22, 0.03) !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]::before,
+body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]::before,
+body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before,
+body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]::before {
+  background-color: #ffffff;
+}
+
+body.theme-light .markdown-preview-view.atelier-note .metadata-property-value input[type="checkbox"]:checked,
+body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input[type="checkbox"]:checked,
+body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked,
+body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input[type="checkbox"]:checked {
+  background: #b8622c !important;
+  border-color: #b8622c !important;
+  box-shadow: 0 1px 3px rgba(184, 98, 44, 0.28) !important;
+}
+
+body.theme-light .view-content.at-note-has-cover .markdown-preview-view.atelier-note .metadata-container.at-props-enhanced,
+body.theme-light .view-content.at-note-has-cover .markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-enhanced,
+body.theme-light.at-style-all-notes .view-content.at-note-has-cover .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-enhanced,
+body.theme-light.at-style-all-notes .view-content.at-note-has-cover .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-enhanced {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(34, 28, 22, 0.13) !important;
+  box-shadow: 0 6px 24px rgba(34, 28, 22, 0.08) !important;
+}
+
+body.theme-light .markdown-preview-view.atelier-note .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded),
+body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container.at-props-streamlined.is-at-quiet:not(.is-at-expanded) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .metadata-container.at-props-streamlined.is-at-expanded > .metadata-content,
+body.theme-light .metadata-container.at-props-compact > .metadata-content,
+body.theme-light .metadata-container.at-props-streamlined.is-at-expanded > .metadata-properties,
+body.theme-light .metadata-container.at-props-compact > .metadata-properties {
+  border-top-color: rgba(34, 28, 22, 0.09);
+}
+
+body.theme-light .at-props-quiet-label {
+  color: #6b635b;
+}
+
+body.theme-light .at-props-quiet-label:hover {
+  color: #1c1917;
+  background: rgba(34, 28, 22, 0.04);
+}
+
+body.theme-light .at-prop-pill {
+  background: rgba(34, 28, 22, 0.045);
+  border-color: rgba(34, 28, 22, 0.11);
+  color: #2c2622;
+}
+
+body.theme-light .at-prop-pill:hover {
+  background: rgba(34, 28, 22, 0.085);
+  border-color: rgba(34, 28, 22, 0.2);
+  color: #171412;
+}
+
+body.theme-light .at-prop-pill.is-accent {
+  background: rgba(184, 98, 44, 0.11);
+  border-color: rgba(184, 98, 44, 0.28);
+  color: #8f461a;
+}
+
+body.theme-light .at-prop-pill.is-ok {
+  background: rgba(45, 134, 83, 0.1);
+  border-color: rgba(45, 134, 83, 0.26);
+  color: #216840;
+}
+
+body.theme-light .at-prop-pill.is-warn {
+  background: rgba(186, 121, 24, 0.12);
+  border-color: rgba(186, 121, 24, 0.28);
+  color: #87550a;
+}
+
+body.theme-light .at-prop-pill.is-muted {
+  background: rgba(34, 28, 22, 0.03);
+  border-color: rgba(34, 28, 22, 0.08);
+  color: #6b635b;
+}
+
+body.theme-light .at-props-toggle {
+  color: #6b635b;
+}
+
+body.theme-light .at-props-toggle:hover {
+  color: #1c1917;
+  background: rgba(34, 28, 22, 0.055);
+  border-color: rgba(34, 28, 22, 0.1);
+}
+
+body.theme-light .at-props-count {
+  background: rgba(34, 28, 22, 0.07);
+  color: #443d37;
+}
+
+body.theme-light .at-props-tray {
+  background: rgba(34, 28, 22, 0.035);
+  border-color: rgba(34, 28, 22, 0.1);
+}
+
+body.theme-light .at-props-tray-label {
+  color: #7c7268;
+}
+
+body.theme-light .at-props-tray-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.13);
+  color: #2c2622;
+}
+
+body.theme-light .at-props-tray-btn.is-active {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.36);
+  color: #8f461a;
+}
+
+body.theme-light .at-props-tray-btn.is-checked {
+  background: rgba(45, 134, 83, 0.12);
+  border-color: rgba(45, 134, 83, 0.34);
+  color: #1f643d;
+}
+
+body.theme-light .at-props-tray-check {
+  border-color: rgba(34, 28, 22, 0.34);
+}
+
+body.theme-light .at-props-tray-btn.is-subtle {
+  background: transparent;
+  border-color: transparent;
+  color: #6b635b;
+}
+
+body.theme-light .at-props-tray-meta {
+  color: #4b443e;
+}
+
+body.theme-light .at-props-tray-meta.is-readiness {
+  background: rgba(34, 28, 22, 0.04);
+  border-color: rgba(34, 28, 22, 0.1);
+}
+
+body.theme-light .at-props-tray-meta.is-warn {
+  background: rgba(186, 121, 24, 0.12);
+  border-color: rgba(186, 121, 24, 0.3);
+  color: #87550a;
+}
+
+body.theme-light .at-props-tray-input {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.18);
+  color: #1c1917;
+  color-scheme: light;
+}
+
+body.theme-light .at-props-hygiene-btn {
+  background: rgba(184, 98, 44, 0.1);
+  border-color: rgba(184, 98, 44, 0.28);
+  color: #8f461a;
+}
+
+body.theme-light .at-props-hygiene-btn:hover,
+body.theme-light .at-props-hygiene-btn.is-tray-open {
+  background: rgba(184, 98, 44, 0.18);
+  border-color: rgba(184, 98, 44, 0.45);
+}
+
+body.theme-light .at-props-undo-btn {
+  background: rgba(45, 134, 83, 0.12);
+  border-color: rgba(45, 134, 83, 0.32);
+  color: #1f643d;
+}
+
+body.theme-light .at-props-hygiene-item {
+  background: rgba(34, 28, 22, 0.03);
+}
+
+body.theme-light .at-props-hygiene-lbl {
+  color: #1c1917;
+}
+
+body.theme-light .at-props-hygiene-det {
+  color: #6b635b;
+}
+
+body.theme-light .at-props-footer {
+  border-top-color: rgba(34, 28, 22, 0.08);
+}
+
+body.theme-light .at-props-filter-chip {
+  background: rgba(34, 28, 22, 0.03);
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #6b635b;
+}
+
+body.theme-light .at-props-filter-chip:hover {
+  color: #1c1917;
+  background: rgba(34, 28, 22, 0.07);
+}
+
+body.theme-light .at-props-filter-chip.is-active {
+  background: rgba(184, 98, 44, 0.11);
+  border-color: rgba(184, 98, 44, 0.3);
+  color: #8f461a;
+}
+
+body.theme-light .metadata-container.at-props-enhanced .metadata-property {
+  border-bottom-color: rgba(34, 28, 22, 0.065) !important;
+}
+
+/* ==========================================================================
+   7. MOBILE TOUCH & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 540px) {
+  .at-props-row {
+    align-items: flex-start;
+  }
+
+  .at-prop-pill,
+  .at-props-toggle,
+  .at-props-tray-btn,
+  .at-props-filter-chip {
+    min-block-size: 32px;
+  }
+
+  .at-props-toggle-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-props-tray.is-open {
+    animation: none;
+  }
+
+  .at-props-chevron,
+  .at-prop-pill-caret,
+  .metadata-container.at-props-enhanced,
+  .at-prop-pill,
+  .at-props-toggle,
+  .at-props-filter-chip,
+  .at-props-tray-btn {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1523 @@
+/* ==========================================================================
+   THE ATELIER — Wave 19/23 Homelab Connectors & Email Triage (29i-homelab-email.css)
+   Wrapped cleanly in @layer atelier-spaces (0 unlayered rules, 0 :has()).
+   Obsidian Noir + Warm Parchment (.theme-light) + Custom Palettes
+   (var(--at-accent*)) + Mobile 390x844 + Coarse Pointer + Reduced Motion.
+   ========================================================================== */
+
+
+/* ---------- 1. HOMELAB INCIDENT STRIP & STATUS DOTS ---------- */
+.atelier-studio-root .at-hl-status-dot,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot {
+  width: 7.5px;
+  height: 7.5px;
+  min-width: 7.5px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.34);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.atelier-studio-root .at-hl-status-dot.is-ok,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot.is-ok {
+  background: #67be8c;
+  box-shadow: 0 0 8px rgba(103, 190, 140, 0.48);
+}
+
+.atelier-studio-root .at-hl-status-dot.is-degraded,
+.atelier-studio-root .at-hl-status-dot.is-warn,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot.is-degraded,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot.is-warn {
+  background: #e2a256;
+  box-shadow: 0 0 8px rgba(226, 162, 86, 0.42);
+}
+
+.atelier-studio-root .at-hl-status-dot.is-down,
+.atelier-studio-root .at-hl-status-dot.is-auth,
+.atelier-studio-root .at-hl-status-dot.is-error,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot.is-down,
+.atelier-modal.at-hl-conn-modal .at-hl-status-dot.is-auth {
+  background: #e66f66;
+  box-shadow: 0 0 8px rgba(230, 111, 102, 0.45);
+}
+
+.atelier-studio-root .at-hl-incident-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 13px;
+  background: linear-gradient(95deg, rgba(226, 162, 86, 0.14) 0%, rgba(24, 20, 18, 0.92) 55%, rgba(16, 16, 21, 0.96) 100%);
+  border: 1px solid rgba(226, 162, 86, 0.34);
+  border-left: 3px solid #e2a256;
+  color: #f8d4ac;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-hl-incident-strip.is-critical {
+  background: linear-gradient(95deg, rgba(230, 111, 102, 0.16) 0%, rgba(28, 17, 20, 0.92) 55%, rgba(16, 16, 21, 0.96) 100%);
+  border-color: rgba(230, 111, 102, 0.42);
+  border-left-color: #e66f66;
+  color: #ffc8c2;
+}
+
+.atelier-studio-root .at-hl-incident-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-hl-incident-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-hl-incident-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-hl-incident-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.06);
+  border: 1px solid rgba(226, 162, 86, 0.28);
+  font-size: 11.2px;
+  color: inherit;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-hl-incident-pill.is-critical {
+  border-color: rgba(230, 111, 102, 0.4);
+  background: rgba(230, 111, 102, 0.14);
+}
+
+/* ---------- 2. LIVE MODULAR SERVICE CONNECTORS (Telemetry Cards | Ledger Rows) ---------- */
+.atelier-studio-root .at-hl-services-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.atelier-studio-root .at-hl-services-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.atelier-studio-root .at-hl-services-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-hl-services-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px dashed rgba(244, 238, 228, 0.13);
+  background: rgba(244, 238, 228, 0.02);
+}
+
+/* 2A. TELEMETRY MODE — Calm 2-3 Column Service Cards */
+.atelier-studio-root .at-hl-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 11px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-hl-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: linear-gradient(168deg, rgba(25, 24, 31, 0.9) 0%, rgba(15, 15, 20, 0.97) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.088);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+  min-width: 0;
+  box-sizing: border-box;
+  transition: border-color 150ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-hl-service-card:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, rgba(244, 238, 228, 0.14));
+  transform: translateY(-1px);
+}
+
+.atelier-studio-root .at-hl-service-card.is-down,
+.atelier-studio-root .at-hl-service-card.is-auth {
+  border-color: rgba(230, 111, 102, 0.3);
+}
+
+.atelier-studio-root .at-hl-service-card.is-stale {
+  opacity: 0.88;
+}
+
+.atelier-studio-root .at-hl-svc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-hl-svc-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-hl-svc-name {
+  font-size: 13.2px;
+  font-weight: 580;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-hl-stale-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(226, 162, 86, 0.14);
+  border: 1px solid rgba(226, 162, 86, 0.32);
+  color: #f0c082;
+  font-size: 9.8px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-hl-svc-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-hl-latency-chip,
+.atelier-modal.at-hl-conn-modal .at-hl-latency-chip {
+  font-size: 10.6px;
+  font-family: var(--at-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--at-muted, rgba(244, 238, 228, 0.56));
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.045);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+}
+
+.atelier-studio-root .at-hl-svc-stats,
+.atelier-modal.at-hl-conn-modal .at-hl-test-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-hl-stat-pill,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(244, 238, 228, 0.035);
+  border: 1px solid rgba(244, 238, 228, 0.07);
+  min-width: 0;
+}
+
+.atelier-studio-root .at-hl-stat-lbl,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--at-muted, rgba(244, 238, 228, 0.5));
+}
+
+.atelier-studio-root .at-hl-stat-val,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-val {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-hl-stat-val.tone-ok,
+.atelier-studio-root .at-hl-stat-val.tone-fast,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-val.tone-ok {
+  color: #7cc99c;
+}
+
+.atelier-studio-root .at-hl-stat-val.tone-warn,
+.atelier-studio-root .at-hl-stat-val.tone-mid,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-val.tone-warn {
+  color: #e6b46c;
+}
+
+.atelier-studio-root .at-hl-stat-val.tone-err,
+.atelier-studio-root .at-hl-stat-val.tone-down,
+.atelier-modal.at-hl-conn-modal .at-hl-stat-val.tone-err {
+  color: #eb897d;
+}
+
+.atelier-studio-root .at-hl-svc-err {
+  font-size: 11.5px;
+  color: #eb897d;
+  line-height: 1.35;
+}
+
+.atelier-studio-root .at-hl-svc-acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 238, 228, 0.06);
+}
+
+/* 2B. LEDGER MODE — Glance-Style Dense 1-Line Architectural Service Rows */
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  background: rgba(12, 12, 17, 0.62);
+  overflow: hidden;
+}
+
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(160px, 2fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.065);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card:last-child {
+  border-bottom: none;
+}
+
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card:hover {
+  transform: none;
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-svc-acts {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-stat-pill {
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Docker Apps Promote Button & Connected Pill */
+.atelier-studio-root .at-hl-connected-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(103, 190, 140, 0.14);
+  border: 1px solid rgba(103, 190, 140, 0.32);
+  color: #7cc99c;
+  font-size: 10.6px;
+  font-weight: 560;
+  margin-left: auto;
+}
+
+.atelier-studio-root button.at-hl-promote-btn {
+  margin-left: auto;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 38%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, #f4f0e8);
+}
+
+/* ---------- 3. HOMELAB CONNECTOR MODAL (.at-hl-conn-modal) ---------- */
+.atelier-modal.at-hl-conn-modal {
+  width: min(560px, 94vw);
+  max-width: 94vw;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-title {
+  margin: 0;
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: 1.18rem;
+  font-weight: 520;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-search {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 238, 228, 0.13);
+  background: rgba(12, 12, 17, 0.85);
+  color: var(--at-ink, #f4f0e8);
+  font-size: 13px;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-group-lbl {
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--at-muted, rgba(244, 238, 228, 0.48));
+  margin-bottom: 6px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 7px;
+}
+
+.atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
+  appearance: none;
+  box-shadow: none !important;
+  height: auto !important;
+  padding: 9px 11px !important;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  color: var(--at-ink, #f4f0e8);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, rgba(244, 238, 228, 0.04)) !important;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-pick-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-pick-name {
+  font-size: 12.5px;
+  font-weight: 540;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-pick-port {
+  font-size: 10.4px;
+  font-family: var(--at-mono, ui-monospace, monospace);
+  color: var(--at-muted, rgba(244, 238, 228, 0.48));
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-row2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--at-muted, rgba(244, 238, 228, 0.68));
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-inp-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-inp,
+.atelier-modal.at-hl-conn-modal .at-hl-conn-sel {
+  width: 100%;
+  height: 35px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 238, 228, 0.13);
+  background: rgba(12, 12, 17, 0.85);
+  color: var(--at-ink, #f4f0e8);
+  font-size: 12.8px;
+  box-sizing: border-box;
+}
+
+.atelier-modal.at-hl-conn-modal button.at-hl-conn-reveal {
+  position: absolute;
+  right: 5px;
+  width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  border-radius: 7px;
+  border: none !important;
+  background: transparent !important;
+  color: var(--at-muted, rgba(244, 238, 228, 0.56));
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.2px;
+  color: var(--at-ink, #f4f0e8);
+  cursor: pointer;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-preview.is-ok {
+  border-color: rgba(103, 190, 140, 0.36);
+  background: rgba(103, 190, 140, 0.07);
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-preview.is-down,
+.atelier-modal.at-hl-conn-modal .at-hl-test-preview.is-auth {
+  border-color: rgba(230, 111, 102, 0.38);
+  background: rgba(230, 111, 102, 0.07);
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-test-err {
+  font-size: 11.6px;
+  color: #eb897d;
+  line-height: 1.4;
+}
+
+.atelier-modal.at-hl-conn-modal .at-hl-conn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 238, 228, 0.08);
+}
+
+/* ---------- 4. EMAIL TRIAGE SURFACE (Homelab -> Email & Standalone Inbox Space) ---------- */
+.atelier-studio-root .at-email-triage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atelier-studio-root .at-email-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.atelier-studio-root .at-email-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.atelier-studio-root .at-email-count-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.04);
+  color: var(--at-muted, rgba(244, 238, 228, 0.64));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-email-count-pill.is-accent {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, #fff5ea);
+}
+
+.atelier-studio-root .at-email-head-acts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.atelier-studio-root .at-email-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.atelier-studio-root .at-email-search-ico {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  color: var(--at-muted, rgba(244, 238, 228, 0.45));
+}
+
+.atelier-studio-root input.at-email-search {
+  width: 210px;
+  max-width: 100%;
+  height: 31px;
+  min-height: 31px;
+  padding: 0 11px 0 30px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.04);
+  color: var(--at-ink, #f4f0e8);
+  font-size: 12.2px;
+  box-sizing: border-box;
+}
+
+.atelier-studio-root .at-email-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atelier-studio-root button.at-email-filter-pill {
+  appearance: none;
+  box-shadow: none !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.03) !important;
+  color: rgba(244, 238, 228, 0.66) !important;
+  font-size: 12px;
+  font-weight: 520;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root button.at-email-filter-pill:hover {
+  color: var(--at-ink, #f4f0e8) !important;
+  border-color: rgba(244, 238, 228, 0.2) !important;
+}
+
+.atelier-studio-root button.at-email-filter-pill.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec) !important;
+}
+
+.atelier-studio-root .at-email-filter-cnt {
+  font-size: 10.6px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+/* 4-Provider Connect Email Guide */
+.atelier-studio-root .at-email-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 15px;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 26%, rgba(244, 238, 228, 0.1));
+  background: linear-gradient(168deg, rgba(25, 24, 31, 0.92) 0%, rgba(15, 15, 20, 0.97) 100%);
+}
+
+.atelier-studio-root .at-email-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-email-guide-title-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atelier-studio-root .at-email-guide-title {
+  font-family: var(--at-serif, Georgia, Cambria, serif);
+  font-size: 15.5px;
+  font-weight: 520;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-email-guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.atelier-studio-root button.at-email-guide-tab {
+  appearance: none;
+  box-shadow: none !important;
+  height: 27px !important;
+  min-height: 27px !important;
+  padding: 0 11px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.03) !important;
+  color: rgba(244, 238, 228, 0.66) !important;
+  font-size: 11.6px;
+  cursor: pointer;
+}
+
+.atelier-studio-root button.at-email-guide-tab.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 30%, #fff6ec) !important;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-email-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.atelier-studio-root .at-email-guide-meta code {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(244, 238, 228, 0.06);
+  color: var(--at-ink, #f4f0e8);
+}
+
+.atelier-studio-root .at-email-guide-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--at-muted, rgba(244, 238, 228, 0.72));
+}
+
+/* Editorial Email Rows */
+.atelier-studio-root .at-email-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  background: rgba(16, 16, 21, 0.62);
+  overflow: visible;
+}
+
+.atelier-studio-root .at-email-row {
+  border-bottom: 1px solid rgba(244, 238, 228, 0.06);
+  transition: background-color 140ms ease;
+}
+
+.atelier-studio-root .at-email-row:last-child {
+  border-bottom: none;
+}
+
+.atelier-studio-root .at-email-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-email-row:hover {
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-studio-root .at-email-avatar {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: #faf6ef;
+  background: color-mix(in srgb, var(--at-email-av-tone, var(--at-accent, #d9844e)) 24%, #1a1921);
+  border: 1px solid color-mix(in srgb, var(--at-email-av-tone, var(--at-accent, #d9844e)) 44%, transparent);
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-email-avatar.is-sm {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  font-size: 9.8px;
+}
+
+.atelier-studio-root .at-email-unread-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  border: 1.5px solid #121217;
+}
+
+.atelier-studio-root .at-email-body-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.atelier-studio-root .at-email-line1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-email-subject {
+  font-size: 13.3px;
+  font-weight: 500;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-email-row.is-unread .at-email-subject {
+  font-weight: 620;
+}
+
+.atelier-studio-root .at-email-action-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, #fff5ea);
+  font-size: 10px;
+  font-weight: 620;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-email-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.48));
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-email-line2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 11.8px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.56));
+}
+
+.atelier-studio-root .at-email-sender {
+  font-weight: 520;
+  color: rgba(244, 238, 228, 0.76);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-email-acct-pill {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(244, 238, 228, 0.05);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  font-size: 10.2px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.58));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.atelier-studio-root .at-email-snippet {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  opacity: 0.78;
+}
+
+.atelier-studio-root .at-email-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  opacity: 1;
+}
+
+.atelier-studio-root .at-email-acts button.at-mini-btn {
+  color: rgba(244, 238, 228, 0.9);
+  border-color: rgba(244, 238, 228, 0.22);
+  background: rgba(244, 238, 228, 0.055);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root .at-email-acts button.at-mini-btn:hover,
+.atelier-studio-root .at-email-acts button.at-mini-btn:focus-visible {
+  color: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 56%, rgba(244, 238, 228, 0.28));
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(244, 238, 228, 0.08));
+}
+
+.atelier-studio-root .at-status-badge.is-neutral {
+  color: rgba(244, 238, 228, 0.78);
+  background: rgba(244, 238, 228, 0.055);
+  border-color: rgba(244, 238, 228, 0.16);
+}
+
+.atelier-studio-root .at-email-snooze-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.atelier-studio-root .at-email-snooze-pop {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  z-index: 50;
+  min-width: 146px;
+  padding: 5px;
+  border-radius: 11px;
+  background: rgba(18, 18, 24, 0.98);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atelier-studio-root button.at-email-snooze-opt {
+  appearance: none;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--at-ink, #f4f0e8) !important;
+  font-size: 11.8px;
+  text-align: left;
+  padding: 6px 9px !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.atelier-studio-root button.at-email-snooze-opt:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
+}
+
+.atelier-studio-root .at-email-preview-drawer {
+  padding: 0 14px 13px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.atelier-studio-root .at-email-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.2px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.55));
+}
+
+.atelier-studio-root .at-email-preview-body {
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: rgba(244, 238, 228, 0.84);
+}
+
+.atelier-studio-root .at-email-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 36px 20px;
+  border-radius: 14px;
+  border: 1px dashed rgba(244, 238, 228, 0.11);
+  color: var(--at-muted, rgba(244, 238, 228, 0.56));
+}
+
+.atelier-studio-root .at-email-empty-title {
+  font-size: 13.5px;
+  color: var(--at-ink, #f4f0e8);
+}
+
+/* ---------- 5. BENTO WIDGETS (homelab-vitals enriched + email-triage) ---------- */
+.atelier-studio-root .at-w-vitals-title-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atelier-studio-root button.at-w-vitals-incident-badge {
+  appearance: none;
+  box-shadow: none !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  padding: 0 8px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 162, 86, 0.42) !important;
+  background: rgba(226, 162, 86, 0.16) !important;
+  color: #f4c88c !important;
+  font-size: 10.6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.atelier-studio-root button.at-w-vitals-incident-badge.is-critical {
+  border-color: rgba(230, 111, 102, 0.46) !important;
+  background: rgba(230, 111, 102, 0.18) !important;
+  color: #ffc2bc !important;
+}
+
+.atelier-studio-root .at-w-vitals-connectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.atelier-studio-root button.at-w-vital-conn-chip {
+  appearance: none;
+  box-shadow: none !important;
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 4px 9px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.1) !important;
+  background: rgba(244, 238, 228, 0.035) !important;
+  color: var(--at-ink, #f4f0e8) !important;
+  font-size: 11.4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.atelier-studio-root button.at-w-vital-conn-chip:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
+}
+
+.atelier-studio-root .at-w-vital-conn-stat {
+  font-variant-numeric: tabular-nums;
+  color: var(--at-muted, rgba(244, 238, 228, 0.6));
+  font-size: 10.8px;
+}
+
+.atelier-studio-root .at-w-email-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.06);
+  color: var(--at-muted, rgba(244, 238, 228, 0.68));
+  font-size: 10.8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-w-email-count.is-accent {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, #fff5ea);
+}
+
+.atelier-studio-root .at-w-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.atelier-studio-root .at-w-email-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: rgba(244, 238, 228, 0.02);
+  border: 1px solid transparent;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-w-email-row:hover {
+  background: rgba(244, 238, 228, 0.045);
+  border-color: rgba(244, 238, 228, 0.07);
+}
+
+.atelier-studio-root .at-w-email-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atelier-studio-root .at-w-email-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-w-email-subj {
+  font-size: 12.4px;
+  font-weight: 520;
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-w-email-meta {
+  font-size: 11px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.54));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-w-email-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* ---------- 6. WARM PARCHMENT LIGHT THEME (.theme-light) ---------- */
+.theme-light .atelier-studio-root .at-hl-incident-strip {
+  background: linear-gradient(95deg, rgba(208, 128, 42, 0.12) 0%, #fffbf4 60%);
+  color: #6f3f10;
+}
+
+.theme-light .atelier-studio-root .at-hl-incident-strip.is-critical {
+  background: linear-gradient(95deg, rgba(206, 72, 62, 0.12) 0%, #fff8f7 60%);
+  color: #8f261f;
+}
+
+.theme-light .atelier-studio-root .at-hl-service-card {
+  background: linear-gradient(168deg, #fffdf9 0%, #f8f2e8 100%);
+  border-color: rgba(45, 36, 28, 0.12);
+  box-shadow: 0 6px 16px -10px rgba(45, 34, 22, 0.14);
+}
+
+.theme-light .atelier-studio-root .at-hl-svc-name,
+.theme-light .atelier-studio-root .at-hl-stat-val,
+.theme-light .atelier-studio-root .at-email-subject,
+.theme-light .atelier-studio-root .at-email-guide-title,
+.theme-light .atelier-studio-root .at-w-email-subj {
+  color: #1f1a15;
+}
+
+.theme-light .atelier-studio-root .at-hl-stat-pill,
+.theme-light .atelier-studio-root .at-hl-latency-chip,
+.theme-light .atelier-studio-root .at-email-acct-pill {
+  background: rgba(45, 36, 28, 0.045);
+  border-color: rgba(45, 36, 28, 0.1);
+}
+
+.theme-light .atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-services-grid,
+.theme-light .atelier-studio-root .at-email-list {
+  background: rgba(255, 252, 247, 0.9);
+  border-color: rgba(45, 36, 28, 0.12);
+}
+
+.theme-light .atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card,
+.theme-light .atelier-studio-root .at-email-row {
+  border-bottom-color: rgba(45, 36, 28, 0.08);
+  background: transparent;
+}
+
+.theme-light .atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card:hover,
+.theme-light .atelier-studio-root .at-email-row:hover {
+  background: rgba(45, 36, 28, 0.035);
+}
+
+.theme-light .atelier-studio-root .at-email-guide {
+  background: linear-gradient(168deg, #fffdf9 0%, #f7f1e7 100%);
+  border-color: rgba(45, 36, 28, 0.13);
+}
+
+.theme-light .atelier-studio-root input.at-email-search,
+.theme-light .atelier-modal.at-hl-conn-modal .at-hl-conn-search,
+.theme-light .atelier-modal.at-hl-conn-modal .at-hl-conn-inp,
+.theme-light .atelier-modal.at-hl-conn-modal .at-hl-conn-sel {
+  background: #ffffff;
+  border-color: rgba(45, 36, 28, 0.15);
+  color: #1f1a15;
+}
+
+.theme-light .atelier-studio-root button.at-email-filter-pill,
+.theme-light .atelier-studio-root button.at-email-guide-tab {
+  background: rgba(45, 36, 28, 0.04) !important;
+  border-color: rgba(45, 36, 28, 0.12) !important;
+  color: rgba(45, 36, 28, 0.7) !important;
+}
+
+.theme-light .atelier-studio-root button.at-email-filter-pill.is-active,
+.theme-light .atelier-studio-root button.at-email-guide-tab.is-active {
+  background: color-mix(in srgb, var(--at-accent, #c46a34) 15%, #fbf7f0) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent) !important;
+  color: #7a3b14 !important;
+}
+
+.theme-light .atelier-studio-root .at-email-sender {
+  color: #3a3026;
+}
+
+.theme-light .atelier-studio-root .at-email-acts button.at-mini-btn {
+  color: #2b231b;
+  border-color: rgba(45, 36, 28, 0.24);
+  background: rgba(45, 36, 28, 0.055);
+}
+
+.theme-light .atelier-studio-root .at-email-acts button.at-mini-btn:hover,
+.theme-light .atelier-studio-root .at-email-acts button.at-mini-btn:focus-visible {
+  color: #14100c;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 54%, rgba(45, 36, 28, 0.24));
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, #ffffff);
+}
+
+.theme-light .atelier-studio-root .at-status-badge.is-neutral {
+  color: #4a4035;
+  background: rgba(45, 36, 28, 0.055);
+  border-color: rgba(45, 36, 28, 0.16);
+}
+
+.theme-light .atelier-studio-root .at-email-preview-body {
+  color: #362e26;
+}
+
+.theme-light .atelier-studio-root .at-email-snooze-pop {
+  background: #fffdf9;
+  border-color: rgba(45, 36, 28, 0.14);
+  box-shadow: 0 12px 28px rgba(45, 34, 22, 0.16);
+}
+
+.theme-light .atelier-studio-root button.at-email-snooze-opt {
+  color: #1f1a15 !important;
+}
+
+.theme-light .atelier-studio-root .at-email-unread-dot {
+  border-color: #fffdf9;
+}
+
+.theme-light .atelier-modal.at-hl-conn-modal .at-hl-conn-title {
+  color: #1f1a15;
+}
+
+.theme-light .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
+  background: #faf5ec !important;
+  border-color: rgba(45, 36, 28, 0.12) !important;
+  color: #1f1a15;
+}
+
+/* ---------- 7. MOBILE (390x844), COARSE POINTER & REDUCED MOTION ---------- */
+@media (max-width: 640px) {
+  .atelier-studio-root .at-hl-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-studio-root .at-hl-services-sec[data-at-homelab-style="ledger"] .at-hl-service-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    padding: 11px 12px;
+  }
+
+  .atelier-studio-root .at-email-search-wrap,
+  .atelier-studio-root input.at-email-search {
+    width: 100%;
+  }
+
+  .atelier-studio-root .at-email-row-main {
+    flex-wrap: wrap;
+    padding: 10px 11px;
+    gap: 8px;
+  }
+
+  .atelier-studio-root .at-email-acts {
+    width: 100%;
+    justify-content: flex-end;
+    opacity: 1;
+  }
+
+  .atelier-studio-root .at-email-preview-drawer {
+    padding: 0 12px 12px 12px;
+  }
+
+  .atelier-modal.at-hl-conn-modal .at-hl-conn-row2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 9. WAVE 23 LIVE CONNECTOR 1-TAP / 2-TAP ACTION CONTROLS ---------- */
+.atelier-studio-root .at-hl-svc-acts {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.atelier-studio-root .at-hl-act-group,
+.atelier-studio-root .at-hl-meta-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.atelier-studio-root button.at-hl-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 550;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.045);
+  color: rgba(244, 238, 228, 0.84);
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease, opacity 130ms ease;
+}
+
+.atelier-studio-root button.at-hl-act-btn:hover {
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.15));
+  border-color: var(--at-accent-border, rgba(217, 132, 78, 0.34));
+  color: var(--at-accent-ink, #f2b88c);
+}
+
+.atelier-studio-root button.at-hl-act-btn.is-confirming {
+  background: rgba(226, 162, 86, 0.2);
+  border-color: rgba(226, 162, 86, 0.52);
+  color: #fbd39a;
+}
+
+.atelier-studio-root button.at-hl-act-btn.is-danger.is-confirming {
+  background: rgba(230, 111, 102, 0.22);
+  border-color: rgba(230, 111, 102, 0.56);
+  color: #ffc2bc;
+}
+
+.atelier-studio-root button.at-hl-act-btn.is-busy {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.atelier-studio-root button.at-hl-act-btn.is-compact {
+  padding: 2px 7px;
+  font-size: 10.5px;
+}
+
+.atelier-studio-root .at-hl-targets-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(244, 238, 228, 0.09);
+}
+
+.atelier-studio-root .at-hl-targets-tray[hidden] {
+  display: none;
+}
+
+.atelier-studio-root .at-hl-target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: rgba(244, 238, 228, 0.03);
+}
+
+.atelier-studio-root .at-hl-target-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.atelier-studio-root .at-hl-target-name {
+  font-size: 11.5px;
+  color: rgba(244, 238, 228, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atelier-studio-root .at-hl-target-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+body.theme-light .atelier-studio-root button.at-hl-act-btn {
+  background: rgba(34, 28, 22, 0.045);
+  border-color: rgba(34, 28, 22, 0.13);
+  color: rgba(34, 28, 22, 0.84);
+}
+
+body.theme-light .atelier-studio-root button.at-hl-act-btn:hover {
+  background: var(--at-accent-soft, rgba(168, 86, 34, 0.12));
+  border-color: var(--at-accent-border, rgba(168, 86, 34, 0.34));
+  color: var(--at-accent-ink, #934a1c);
+}
+
+body.theme-light .atelier-studio-root button.at-hl-act-btn.is-confirming {
+  background: rgba(196, 128, 36, 0.16);
+  border-color: rgba(196, 128, 36, 0.44);
+  color: #7c4d0f;
+}
+
+body.theme-light .atelier-studio-root button.at-hl-act-btn.is-danger.is-confirming {
+  background: rgba(186, 56, 74, 0.14);
+  border-color: rgba(186, 56, 74, 0.42);
+  color: #9e2a3b;
+}
+
+body.theme-light .atelier-studio-root .at-hl-targets-tray {
+  border-top-color: rgba(34, 28, 22, 0.11);
+}
+
+body.theme-light .atelier-studio-root .at-hl-target-row {
+  background: rgba(34, 28, 22, 0.035);
+}
+
+body.theme-light .atelier-studio-root .at-hl-target-name {
+  color: #1c1917;
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root .at-email-acts {
+    opacity: 1;
+  }
+
+  .atelier-studio-root button.at-email-filter-pill,
+  .atelier-studio-root button.at-email-guide-tab,
+  .atelier-studio-root button.at-email-snooze-opt,
+  .atelier-studio-root button.at-hl-act-btn {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root .at-hl-service-card,
+  .atelier-studio-root .at-email-row,
+  .atelier-studio-root .at-email-acts,
+  .atelier-studio-root button.at-hl-act-btn,
+  .atelier-studio-root button.at-email-filter-pill,
+  .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
+    transition: none;
+  }
+}

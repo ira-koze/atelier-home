@@ -1,0 +1,2883 @@
+/* ==========================================================================
+   WAVE 15 — EXPERIENCE LAYER
+   Spatial tab transitions · gliding nav ink · sticky glass chrome ·
+   ambient sync light · g-chord HUD · Day Arc
+   Companion to src/js/16-experience-layer.js
+   ========================================================================== */
+
+/* ---------- 1. SPATIAL TAB TRANSITIONS (View Transitions API) ---------- */
+/* Names exist only while a transition runs, so two Atelier views never collide. */
+.atelier-studio-root.at-vt-live {
+  view-transition-name: at-stage;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar {
+  view-transition-name: at-chrome;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-ink {
+  view-transition-name: at-nav-ink;
+}
+
+/* Tab words ride above the ink, so the pill glides beneath them instead of erasing them. */
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="overview"] > .at-nav-label {
+  view-transition-name: at-tl-overview;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="calendar"] > .at-nav-label {
+  view-transition-name: at-tl-calendar;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="studio"] > .at-nav-label {
+  view-transition-name: at-tl-studio;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="library"] > .at-nav-label {
+  view-transition-name: at-tl-library;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="gallery"] > .at-nav-label {
+  view-transition-name: at-tl-gallery;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="bookmarks"] > .at-nav-label {
+  view-transition-name: at-tl-bookmarks;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="memos"] > .at-nav-label {
+  view-transition-name: at-tl-memos;
+}
+
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="ecosystem"] > .at-nav-label {
+  view-transition-name: at-tl-ecosystem;
+}
+
+/* Stay clickable mid-transition: hits fall through to the live new DOM. */
+::view-transition {
+  pointer-events: none;
+}
+
+
+/* The rest of Obsidian is unchanged — skip the full-window crossfade. */
+html[data-at-nav]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-at-nav]::view-transition-new(root) {
+  animation: none;
+}
+
+/* Stacking: stage < chrome < ink < tab words. The stage carries the view's own
+   backdrop so the fade-through dip never shows Obsidian's background. */
+html[data-at-nav]::view-transition-group(at-stage) {
+  overflow: clip;
+  animation-duration: 370ms;
+  background-color: var(--at-vt-stage-bg, transparent);
+  z-index: 1;
+}
+
+html[data-at-nav]::view-transition-old(at-stage),
+html[data-at-nav]::view-transition-new(at-stage) {
+  mix-blend-mode: normal;
+}
+
+html[data-at-nav="fwd"]::view-transition-old(at-stage) {
+  animation: at-vt-stage-out-l 110ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html[data-at-nav="fwd"]::view-transition-new(at-stage) {
+  animation: at-vt-stage-in-r 300ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+html[data-at-nav="back"]::view-transition-old(at-stage) {
+  animation: at-vt-stage-out-r 110ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html[data-at-nav="back"]::view-transition-new(at-stage) {
+  animation: at-vt-stage-in-l 300ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+html[data-at-nav="sub"]::view-transition-old(at-stage) {
+  animation: at-vt-fade-out 100ms ease-in both;
+}
+
+html[data-at-nav="sub"]::view-transition-new(at-stage) {
+  animation: at-vt-rise-in 240ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+html[data-at-nav]::view-transition-group(at-chrome) {
+  z-index: 2;
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-at-nav]::view-transition-old(at-chrome),
+html[data-at-nav]::view-transition-new(at-chrome) {
+  animation-duration: 200ms;
+}
+
+/* The browser morphs the group box; the ink is painted on the image pair that fills it,
+   so the pill keeps a crisp radius while it stretches and can be clipped in relative terms. */
+html[data-at-nav]::view-transition-group(at-nav-ink) {
+  z-index: 3;
+  animation-duration: 380ms;
+  /* A whisper of spring: settles without sailing past the rail on long jumps. */
+  animation-timing-function: cubic-bezier(0.3, 1.08, 0.4, 1);
+}
+
+html[data-at-nav]::view-transition-image-pair(at-nav-ink) {
+  background-color: var(--at-vt-ink-color, #f4f0e8);
+  background-image: var(--at-vt-ink-image, none);
+  box-shadow: var(--at-vt-ink-shadow, none);
+  border-radius: var(--at-vt-ink-radius, 999px);
+}
+
+/* Long hops: drain to a hairline under the words, travel, refill beneath the destination. */
+html[data-at-nav][data-at-hop="far"]::view-transition-image-pair(at-nav-ink) {
+  animation: at-ink-liquid 380ms linear both;
+}
+
+@keyframes at-ink-liquid {
+  0% {
+    clip-path: inset(0 0 0 0 round 999px);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+  14%,
+  58% {
+    clip-path: inset(calc(100% - 3px) 16% 0 16% round 999px);
+    animation-timing-function: cubic-bezier(0.2, 0.85, 0.3, 1);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+/* Far hops: the departing word lets go as the pill drains; the arriving word
+   darkens only as the pill refills beneath it — never dark-on-dark. */
+html[data-at-hop="far"][data-at-from="overview"]::view-transition-old(at-tl-overview),
+html[data-at-hop="far"][data-at-from="overview"]::view-transition-new(at-tl-overview),
+html[data-at-hop="far"][data-at-from="calendar"]::view-transition-old(at-tl-calendar),
+html[data-at-hop="far"][data-at-from="calendar"]::view-transition-new(at-tl-calendar),
+html[data-at-hop="far"][data-at-from="studio"]::view-transition-old(at-tl-studio),
+html[data-at-hop="far"][data-at-from="studio"]::view-transition-new(at-tl-studio),
+html[data-at-hop="far"][data-at-from="library"]::view-transition-old(at-tl-library),
+html[data-at-hop="far"][data-at-from="library"]::view-transition-new(at-tl-library),
+html[data-at-hop="far"][data-at-from="gallery"]::view-transition-old(at-tl-gallery),
+html[data-at-hop="far"][data-at-from="gallery"]::view-transition-new(at-tl-gallery),
+html[data-at-hop="far"][data-at-from="bookmarks"]::view-transition-old(at-tl-bookmarks),
+html[data-at-hop="far"][data-at-from="bookmarks"]::view-transition-new(at-tl-bookmarks),
+html[data-at-hop="far"][data-at-from="memos"]::view-transition-old(at-tl-memos),
+html[data-at-hop="far"][data-at-from="memos"]::view-transition-new(at-tl-memos),
+html[data-at-hop="far"][data-at-from="ecosystem"]::view-transition-old(at-tl-ecosystem),
+html[data-at-hop="far"][data-at-from="ecosystem"]::view-transition-new(at-tl-ecosystem) {
+  animation-duration: 120ms;
+}
+
+html[data-at-hop="far"][data-at-to="overview"]::view-transition-old(at-tl-overview),
+html[data-at-hop="far"][data-at-to="overview"]::view-transition-new(at-tl-overview),
+html[data-at-hop="far"][data-at-to="calendar"]::view-transition-old(at-tl-calendar),
+html[data-at-hop="far"][data-at-to="calendar"]::view-transition-new(at-tl-calendar),
+html[data-at-hop="far"][data-at-to="studio"]::view-transition-old(at-tl-studio),
+html[data-at-hop="far"][data-at-to="studio"]::view-transition-new(at-tl-studio),
+html[data-at-hop="far"][data-at-to="library"]::view-transition-old(at-tl-library),
+html[data-at-hop="far"][data-at-to="library"]::view-transition-new(at-tl-library),
+html[data-at-hop="far"][data-at-to="gallery"]::view-transition-old(at-tl-gallery),
+html[data-at-hop="far"][data-at-to="gallery"]::view-transition-new(at-tl-gallery),
+html[data-at-hop="far"][data-at-to="bookmarks"]::view-transition-old(at-tl-bookmarks),
+html[data-at-hop="far"][data-at-to="bookmarks"]::view-transition-new(at-tl-bookmarks),
+html[data-at-hop="far"][data-at-to="memos"]::view-transition-old(at-tl-memos),
+html[data-at-hop="far"][data-at-to="memos"]::view-transition-new(at-tl-memos),
+html[data-at-hop="far"][data-at-to="ecosystem"]::view-transition-old(at-tl-ecosystem),
+html[data-at-hop="far"][data-at-to="ecosystem"]::view-transition-new(at-tl-ecosystem) {
+  animation-delay: 200ms;
+  animation-duration: 180ms;
+}
+
+html[data-at-nav]::view-transition-old(at-nav-ink),
+html[data-at-nav]::view-transition-new(at-nav-ink) {
+  animation: none;
+  opacity: 0;
+}
+
+html[data-at-nav]::view-transition-group(at-tl-overview),
+html[data-at-nav]::view-transition-group(at-tl-calendar),
+html[data-at-nav]::view-transition-group(at-tl-studio),
+html[data-at-nav]::view-transition-group(at-tl-library),
+html[data-at-nav]::view-transition-group(at-tl-gallery),
+html[data-at-nav]::view-transition-group(at-tl-bookmarks),
+html[data-at-nav]::view-transition-group(at-tl-memos),
+html[data-at-nav]::view-transition-group(at-tl-ecosystem) {
+  z-index: 4;
+  animation-duration: 360ms;
+}
+
+/* Tabs beyond the known eight (named from JS with a shared class). Separate rule: older
+   engines without view-transition-class drop only this block. */
+html[data-at-nav]::view-transition-group(*.at-tl) {
+  z-index: 4;
+  animation-duration: 360ms;
+}
+
+/* Word colour flips in step with the ink's arrival and departure. */
+html[data-at-nav]::view-transition-old(at-tl-overview),
+html[data-at-nav]::view-transition-new(at-tl-overview),
+html[data-at-nav]::view-transition-old(at-tl-calendar),
+html[data-at-nav]::view-transition-new(at-tl-calendar),
+html[data-at-nav]::view-transition-old(at-tl-studio),
+html[data-at-nav]::view-transition-new(at-tl-studio),
+html[data-at-nav]::view-transition-old(at-tl-library),
+html[data-at-nav]::view-transition-new(at-tl-library),
+html[data-at-nav]::view-transition-old(at-tl-gallery),
+html[data-at-nav]::view-transition-new(at-tl-gallery),
+html[data-at-nav]::view-transition-old(at-tl-bookmarks),
+html[data-at-nav]::view-transition-new(at-tl-bookmarks),
+html[data-at-nav]::view-transition-old(at-tl-memos),
+html[data-at-nav]::view-transition-new(at-tl-memos),
+html[data-at-nav]::view-transition-old(at-tl-ecosystem),
+html[data-at-nav]::view-transition-new(at-tl-ecosystem) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-at-ink="exit"]::view-transition-group(at-nav-ink) {
+  animation: at-vt-fade-out 170ms ease-in both;
+}
+
+html[data-at-ink="enter"]::view-transition-group(at-nav-ink) {
+  animation: at-vt-fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* When entering from a non-pill surface (e.g. Profile) after a theme change,
+   --at-vt-ink-* may still hold the prior theme's ink color; paint the live new
+   .at-nav-ink snapshot instead of stale dark/light ink vars. */
+html[data-at-nav][data-at-ink="enter"]::view-transition-image-pair(at-nav-ink) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+html[data-at-nav][data-at-ink="enter"]::view-transition-new(at-nav-ink) {
+  opacity: 1;
+}
+
+@keyframes at-vt-stage-out-l {
+  to {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes at-vt-stage-out-r {
+  to {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@keyframes at-vt-stage-in-r {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+}
+
+@keyframes at-vt-stage-in-l {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+
+@keyframes at-vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes at-vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes at-vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Fallback (no View Transitions): chrome holds still, only the stage moves. */
+.atelier-studio-root .atelier-studio-shell.at-tab-enter {
+  animation: none;
+}
+
+.atelier-studio-root[data-at-nav="fwd"]:not(.at-vt-live) > .atelier-studio-shell.at-tab-enter > :not(.at-topbar) {
+  animation: at-vt-stage-in-r 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atelier-studio-root[data-at-nav="back"]:not(.at-vt-live) > .atelier-studio-shell.at-tab-enter > :not(.at-topbar) {
+  animation: at-vt-stage-in-l 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+/* ---------- 2. NAV INK (active tab background as its own layer) ---------- */
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.has-ink {
+  position: relative;
+  isolation: isolate;
+}
+
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.active.has-ink,
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn[aria-selected="true"].has-ink,
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.active.has-ink:hover,
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn[aria-selected="true"].has-ink:hover {
+  background: transparent;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-topbar .at-tabs .at-nav-ink {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, #faf6ef 0%, #efe8dc 100%);
+  background-color: #f4f0e8;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: background-color 140ms ease;
+}
+
+
+.atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.has-ink:hover > .at-nav-ink {
+  background: linear-gradient(180deg, #ffffff 0%, #f3ece1 100%);
+}
+
+.theme-light .atelier-studio-root .at-topbar .at-tabs .at-nav-ink {
+  background: #1c1917;
+  background-color: #1c1917;
+  box-shadow: 0 2px 8px rgba(34, 28, 22, 0.18);
+}
+
+.theme-light .atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.has-ink:hover > .at-nav-ink {
+  background: #27221e;
+}
+
+.theme-light .atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.active.has-ink,
+.theme-light .atelier-studio-root .at-topbar .at-tabs button.at-tab-btn[aria-selected="true"].has-ink,
+.theme-light .atelier-studio-root .at-topbar .at-tabs button.at-tab-btn.active.has-ink:hover,
+.theme-light .atelier-studio-root .at-topbar .at-tabs button.at-tab-btn[aria-selected="true"].has-ink:hover {
+  background: transparent;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- 3. STICKY GLASS CHROME ---------- */
+/* padding-top / margin-top cancel out: same resting layout, 10px breathing room once stuck. */
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  padding-top: 10px;
+  margin-top: -10px;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  /* Full-bleed tint into the gutters without widening the scroll area */
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--at-bg, #0b0b0d) 80%, transparent);
+  clip-path: inset(0 -100vmax);
+  transition: opacity 220ms ease;
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0));
+  transition: opacity 220ms ease;
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar.is-stuck {
+  background-color: color-mix(in srgb, var(--at-bg, #0b0b0d) 80%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border-bottom-color: var(--at-border-strong, rgba(244, 238, 228, 0.17));
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar.is-stuck::before,
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar.is-stuck::after {
+  opacity: 1;
+}
+
+
+.theme-light .atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar::after {
+  background: linear-gradient(to bottom, rgba(34, 28, 22, 0.07), rgba(34, 28, 22, 0));
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar.is-tucked {
+  transform: translateY(calc(-100% - 4px));
+}
+
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar.is-tucked::after {
+  opacity: 0;
+}
+
+/* The top scroll feather now dissolves content into the bar's lower edge. */
+.atelier-studio-root.at-sticky-chrome .at-top-scroll-blur {
+  top: var(--at-chrome-h, 0px);
+}
+
+.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-top-scroll-blur {
+  top: 0;
+}
+
+.atelier-studio-root.at-sticky-chrome .at-tsb-scrim {
+  height: 26px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--at-bg, #0b0b0d) 62%, transparent) 0%,
+    color-mix(in srgb, var(--at-bg, #0b0b0d) 24%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* Sticky side rails clear the bar. */
+.atelier-studio-root.at-sticky-chrome .at-books-sidebar,
+.atelier-studio-root.at-sticky-chrome .at-bm-sidebar,
+.atelier-studio-root.at-sticky-chrome .at-memo-rail {
+  top: calc(var(--at-chrome-h, 0px) + 12px);
+  transition: top 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-books-sidebar,
+.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-bm-sidebar,
+.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-memo-rail {
+  top: 12px;
+}
+
+.atelier-studio-root.at-sticky-chrome .at-books-sidebar {
+  max-height: calc(100vh - 176px - var(--at-chrome-h, 0px));
+}
+
+.atelier-studio-root.at-sticky-chrome .at-bm-sidebar {
+  max-height: calc(100vh - 108px - var(--at-chrome-h, 0px));
+}
+
+/* Scroll-into-view (focus, find, deep links) lands below the pinned bar, never under it. */
+.atelier-studio-root.at-sticky-chrome {
+  scroll-padding-top: calc(var(--at-chrome-h, 0px) + 16px);
+}
+
+/* …but the pinned bar itself is always "in view": focusing a tab must never scroll the page. */
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar,
+.atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar * {
+  scroll-margin-top: calc(-1 * (var(--at-chrome-h, 0px) + 16px));
+}
+
+
+/* ---------- 4. AMBIENT SYNC LIGHT (brand mark) ---------- */
+.atelier-studio-root .at-topbar > .at-brand.is-live {
+  position: relative;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 6px 10px 6px 8px;
+  margin: -6px -10px -6px -8px;
+  transition: background-color 140ms ease;
+  outline: none;
+}
+
+@media (hover: hover) {
+  .atelier-studio-root .at-topbar > .at-brand.is-live:hover {
+    background-color: rgba(244, 238, 228, 0.06);
+  }
+
+  .theme-light .atelier-studio-root .at-topbar > .at-brand.is-live:hover {
+    background-color: rgba(34, 28, 22, 0.06);
+  }
+}
+
+.atelier-studio-root .at-topbar > .at-brand.is-live:focus-visible {
+  box-shadow: 0 0 0 2px var(--at-accent, #d9844e);
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync] .at-brand-mark {
+  position: relative;
+  transition:
+    background-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync="syncing"] .at-brand-mark {
+  animation: at-brand-breathe 1.15s ease-in-out infinite;
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync="stale"] .at-brand-mark {
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 2px #d4a853,
+    0 0 10px rgba(212, 168, 83, 0.4);
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync="partial"] .at-brand-mark {
+  background: #d4a853;
+  box-shadow: 0 0 12px rgba(212, 168, 83, 0.6);
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync="error"] .at-brand-mark {
+  background: #e5484d;
+  box-shadow: 0 0 12px rgba(229, 72, 77, 0.65);
+}
+
+.atelier-studio-root .at-topbar > .at-brand[data-sync="unknown"] .at-brand-mark {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-topbar > .at-brand.is-fresh .at-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid #52b788;
+  animation: at-brand-ripple 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+
+@keyframes at-brand-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 6px rgba(217, 132, 78, 0.45);
+  }
+  50% {
+    transform: scale(1.35);
+    box-shadow: 0 0 18px rgba(217, 132, 78, 0.9);
+  }
+}
+
+@keyframes at-brand-ripple {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* Popover */
+.atelier-studio-root .at-topbar > .at-sync-pop {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 0;
+  z-index: 60;
+  width: min(320px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 16px;
+  background: #131317;
+  border: 1px solid var(--at-border-strong, rgba(244, 238, 228, 0.17));
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.75),
+    0 6px 18px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--at-ink, #f4f0e8);
+  font-family: var(--at-sans);
+  transform-origin: 18px 0;
+  animation: at-pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: min(72vh, 600px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+
+@keyframes at-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+.at-sync-pop-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.at-sync-pop-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--at-accent, #d9844e);
+  box-shadow: 0 0 10px rgba(217, 132, 78, 0.6);
+}
+
+.at-sync-pop[data-sync="ok"] .at-sync-pop-dot {
+  background: #52b788;
+  box-shadow: 0 0 10px rgba(82, 183, 136, 0.55);
+}
+
+.at-sync-pop[data-sync="stale"] .at-sync-pop-dot,
+.at-sync-pop[data-sync="partial"] .at-sync-pop-dot {
+  background: #d4a853;
+  box-shadow: 0 0 10px rgba(212, 168, 83, 0.55);
+}
+
+.at-sync-pop[data-sync="error"] .at-sync-pop-dot {
+  background: #e5484d;
+  box-shadow: 0 0 10px rgba(229, 72, 77, 0.55);
+}
+
+.at-sync-pop[data-sync="syncing"] .at-sync-pop-dot {
+  animation: at-brand-breathe 1.15s ease-in-out infinite;
+}
+
+.at-sync-pop-title {
+  font-family: var(--at-serif);
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.at-sync-pop-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--at-muted, #a69f96);
+  font-variant-numeric: tabular-nums;
+}
+
+.at-sync-pop-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--at-border, rgba(244, 238, 228, 0.09));
+}
+
+.at-sync-pop-row {
+  display: grid;
+  grid-template-columns: 7px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 5px 2px;
+  font-size: 12px;
+}
+
+.at-sync-pop-row-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52b788;
+}
+
+.at-sync-pop-row.is-bad .at-sync-pop-row-dot {
+  background: #e5484d;
+}
+
+.at-sync-pop-row.is-unknown .at-sync-pop-row-dot {
+  background: var(--at-faint, #756e66);
+}
+
+.at-sync-pop-row-name {
+  color: var(--at-ink, #f4f0e8);
+  white-space: nowrap;
+}
+
+.at-sync-pop-row-det {
+  color: var(--at-muted, #a69f96);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-sync-pop-row.is-bad .at-sync-pop-row-det {
+  color: #f08a8d;
+}
+
+.at-sync-pop-kicker {
+  padding: 0 2px 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--at-faint, #8a8178);
+}
+
+.at-sync-pop-off {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 2px 0;
+  border-top: 1px solid var(--at-border, rgba(244, 238, 228, 0.09));
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--at-muted, #a69f96);
+  cursor: default;
+}
+
+.at-sync-pop-off .at-sync-pop-kicker {
+  padding: 0;
+}
+
+.at-sync-pop-acts {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  bottom: -14px;
+  margin: 0 -14px -14px;
+  padding: 10px 14px 14px;
+  background: inherit;
+  border-radius: 0 0 16px 16px;
+}
+
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn {
+  flex: 1 1 0;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--at-border-strong, rgba(244, 238, 228, 0.17));
+  background: rgba(244, 238, 228, 0.05);
+  box-shadow: none;
+  color: var(--at-ink, #f4f0e8);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn:hover {
+  background: rgba(244, 238, 228, 0.1);
+}
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn.primary {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 60%, transparent);
+  color: #f6dcc8;
+}
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn.primary:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
+}
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.atelier-studio-root .at-sync-pop button.at-sync-pop-btn:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.theme-light .atelier-studio-root .at-topbar > .at-sync-pop {
+  background: #fffdf9;
+  border-color: rgba(34, 28, 22, 0.14);
+  box-shadow:
+    0 24px 50px -20px rgba(34, 28, 22, 0.28),
+    0 4px 14px -6px rgba(34, 28, 22, 0.16);
+  color: #1c1917;
+}
+
+.theme-light .at-sync-pop-title,
+.theme-light .at-sync-pop-row-name {
+  color: #1c1917;
+}
+
+.theme-light .at-sync-pop-sub,
+.theme-light .at-sync-pop-row-det,
+.theme-light .at-sync-pop-off {
+  color: #6b635b;
+}
+
+.theme-light .at-sync-pop-kicker {
+  color: #8a8178;
+}
+
+.theme-light .at-sync-pop-rows,
+.theme-light .at-sync-pop-off {
+  border-top-color: rgba(34, 28, 22, 0.1);
+}
+
+.theme-light .at-sync-pop-row.is-bad .at-sync-pop-row-det {
+  color: #c4383d;
+}
+
+.theme-light .atelier-studio-root .at-sync-pop button.at-sync-pop-btn {
+  background: rgba(34, 28, 22, 0.04);
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-sync-pop button.at-sync-pop-btn.primary {
+  background: #1c1917;
+  border-color: #1c1917;
+  color: #faf7f2;
+}
+
+/* ---------- 5. g-CHORD HUD (mounted on body, positioned over the view) ---------- */
+.at-chord-hud {
+  position: fixed;
+  z-index: 99995;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 10px;
+  box-sizing: border-box;
+  padding: 8px 13px;
+  border-radius: 18px;
+  background: rgba(16, 16, 20, 0.94);
+  border: 1px solid rgba(244, 238, 228, 0.16);
+  box-shadow:
+    0 22px 50px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  color: rgba(244, 240, 232, 0.72);
+  font: 500 12px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Inter", sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% + 8px));
+  transition:
+    opacity 150ms ease,
+    top 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at-chord-hud.is-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+}
+
+.at-chord-lead {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
+}
+
+button.at-chord-item,
+.at-chord-item {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 2px 5px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+button.at-chord-item:hover,
+button.at-chord-item:focus-visible {
+  background: rgba(244, 238, 228, 0.1);
+  color: #ffffff;
+  outline: none;
+}
+
+button.at-chord-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--at-accent, #d9844e);
+}
+
+.at-chord-item.is-here {
+  color: rgba(244, 240, 232, 0.4);
+}
+
+.at-chord-item kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: rgba(244, 238, 228, 0.1);
+  border: 1px solid rgba(244, 238, 228, 0.16);
+  border-bottom-width: 2px;
+  color: #f4f0e8;
+  font: 600 10.5px/1 ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.at-chord-hud.is-light {
+  background: rgba(255, 253, 249, 0.96);
+  border-color: rgba(34, 28, 22, 0.14);
+  box-shadow: 0 20px 44px -18px rgba(34, 28, 22, 0.3);
+  color: #5f574f;
+}
+
+.at-chord-hud.is-light button.at-chord-item:hover,
+.at-chord-hud.is-light button.at-chord-item:focus-visible {
+  background: rgba(34, 28, 22, 0.08);
+  color: #1c1917;
+}
+
+.at-chord-hud.is-light .at-chord-item kbd {
+  background: #fff;
+  border-color: rgba(34, 28, 22, 0.18);
+  color: #1c1917;
+}
+
+.at-chord-hud.is-light .at-chord-item.is-here {
+  color: rgba(34, 28, 22, 0.35);
+}
+
+/* ---------- 6. DAY ARC (Home hero) ---------- */
+.atelier-studio-root .at-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 36px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-hero-foot > .at-hero-dock {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-day-arc {
+  container: at-arc / inline-size;
+  flex: 0 1 430px;
+  min-width: min(100%, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-bottom: 2px;
+}
+
+.atelier-studio-root .at-day-arc-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.atelier-studio-root .at-day-arc-kicker {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.atelier-studio-root .at-day-arc button.at-day-arc-title {
+  all: unset;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  font-family: var(--at-serif);
+  font-size: 15.5px;
+  line-height: 1.2;
+  color: #f4f0e8;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition:
+    color 140ms ease,
+    text-decoration-color 140ms ease;
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-title:hover,
+.atelier-studio-root .at-day-arc button.at-day-arc-title:focus-visible {
+  color: #ffffff;
+  text-decoration-color: color-mix(in srgb, var(--at-accent, #d9844e) 70%, transparent);
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-title:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.atelier-studio-root .at-day-arc-meta {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 11.5px;
+  color: rgba(244, 240, 232, 0.66);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-day-arc-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(244, 238, 228, 0.06);
+}
+
+.atelier-studio-root .at-day-arc-past {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(244, 238, 228, 0.04) 0%, rgba(244, 238, 228, 0.15) 100%);
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg {
+  all: unset;
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  min-width: 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--seg-color, var(--at-accent, #d9844e));
+  box-shadow: 0 0 0 1.5px rgba(11, 11, 13, 0.7);
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 160ms ease,
+    opacity 300ms ease;
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg.is-event {
+  --seg-color: #6c9bd2;
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg.is-past {
+  opacity: 0.36;
+  filter: saturate(0.55);
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg.is-now {
+  box-shadow:
+    0 0 0 1.5px rgba(11, 11, 13, 0.7),
+    0 0 14px color-mix(in srgb, var(--seg-color, var(--at-accent, #d9844e)) 75%, transparent);
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg:hover,
+.atelier-studio-root .at-day-arc button.at-day-arc-seg:focus-visible {
+  transform: scaleY(1.75);
+  filter: brightness(1.15) saturate(1.1);
+  opacity: 1;
+  z-index: 2;
+}
+
+.atelier-studio-root .at-day-arc button.at-day-arc-seg:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.atelier-studio-root .at-day-arc-now {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.75),
+    0 0 20px color-mix(in srgb, var(--at-accent, #d9844e) 75%, transparent);
+  pointer-events: none;
+  z-index: 3;
+  transition: left 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-studio-root .at-day-arc-now::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: at-arc-pulse 2.6s ease-in-out infinite;
+}
+
+
+@keyframes at-arc-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 0 12px rgba(255, 255, 255, 0.95),
+      0 0 22px color-mix(in srgb, var(--at-accent, #d9844e) 80%, transparent);
+  }
+}
+
+.atelier-studio-root .at-day-arc-ticks {
+  position: relative;
+  height: 11px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 232, 0.44);
+  font-variant-numeric: tabular-nums;
+}
+
+.atelier-studio-root .at-day-arc-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.atelier-studio-root .at-day-arc-ticks span:first-child {
+  transform: none;
+}
+
+.atelier-studio-root .at-day-arc-ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+@container at-arc (max-width: 400px) {
+  .atelier-studio-root .at-day-arc-ticks span.is-minor {
+    display: none;
+  }
+}
+
+.atelier-studio-root .at-day-arc.is-stale .at-day-arc-now {
+  opacity: 0;
+}
+
+.atelier-studio-root .at-day-arc[data-kind="open"] .at-day-arc-kicker,
+.atelier-studio-root .at-day-arc[data-kind="clear"] .at-day-arc-kicker {
+  color: rgba(244, 240, 232, 0.6);
+}
+
+
+/* Parchment hero (light theme without a photo) */
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc button.at-day-arc-title {
+  color: #1c1917;
+}
+
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-meta,
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-ticks {
+  color: rgba(34, 28, 22, 0.55);
+}
+
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-track {
+  background: rgba(34, 28, 22, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(34, 28, 22, 0.06);
+}
+
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-past {
+  background: linear-gradient(90deg, rgba(34, 28, 22, 0.03), rgba(34, 28, 22, 0.1));
+}
+
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-now,
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc-now::after {
+  background: #1c1917;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--at-accent, #b8622c) 55%, transparent);
+}
+
+.theme-light .atelier-studio-root .at-hero.no-photo .at-day-arc button.at-day-arc-seg {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+
+@container at-studio (max-width: 900px) {
+  .atelier-studio-root .at-day-arc {
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- 6b. PHONE-WIDTH CHROME & UNIFIED ACTION FLOW ---------- */
+/* Keep "+ Capture" label crisp in the parent's accent ink (overrides 05-spotlight's .at-cap-label). */
+.atelier-studio-root .at-topbar .at-top-actions > .at-action-btn.at-global-capture .at-cap-label {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Uniform 32px height & baseline alignment across the topbar action cluster. */
+.atelier-studio-root .at-topbar .at-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.atelier-studio-root .at-topbar .at-top-actions > .at-action-btn,
+.atelier-studio-root .at-topbar .at-top-actions > .at-timer-pill {
+  height: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.atelier-studio-root .at-topbar .at-top-actions > .at-timer-pill {
+  padding: 0 11px;
+  gap: 6px;
+}
+
+.atelier-studio-root .at-topbar .at-top-actions > .at-action-btn.at-global-capture {
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-topbar .at-top-actions > .at-cfg-btn {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
+
+.atelier-studio-root .at-topbar .at-top-actions > .at-profile-btn {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+/* Icon forms are mounted by _expCompactActions; text content stays intact for search & tests. */
+.atelier-studio-root .at-cmd-pill .at-cmd-ico {
+  display: none;
+}
+
+
+.atelier-studio-root .at-cmd-pill .at-cmd-ico svg {
+  display: block;
+}
+
+/* When search collapses to an icon-sized pill (<= 1040px), swap the ⌘K text for the search icon so it never clips. */
+@media (max-width: 1040px) {
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) input.at-search-input {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 999px;
+    border-color: transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill .at-cmd-key {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill .at-cmd-ico {
+    display: inline-flex;
+  }
+}
+
+@container at-studio (max-width: 640px) {
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill .at-cmd-key {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill .at-cmd-ico {
+    display: inline-flex;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+  }
+
+  .atelier-studio-root .at-topbar .at-top-actions > .at-action-btn.at-global-capture {
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .atelier-studio-root .at-topbar .at-top-actions > .at-action-btn.at-global-capture .at-cap-label {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-top-actions > .at-action-btn.at-global-capture .at-cap-plus {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .atelier-studio-root .at-topbar .at-live-timer:not(.running) .at-live-timer-text {
+    display: none;
+  }
+
+  .atelier-studio-root .at-topbar .at-live-timer:not(.running) {
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .atelier-studio-root .at-topbar .at-live-timer.running .at-live-timer-text {
+    max-width: 5ch;
+    overflow: hidden;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .atelier-studio-root .at-topbar > .at-brand.is-live {
+    min-width: 40px;
+    min-height: 40px;
+    margin: -4px 0 -4px -10px;
+    padding: 0 10px;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- 7. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-studio-root[data-at-nav]:not(.at-vt-live) > .atelier-studio-shell.at-tab-enter > :not(.at-topbar),
+  .atelier-studio-root .at-topbar > .at-brand[data-sync="syncing"] .at-brand-mark,
+  .atelier-studio-root .at-topbar > .at-brand.is-fresh .at-brand-mark::after,
+  .atelier-studio-root .at-day-arc-now::after,
+  .at-sync-pop[data-sync="syncing"] .at-sync-pop-dot,
+  .atelier-studio-root .at-topbar > .at-sync-pop {
+    animation: none;
+  }
+  .atelier-studio-root.at-sticky-chrome > .atelier-studio-shell > .at-topbar,
+  .atelier-studio-root .at-day-arc-now,
+  .atelier-studio-root .at-day-arc-past,
+  .at-chord-hud {
+    transition: none;
+  }
+}
+
+/* Phone width: Customize (canvas tabs) folds to its sliders icon, like Capture and Focus. */
+@container at-studio (max-width: 640px) {
+  .atelier-studio-root .at-topbar .at-top-actions {
+    gap: 4px;
+  }
+  .atelier-studio-root .at-topbar .at-top-actions.at-acts-dense {
+    gap: 2px;
+  }
+  .atelier-studio-root .at-topbar .at-action-btn.at-customize-btn {
+    padding: 0;
+    width: auto;
+    min-width: 31px;
+    height: 31px;
+    min-height: 31px;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-topbar .at-action-btn.at-customize-btn .at-btn-lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Touch: Customize gets the same 44px round target as its neighbours. */
+@container at-studio (max-width: 640px) {
+  @media (pointer: coarse) {
+    /* !important only to outrank the legacy 31px !important on non-accent actions. */
+    .atelier-studio-root .at-topbar .at-top-actions .at-action-btn.at-customize-btn {
+      width: 44px !important;
+      flex-shrink: 0;
+      height: 44px;
+      min-height: 44px;
+    }
+  }
+}
+
+/* Bookmarks progressive rendering: an invisible tripwire just past the last rendered card. */
+.atelier-studio-root .at-bm-more-sentinel {
+  height: 1px;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
+/* ---------- BREATHING BAND (Page breathing room) ---------- */
+/* Open sky under the pinned bar; setup guides sit inside it, so dismissing one never yanks
+   the page upward. Phones get a proportionally smaller band. */
+.atelier-studio-root .atelier-studio-shell > .at-page-air {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--at-page-air, 120px);
+  margin: 0;
+  pointer-events: none;
+}
+.atelier-studio-root .atelier-studio-shell > .at-page-air > * {
+  pointer-events: auto;
+}
+.atelier-studio-root .atelier-studio-shell > .at-page-air > .at-space-guide-host {
+  margin-bottom: 0;
+}
+@container at-studio (max-width: 640px) {
+  .atelier-studio-root .atelier-studio-shell > .at-page-air {
+    min-height: calc(var(--at-page-air, 120px) * 0.4);
+  }
+}
+/* Fullscreen planning uses the entire pane. */
+.atelier-studio-root.at-cal-fullscreen .atelier-studio-shell > .at-page-air {
+  display: none;
+}
+.atelier-studio-root[data-active-space="calendar"] .at-timegrid-wrap > .at-morgen-plan-banner.at-morgen-plan-drawer {
+  max-height: min(380px, calc(100vh - 505px), calc(100% - 22px));
+}
+
+/* ==========================================================================
+   GUIDED SPACE WALKTHROUGHS (16b)
+   Four shades leave a real hole around the control, so it stays clickable.
+   Sits below Obsidian modals (layer 45) so anything the person opens stays on top.
+   ========================================================================== */
+.at-wt {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  font-family: var(--at-sans, var(--font-interface));
+}
+.at-wt-shade {
+  position: fixed;
+  pointer-events: auto;
+  background: rgba(8, 7, 9, 0.62);
+  backdrop-filter: blur(1.5px) saturate(0.85);
+  -webkit-backdrop-filter: blur(1.5px) saturate(0.85);
+  animation: at-wt-in 220ms ease-out both;
+}
+.at-wt-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--at-accent, #d9844e) 85%, white), 0 0 0 6px color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent),
+    0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.at-wt.is-moving .at-wt-shade,
+.at-wt.is-moving .at-wt-ring {
+  transition: left 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1)), top 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1)), height 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.at-wt-ring.is-try {
+  animation: at-wt-breathe 1.8s ease-in-out infinite;
+}
+.at-wt-card {
+  position: fixed;
+  pointer-events: auto;
+  box-sizing: border-box;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: #16141a;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: rgba(244, 238, 228, 0.92);
+  outline: none;
+}
+.at-wt.is-moving .at-wt-card {
+  transition: left 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1)), top 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.at-wt-card.is-entering {
+  animation: at-wt-card-in 260ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.at-wt-card.is-nudge {
+  animation: at-wt-nudge 360ms ease-in-out;
+}
+.at-wt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.at-wt-kicker {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: var(--at-accent, #d9844e);
+}
+.at-wt-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(244, 238, 228, 0.55);
+  box-shadow: none;
+  cursor: pointer;
+}
+.at-wt-x:hover {
+  background: rgba(244, 238, 228, 0.08);
+  color: rgba(244, 238, 228, 0.9);
+}
+.at-wt-progress {
+  height: 2px;
+  margin: 10px 0 12px;
+  border-radius: 2px;
+  background: rgba(244, 238, 228, 0.08);
+  overflow: hidden;
+}
+.at-wt-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--at-accent, #d9844e);
+  transition: width 320ms var(--ease-out-quart, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.at-wt-title {
+  margin: 0 0 6px;
+  font-family: var(--at-serif, var(--font-text));
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.22;
+  color: rgba(250, 246, 240, 0.97);
+}
+.at-wt-card.is-final .at-wt-title {
+  margin-top: 10px;
+}
+.at-wt-body {
+  font-size: 13.2px;
+  line-height: 1.55;
+  color: rgba(244, 238, 228, 0.72);
+}
+.at-wt-try {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 70%, white);
+}
+.at-wt-try-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--at-accent, #d9844e);
+  animation: at-wt-breathe 1.8s ease-in-out infinite;
+}
+.at-wt-try.is-done {
+  background: rgba(110, 196, 140, 0.12);
+  border-color: rgba(110, 196, 140, 0.35);
+  color: #9fdcb2;
+}
+.at-wt-try.is-done .at-wt-try-dot {
+  background: #6ec48c;
+  animation: none;
+}
+.at-wt-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+.at-wt-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.at-wt-choice-lbl {
+  font-size: 12px;
+  color: rgba(244, 238, 228, 0.6);
+}
+.at-wt-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.05);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+}
+.at-wt-chip {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(244, 238, 228, 0.66);
+  cursor: pointer;
+}
+.at-wt-chip:hover {
+  color: rgba(244, 238, 228, 0.95);
+}
+.at-wt-chip.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 26%, #1c1814);
+  color: #fff;
+}
+.at-wt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.at-wt-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  color: rgba(244, 238, 228, 0.5);
+  cursor: pointer;
+}
+.at-wt-link:hover {
+  color: rgba(244, 238, 228, 0.85);
+}
+.at-wt-nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.at-wt-btn {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(244, 238, 228, 0.04);
+  box-shadow: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(244, 238, 228, 0.86);
+  cursor: pointer;
+}
+.at-wt-btn:hover {
+  background: rgba(244, 238, 228, 0.09);
+}
+.at-wt-btn.is-primary {
+  background: rgba(250, 246, 240, 0.94);
+  border-color: transparent;
+  color: #17140f;
+}
+.at-wt-btn.is-primary:hover {
+  background: #fff;
+}
+.at-wt-card.is-sheet {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 16px 16px 14px;
+}
+.at-wt-card.is-sheet .at-wt-btn {
+  height: 40px;
+  padding: 0 18px;
+}
+.at-wt-card.is-sheet .at-wt-chip {
+  height: 36px;
+}
+.at-wt.is-leaving .at-wt-shade,
+.at-wt.is-leaving .at-wt-card,
+.at-wt.is-leaving .at-wt-ring {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.at-wt.is-still .at-wt-shade,
+.at-wt.is-still .at-wt-ring,
+.at-wt.is-still .at-wt-card,
+.at-wt.is-still .at-wt-progress-fill {
+  transition: none;
+  animation: none;
+}
+
+/* Light theme */
+.theme-light .at-wt-shade {
+  background: rgba(40, 32, 24, 0.42);
+}
+.theme-light .at-wt-card {
+  background: #fffdf9;
+  border-color: rgba(40, 30, 20, 0.12);
+  color: #2a241d;
+  box-shadow: 0 24px 60px rgba(60, 40, 20, 0.22);
+}
+.theme-light .at-wt-title {
+  color: #1d1812;
+}
+.theme-light .at-wt-body,
+.theme-light .at-wt-choice-lbl {
+  color: rgba(42, 36, 29, 0.72);
+}
+.theme-light .at-wt-x,
+.theme-light .at-wt-link {
+  color: rgba(42, 36, 29, 0.5);
+}
+.theme-light .at-wt-btn {
+  border-color: rgba(40, 30, 20, 0.16);
+  background: rgba(40, 30, 20, 0.03);
+  color: #2a241d;
+}
+.theme-light .at-wt-btn.is-primary {
+  background: #1f1a14;
+  color: #fffaf2;
+}
+.theme-light .at-wt-progress,
+.theme-light .at-wt-seg {
+  background: rgba(40, 30, 20, 0.06);
+}
+.theme-light .at-wt-chip {
+  color: rgba(42, 36, 29, 0.66);
+}
+.theme-light .at-wt-chip.is-active {
+  background: #1f1a14;
+  color: #fffaf2;
+}
+.theme-light .at-wt-try {
+  color: color-mix(in srgb, var(--at-accent, #b8662f) 82%, black);
+}
+
+@keyframes at-wt-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes at-wt-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@keyframes at-wt-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes at-wt-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-5px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-wt .at-wt-shade,
+  .at-wt.is-moving .at-wt-shade,
+  .at-wt.is-leaving .at-wt-shade,
+  .at-wt .at-wt-ring,
+  .at-wt.is-moving .at-wt-ring,
+  .at-wt.is-leaving .at-wt-ring,
+  .at-wt .at-wt-ring.is-try,
+  .at-wt .at-wt-card,
+  .at-wt.is-moving .at-wt-card,
+  .at-wt.is-leaving .at-wt-card,
+  .at-wt .at-wt-card.is-entering,
+  .at-wt .at-wt-card.is-nudge,
+  .at-wt .at-wt-progress-fill,
+  .at-wt .at-wt-try-dot {
+    transition: none;
+    animation: none;
+  }
+}
+/* Clamp general studio/guided tour popovers safely within short viewports */
+.at-tour-overlay .at-tour-card {
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.at-wt-card.is-pending {
+  opacity: 0;
+}
+.at-wt-card.is-busy .at-wt-nav,
+.at-wt-card.is-busy .at-wt-chip {
+  pointer-events: none;
+  opacity: 0.55;
+}
+.at-wt-btn:focus-visible,
+.at-wt-chip:focus-visible,
+.at-wt-link:focus-visible,
+.at-wt-x:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--at-accent, #d9844e) 80%, white);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   PHONE AGENDA (Wave 16)
+   1. "Agenda  [⤢]" share one row; the mode switch gets the full next row
+      (the expand icon used to sit alone on a row of its own).
+   2. Smart lists get a full-width swipe row; the project switcher + New list
+      sit beneath (the rail used to be crushed to ~30px: "Inb").
+   ========================================================================== */
+@container at-studio (max-width: 560px) {
+  .atelier-studio-root .at-cal-head.at-sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 4px;
+  }
+  .atelier-studio-root .at-cal-head > .at-cal-head-lead {
+    display: contents;
+  }
+  .atelier-studio-root .at-cal-head > .at-cal-head-lead > .at-sec-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .atelier-studio-root .at-cal-head > .at-cal-mini-btn,
+  .atelier-studio-root .at-cal-head > .at-cal-full-btn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    min-width: 40px;
+    min-height: 40px;
+    margin: 0;
+  }
+  .atelier-studio-root .at-cal-head > .at-cal-mini-btn { grid-column: 2; }
+  .atelier-studio-root .at-cal-head > .at-cal-head-lead > .at-seg-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
+    flex: 1 0 100%;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--at-border);
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+@container at-studio (max-width: 560px) {
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
+    flex: 1 1 0;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-pager-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-btns {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+    padding-inline: 12px;
+  }
+}
+/* Project management can be opened beside the smart list rail on phones. */
+.atelier-studio-root .at-planify-sidebar button.at-project-tools { display: none; }
+@container at-studio (max-width: 560px) {
+  .atelier-studio-root .at-tasks-view .at-planify-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell button.at-project-tools {
+    display: inline-flex;
+    flex: none;
+    padding: 0;
+    width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-planify-sidebar button.at-project-tools[aria-expanded="true"] {
+    color: var(--at-accent);
+    background: var(--at-accent-soft);
+  }
+  .atelier-studio-root .at-tasks-view .at-planify-sidebar.at-sidebar-shell:not(.has-project-tools) > .at-side-footer {
+    display: none;
+  }
+}
+/* A single task entry expands into the full composer. */
+.atelier-studio-root .at-qa-list-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Section-level controls sit directly above the sections and tasks they govern. */
+.atelier-studio-root .at-tasks-section-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--at-border, rgba(244, 238, 228, 0.11)) 55%, transparent);
+}
+.atelier-studio-root .at-tasks-section-tools[hidden] { display: none; }
+.theme-light .atelier-studio-root .at-tasks-section-tools {
+  border-bottom-color: rgba(42, 34, 24, 0.09);
+}
+/* Today's habits close the task flow as a quiet check-in, not an interruption. */
+.atelier-studio-root .at-panel-top > .at-agenda-habits-strip.is-agenda-tail {
+  margin: 8px 2px 0;
+  padding: 10px 0 0;
+  gap: 8px 10px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--at-border, rgba(244, 238, 228, 0.11)) 52%, transparent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.theme-light .atelier-studio-root .at-panel-top > .at-agenda-habits-strip.is-agenda-tail {
+  border-top-color: rgba(42, 34, 24, 0.09);
+  background: transparent;
+  box-shadow: none;
+}
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habits-label {
+  font-size: 10.5px;
+  font-weight: 560;
+  letter-spacing: 0.025em;
+  color: var(--at-muted, #8e887e);
+}
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habits-chips { gap: 6px; }
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habit-chip {
+  min-height: 28px;
+  padding: 4px 9px 4px 6px;
+  border-color: color-mix(in srgb, var(--at-border, rgba(244, 238, 228, 0.11)) 72%, transparent);
+  background: transparent;
+}
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habit-chip.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, #d9844e) 30%, transparent);
+  background: color-mix(in srgb, var(--hab-color, #d9844e) 8%, transparent);
+}
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habits-link {
+  font-size: 11.5px;
+  color: var(--at-muted, #8e887e);
+  opacity: 0.86;
+}
+.atelier-studio-root .at-agenda-habits-strip.is-agenda-tail .at-agenda-habits-link:hover {
+  color: var(--at-accent, #d9844e);
+  opacity: 1;
+}
+@container at-tasks-stage (max-width: 440px) {
+  .atelier-studio-root .at-tasks-stage-acts > .at-task-filter-inp {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .atelier-studio-root .at-tasks-stage-acts :is(.at-tasks-filter-toggle, .at-tasks-view-menu-btn) .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-tasks-stage-acts :is(button.at-tasks-filter-toggle, button.at-tasks-view-menu-btn) {
+    justify-content: center;
+    padding-inline: 6px;
+    min-width: 40px;
+  }
+  .atelier-studio-root .at-qa-quiet-row button.at-add-task-cta .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-qa-quiet-row button.at-qa-list-btn {
+    max-width: 28%;
+    min-height: 32px;
+    padding-inline: 8px;
+  }
+  .atelier-studio-root .at-qa-quiet-row button.at-add-task-cta {
+    min-width: 34px;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-tasks-view .at-quickadd-wrap .at-qa-quiet-row { gap: 4px; }
+  .atelier-studio-root .at-qa-quiet-row.has-draft { flex-wrap: wrap; }
+  .atelier-studio-root .at-qa-quiet-row.has-draft .at-inline-input { flex: 1 0 calc(100% - 44px); }
+  .atelier-studio-root .at-qa-quiet-row.has-draft .at-qa-submit-btn { margin-left: auto; }
+  .atelier-studio-root .at-qa-quiet-row.has-draft button.at-add-task-cta .at-btn-lbl { display: inline; }
+  .atelier-studio-root .at-tasks-section-tools > .at-expand-all-btn {
+    order: 1;
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-tasks-stage-acts > .at-tasks-filter-toggle {
+    order: 4;
+  }
+  .atelier-studio-root .at-tasks-stage-acts > .at-tasks-view-menu-wrap {
+    order: 5;
+  }
+  .atelier-studio-root .at-tasks-section-tools > .at-expand-all-btn .at-btn-lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 720px) {
+  .atelier-studio-root .at-panel-top > .at-agenda-habits-strip.is-agenda-tail {
+    padding: 10px 2px 0;
+  }
+}
+
+/* Setup card actions never spill off a phone: they wrap, and the main action
+   takes a full-width row of its own when the three don't fit together. */
+@container at-studio (max-width: 560px) {
+  .atelier-studio-root .at-space-guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .atelier-studio-root .at-space-guide-actions > .at-space-guide-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+  }
+  .atelier-studio-root .at-space-guide-actions > .at-space-guide-btn:not(.is-tour):not(.is-primary) {
+    flex: 0 0 auto;
+  }
+  .atelier-studio-root .at-space-guide-actions > .at-space-guide-btn.is-primary {
+    flex-basis: 100%;
+  }
+}
+
+.atelier-studio-root .at-manage-sec-wrap.is-headless {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.atelier-studio-root .at-manage-sec-wrap.is-headless > .at-manage-sec-popover {
+  visibility: hidden;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 20px));
+  padding: 14px;
+  overflow: auto;
+  color: var(--text-normal);
+  z-index: 100;
+}
+.atelier-studio-root .at-manage-sec-popover .at-ms-list {
+  max-height: 50vh;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.atelier-studio-root .at-ms-list > * { flex-shrink: 0; }
+.atelier-studio-root .at-ms-help { font-size: 12px; color: var(--text-muted); }
+.atelier-studio-root .at-ms-row .at-ms-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.atelier-studio-root .at-ms-row .at-ms-ctrls { margin-left: auto; }
+.atelier-studio-root .at-ms-grip { padding: 6px 2px; user-select: none; }
+.atelier-studio-root .at-ms-row.is-drop-target {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+}
+.atelier-studio-root .at-ms-head :is(.at-ms-list-sel, .at-ms-list-pill) {
+  min-width: 0;
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .atelier-studio-root .at-ms-row { flex-wrap: wrap; }
+  .atelier-studio-root .at-ms-row .at-ms-ctrls { justify-content: flex-end; flex-basis: 100%; }
+}
+
+/* Customize mode: the arrange toolbar takes the top; the breathing band and setup guides step aside. */
+.atelier-studio-root.is-canvas-editing .atelier-studio-shell > .at-page-air {
+  display: none;
+}
+
+/* ---------- 8. GLOBAL DICTATION FLOATING MIC (.at-dict-fab) & UPDATES MODAL ---------- */
+.at-dict-fab {
+  position: fixed;
+  z-index: 99980;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.18);
+  background: rgba(22, 22, 28, 0.92);
+  color: rgba(244, 240, 232, 0.78);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.at-dict-fab.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.at-dict-fab:hover {
+  border-color: var(--at-accent, #d9844e);
+  color: #ffffff;
+}
+
+.at-dict-fab:focus-visible {
+  outline: 2px solid var(--at-accent, #d9844e);
+  outline-offset: 2px;
+}
+
+.at-dict-fab.is-listening {
+  background: var(--at-accent, #d9844e);
+  border-color: transparent;
+  color: #14110e;
+  animation: at-dict-pulse 1.3s ease-in-out infinite;
+}
+
+.at-dict-fab.is-busy {
+  opacity: 0.72;
+}
+
+@keyframes at-dict-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 132, 78, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(217, 132, 78, 0); }
+}
+
+.theme-light .at-dict-fab {
+  background: #fffdf9;
+  border-color: rgba(34, 28, 22, 0.18);
+  color: #463e37;
+  box-shadow: 0 4px 14px rgba(34, 28, 22, 0.14);
+}
+
+.theme-light .at-dict-fab:hover {
+  color: #1c1917;
+  border-color: #b8622c;
+}
+
+.theme-light .at-dict-fab.is-listening {
+  background: #b8622c;
+  color: #ffffff;
+}
+
+@media (pointer: coarse) {
+  .at-dict-fab {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-ota-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.03);
+  margin-bottom: 14px;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-ota-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-ota-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--at-ink, #f4f0e8);
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-ota-sub,
+.modal.atelier-modal.at-updates-modal .at-upd-sig-note {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--at-muted, rgba(244, 238, 228, 0.65));
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-ota-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-card {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: rgba(244, 238, 228, 0.02);
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-ver {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--at-accent-soft, rgba(217, 132, 78, 0.16));
+  color: var(--at-accent-ink, #f6cfa9);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-date {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--at-muted, rgba(244, 238, 228, 0.55));
+}
+
+.modal.atelier-modal.at-updates-modal .at-upd-cl-items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--at-muted, rgba(244, 238, 228, 0.78));
+}
+
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-ota-box,
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-cl-card {
+  background: #faf7f2;
+  border-color: rgba(34, 28, 22, 0.12);
+}
+
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-ota-title {
+  color: #1c1917;
+}
+
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-ota-sub,
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-sig-note,
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-cl-items,
+.theme-light .modal.atelier-modal.at-updates-modal .at-upd-cl-date {
+  color: #5f574f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-dict-fab,
+  .at-dict-fab.is-listening {
+    transition: none;
+    animation: none;
+  }
+}
+
+.atelier-studio-root .at-ms-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.atelier-studio-root .at-ms-confirm > div { width: 100%; }
+.atelier-studio-root .at-ms-row .at-ms-delete:hover { color: var(--text-error); }
+
+/* Agenda Display menu */
+.atelier-studio-root .at-tasks-view-popover {
+  width: min(328px, calc(100vw - 24px));
+  padding: 10px;
+  gap: 2px;
+  overscroll-behavior: contain;
+  max-height: min( calc(100dvh - 24px), 680px);
+  scroll-padding: 10px;
+}
+.atelier-studio-root .at-tasks-view-popover > * { flex-shrink: 0; }
+.atelier-studio-root .at-tasks-view-popover .at-vp-sec-head {
+  min-height: 30px;
+  margin-bottom: 4px;
+}
+.atelier-studio-root .at-tasks-view-popover .at-vp-sec-head .at-vp-section-lbl {
+  font-size: 14px;
+  font-weight: 640;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: inherit;
+}
+.atelier-studio-root .at-tasks-view-popover .at-vp-reset-btn[hidden] { display: none !important; }
+.atelier-studio-root .at-tasks-view-popover .at-vp-control-row:not(.is-stacked) .at-vp-seg-group {
+  width: 63%;
+  min-width: 0;
+}
+.atelier-studio-root .at-tasks-view-popover button.at-vp-seg-btn {
+  padding-inline: 4px;
+  min-height: 27px;
+}
+.atelier-studio-root .at-tasks-view-popover .at-vp-control-lbl { color: inherit; }
+.atelier-studio-root .at-tasks-view-popover .at-vp-divider { margin: 6px 5px; }
+.atelier-studio-root .at-tasks-view-popover .at-vp-row {
+  min-height: 34px;
+  padding-inline: 7px;
+}
+.atelier-studio-root .at-tasks-view-popover button.at-vp-row[aria-pressed] {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: inherit;
+}
+.atelier-studio-root .at-tasks-view-popover button.at-vp-row[aria-pressed]:hover,
+.atelier-studio-root .at-tasks-view-popover .at-vp-colors summary:hover {
+  background: var(--background-modifier-hover) !important;
+}
+.at-vp-switch {
+  display: inline-flex;
+  width: 28px;
+  height: 16px;
+  margin-left: auto;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+.at-vp-switch::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0003;
+}
+[aria-pressed="true"] > .at-vp-switch { background: var(--at-accent, var(--interactive-accent)); }
+[aria-pressed="true"] > .at-vp-switch::before { transform: translateX(12px); }
+@media (prefers-reduced-motion: no-preference) {
+  .at-vp-switch::before { transition: transform 120ms ease; }
+}
+.at-vp-colors > summary { list-style: none; }
+.at-vp-colors > summary::-webkit-details-marker { display: none; }
+.at-vp-arrow { font-size: 18px; line-height: 1; color: var(--text-muted); }
+.at-vp-colors[open] .at-vp-arrow { transform: rotate(90deg); }
+.at-vp-color-body {
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  padding: 4px 5px 6px;
+  border-radius: 10px;
+}
+.atelier-studio-root .at-tasks-view-popover .at-vp-row-left { flex: 1; }
+.atelier-studio-root .at-tasks-view-popover .at-vp-row-left svg { color: var(--text-muted); }
+@media (max-width: 320px) {
+  .atelier-studio-root .at-tasks-view-popover .at-vp-control-row:not(.is-stacked) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .atelier-studio-root .at-tasks-view-popover .at-vp-control-row:not(.is-stacked) .at-vp-seg-group { width: 100%; }
+}
+
+.atelier-studio-root .at-page-air > .at-space-guide-host:not(:empty) {
+  margin-block: 0 12px;
+}
+.atelier-studio-root[data-active-space="calendar"] .at-page-air > .at-space-guide-host:not(:empty) {
+  margin-block: 12px 0;
+}
+.atelier-studio-root .at-space-guide-banner.is-folded {
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.atelier-studio-root .at-space-guide-banner.is-folded > :not(.at-space-guide-top),
+.atelier-studio-root .at-space-guide-banner.is-folded .at-space-guide-lead {
+  display: none;
+}
+.atelier-studio-root .at-space-guide-banner .at-space-guide-top {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.atelier-studio-root .at-space-guide-banner .at-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+}
+.atelier-studio-root .at-space-guide-banner:not(.is-folded) .at-guide-toggle {
+  order: 2;
+  flex-basis: 100%;
+  justify-content: flex-start;
+}
+.atelier-studio-root .at-books-head .at-shelves-toggle { display: none; }
+@container at-studio (max-width: 740px) {
+  .atelier-studio-root .at-topbar > .at-tabs-shell { overflow: clip; }
+  .atelier-studio-root .at-books-head .at-shelves-toggle { display: inline-flex; }
+  .atelier-studio-root .at-books-layout > .at-books-sidebar:not(.is-browsing) { display: none; }
+  .atelier-studio-root .at-bm-top-row .at-bm-quicksave-bar { flex: 1 1 210px; min-width: 0; }
+  .atelier-studio-root .at-bm-top-row .at-bm-rand-btn { flex: 0 0 36px; }
+  .atelier-studio-root .at-gal-title-wrap .at-gal-count-pill { font-size: 10px; padding-inline: 4px; }
+  .atelier-studio-root .at-gal-header-acts :is(.at-gal-new-board-btn, .at-gal-add-btn) .at-btn-lbl {
+    display: none;
+  }
+  .atelier-studio-root .at-gal-header-acts :is(.at-gal-new-board-btn, .at-gal-add-btn) {
+    padding-inline: 6px;
+    min-width: 36px;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-sec-head .at-gal-header-acts { gap: 6px; }
+}
+
+@container at-studio (max-width: 740px) {
+  /* Keep transition snapshots inside the horizontally scrolling tabs. */
+  .atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id] > .at-nav-label,
+  .atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-ink {
+    view-transition-name: none !important;
+  }
+  .atelier-studio-root .at-sec-head.at-books-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .atelier-studio-root .at-books-head .at-books-head-lead { display: contents; }
+  .atelier-studio-root .at-books-head .at-top-actions { grid-area: 1 / 2; width: auto; }
+  .atelier-studio-root .at-books-head :is(.at-lib-metrics-ribbon, .at-books-head-lead > .at-momentum-pill) {
+    grid-column: 1 / -1;
+    margin: 0;
+    gap: 6px;
+  }
+  .atelier-studio-root .at-books-stage-controls .at-add-book-cta {
+    min-width: 36px;
+    padding-inline: 8px;
+  }
+  .atelier-studio-root .at-books-stage-controls .at-add-book-cta .at-btn-lbl {
+    display: none;
+  }
+  .atelier-studio-root .at-gal-title-wrap .at-gal-mode-seg .at-seg-btn { padding-inline: 8px !important; }
+}
+
+/* Narrow panes keep the primary actions in one row. The tab rail scrolls independently. */
+.atelier-studio-root .at-topbar .at-top-actions > button.at-tools-trigger {
+  display: none;
+}
+.at-workspace-tools.at-canvas-ctx-menu {
+  z-index: 1100;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+}
+.at-workspace-tools button.at-ctx-item {
+  min-height: 38px;
+  font-size: 13px;
+}
+.at-workspace-tools button.at-ctx-item:focus-visible {
+  outline: 2px solid var(--at-accent);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .at-workspace-tools button.at-ctx-item { min-height: 44px; }
+}
+@container at-studio (max-width: 1080px) {
+  .atelier-studio-root .at-topbar .at-top-actions > button.at-tools-trigger {
+    display: inline-flex;
+    justify-content: center;
+    width: 32px;
+    padding: 0;
+  }
+  .atelier-studio-root .at-topbar .at-top-actions > button:is(.at-cfg-btn, .at-profile-btn, .at-customize-btn:not(.is-active)),
+  .atelier-studio-root .at-topbar .at-voice-bar-chev {
+    display: none;
+  }
+}
+@container at-studio (max-width: 768px) {
+  .atelier-studio-root .at-topbar > .at-top-actions {
+    flex: 1 1 0;
+    overflow: visible;
+    gap: 6px;
+  }
+  .atelier-studio-root .at-topbar > .at-brand.is-live {
+    min-width: 34px;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-topbar .at-search-wrap input.at-search-input,
+  .atelier-studio-root .at-topbar .at-cmd-pill .at-cmd-key {
+    display: none;
+  }
+  .atelier-studio-root .at-topbar .at-search-wrap .at-cmd-pill .at-cmd-ico { display: inline-flex; }
+  .atelier-studio-root .at-topbar .at-search-wrap {
+    width: 44px;
+    min-width: 0;
+    padding: 0;
+    height: 44px;
+  }
+  .atelier-studio-root .at-topbar .at-search-wrap button.at-cmd-pill {
+    position: static;
+    transform: none;
+    inset: auto;
+    margin: 0;
+    opacity: 1;
+    pointer-events: auto;
+    background: var(--at-hover, rgba(128,128,128,.08));
+    border: 1px solid var(--at-border);
+    color: var(--at-ink);
+  }
+  .atelier-studio-root .at-topbar .at-top-actions :is(button.at-tools-trigger, button.at-cmd-pill, button.at-voice-bar-btn:not(.at-voice-bar-chev), button.at-action-btn.at-global-capture, button.at-live-timer:not(.running)) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-topbar .at-top-actions .at-global-capture .at-cap-label,
+  .atelier-studio-root .at-topbar .at-top-actions .at-live-timer:not(.running) .at-live-timer-text,
+  .atelier-studio-root.is-customizing .at-topbar .at-top-actions > button.at-global-capture {
+    display: none;
+  }
+  .atelier-studio-root .at-topbar .at-global-capture .at-cap-plus { font-size: 19px; }
+  .atelier-studio-root .at-topbar .at-voice-bar-wrap { position: static; }
+  .atelier-studio-root .at-topbar .at-voice-pop {
+    position: absolute;
+    inset: 58px 0 auto auto;
+    width: min(100%, 340px);
+    max-height: min(65vh, 520px);
+    overflow-y: auto;
+  }
+}
+@container at-studio (max-width: 520px) {
+  .atelier-studio-root .at-topbar .at-brand :is(.at-brand-name, .at-brand-sep, .at-brand-space) { display: none; }
+  .atelier-studio-root .at-topbar .at-top-actions.at-acts-dense { gap: clamp(2px, 1.4cqi, 7px); }
+}
+@container at-studio (max-width: 354px) {
+  .atelier-studio-root .at-topbar .at-live-timer.running .at-live-timer-ico,
+  .atelier-studio-root .at-topbar .at-live-timer.running .at-timer-dot { display: none !important; }
+  .atelier-studio-root .at-topbar .at-top-actions > button.at-live-timer.running { padding: 0 5px; }
+}
+@container at-studio (max-width: 302px) {
+  .atelier-studio-root .at-topbar .at-top-actions.at-acts-dense { gap: 2px; }
+  .atelier-studio-root .at-topbar > .at-brand.is-live { min-width: 22px; }
+}
+
+@container at-studio (max-width: 460px) {
+  .atelier-studio-root .at-cal-toolbar .at-top-actions { gap: 5px; }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions :is(.at-cal-view-btn,.at-plan-day-btn) .at-btn-lbl {
+    display: none;
+  }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions :is(.at-cal-view-btn,.at-plan-day-btn) {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    padding-inline: 5px;
+  }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions .at-phone-event-btn {
+    margin-inline-start: auto;
+  }
+}
+@container at-studio (max-width: 330px) {
+  .atelier-studio-root .at-cal-toolbar .at-top-actions .at-phone-event-btn .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions .at-phone-event-btn { padding-inline: 8px; }
+}
+@container at-tasks-stage (max-width: 440px) {
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head .at-tasks-stage-acts {
+    display: contents;
+  }
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head .at-tasks-stage-title {
+    margin-right: auto;
+  }
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head .at-tasks-stage-acts > .at-task-filter-inp {
+    order: 6;
+    flex: 1 1 calc(100% - 60px);
+    width: auto;
+    max-width: 100%;
+  }
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head.has-search .at-rollover-btn { margin-inline-start: auto; }
+  .atelier-studio-root .at-tasks-view .at-quickadd-wrap .at-qa-quiet-row:not(.has-draft) {
+    flex-wrap: nowrap;
+  }
+  .atelier-studio-root .at-tasks-view .at-quickadd-wrap .at-qa-quiet-row:not(.has-draft) input.at-inline-input {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .atelier-studio-root .at-task-composer-card { scroll-margin-block: 144px 48px; }
+}
+
+/* Small panes retain the same controls and leave the title room to wrap. */
+@container at-studio (max-width: 460px) {
+  .atelier-studio-root .at-books-stage .at-book-grid.at-books-mode-cards .at-book-card {
+    min-width: 0;
+    padding: 12px;
+    gap: 12px;
+  }
+  .atelier-studio-root .at-books-stage .at-book-grid.at-books-mode-cards .at-book-cover-frame {
+    width: clamp(58px, 19cqi, 78px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    align-self: flex-start;
+  }
+  /* The same Reading Lists command lives in More on each book. */
+  .atelier-studio-root .at-books-stage .at-book-card-tools > button[data-action="shelves"] { display: none; }
+  .atelier-studio-root .at-content-title-wrap > .at-seg-group.at-content-mode-seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .atelier-studio-root .at-content-title-wrap > .at-content-mode-seg > button.at-seg-btn {
+    flex: 1 0 auto;
+    padding-inline: 6px;
+  }
+  .atelier-studio-root .at-brief-foot > .at-top-actions {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+@container at-studio (max-width: 330px) {
+  .atelier-studio-root .at-hero-dock > button.at-btn { padding-inline: 11px; }
+  .atelier-studio-root .at-brief-foot > .at-top-actions > button.at-mini-btn { padding-inline: 7px; }
+  .atelier-studio-root .at-tasks-view.at-planify-layout > .at-panel .at-panel-head.at-tasks-stage-head { column-gap: 2px; }
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head .at-rollover-btn,
+  .atelier-studio-root .at-tasks-view .at-tasks-stage-head.has-search .at-rollover-btn { margin-inline-start: 0; padding-inline: 4px; }
+  .atelier-studio-root .at-cal-toolbar .at-top-actions .at-cal-nav-cluster button.at-cal-today-btn { padding-inline: 4px !important; }
+  .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn .at-lib-display-lbl,
+  .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn .at-lib-display-caret,
+  .atelier-studio-root .at-memos-head-right button.at-memos-display-btn .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn,
+  .atelier-studio-root .at-memos-head-right button.at-memos-display-btn {
+    padding-inline: 8px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .atelier-studio-root .at-books-stage .at-book-grid.at-books-mode-cards .at-book-title-row {
+    flex-wrap: wrap;
+  }
+  .atelier-studio-root .at-books-stage .at-book-title-row .at-book-card-tools {
+    margin-left: 0;
+  }
+  .atelier-studio-root .at-gal-header-acts .at-gal-layout-switch { width: 27px; min-width: 0; }
+  .atelier-studio-root .at-gal-header-acts.at-top-actions button:is(.at-gal-new-board-btn, .at-gal-add-btn) { min-width: 36px; }
+  .atelier-studio-root .at-gal-header-acts .at-gal-display-btn { padding-inline: 6px !important; justify-content: center; }
+  .atelier-studio-root .at-gal-header-acts button.at-gal-display-btn { min-width: 36px !important; }
+  .atelier-studio-root .at-gal-header-acts .at-gal-display-btn .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-gal-header-acts.at-top-actions { gap: 6px 2px; }
+  .atelier-studio-root .at-bm-top-row .at-bm-quicksave-bar { flex-basis: 190px; }
+}
+
+/* Content: one compact scope row. Channel, stage, format and series share a
+   single disclosure on narrow panes while search and Cards/List stay direct. */
+@container at-content-stage (max-width: 560px) {
+  .atelier-studio-root .at-content-stage .at-content-bar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-left {
+    flex: 1 1 auto;
+    gap: 0;
+    overflow: visible;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-ch-picker-btn,
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-bar-sep,
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-strip-rail-shell,
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-grid-stage-select {
+    display: none !important;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-content-compact-scope-btn {
+    display: inline-flex;
+    flex: 0 1 auto;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-left > .at-canvas-filter-select {
+    display: block;
+    flex: 0 1 148px;
+    margin-bottom: 0;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-right {
+    margin-left: auto;
+    padding-bottom: 0;
+    flex: 0 0 auto;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar-right > .at-content-filter-btn {
+    display: none;
+  }
+  .atelier-studio-root .at-content-stage .at-content-bar.has-expanded-search .at-content-compact-scope-btn,
+  .atelier-studio-root .at-content-stage .at-canvases-bar.has-expanded-search .at-canvas-filter-select {
+    display: none !important;
+  }
+}
+
+/* Gallery hierarchy: every action is named. Filter uses the quietest pill,
+   Display stays the primary view pill, and the two creation actions keep their
+   stronger tonal/accent weight. */
+.atelier-studio-root .at-gal-header-acts .at-gal-filter-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px !important;
+  gap: 6px !important;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(244, 238, 228, 0.025) !important;
+  border-color: rgba(244, 238, 228, 0.07) !important;
+  box-shadow: none !important;
+  color: rgba(244, 238, 228, 0.66) !important;
+}
+
+.atelier-studio-root .at-gal-header-acts .at-gal-filter-btn:hover,
+.atelier-studio-root .at-gal-header-acts .at-gal-filter-btn:focus-visible {
+  background: rgba(244, 238, 228, 0.06) !important;
+  border-color: rgba(244, 238, 228, 0.13) !important;
+  color: var(--at-ink, #f4f0e8) !important;
+}
+
+.atelier-studio-root .at-gal-header-acts .at-gal-filter-btn.is-active,
+.atelier-studio-root .at-gal-header-acts .at-gal-filter-btn.has-active-filter {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, #191614) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+  color: #fad3ad !important;
+}
+
+.theme-light .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn {
+  background: rgba(34, 28, 22, 0.025) !important;
+  border-color: rgba(34, 28, 22, 0.07) !important;
+  box-shadow: none !important;
+  color: rgba(34, 28, 22, 0.62) !important;
+}
+
+.theme-light .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn:hover,
+.theme-light .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn:focus-visible {
+  background: rgba(34, 28, 22, 0.055) !important;
+  border-color: rgba(34, 28, 22, 0.13) !important;
+  color: #1c1611 !important;
+}
+
+.theme-light .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn.is-active,
+.theme-light .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn.has-active-filter {
+  background: color-mix(in srgb, var(--at-accent, #c46a34) 12%, #fbf7f0) !important;
+  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 40%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  color: color-mix(in srgb, var(--at-accent, #c46a34) 76%, #241911) !important;
+}
+
+@media (pointer: coarse) {
+  .atelier-studio-root button.at-layout-cycle,
+  .atelier-studio-root button.at-layout-cycle.is-compact {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .atelier-studio-root .at-gal-header-acts .at-gal-layout-switch {
+    width: 40px;
+    min-width: 40px;
+  }
+  .atelier-studio-root .at-gal-header-acts .at-gal-filter-btn {
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+  }
+  .atelier-studio-root .at-gal-header-acts .at-gal-display-btn {
+    min-width: 40px !important;
+    min-height: 40px;
+  }
+  .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn,
+  .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .atelier-studio-root .at-content-stage button.at-content-more-btn,
+  .atelier-studio-root .at-content-stage button.at-content-filter-btn,
+  .atelier-studio-root .at-content-stage button.at-content-compact-scope-btn {
+    height: 40px;
+    min-height: 40px;
+  }
+  .atelier-studio-root .at-content-stage button.at-content-layout-switch {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+  }
+  .atelier-studio-root .at-content-stage button.at-content-search-trigger {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .atelier-studio-root .at-content-stage .at-content-search-wrap.is-expanded input.at-studio-search,
+  .atelier-studio-root .at-content-stage .at-stage-select {
+    height: 40px;
+    min-height: 40px;
+  }
+  .at-content-popover button.at-cpop-item,
+  .at-content-popover button.at-cpop-seg-btn,
+  .at-content-popover select.at-cpop-select {
+    min-height: 40px;
+  }
+}

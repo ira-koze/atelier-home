@@ -1,0 +1,946 @@
+/* ==========================================================================
+   Pass 4: Unified 2-Pane Books, Adaptive Home Projects Showcase & Motion
+   ========================================================================== */
+
+/* Contrast shields against external Obsidian theme button overrides */
+.atelier-studio-root .at-planify-nav {
+  background: transparent;
+  color: var(--at-muted) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  height: auto;
+}
+
+.atelier-studio-root .at-planify-nav:hover {
+  background: rgba(244, 240, 232, 0.06);
+  color: var(--at-ink) !important;
+}
+
+.atelier-studio-root .at-planify-nav.active {
+  background: rgba(217, 132, 78, 0.16);
+  border-color: rgba(217, 132, 78, 0.36) !important;
+  color: #f4f0e8 !important;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-seg-btn {
+  background: transparent !important;
+  color: var(--at-muted) !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+}
+
+.atelier-studio-root .at-seg-btn:hover {
+  color: var(--at-ink) !important;
+}
+
+.atelier-studio-root .at-seg-btn.active {
+  background: rgba(217, 132, 78, 0.22) !important;
+  color: #fad7b6 !important;
+  font-weight: 600;
+}
+
+.atelier-studio-root .at-pillar-pill {
+  background: rgba(244, 238, 228, 0.04) !important;
+  color: #e8e2d8 !important;
+  border: 1px solid var(--at-border-strong) !important;
+  box-shadow: none !important;
+  height: auto;
+}
+
+.atelier-studio-root .at-pillar-pill:hover {
+  background: var(--at-accent-soft) !important;
+  border-color: rgba(217, 132, 78, 0.55) !important;
+  color: #ffffff !important;
+}
+
+/* Unified 2-Pane Apple Books Layout */
+.at-books-layout {
+  display: grid;
+}
+
+.at-books-sidebar {
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  border-radius: 16px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+}
+
+.at-books-sidebar .at-planify-nav {
+  gap: 10px;
+}
+
+.at-side-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 8px 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-books-stage {
+  background: var(--at-surface);
+  border: 1px solid var(--at-border);
+  border-radius: 18px;
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.at-books-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--at-border);
+}
+
+.at-book-grid.at-books-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.at-books-stage .at-book-card {
+  background: #17171d;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  padding: 14px;
+  gap: 14px;
+  cursor: grab;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 160ms ease, opacity 140ms ease;
+}
+
+.at-books-stage .at-book-card:hover {
+  border-color: rgba(217, 132, 78, 0.48);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+.at-books-stage .at-book-card:active {
+  cursor: grabbing;
+}
+
+.at-books-stage .at-book-thumb,
+.at-books-stage .at-book-spine {
+  width: 72px;
+  height: 108px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+  .at-books-stage .at-book-title {
+    font-size: 13.8px;
+    color: #f6f2ea;
+  }
+
+  .at-books-stage .at-book-author {
+    font-size: 11.8px;
+    color: #b4ada4;
+    margin-top: 3px;
+  }
+
+  .at-book-card-tools {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+.atelier-studio-root .at-book-edit-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #b4ada4;
+  box-shadow: none;
+}
+
+.atelier-studio-root .at-book-edit-btn:hover {
+  background: rgba(244, 238, 228, 0.1);
+  border-color: rgba(244, 238, 228, 0.2);
+  color: #ffffff;
+}
+
+.atelier-studio-root .at-book-edit-btn.pinned {
+  color: #f0a46d;
+  opacity: 1 !important;
+}
+
+/* Drag-and-Drop Tactile States (Books -> Shelves, Tasks -> Projects/Today) */
+.at-book-card.is-dragging,
+.at-focus-item.is-dragging {
+  opacity: 0.48;
+  transform: scale(0.97);
+  border-color: var(--at-accent) !important;
+}
+
+.atelier-studio-root .at-shelf-nav {
+  height: auto;
+  box-sizing: border-box;
+}
+
+.at-planify-nav.drag-over,
+.at-shelf-nav.drag-over {
+  background: rgba(217, 132, 78, 0.26) !important;
+  border: 1.5px dashed var(--at-accent) !important;
+  color: #ffffff !important;
+  transform: translateX(4px);
+}
+
+.at-focus-item[draggable="true"] {
+  cursor: grab;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, background 140ms ease;
+}
+
+.at-focus-item[draggable="true"]:hover {
+  background: rgba(244, 240, 232, 0.025);
+  border-radius: 8px;
+}
+
+/* Adaptive Home Content Pin & Signal Pill */
+.atelier-studio-root .at-pin-thumb-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(11, 11, 13, 0.72);
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  color: #e8e2d8;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 140ms ease, background 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.atelier-studio-root .at-pin-thumb-btn:hover {
+  background: rgba(25, 25, 32, 0.92);
+  border-color: rgba(217, 132, 78, 0.65);
+  color: #fad7b6;
+  transform: scale(1.06);
+}
+
+.atelier-studio-root .at-pin-thumb-btn.pinned {
+  background: rgba(217, 132, 78, 0.28);
+  border-color: rgba(217, 132, 78, 0.7);
+  color: #ffd5b0;
+  opacity: 1 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .at-story-card .at-pin-thumb-btn:not(.pinned) {
+    opacity: 0;
+  }
+  .at-story-card:hover .at-pin-thumb-btn,
+  .at-story-card:focus-within .at-pin-thumb-btn {
+    opacity: 1;
+  }
+}
+
+.at-story-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.at-adaptive-pill {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(244, 240, 232, 0.07);
+  border: 1px solid rgba(244, 240, 232, 0.13);
+  color: #c8c1b8;
+  white-space: nowrap;
+}
+
+.at-adaptive-pill.pinned {
+  background: rgba(217, 132, 78, 0.18);
+  border-color: rgba(217, 132, 78, 0.45);
+  color: #f7c39c;
+}
+
+/* Home Spread (Tasks + Daily Desk) */
+.at-spread.single {
+  grid-template-columns: 1fr;
+}
+
+.at-desk-panel .at-panel-top {
+  flex: 1;
+}
+
+.at-desk-panel .at-desk-subhead {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--at-border);
+}
+
+.at-scratchpad.at-scratchpad-compact {
+  flex: 1;
+  min-height: 120px;
+}
+
+/* Home Dedicated Visual Active Projects Showcase Grid (Distinct from Tasks!) */
+.at-home-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.at-home-proj-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #17171d 0%, #121216 100%);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  border-top: 2.5px solid var(--proj-color, var(--at-accent));
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.at-home-proj-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 238, 228, 0.22);
+  border-top-color: var(--proj-color, var(--at-accent));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+  .at-home-proj-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .at-home-proj-stat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(244, 238, 228, 0.06);
+    border: 1px solid rgba(244, 238, 228, 0.12);
+    color: #bfb8ae;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .at-home-proj-stat.has-progress {
+    background: color-mix(in srgb, var(--proj-color, var(--at-accent)) 18%, transparent);
+    border-color: color-mix(in srgb, var(--proj-color, var(--at-accent)) 42%, transparent);
+    color: color-mix(in srgb, var(--proj-color, var(--at-accent)) 62%, #fff);
+  }
+
+  .at-home-proj-title {
+    font-family: var(--at-serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.28;
+    color: #f6f2ea;
+  }
+
+  .at-home-proj-goal {
+    font-size: 11.5px;
+    color: #e89b66;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .at-home-proj-next {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(244, 238, 228, 0.04);
+    border: 1px solid rgba(244, 238, 228, 0.08);
+    margin-top: auto;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .at-home-proj-next:hover {
+    background: rgba(244, 238, 228, 0.08);
+    border-color: rgba(217, 132, 78, 0.36);
+  }
+
+  .at-home-proj-next-k {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--proj-color, var(--at-accent));
+    flex-shrink: 0;
+  }
+
+  .at-home-proj-next-v {
+    font-size: 12px;
+    color: #dcd6cc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .at-home-proj-foot {
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .at-home-proj-open-cue {
+    font-size: 11.5px;
+    color: var(--at-muted);
+    transition: color 140ms ease;
+  }
+
+  .at-home-proj-card:hover .at-home-proj-open-cue {
+    color: #f3c19f;
+  }
+
+  /* Horizontal North Star Ribbon */
+  .at-northstar-bar {
+    margin-top: 14px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--at-surface);
+    border: 1px solid var(--at-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .at-northstar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--at-accent);
+    white-space: nowrap;
+  }
+
+  .at-northstar-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+
+.atelier-studio-root .at-northstar-chip {
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.11) !important;
+  color: #e6dfd5 !important;
+  box-shadow: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  height: auto;
+  font-family: var(--at-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.atelier-studio-root .at-northstar-chip:hover {
+  background: rgba(217, 132, 78, 0.14);
+  border-color: rgba(217, 132, 78, 0.48) !important;
+  color: #ffffff !important;
+}
+
+/* Directional Reader Chapter Slide Transitions (Compositor-Only, Reduced-Motion Respecting) */
+@keyframes at-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes at-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .at-reader-body.at-slide-next {
+    animation: at-slide-next 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .at-reader-body.at-slide-prev {
+    animation: at-slide-prev 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (max-width: 1024px) {
+  .at-home-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .at-books-layout {
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .at-book-grid.at-books-grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .at-home-projects-grid,
+  .at-books-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .at-books-sidebar {
+    position: static;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    scrollbar-width: none;
+  }
+  .at-books-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  .at-books-sidebar .at-side-section,
+  .at-books-sidebar .at-side-head-row {
+    display: none;
+  }
+  .at-books-sidebar .at-planify-nav {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    gap: 7px;
+    padding: 6px 11px;
+  }
+}
+
+/* ==========================================================================
+   Pass 5: Calendar/Pipeline Drop Rings, Copper Modals, Footnotes & Momentum
+   ========================================================================== */
+.at-cal-cell.drag-over,
+.at-week-col.drag-over,
+.at-board-col.drag-over {
+  border-color: var(--at-accent);
+  background: rgba(217, 132, 78, 0.14);
+  box-shadow: 0 0 0 1.5px var(--at-accent);
+}
+
+.at-week-item[draggable="true"],
+.at-board-item[draggable="true"] {
+  cursor: grab;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease, border-color 140ms ease;
+}
+
+.at-week-item.is-dragging,
+.at-board-item.is-dragging,
+.at-event-chip.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.96);
+  border-color: var(--at-accent) !important;
+}
+
+  .at-momentum-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: rgba(217, 132, 78, 0.14);
+    border: 1px solid rgba(217, 132, 78, 0.34);
+    color: #f3c19f;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .at-fn-popover {
+    position: fixed;
+    z-index: 9999;
+    width: min(380px, calc(100vw - 24px));
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: #17171d;
+    border: 1px solid rgba(244, 238, 228, 0.18);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    color: #f4f0e8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .at-fn-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .at-fn-pop-body {
+    font-family: "New York", "Cambria", "Constantia", Georgia, serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #e6dfd5;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  /* ==========================================================================
+     Pass 6: Books Highlights Stream, Tasks Keyboard Ring & Reader Listen Mode
+     ========================================================================== */
+  .at-hl-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .at-hl-stream-card {
+    background: #17171d;
+    border: 1px solid rgba(244, 238, 228, 0.11);
+    border-left: 3px solid var(--at-accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 140ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .at-hl-stream-card:hover {
+    border-color: rgba(244, 238, 228, 0.22);
+    border-left-color: var(--at-accent);
+  }
+
+  .at-hl-stream-card.hl-amber { border-left-color: #d9844e; }
+  .at-hl-stream-card.hl-gold { border-left-color: #e0a938; }
+  .at-hl-stream-card.hl-yellow { border-left-color: #dfb93e; }
+  .at-hl-stream-card.hl-orange { border-left-color: #e07b39; }
+  .at-hl-stream-card.hl-sage { border-left-color: #52b788; }
+  .at-hl-stream-card.hl-green { border-left-color: #4cae78; }
+  .at-hl-stream-card.hl-blue { border-left-color: #5b9bd5; }
+  .at-hl-stream-card.hl-sky { border-left-color: #56b3d9; }
+  .at-hl-stream-card.hl-rose { border-left-color: #d66a78; }
+  .at-hl-stream-card.hl-pink { border-left-color: #d96b98; }
+  .at-hl-stream-card.hl-violet { border-left-color: #9a74d8; }
+  .at-hl-stream-card.hl-purple { border-left-color: #8c66c9; }
+  .at-hl-stream-card.hl-underline { border-left-color: #9b948a; }
+
+  .at-hl-stream-quote {
+    font-family: var(--at-serif);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: #f6f2ea;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .at-hl-stream-note {
+    font-size: 12.5px;
+    color: #c2bbb1;
+    font-style: italic;
+    padding-left: 10px;
+    border-left: 2px solid rgba(244, 238, 228, 0.14);
+  }
+
+  .at-hl-stream-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(244, 238, 228, 0.07);
+  }
+
+  .at-hl-stream-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .at-hl-stream-book {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f3c19f;
+  }
+
+/* Linear / Things 3 Keyboard Focus Ring in Tasks */
+.at-focus-item.kb-active {
+  background: rgba(217, 132, 78, 0.11);
+  box-shadow: inset 3px 0 0 var(--at-accent);
+  border-radius: 8px;
+  padding-left: 10px;
+}
+
+/* Native Reader Audiobook Listen Mode, Live Focus Pill & Shortcuts Strip */
+.at-reader-focus-pill {
+  display: none !important;
+  font-variant-numeric: tabular-nums;
+  border-color: rgba(217, 132, 78, 0.5) !important;
+  color: var(--rd-accent) !important;
+}
+
+.at-reader-focus-pill.running {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.at-tts-active {
+  background: rgba(217, 132, 78, 0.13);
+  border-left: 3px solid var(--rd-accent);
+  padding-left: 12px;
+  border-radius: 4px;
+  transition: background 180ms ease;
+}
+
+  .at-tts-bar {
+    position: absolute;
+    bottom: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 42;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(20, 20, 25, 0.96);
+    border: 1px solid rgba(244, 238, 228, 0.18);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+  }
+
+  .at-reader-kbd-bar {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--rd-surface);
+    border-bottom: 1px solid var(--rd-border);
+    font-size: 11.5px;
+    color: var(--rd-muted);
+  }
+
+  .at-reader-kbd-bar.open {
+    display: flex;
+  }
+
+/* Warm Copper Settings Theme */
+  .atelier-settings-root {
+    --interactive-accent: #d9844e;
+    --interactive-accent-hover: #e59866;
+  }
+
+.atelier-settings-root .checkbox-container.is-enabled {
+  background-color: #d9844e !important;
+}
+
+.atelier-settings-root .checkbox-container.is-enabled:hover {
+  background-color: #e59866 !important;
+}
+
+.atelier-settings-root input[type="range"] {
+  accent-color: #d9844e;
+}
+
+/* Inline Reader Margin-Note Cue on Highlighted Passages */
+.atelier-reader-root mark.at-hl[data-has-note="1"]::after {
+  content: " ✎";
+  font-size: 0.72em;
+  vertical-align: super;
+  color: var(--rd-accent);
+  opacity: 0.85;
+}
+
+/* Inline Next-Action Check Circle on Home Project Card */
+.at-proj-next-chk {
+  width: 14px !important;
+  min-width: 14px;
+  height: 14px !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Quiet Serif Daily Quote Echo in Home Books Panel */
+  .at-echo-whisper {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(244, 238, 228, 0.08);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: color 140ms ease, opacity 140ms ease;
+  }
+
+  .at-echo-whisper-q {
+    font-family: var(--at-serif);
+    font-size: 12.5px;
+    font-style: italic;
+    color: #dcd6cc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .at-echo-whisper:hover .at-echo-whisper-q {
+    color: #f6cfa9;
+  }
+
+  .at-echo-whisper-src {
+    font-size: 11px;
+    font-weight: 500;
+    color: #e89b66;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+/* Native EPUB Reader Diagram & Illustration Lightbox */
+.atelier-reader-root .at-reader-body img.at-epub-zoomable {
+  cursor: zoom-in;
+  border-radius: 6px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.atelier-reader-root .at-reader-body img.at-epub-zoomable:hover {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+dialog.at-epub-lightbox {
+  border: none;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: visible;
+  color: #f4efe6;
+}
+
+dialog.at-epub-lightbox::backdrop {
+  background: rgba(8, 8, 10, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.at-epub-lb-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 90vw;
+  max-height: 88vh;
+}
+
+.at-epub-lb-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  box-sizing: border-box;
+  box-shadow: none;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.22);
+  background: rgba(20, 20, 24, 0.92);
+  color: #f4efe6;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.at-epub-lb-close:hover {
+  border-color: var(--at-accent, #d9844e);
+  color: #f6cfa9;
+}
+
+.at-epub-lb-img {
+  max-width: 88vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  background: #141418;
+  cursor: zoom-in;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at-epub-lb-img.is-zoomed {
+  transform: scale(1.6);
+  cursor: zoom-out;
+}
+
+.at-epub-lb-cap {
+  font-family: var(--at-serif, "Cambria", "Constantia", Georgia, serif);
+  font-size: 13.5px;
+  color: #dcd6cc;
+  text-align: center;
+  max-width: 640px;
+  line-height: 1.45;
+}
+
+.atelier-reader-root .at-tts-bar {
+  width: max-content;
+  max-width: calc(100% - 24px);
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 20px;
+}
+.at-tts-bar .at-reader-voice {
+  width: min(165px, 35vw);
+  text-overflow: ellipsis;
+  font-size: 12px;
+  height: 28px;
+}
+
+.at-voice-demo .at-demo-row { display:flex; flex-wrap:wrap; gap:8px; }
+.at-voice-demo .at-demo-row button { flex:1 1 145px; min-height:42px; }
+.at-voice-demo blockquote { margin:16px 0; padding:10px 16px; border-left:3px solid var(--interactive-accent); font:italic 1.12em/1.55 var(--font-text); }
+.at-voice-demo .at-demo-status { color:var(--text-muted); font-size:var(--font-ui-small); min-height:3em; }
+.at-voice-demo details { margin:16px 0; padding:12px; border-radius:12px; background:var(--background-secondary); }
+.at-voice-demo summary { cursor:pointer; font-weight:600; }
+.at-voice-demo input { display:block; width:100%; margin:12px 0; }
+.at-voice-demo > button, .at-voice-demo details button { margin:4px 8px 4px 0; min-height:38px; }

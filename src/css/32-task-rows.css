@@ -1,0 +1,85 @@
+/* Size the row to its pane, including split views. */
+.atelier-studio-root .at-task-card-row .at-task-card-body {
+  container: task-body / inline-size;
+}
+.atelier-studio-root .at-task-card-row .at-task-card-head,
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap {
+  align-items: center;
+}
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap {
+  gap: 6px;
+}
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap .at-focus-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap button:is(.at-context-toggle,.at-subtask-pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 26px;
+  min-width: 26px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.atelier-studio-root .at-task-card-row .at-task-card-title-wrap button:is(.at-context-toggle,.at-subtask-pill):is(:hover,:focus-visible,[aria-expanded=true]) {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.atelier-studio-root .at-task-card-row button:is(.at-context-toggle,.at-subtask-pill):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
+.atelier-studio-root .at-task-card-row .at-task-meta-row .at-task-tag-pill {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.atelier-studio-root .at-task-card-row .at-task-meta-row .at-task-tag-pill:is(:hover,:focus-visible,.active) {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atelier-studio-root .at-task-card-row .at-row-context:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: text;
+}
+.atelier-studio-root .at-row-context > * { max-width: 100%; overflow-wrap: anywhere; }
+.atelier-studio-root .at-context-note {
+  flex-basis: 100%;
+  line-height: 1.6;
+  color: var(--text-normal);
+  font-size: 13px;
+}
+.atelier-studio-root .at-context-note code { white-space: normal; }
+.atelier-studio-root .at-task-group-head .at-group-date {
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+}
+@container task-body (max-width: 560px) {
+  .atelier-studio-root .at-task-card-row .at-task-card-title-wrap .at-focus-text {
+    -webkit-line-clamp: unset;
+  }
+  .atelier-studio-root .at-task-card-row .at-sub-prog-track { display: none; }
+}
