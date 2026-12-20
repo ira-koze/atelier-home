@@ -1332,8 +1332,8 @@ dialog.at-lib-dialog .at-panel-meta {
   letter-spacing: 0.06em;
 }
 
-dialog.at-lib-dialog .at-planify-count,
-.at-book-shelf-popover .at-planify-count {
+dialog.at-lib-dialog .at-taskfeed-count,
+.at-book-shelf-popover .at-taskfeed-count {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: #a69f96;
@@ -2438,8 +2438,8 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
   color: #8f461a !important;
 }
 
-.theme-light dialog.at-lib-dialog .at-planify-count,
-.theme-light .at-book-shelf-popover .at-planify-count {
+.theme-light dialog.at-lib-dialog .at-taskfeed-count,
+.theme-light .at-book-shelf-popover .at-taskfeed-count {
   background: rgba(34, 28, 22, 0.07);
   color: #5f574f;
 }
@@ -2768,18 +2768,18 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     padding-top: 8px;
     box-sizing: border-box;
   }
-  .at-books-sidebar .at-planify-nav {
+  .at-books-sidebar .at-taskfeed-nav {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
     padding: 7px 10px !important;
     box-sizing: border-box;
   }
-  .at-books-sidebar .at-planify-nav-left {
+  .at-books-sidebar .at-taskfeed-nav-left {
     min-width: 0;
     overflow: hidden;
   }
-  .at-books-sidebar .at-planify-nav-label {
+  .at-books-sidebar .at-taskfeed-nav-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2812,18 +2812,18 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     padding-top: 8px;
     box-sizing: border-box;
   }
-  .atelier-studio-root .at-books-sidebar .at-planify-nav {
+  .atelier-studio-root .at-books-sidebar .at-taskfeed-nav {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
     padding: 7px 10px !important;
     box-sizing: border-box;
   }
-  .atelier-studio-root .at-books-sidebar .at-planify-nav-left {
+  .atelier-studio-root .at-books-sidebar .at-taskfeed-nav-left {
     min-width: 0;
     overflow: hidden;
   }
-  .atelier-studio-root .at-books-sidebar .at-planify-nav-label {
+  .atelier-studio-root .at-books-sidebar .at-taskfeed-nav-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

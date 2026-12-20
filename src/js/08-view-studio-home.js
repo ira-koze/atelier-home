@@ -1833,7 +1833,7 @@
         const left = li.createDiv({ cls: "at-focus-left" });
         const chk = left.createEl("button", {
           cls: `at-check-btn${t.isOverdueOrToday || t.priority === "high" ? " urgent" : ""}`,
-          attr: { title: t.isPlanify ? "Complete task (pushes back to Planify/Nextcloud)" : "Complete task" },
+          attr: { title: t.isTaskFeed ? "Complete imported task" : "Complete task" },
         });
         chk.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -2121,7 +2121,7 @@
     const stHead = deskTop.createDiv({ cls: "at-panel-head at-log-head" });
     const logTitleGroup = stHead.createDiv({ cls: "at-log-title-group" });
     const logIcon = logTitleGroup.createSpan({ cls: "at-log-title-icon", attr: { "aria-hidden": "true" } });
-    mountAtIcon(logIcon, "memo", { size: 13.5 });
+    mountAtIcon(logIcon, "jot", { size: 13.5 });
     logTitleGroup.createEl("h3", { cls: "at-panel-title", text: String(widget.title || "").trim() || "Daily Log" });
 
     if (showRhythm) {
@@ -2182,19 +2182,19 @@
       }
     }
 
-    const memosOn = typeof CORE.canvasSpaceEnabled === "function" ? CORE.canvasSpaceEnabled(s, "memos") : s.showMemosTab !== false;
+    const jotSpaceEnabled = typeof CORE.canvasSpaceEnabled === "function" ? CORE.canvasSpaceEnabled(s, "jots") : s.showJotsTab !== false;
     let stHeadActs = null;
     if (!showRhythm) {
       stHeadActs = stHead.createDiv({ cls: "at-home-jot-head-acts" });
-      if (s.showMemosTab !== false) {
+      if (s.showJotsTab !== false) {
         const openLink = stHeadActs.createEl("button", { cls: "at-sec-link", text: "Jots →", attr: { type: "button" } });
         openLink.addEventListener("click", () => {
-          this._lpNavigate("memos");
+          this._lpNavigate("jots");
         });
       }
     }
 
-    if (!memosOn) {
+    if (!jotSpaceEnabled) {
       if (!showRhythm) {
         deskTop.createSpan({ cls: "at-panel-meta", text: "Jots space is off." });
       }
@@ -2265,14 +2265,14 @@
       jotHead.createSpan({ cls: "at-panel-meta", text: "QUICK JOT" });
       const jotHeadActs = jotHead.createDiv({ cls: "at-home-jot-head-acts" });
       toggleBtn = mountToggleBtn(jotHeadActs);
-      if (s.showMemosTab !== false) {
-        const openMemosLink = jotHeadActs.createEl("button", {
-          cls: "at-sec-link at-home-jot-open-memos",
+      if (s.showJotsTab !== false) {
+        const openJotsLink = jotHeadActs.createEl("button", {
+          cls: "at-sec-link at-home-jot-open-jots",
           text: "Jots →",
-          attr: { type: "button", "data-action": "open-memos-from-home" },
+          attr: { type: "button", "data-action": "open-jots-from-home" },
         });
-        openMemosLink.addEventListener("click", () => {
-          this._lpNavigate("memos");
+        openJotsLink.addEventListener("click", () => {
+          this._lpNavigate("jots");
         });
       }
     } else if (stHeadActs) {
@@ -2337,10 +2337,10 @@
         try {
           window.localStorage?.removeItem("atelier-home-jot-draft");
         } catch (_) {}
-        if (typeof this.createNativeMemo === "function") {
-          await this.createNativeMemo(val, { pinned: shouldPin });
+        if (typeof this.createNativeJot === "function") {
+          await this.createNativeJot(val, { pinned: shouldPin });
         } else {
-          await this.addQuickMemo(val);
+          await this.addQuickJot(val);
         }
       };
       jotBtn.addEventListener("click", commitHomeJot);
@@ -2357,13 +2357,13 @@
       });
     }
 
-    const recentHomeMemos = (
-      typeof CORE.filterNativeMemos === "function"
-        ? CORE.filterNativeMemos(data.nativeMemos || [], { view: "all" })
-        : (data.nativeMemos || []).filter((m) => m && !m.archived)
+    const recentHomeJots = (
+      typeof CORE.filterNativeJots === "function"
+        ? CORE.filterNativeJots(data.nativeJots || [], { view: "all" })
+        : (data.nativeJots || []).filter((m) => m && !m.archived)
     ).slice(0, recentCount);
 
-    if (showComposer && recentHomeMemos.length === 0) {
+    if (showComposer && recentHomeJots.length === 0) {
       expandPill = jotSec.createEl("button", {
         cls: "at-home-jot-expand-pill",
         attr: {
@@ -2384,18 +2384,18 @@
       paintComposerCollapseState();
     }
 
-    if (recentHomeMemos.length > 0) {
+    if (recentHomeJots.length > 0) {
       const jotFeed = jotSec.createDiv({ cls: "at-home-jot-feed" });
-      for (const m of recentHomeMemos) {
+      for (const m of recentHomeJots) {
         const item = jotFeed.createDiv({
           cls: `at-home-jot-item${m.pinned ? " is-pinned" : ""}`,
-          attr: { "data-memo-id": m.id },
+          attr: { "data-jot-id": m.id },
         });
         const metaRow = item.createDiv({ cls: "at-home-jot-meta" });
         const metaLeft = metaRow.createDiv({ cls: "at-home-jot-meta-left" });
         const tsLbl =
-          typeof this._formatMemoTimestamp === "function"
-            ? this._formatMemoTimestamp(m.timestamp)
+          typeof this._formatJotTimestamp === "function"
+            ? this._formatJotTimestamp(m.timestamp)
             : m.timestamp || "";
         const tsBtn = metaLeft.createEl("button", {
           cls: "at-home-jot-ts",
@@ -2403,25 +2403,25 @@
           attr: { type: "button", title: `Open ${m.date} in Jots` },
         });
         tsBtn.addEventListener("click", () => {
-          this._lpNavigate("memos", {
+          this._lpNavigate("jots", {
             beforeRender: () => {
-            this.memoDate = m.date || "";
-            this.memoFilter = "all";
+            this.jotDate = m.date || "";
+            this.jotFilter = "all";
             },
           });
         });
         const tagBox = metaLeft.createDiv({ cls: "at-home-jot-tags" });
         for (const tg of (m.tags || []).slice(0, 3)) {
           const tb = tagBox.createEl("button", {
-            cls: "at-memo-tag at-home-jot-tag",
+            cls: "at-jot-tag at-home-jot-tag",
             text: `#${tg}`,
-            attr: { type: "button", "data-memo-tag": tg, title: `Filter Jots by #${tg}` },
+            attr: { type: "button", "data-jot-tag": tg, title: `Filter Jots by #${tg}` },
           });
           tb.addEventListener("click", () => {
-            this._lpNavigate("memos", {
+            this._lpNavigate("jots", {
               beforeRender: () => {
-              this.memoTag = tg;
-              this.memoFilter = "all";
+              this.jotTag = tg;
+              this.jotFilter = "all";
               },
             });
           });
@@ -2433,14 +2433,14 @@
             type: "button",
             "aria-label": m.pinned ? "Unpin jot" : "Pin jot",
             title: m.pinned ? "Unpin jot" : "Pin jot",
-            "data-action": "toggle-home-memo-pin",
+            "data-action": "toggle-home-entry-pin",
           },
         });
         mountAtIcon(itemPinBtn, "pin", { size: 10.5 });
         itemPinBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          if (typeof this.updateNativeMemo === "function") {
-            this.updateNativeMemo(m, { pinned: !m.pinned }, { undoLabel: m.pinned ? "Unpinned jot" : "Pinned jot" });
+          if (typeof this.updateNativeJot === "function") {
+            this.updateNativeJot(m, { pinned: !m.pinned }, { undoLabel: m.pinned ? "Unpinned jot" : "Pinned jot" });
           }
         });
 
@@ -2458,25 +2458,25 @@
             if (renderedLines >= 3) continue;
             renderedLines += 1;
             const done = cbM[1].toLowerCase() === "x";
-            const cbRow = bodyWrap.createDiv({ cls: `at-memo-check-row at-home-jot-check${done ? " is-done" : ""}` });
+            const cbRow = bodyWrap.createDiv({ cls: `at-jot-check-row at-home-jot-check${done ? " is-done" : ""}` });
             const cbBtn = cbRow.createEl("button", {
-              cls: `at-memo-check-box${done ? " is-checked" : ""}`,
+              cls: `at-jot-check-box${done ? " is-checked" : ""}`,
               attr: {
                 type: "button",
                 role: "checkbox",
                 "aria-checked": done ? "true" : "false",
                 "aria-label": done ? "Mark checklist item incomplete" : "Complete checklist item",
-                "data-memo-checkbox-index": String(curCb),
+                "data-jot-checkbox-index": String(curCb),
               },
             });
             if (done) mountAtIcon(cbBtn, "check", { size: 10.5 });
             cbBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              if (typeof this.toggleNativeMemoCheckbox === "function") {
-                this.toggleNativeMemoCheckbox(m, curCb);
+              if (typeof this.toggleNativeJotCheckbox === "function") {
+                this.toggleNativeJotCheckbox(m, curCb);
               }
             });
-            cbRow.createSpan({ cls: "at-memo-check-text", text: cbM[2].trim() });
+            cbRow.createSpan({ cls: "at-jot-check-text", text: cbM[2].trim() });
           } else if (renderedLines < 2) {
             renderedLines += 1;
             const cleanLine = ln.replace(/!\[\[[^\]]+\]\]/g, "").trim();

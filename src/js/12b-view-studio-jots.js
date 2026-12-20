@@ -1,8 +1,8 @@
 /* ==========================================================================
-   THE ATELIER — Wave 11 Flagship 100% Obsidian-Native Memos App
-   (12b-view-studio-memos.js — auto-globbed after 12-view-studio-spaces.js)
-   usememos/memos x Flomo ergonomics backed purely by Markdown in
-   <nativeMemosPath>/YYYY-MM.md with zero external server dependency.
+   THE ATELIER — Wave 11 Flagship 100% Obsidian-Native Jots App
+   (12b-view-studio-jots.js — auto-globbed after 12-view-studio-spaces.js)
+   usejots/jots x Flomo ergonomics backed purely by Markdown in
+   <nativeJotsPath>/YYYY-MM.md with zero external server dependency.
    ========================================================================== */
 
 class AtelierJotsSettingsModal extends Modal {
@@ -24,14 +24,14 @@ class AtelierJotsSettingsModal extends Modal {
   _getAutoDeleteConfig() {
     const s = this.plugin.settings || {};
     return {
-      days: Math.max(1, Math.min(3650, Number(s.memosAutoDeleteDays) || 30)),
-      warnDays: Math.max(0, Math.min(30, Number(s.memosAutoDeleteWarnDays ?? 3) || 0)),
-      protectPinned: s.memosAutoDeleteProtectPinned !== false,
-      protectMedia: s.memosAutoDeleteProtectMedia !== false,
-      protectChecklists: Boolean(s.memosAutoDeleteProtectChecklists),
-      protectTags: Array.isArray(s.memosAutoDeleteProtectTags) ? s.memosAutoDeleteProtectTags : ["keep", "evergreen"],
-      onlyTags: Array.isArray(s.memosAutoDeleteOnlyTags) ? s.memosAutoDeleteOnlyTags : [],
-      includeArchived: s.memosAutoDeleteIncludeArchived !== false,
+      days: Math.max(1, Math.min(3650, Number(s.jotsAutoDeleteDays) || 30)),
+      warnDays: Math.max(0, Math.min(30, Number(s.jotsAutoDeleteWarnDays ?? 3) || 0)),
+      protectPinned: s.jotsAutoDeleteProtectPinned !== false,
+      protectMedia: s.jotsAutoDeleteProtectMedia !== false,
+      protectChecklists: Boolean(s.jotsAutoDeleteProtectChecklists),
+      protectTags: Array.isArray(s.jotsAutoDeleteProtectTags) ? s.jotsAutoDeleteProtectTags : ["keep", "evergreen"],
+      onlyTags: Array.isArray(s.jotsAutoDeleteOnlyTags) ? s.jotsAutoDeleteOnlyTags : [],
+      includeArchived: s.jotsAutoDeleteIncludeArchived !== false,
     };
   }
 
@@ -39,11 +39,11 @@ class AtelierJotsSettingsModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     const s = this.plugin.settings || {};
-    const allMemos = Array.isArray(this.data?.nativeMemos) ? this.data.nativeMemos : [];
-    const todayStr = this.view?._getNowMemoStamp?.().date || new Date().toISOString().slice(0, 10);
+    const allJots = Array.isArray(this.data?.nativeJots) ? this.data.nativeJots : [];
+    const todayStr = this.view?._getNowJotStamp?.().date || new Date().toISOString().slice(0, 10);
     const evalRes =
-      typeof CORE.evaluateMemoAutoDelete === "function"
-        ? CORE.evaluateMemoAutoDelete(allMemos, this._getAutoDeleteConfig(), todayStr)
+      typeof CORE.evaluateJotAutoDelete === "function"
+        ? CORE.evaluateJotAutoDelete(allJots, this._getAutoDeleteConfig(), todayStr)
         : { expired: [], expiringSoon: [], protected: [], summary: { expiredCount: 0, expiringSoonCount: 0, protectedCount: 0 } };
 
     // Header
@@ -116,9 +116,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Live visual composer",
         "Render checkboxes, bullets, quotes, and #tags visually as you type",
-        s.memosLiveComposer !== false,
+        s.jotsLiveComposer !== false,
         async (v) => {
-          s.memosLiveComposer = v;
+          s.jotsLiveComposer = v;
           await saveAndSync(false);
         }
       );
@@ -126,9 +126,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Smart tag suggestions",
         "Suggest relevant #tags while typing from content & existing tags",
-        s.memosSmartTagSuggestions !== false,
+        s.jotsSmartTagSuggestions !== false,
         async (v) => {
-          s.memosSmartTagSuggestions = v;
+          s.jotsSmartTagSuggestions = v;
           await saveAndSync(false);
         }
       );
@@ -136,9 +136,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Auto-apply top tag on post",
         "Automatically append top suggested #tag when posting untagged jots",
-        Boolean(s.memosSmartAutoTagOnPost),
+        Boolean(s.jotsSmartAutoTagOnPost),
         async (v) => {
-          s.memosSmartAutoTagOnPost = v;
+          s.jotsSmartAutoTagOnPost = v;
           await saveAndSync(false);
         }
       );
@@ -146,9 +146,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Smart intent cues & Actionable view",
         "Detect task/note intent and enable the Actionable filter pill",
-        s.memosSmartIntentCues !== false,
+        s.jotsSmartIntentCues !== false,
         async (v) => {
-          s.memosSmartIntentCues = v;
+          s.jotsSmartIntentCues = v;
           await saveAndSync(false);
         }
       );
@@ -156,9 +156,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Duplicate & related jot detector",
         "Show a subtle match pill when a draft overlaps with a recent jot",
-        s.memosSmartDuplicateCheck !== false,
+        s.jotsSmartDuplicateCheck !== false,
         async (v) => {
-          s.memosSmartDuplicateCheck = v;
+          s.jotsSmartDuplicateCheck = v;
           await saveAndSync(false);
         }
       );
@@ -166,9 +166,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Quick-insert composer chips",
         "Show #idea, #todo, #keep, and checklist chips in the composer",
-        s.memosShowComposerChips !== false,
+        s.jotsShowComposerChips !== false,
         async (v) => {
-          s.memosShowComposerChips = v;
+          s.jotsShowComposerChips = v;
           await saveAndSync(false);
         }
       );
@@ -176,14 +176,14 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Checklist & task jot on post",
         "When posting a jot with a checklist or task intent, always ask or always promote to Tasks",
-        String(s.memosTaskPromoteMode || "ask"),
+        String(s.jotsTaskPromoteMode || "ask"),
         [
           ["ask", "Always ask"],
           ["auto", "Always promote (5s grace)"],
           ["manual", "Manual (only when clicked)"],
         ],
         async (v) => {
-          s.memosTaskPromoteMode = v;
+          s.jotsTaskPromoteMode = v;
           await saveAndSync(false);
         }
       );
@@ -192,9 +192,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Enable auto-delete system",
         "Automatically clean up jots older than your retention window",
-        Boolean(s.memosAutoDeleteEnabled),
+        Boolean(s.jotsAutoDeleteEnabled),
         async (v) => {
-          s.memosAutoDeleteEnabled = v;
+          s.jotsAutoDeleteEnabled = v;
           await saveAndSync(true);
         }
       );
@@ -210,24 +210,24 @@ class AtelierJotsSettingsModal extends Modal {
         type: "number",
         attr: { min: "1", max: "3650", "aria-label": "Retention days" },
       });
-      daysInp.value = String(Math.max(1, Number(s.memosAutoDeleteDays) || 30));
+      daysInp.value = String(Math.max(1, Number(s.jotsAutoDeleteDays) || 30));
       daysInp.addEventListener("change", async () => {
         const val = Math.max(1, Math.min(3650, Math.round(Number(daysInp.value) || 30)));
         daysInp.value = String(val);
-        s.memosAutoDeleteDays = val;
+        s.jotsAutoDeleteDays = val;
         await saveAndSync(true);
       });
 
       const presets = daysRow.createDiv({ cls: "at-jots-dlg-presets" });
       for (const pDays of [7, 14, 30, 60, 90, 180]) {
-        const isAct = Number(s.memosAutoDeleteDays || 30) === pDays;
+        const isAct = Number(s.jotsAutoDeleteDays || 30) === pDays;
         const pb = presets.createEl("button", {
           cls: `at-jots-dlg-preset${isAct ? " is-active" : ""}`,
           text: `${pDays}d`,
           attr: { type: "button" },
         });
         pb.addEventListener("click", async () => {
-          s.memosAutoDeleteDays = pDays;
+          s.jotsAutoDeleteDays = pDays;
           await saveAndSync(true);
         });
       }
@@ -236,14 +236,14 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Expiration action",
         "What happens when a jot exceeds the retention period",
-        s.memosAutoDeleteMode || "delete",
+        s.jotsAutoDeleteMode || "delete",
         [
           ["delete", "Delete permanently (with Undo)"],
-          ["archive-file", "Move to 4-archives/Memos"],
+          ["archive-file", "Move to 4-archives/Jots"],
           ["archive", "Mark as Archived in-place"],
         ],
         async (v) => {
-          s.memosAutoDeleteMode = v;
+          s.jotsAutoDeleteMode = v;
           await saveAndSync(true);
         }
       );
@@ -252,31 +252,31 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Auto-clean schedule",
         "Run automatically once per day or only when triggered manually",
-        s.memosAutoDeleteSchedule || "daily",
+        s.jotsAutoDeleteSchedule || "daily",
         [
           ["daily", "Automatic (daily on open)"],
           ["manual", "Manual only"],
         ],
         async (v) => {
-          s.memosAutoDeleteSchedule = v;
+          s.jotsAutoDeleteSchedule = v;
           await saveAndSync(false);
         }
       );
 
-      addToggleRow(body, "Protect pinned jots", "Pinned jots are never auto-deleted", s.memosAutoDeleteProtectPinned !== false, async (v) => {
-        s.memosAutoDeleteProtectPinned = v;
+      addToggleRow(body, "Protect pinned jots", "Pinned jots are never auto-deleted", s.jotsAutoDeleteProtectPinned !== false, async (v) => {
+        s.jotsAutoDeleteProtectPinned = v;
         await saveAndSync(true);
       });
-      addToggleRow(body, "Protect jots with media", "Keep jots that contain images, video, or audio", s.memosAutoDeleteProtectMedia !== false, async (v) => {
-        s.memosAutoDeleteProtectMedia = v;
+      addToggleRow(body, "Protect jots with media", "Keep jots that contain images, video, or audio", s.jotsAutoDeleteProtectMedia !== false, async (v) => {
+        s.jotsAutoDeleteProtectMedia = v;
         await saveAndSync(true);
       });
-      addToggleRow(body, "Protect open checklists", "Keep jots with unchecked - [ ] items", Boolean(s.memosAutoDeleteProtectChecklists), async (v) => {
-        s.memosAutoDeleteProtectChecklists = v;
+      addToggleRow(body, "Protect open checklists", "Keep jots with unchecked - [ ] items", Boolean(s.jotsAutoDeleteProtectChecklists), async (v) => {
+        s.jotsAutoDeleteProtectChecklists = v;
         await saveAndSync(true);
       });
-      addToggleRow(body, "Include archived jots", "Also apply retention rules to archived jots", s.memosAutoDeleteIncludeArchived !== false, async (v) => {
-        s.memosAutoDeleteIncludeArchived = v;
+      addToggleRow(body, "Include archived jots", "Also apply retention rules to archived jots", s.jotsAutoDeleteIncludeArchived !== false, async (v) => {
+        s.jotsAutoDeleteIncludeArchived = v;
         await saveAndSync(true);
       });
 
@@ -304,18 +304,18 @@ class AtelierJotsSettingsModal extends Modal {
       addTagListRow(
         "Protected #tags",
         "Comma-separated tags that never expire",
-        s.memosAutoDeleteProtectTags ?? ["keep", "evergreen"],
+        s.jotsAutoDeleteProtectTags ?? ["keep", "evergreen"],
         async (next) => {
-          s.memosAutoDeleteProtectTags = next;
+          s.jotsAutoDeleteProtectTags = next;
           await saveAndSync(true);
         }
       );
       addTagListRow(
         "Only target #tags (optional)",
         "Leave empty to target all non-protected jots",
-        s.memosAutoDeleteOnlyTags ?? [],
+        s.jotsAutoDeleteOnlyTags ?? [],
         async (next) => {
-          s.memosAutoDeleteOnlyTags = next;
+          s.jotsAutoDeleteOnlyTags = next;
           await saveAndSync(true);
         }
       );
@@ -330,11 +330,11 @@ class AtelierJotsSettingsModal extends Modal {
         type: "number",
         attr: { min: "0", max: "30", "aria-label": "Warning window days" },
       });
-      warnInp.value = String(Math.max(0, Math.min(30, Number(s.memosAutoDeleteWarnDays ?? 3) || 0)));
+      warnInp.value = String(Math.max(0, Math.min(30, Number(s.jotsAutoDeleteWarnDays ?? 3) || 0)));
       warnInp.addEventListener("change", async () => {
         const val = Math.max(0, Math.min(30, Math.round(Number(warnInp.value) || 0)));
         warnInp.value = String(val);
-        s.memosAutoDeleteWarnDays = val;
+        s.jotsAutoDeleteWarnDays = val;
         await saveAndSync(true);
       });
 
@@ -353,7 +353,7 @@ class AtelierJotsSettingsModal extends Modal {
         });
         revBtn.addEventListener("click", () => {
           if (this.view) {
-            this.view.memoFilter = "expiring";
+            this.view.jotFilter = "expiring";
             this.view.render({ preserveScroll: false });
           }
           this.close();
@@ -380,7 +380,7 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Default filter view",
         "Initial view when opening Jots",
-        s.memosDefaultView || "all",
+        s.jotsDefaultView || "all",
         [
           ["all", "All"],
           ["pinned", "Pinned"],
@@ -389,8 +389,8 @@ class AtelierJotsSettingsModal extends Modal {
           ["media", "Media"],
         ],
         async (v) => {
-          s.memosDefaultView = v;
-          if (this.view) this.view.memoFilter = v;
+          s.jotsDefaultView = v;
+          if (this.view) this.view.jotFilter = v;
           await saveAndSync(false);
         }
       );
@@ -398,15 +398,15 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Default sort order",
         "How jots are ordered in the stream",
-        s.memosDefaultSort || "newest",
+        s.jotsDefaultSort || "newest",
         [
           ["newest", "Newest first"],
           ["oldest", "Oldest first"],
           ["smart", "Smart priority"],
         ],
         async (v) => {
-          s.memosDefaultSort = v;
-          if (this.view) this.view.memoSort = v;
+          s.jotsDefaultSort = v;
+          if (this.view) this.view.jotSort = v;
           await saveAndSync(false);
         }
       );
@@ -414,14 +414,14 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Default layout style",
         "Stream feed, multi-column cards, or editorial journal",
-        ["stream", "cards", "journal"].includes(s.memosLayout) ? s.memosLayout : "stream",
+        ["stream", "cards", "journal"].includes(s.jotsLayout) ? s.jotsLayout : "stream",
         [
           ["stream", "Stream"],
           ["cards", "Cards"],
           ["journal", "Journal"],
         ],
         async (v) => {
-          s.memosLayout = v;
+          s.jotsLayout = v;
           await saveAndSync(false);
         }
       );
@@ -429,14 +429,14 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Default card density",
         "Editorial cozy spacing or compact stream",
-        s.memosDefaultDensity || "cozy",
+        s.jotsDefaultDensity || "cozy",
         [
           ["cozy", "Cozy"],
           ["compact", "Compact"],
         ],
         async (v) => {
-          s.memosDefaultDensity = v;
-          if (this.view) this.view.memoDensity = v;
+          s.jotsDefaultDensity = v;
+          if (this.view) this.view.jotDensity = v;
           await saveAndSync(false);
         }
       );
@@ -444,7 +444,7 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Jots per page",
         "Number of jots shown before Load more",
-        String(s.memosPageSize || 40),
+        String(s.jotsPageSize || 40),
         [
           ["20", "20 jots"],
           ["40", "40 jots"],
@@ -452,8 +452,8 @@ class AtelierJotsSettingsModal extends Modal {
           ["100", "100 jots"],
         ],
         async (v) => {
-          s.memosPageSize = Number(v) || 40;
-          if (this.view) this.view._memoLimit = s.memosPageSize;
+          s.jotsPageSize = Number(v) || 40;
+          if (this.view) this.view._jotLimit = s.jotsPageSize;
           await saveAndSync(false);
         }
       );
@@ -461,9 +461,9 @@ class AtelierJotsSettingsModal extends Modal {
         body,
         "Show Flashback card",
         "Surface a past jot in the right rail",
-        s.memosShowFlashback !== false,
+        s.jotsShowFlashback !== false,
         async (v) => {
-          s.memosShowFlashback = v;
+          s.jotsShowFlashback = v;
           await saveAndSync(false);
         }
       );
@@ -479,18 +479,18 @@ class AtelierJotsSettingsModal extends Modal {
   }
 }
 
-(function registerStudioMemosMethods() {
-  class _StudioMemosMethods {
-    _getNativeMemosDir() {
+(function registerStudioJotsMethods() {
+  class _StudioJotsMethods {
+    _getNativeJotsDir() {
       return (
-        String(this.plugin?.settings?.nativeMemosPath || "0-planning/Memos")
+        String(this.plugin?.settings?.nativeJotsPath || "0-planning/Jots")
           .trim()
-          .replace(/^\/+|\/+$/g, "") || "0-planning/Memos"
+          .replace(/^\/+|\/+$/g, "") || "0-planning/Jots"
       );
     }
 
-    _getNativeMemoMonthPath(dateOrTs = "") {
-      const dir = this._getNativeMemosDir();
+    _getNativeJotMonthPath(dateOrTs = "") {
+      const dir = this._getNativeJotsDir();
       const m = String(dateOrTs || "").match(/^(\d{4}-\d{2})/);
       const monthKey = m
         ? m[1]
@@ -500,7 +500,7 @@ class AtelierJotsSettingsModal extends Modal {
       return `${dir}/${monthKey}.md`;
     }
 
-    _getNowMemoStamp() {
+    _getNowJotStamp() {
       if (typeof window !== "undefined" && typeof window.moment === "function") {
         const now = window.moment();
         return {
@@ -516,8 +516,8 @@ class AtelierJotsSettingsModal extends Modal {
       return { date, time, timestamp: `${date} ${time}` };
     }
 
-    _resolveMemoPrimaryAction(memo, agendaEnabled = true) {
-      const raw = String(memo?.body || "").replace(/\r\n/g, "\n").trim();
+    _resolveJotPrimaryAction(jot, agendaEnabled = true) {
+      const raw = String(jot?.body || "").replace(/\r\n/g, "\n").trim();
       const nonEmptyLines = raw
         .split("\n")
         .map((l) => l.trim())
@@ -536,7 +536,7 @@ class AtelierJotsSettingsModal extends Modal {
 
       if (agendaEnabled) {
         const hasCheckbox =
-          Number(memo?.checklistTotal || 0) > 0 || /(?:^|\n)\s*[-*]\s*\[[ xX]\]\s+/.test(raw);
+          Number(jot?.checklistTotal || 0) > 0 || /(?:^|\n)\s*[-*]\s*\[[ xX]\]\s+/.test(raw);
         const hasDeadline =
           /\b(?:due|deadline|by\s+(?:today|tomorrow|tonight|eod|end\s+of|next\s+week|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}(?::\d{2})?\s*(?:am|pm)?|\d{4}-\d{2}-\d{2}))\b/i.test(
             cleanBody
@@ -584,43 +584,43 @@ class AtelierJotsSettingsModal extends Modal {
       };
     }
 
-    _closeMemoCardMenu() {
-      if (typeof this._memoMenuCleanup === "function") {
+    _closeJotCardMenu() {
+      if (typeof this._jotMenuCleanup === "function") {
         try {
-          this._memoMenuCleanup();
+          this._jotMenuCleanup();
         } catch (_) {}
-        this._memoMenuCleanup = null;
+        this._jotMenuCleanup = null;
       }
       if (typeof document !== "undefined") {
-        document.querySelectorAll(".at-memo-more-menu").forEach((el) => el.remove());
-        document.querySelectorAll(".at-memo-card.is-menu-open").forEach((el) => el.classList.remove("is-menu-open"));
+        document.querySelectorAll(".at-jot-more-menu").forEach((el) => el.remove());
+        document.querySelectorAll(".at-jot-card.is-menu-open").forEach((el) => el.classList.remove("is-menu-open"));
         document
-          .querySelectorAll('.at-memo-act-btn.is-more[aria-expanded="true"]')
+          .querySelectorAll('.at-jot-act-btn.is-more[aria-expanded="true"]')
           .forEach((el) => el.setAttribute("aria-expanded", "false"));
       }
-      this._openMemoMenuId = "";
+      this._openJotMenuId = "";
     }
 
-    _openMemoCardMenu(anchorBtn, card, memo, opts = {}) {
-      if (typeof document === "undefined" || !anchorBtn || !memo) return;
-      const wasSame = this._openMemoMenuId === memo.id;
-      this._closeMemoCardMenu();
+    _openJotCardMenu(anchorBtn, card, jot, opts = {}) {
+      if (typeof document === "undefined" || !anchorBtn || !jot) return;
+      const wasSame = this._openJotMenuId === jot.id;
+      this._closeJotCardMenu();
       if (wasSame) return;
 
       const agendaEnabled = opts.agendaEnabled !== false;
       const isEditing = Boolean(opts.isEditing);
       const primaryKind = String(opts.primaryKind || "");
 
-      this._openMemoMenuId = memo.id;
+      this._openJotMenuId = jot.id;
       card?.classList?.add("is-menu-open");
       anchorBtn.setAttribute("aria-expanded", "true");
 
       const menu = document.body.createDiv({
-        cls: "at-memo-more-menu",
+        cls: "at-jot-more-menu",
         attr: {
           role: "menu",
           "aria-label": "Jot actions",
-          "data-memo-id": memo.id,
+          "data-jot-id": jot.id,
         },
       });
       if (typeof this.plugin?.applyAtelierAppearance === "function") {
@@ -632,24 +632,24 @@ class AtelierJotsSettingsModal extends Modal {
       }
 
       const closeMenu = (refocusTrigger = false) => {
-        this._closeMemoCardMenu();
+        this._closeJotCardMenu();
         if (refocusTrigger && anchorBtn.isConnected) anchorBtn.focus();
       };
 
       const addItem = (label, iconName, actionId, onSelect, itemOpts = {}) => {
         const btn = menu.createEl("button", {
-          cls: `at-memo-more-item${itemOpts.danger ? " is-danger" : ""}${itemOpts.accent ? " is-accent" : ""}`,
+          cls: `at-jot-more-item${itemOpts.danger ? " is-danger" : ""}${itemOpts.accent ? " is-accent" : ""}`,
           attr: {
             type: "button",
             role: "menuitem",
-            "data-memo-action": actionId,
+            "data-jot-action": actionId,
           },
         });
-        const ico = btn.createSpan({ cls: "at-memo-more-ico", attr: { "aria-hidden": "true" } });
+        const ico = btn.createSpan({ cls: "at-jot-more-ico", attr: { "aria-hidden": "true" } });
         mountAtIcon(ico, iconName, { size: 13, accent: Boolean(itemOpts.accent) });
-        btn.createSpan({ cls: "at-memo-more-lbl", text: label });
+        btn.createSpan({ cls: "at-jot-more-lbl", text: label });
         if (itemOpts.hint) {
-          btn.createSpan({ cls: "at-memo-more-hint", text: itemOpts.hint });
+          btn.createSpan({ cls: "at-jot-more-hint", text: itemOpts.hint });
         }
         btn.addEventListener("click", async (ev) => {
           ev.preventDefault();
@@ -660,14 +660,14 @@ class AtelierJotsSettingsModal extends Modal {
         return btn;
       };
 
-      const addSep = () => menu.createDiv({ cls: "at-memo-more-sep", attr: { role: "separator" } });
+      const addSep = () => menu.createDiv({ cls: "at-jot-more-sep", attr: { role: "separator" } });
 
       addItem(
         isEditing ? "Finish editing" : "Edit",
         "edit",
         "edit",
         () => {
-          this._editingMemoId = isEditing ? "" : memo.id;
+          this._editingJotId = isEditing ? "" : jot.id;
           this.render({ preserveScroll: true });
         },
         { accent: isEditing || primaryKind === "edit" }
@@ -675,7 +675,7 @@ class AtelierJotsSettingsModal extends Modal {
 
       addItem("Copy", "copy", "copy", async () => {
         try {
-          await navigator.clipboard.writeText(memo.body || "");
+          await navigator.clipboard.writeText(jot.body || "");
           new Notice("Jot copied");
         } catch (_) {}
       });
@@ -687,7 +687,7 @@ class AtelierJotsSettingsModal extends Modal {
           "Convert to Task",
           "task",
           "to-task",
-          () => this.promoteMemoToNativeTask(memo),
+          () => this.promoteJotToNativeTask(jot),
           { accent: primaryKind === "task", hint: primaryKind === "task" ? "Smart" : "" }
         );
       }
@@ -696,41 +696,41 @@ class AtelierJotsSettingsModal extends Modal {
         "Convert to Note",
         "script",
         "to-note",
-        () => this.promoteMemoToVaultNote(memo),
+        () => this.promoteJotToVaultNote(jot),
         { accent: primaryKind === "note", hint: primaryKind === "note" ? "Smart" : "" }
       );
 
       addSep();
 
       addItem(
-        memo.pinned ? "Unpin" : "Pin",
+        jot.pinned ? "Unpin" : "Pin",
         "pin",
         "pin",
         () =>
-          this.updateNativeMemo(
-            memo,
-            { pinned: !memo.pinned },
-            { sound: "click", notice: memo.pinned ? "Unpinned" : "Pinned to top" }
+          this.updateNativeJot(
+            jot,
+            { pinned: !jot.pinned },
+            { sound: "click", notice: jot.pinned ? "Unpinned" : "Pinned to top" }
           ),
-        { accent: Boolean(memo.pinned) }
+        { accent: Boolean(jot.pinned) }
       );
 
       addItem(
-        memo.archived ? "Restore" : "Archive",
-        memo.archived ? "restore" : "archive",
+        jot.archived ? "Restore" : "Archive",
+        jot.archived ? "restore" : "archive",
         "archive",
         () =>
-          this.updateNativeMemo(
-            memo,
-            { archived: !memo.archived },
+          this.updateNativeJot(
+            jot,
+            { archived: !jot.archived },
             {
               sound: "click",
-              undoLabel: memo.archived ? "Jot restored" : "Jot archived",
+              undoLabel: jot.archived ? "Jot restored" : "Jot archived",
             }
           )
       );
 
-      addItem("Delete", "trash", "delete", () => this.deleteNativeMemo(memo), { danger: true });
+      addItem("Delete", "trash", "delete", () => this.deleteNativeJot(jot), { danger: true });
 
       // Position anchored cleanly to the ⋯ trigger with viewport clamping & flip
       const rect = anchorBtn.getBoundingClientRect();
@@ -791,8 +791,8 @@ class AtelierJotsSettingsModal extends Modal {
         window.removeEventListener("resize", onScroll);
         if (scrollHost) scrollHost.removeEventListener("scroll", onScroll);
       };
-      this._memoMenuCleanup = cleanup;
-      this._registerCleanup?.(() => this._closeMemoCardMenu());
+      this._jotMenuCleanup = cleanup;
+      this._registerCleanup?.(() => this._closeJotCardMenu());
 
       requestAnimationFrame(() => {
         const first = menu.querySelector('[role="menuitem"]');
@@ -800,7 +800,7 @@ class AtelierJotsSettingsModal extends Modal {
       });
     }
 
-    _formatMemoTimestamp(rawTs = "") {
+    _formatJotTimestamp(rawTs = "") {
       const clean = String(rawTs || "").trim();
       if (!clean) return "Recent";
       if (typeof this.formatHomelabTimestamp === "function") {
@@ -821,9 +821,9 @@ class AtelierJotsSettingsModal extends Modal {
       return clean;
     }
 
-    _formatMemoJournalRailStamp(memo, todayStr = "") {
-      const rawDate = String(memo?.date || "").trim();
-      const rawTime = String(memo?.time || "").trim();
+    _formatJotJournalRailStamp(jot, todayStr = "") {
+      const rawDate = String(jot?.date || "").trim();
+      const rawTime = String(jot?.time || "").trim();
       let dateLbl = rawDate || "Recent";
       if (rawDate) {
         if (rawDate === todayStr) {
@@ -854,14 +854,14 @@ class AtelierJotsSettingsModal extends Modal {
       return { dateLbl, timeLbl };
     }
 
-    _resolveMemoAttachment(rawTarget = "") {
+    _resolveJotAttachment(rawTarget = "") {
       const clean = String(rawTarget || "").split("|")[0].split("#")[0].trim();
       if (!clean) return null;
       const candidates = [
         clean,
-        `3-resources/Media/Memos/${clean}`,
+        `3-resources/Media/Jots/${clean}`,
         `3-resources/Media/${clean}`,
-        `Media/Memos/${clean}`,
+        `Media/Jots/${clean}`,
         `Media/${clean}`,
         `assets/images/${clean}`,
       ];
@@ -951,44 +951,44 @@ class AtelierJotsSettingsModal extends Modal {
 
     async runJotsAutoDeleteSweep(opts = {}) {
       const s = this.plugin?.settings || {};
-      const todayStr = this._getNowMemoStamp().date;
+      const todayStr = this._getNowJotStamp().date;
       if (!opts.manual) {
-        if (!s.memosAutoDeleteEnabled || s.memosAutoDeleteSchedule === "manual") return { count: 0 };
-        if (!opts.force && s.memosLastAutoSweepDate === todayStr) return { count: 0 };
+        if (!s.jotsAutoDeleteEnabled || s.jotsAutoDeleteSchedule === "manual") return { count: 0 };
+        if (!opts.force && s.jotsLastAutoSweepDate === todayStr) return { count: 0 };
       }
       if (this._jotsAutoSweepInFlight) return { count: 0 };
       this._jotsAutoSweepInFlight = true;
       try {
         const data = this.plugin?.lastData || (await this.collectVaultData?.()) || {};
-        const allMemos = Array.isArray(data.nativeMemos) ? data.nativeMemos : [];
+        const allJots = Array.isArray(data.nativeJots) ? data.nativeJots : [];
         const cfg = {
-          days: Math.max(1, Math.min(3650, Number(s.memosAutoDeleteDays) || 30)),
-          warnDays: Math.max(0, Math.min(30, Number(s.memosAutoDeleteWarnDays ?? 3) || 0)),
-          protectPinned: s.memosAutoDeleteProtectPinned !== false,
-          protectMedia: s.memosAutoDeleteProtectMedia !== false,
-          protectChecklists: Boolean(s.memosAutoDeleteProtectChecklists),
-          protectTags: Array.isArray(s.memosAutoDeleteProtectTags) ? s.memosAutoDeleteProtectTags : ["keep", "evergreen"],
-          onlyTags: Array.isArray(s.memosAutoDeleteOnlyTags) ? s.memosAutoDeleteOnlyTags : [],
-          includeArchived: s.memosAutoDeleteIncludeArchived !== false,
+          days: Math.max(1, Math.min(3650, Number(s.jotsAutoDeleteDays) || 30)),
+          warnDays: Math.max(0, Math.min(30, Number(s.jotsAutoDeleteWarnDays ?? 3) || 0)),
+          protectPinned: s.jotsAutoDeleteProtectPinned !== false,
+          protectMedia: s.jotsAutoDeleteProtectMedia !== false,
+          protectChecklists: Boolean(s.jotsAutoDeleteProtectChecklists),
+          protectTags: Array.isArray(s.jotsAutoDeleteProtectTags) ? s.jotsAutoDeleteProtectTags : ["keep", "evergreen"],
+          onlyTags: Array.isArray(s.jotsAutoDeleteOnlyTags) ? s.jotsAutoDeleteOnlyTags : [],
+          includeArchived: s.jotsAutoDeleteIncludeArchived !== false,
         };
         const evalRes =
-          typeof CORE.evaluateMemoAutoDelete === "function"
-            ? CORE.evaluateMemoAutoDelete(allMemos, cfg, todayStr)
+          typeof CORE.evaluateJotAutoDelete === "function"
+            ? CORE.evaluateJotAutoDelete(allJots, cfg, todayStr)
             : { expired: [] };
 
         const expired = Array.isArray(evalRes.expired) ? evalRes.expired : [];
         if (expired.length === 0) {
-          s.memosLastAutoSweepDate = todayStr;
+          s.jotsLastAutoSweepDate = todayStr;
           await this.plugin.saveSettings?.();
           if (opts.manual) new Notice("No expired jots to clean.");
           return { count: 0 };
         }
 
-        const mode = String(s.memosAutoDeleteMode || "delete");
+        const mode = String(s.jotsAutoDeleteMode || "delete");
         const byFile = new Map();
         for (const item of expired) {
-          const m = item.memo;
-          const fp = m.filePath || this._getNativeMemoMonthPath(m.date);
+          const m = item.jot;
+          const fp = m.filePath || this._getNativeJotMonthPath(m.date);
           if (!byFile.has(fp)) byFile.set(fp, []);
           byFile.get(fp).push(m);
         }
@@ -997,29 +997,29 @@ class AtelierJotsSettingsModal extends Modal {
         const touchedPaths = [];
         let totalCleaned = 0;
 
-        for (const [fp, memoList] of byFile.entries()) {
+        for (const [fp, jotList] of byFile.entries()) {
           const file = this.app.vault.getAbstractFileByPath(fp);
           if (!file) continue;
           const prevRaw = await this.app.vault.read(file);
-          const ids = memoList.map((m) => m.id);
+          const ids = jotList.map((m) => m.id);
           let nextRaw = prevRaw;
           let countHere = 0;
 
           if (mode === "archive") {
-            const res = CORE.archiveMultipleNativeMemosInMarkdown(prevRaw, ids);
+            const res = CORE.archiveMultipleNativeJotsInMarkdown(prevRaw, ids);
             nextRaw = res.markdown;
             countHere = res.archivedCount;
           } else {
             if (mode === "archive-file") {
-              const monthKey = String(memoList[0]?.date || todayStr).slice(0, 7);
-              const archPath = `4-archives/Memos/${monthKey}-expired.md`;
+              const monthKey = String(jotList[0]?.date || todayStr).slice(0, 7);
+              const archPath = `4-archives/Jots/${monthKey}-expired.md`;
               const archFile = this.app.vault.getAbstractFileByPath(archPath);
-              const prevArch = archFile ? await this.app.vault.read(archFile) : `---\ncssclasses:\n  - atelier-note\ntype: memos-archive\nmonth: "${monthKey}"\n---\n\n# Archived Jots · ${monthKey}\n\n`;
-              const blocksStr = memoList.map((m) => CORE.formatNativeMemoBlock(m)).join("\n\n");
-              await this._writeVaultMarkdown(archPath, `${prevArch.replace(/\n*$/, "")}\n\n${blocksStr}\n`, "4-archives/Memos");
+              const prevArch = archFile ? await this.app.vault.read(archFile) : `---\ncssclasses:\n  - atelier-note\ntype: jots-archive\nmonth: "${monthKey}"\n---\n\n# Archived Jots · ${monthKey}\n\n`;
+              const blocksStr = jotList.map((m) => CORE.formatNativeJotBlock(m)).join("\n\n");
+              await this._writeVaultMarkdown(archPath, `${prevArch.replace(/\n*$/, "")}\n\n${blocksStr}\n`, "4-archives/Jots");
               touchedPaths.push(archPath);
             }
-            const res = CORE.deleteMultipleNativeMemosInMarkdown(prevRaw, ids);
+            const res = CORE.deleteMultipleNativeJotsInMarkdown(prevRaw, ids);
             nextRaw = res.markdown;
             countHere = res.removedCount;
           }
@@ -1032,7 +1032,7 @@ class AtelierJotsSettingsModal extends Modal {
           }
         }
 
-        s.memosLastAutoSweepDate = todayStr;
+        s.jotsLastAutoSweepDate = todayStr;
         await this.plugin.saveSettings?.();
 
         if (totalCleaned > 0) {
@@ -1056,13 +1056,13 @@ class AtelierJotsSettingsModal extends Modal {
       }
     }
 
-    async createNativeMemo(rawBody, opts = {}) {
+    async createNativeJot(rawBody, opts = {}) {
       let body = String(rawBody || "").replace(/\r\n/g, "\n").trim();
       if (!body) return null;
       const s = this.plugin?.settings || {};
-      if (s.memosSmartAutoTagOnPost && typeof CORE.analyzeSmartJot === "function") {
-        const existingTags = typeof CORE.extractMemoTagsSummary === "function"
-          ? CORE.extractMemoTagsSummary(this.plugin?.lastData?.nativeMemos || [])
+      if (s.jotsSmartAutoTagOnPost && typeof CORE.analyzeSmartJot === "function") {
+        const existingTags = typeof CORE.extractJotTagsSummary === "function"
+          ? CORE.extractJotTagsSummary(this.plugin?.lastData?.nativeJots || [])
           : [];
         const smart = CORE.analyzeSmartJot(body, existingTags);
         const hasAnyTag = /(?:^|[\s([{"'])#[^\s#.,;:!?()[\]{}"'`]+/.test(body);
@@ -1070,9 +1070,9 @@ class AtelierJotsSettingsModal extends Modal {
           body = `${body} #${smart.suggestedTags[0]}`;
         }
       }
-      const now = this._getNowMemoStamp();
-      const id = typeof CORE.generateNativeMemoId === "function" ? CORE.generateNativeMemoId() : `m_${Date.now().toString(36)}`;
-      const memoObj = {
+      const now = this._getNowJotStamp();
+      const id = typeof CORE.generateNativeJotId === "function" ? CORE.generateNativeJotId() : `m_${Date.now().toString(36)}`;
+      const jotObj = {
         id,
         timestamp: opts.timestamp || now.timestamp,
         date: opts.date || now.date,
@@ -1081,29 +1081,29 @@ class AtelierJotsSettingsModal extends Modal {
         pinned: Boolean(opts.pinned),
         archived: Boolean(opts.archived),
       };
-      const filePath = this._getNativeMemoMonthPath(memoObj.date);
-      memoObj.filePath = filePath;
+      const filePath = this._getNativeJotMonthPath(jotObj.date);
+      jotObj.filePath = filePath;
       const existingFile = this.app.vault.getAbstractFileByPath(filePath);
       const prevRaw = existingFile ? await this.app.vault.read(existingFile) : null;
-      const nextRaw = CORE.upsertNativeMemoInMarkdown(prevRaw || "", memoObj);
+      const nextRaw = CORE.upsertNativeJotInMarkdown(prevRaw || "", jotObj);
 
       await this._writeVaultMarkdown(filePath, nextRaw);
-      this._memoComposerDraft = "";
-      this._memoDraftPinned = false;
+      this._jotComposerDraft = "";
+      this._jotDraftPinned = false;
       this.plugin.playSound?.("create");
 
-      const promoteMode = String(s.memosTaskPromoteMode || "ask");
+      const promoteMode = String(s.jotsTaskPromoteMode || "ask");
       const smartCheck =
         typeof CORE.analyzeSmartJot === "function"
           ? CORE.analyzeSmartJot(body)
           : { isActionable: /(?:^|\n)\s*[-*]\s*\[ \]\s+/.test(body) };
       const agendaEnabled = typeof this._atSpaceOn === "function" ? this._atSpaceOn("calendar") : s.showAgendaTab !== false;
-      const shouldOfferPromote = agendaEnabled && !opts.skipAutoPromote && !memoObj.archived && Boolean(smartCheck.isActionable);
+      const shouldOfferPromote = agendaEnabled && !opts.skipAutoPromote && !jotObj.archived && Boolean(smartCheck.isActionable);
 
       if (shouldOfferPromote && promoteMode === "auto") {
         await this.plugin.dispatchMutation({ paths: [filePath], originView: this, force: true });
-        await this.promoteMemoToNativeTask(memoObj);
-        return { id, filePath, memo: memoObj };
+        await this.promoteJotToNativeTask(jotObj);
+        return { id, filePath, jot: jotObj };
       }
 
       if (shouldOfferPromote && promoteMode === "ask") {
@@ -1119,7 +1119,7 @@ class AtelierJotsSettingsModal extends Modal {
           this._dirtyPaths?.add(filePath);
           if (prevRaw === null) {
             const curRaw = await this.app.vault.read(liveFile);
-            const del = CORE.deleteNativeMemoInMarkdown(curRaw, id);
+            const del = CORE.deleteNativeJotInMarkdown(curRaw, id);
             await this.app.vault.modify(liveFile, del.markdown);
           } else {
             await this.app.vault.modify(liveFile, prevRaw);
@@ -1130,31 +1130,31 @@ class AtelierJotsSettingsModal extends Modal {
       }
 
       await this.plugin.dispatchMutation({ paths: [filePath], originView: this, force: true });
-      return { id, filePath, memo: memoObj };
+      return { id, filePath, jot: jotObj };
     }
 
-    async updateNativeMemo(memo, patch = {}, opts = {}) {
-      if (!memo || !memo.id) return false;
-      this._clearPendingMemoPromoTimer?.(memo.id);
-      const filePath = memo.filePath || this._getNativeMemoMonthPath(memo.date);
+    async updateNativeJot(jot, patch = {}, opts = {}) {
+      if (!jot || !jot.id) return false;
+      this._clearPendingJotPromoTimer?.(jot.id);
+      const filePath = jot.filePath || this._getNativeJotMonthPath(jot.date);
       const file = this.app.vault.getAbstractFileByPath(filePath);
       if (!file) {
         new Notice("Could not locate jot file.");
         return false;
       }
       const prevRaw = await this.app.vault.read(file);
-      const updatedMemo = Object.assign({}, memo, patch);
-      const cleanBody = String(updatedMemo.body || "").trim();
+      const updatedJot = Object.assign({}, jot, patch);
+      const cleanBody = String(updatedJot.body || "").trim();
       if (!cleanBody) {
         new Notice("Jot cannot be empty.");
         return false;
       }
-      updatedMemo.body = cleanBody;
-      const nextRaw = CORE.upsertNativeMemoInMarkdown(prevRaw, updatedMemo);
+      updatedJot.body = cleanBody;
+      const nextRaw = CORE.upsertNativeJotInMarkdown(prevRaw, updatedJot);
       if (nextRaw === prevRaw) return false;
 
       await this._writeVaultMarkdown(filePath, nextRaw);
-      if (opts.closeEdit) this._editingMemoId = "";
+      if (opts.closeEdit) this._editingJotId = "";
       if (opts.sound) this.plugin.playSound?.(opts.sound);
 
       if (opts.undoLabel) {
@@ -1175,18 +1175,18 @@ class AtelierJotsSettingsModal extends Modal {
       return true;
     }
 
-    async deleteNativeMemo(memo) {
-      if (!memo || !memo.id) return false;
-      this._clearPendingMemoPromoTimer?.(memo.id);
-      const filePath = memo.filePath || this._getNativeMemoMonthPath(memo.date);
+    async deleteNativeJot(jot) {
+      if (!jot || !jot.id) return false;
+      this._clearPendingJotPromoTimer?.(jot.id);
+      const filePath = jot.filePath || this._getNativeJotMonthPath(jot.date);
       const file = this.app.vault.getAbstractFileByPath(filePath);
       if (!file) return false;
       const prevRaw = await this.app.vault.read(file);
-      const { markdown, removed } = CORE.deleteNativeMemoInMarkdown(prevRaw, memo.id);
+      const { markdown, removed } = CORE.deleteNativeJotInMarkdown(prevRaw, jot.id);
       if (!removed) return false;
 
       await this._writeVaultMarkdown(filePath, markdown);
-      if (this._editingMemoId === memo.id) this._editingMemoId = "";
+      if (this._editingJotId === jot.id) this._editingJotId = "";
       this.plugin.playSound?.("click");
 
       this.showUndoToast("Jot deleted", async () => {
@@ -1203,13 +1203,13 @@ class AtelierJotsSettingsModal extends Modal {
       return true;
     }
 
-    async toggleNativeMemoCheckbox(memo, checkboxIndex) {
-      if (!memo || !memo.id) return false;
-      const filePath = memo.filePath || this._getNativeMemoMonthPath(memo.date);
+    async toggleNativeJotCheckbox(jot, checkboxIndex) {
+      if (!jot || !jot.id) return false;
+      const filePath = jot.filePath || this._getNativeJotMonthPath(jot.date);
       const file = this.app.vault.getAbstractFileByPath(filePath);
       if (!file) return false;
       const prevRaw = await this.app.vault.read(file);
-      const nextRaw = CORE.toggleMemoChecklistLine(prevRaw, memo.id, checkboxIndex);
+      const nextRaw = CORE.toggleJotChecklistLine(prevRaw, jot.id, checkboxIndex);
       if (nextRaw === prevRaw) return false;
 
       await this._writeVaultMarkdown(filePath, nextRaw);
@@ -1218,18 +1218,18 @@ class AtelierJotsSettingsModal extends Modal {
       return true;
     }
 
-    _getPendingMemoPromosMap() {
-      if (!this.plugin._pendingMemoPromos) this.plugin._pendingMemoPromos = new Map();
-      return this.plugin._pendingMemoPromos;
+    _getPendingJotPromosMap() {
+      if (!this.plugin._pendingJotPromos) this.plugin._pendingJotPromos = new Map();
+      return this.plugin._pendingJotPromos;
     }
 
-    _clearPendingMemoPromoTimer(memoId) {
-      const map = this._getPendingMemoPromosMap();
-      const entry = map.get(memoId);
+    _clearPendingJotPromoTimer(jotId) {
+      const map = this._getPendingJotPromosMap();
+      const entry = map.get(jotId);
       if (!entry) return null;
       if (entry.timer) clearTimeout(entry.timer);
       entry.timer = null;
-      map.delete(memoId);
+      map.delete(jotId);
       return entry;
     }
 
@@ -1253,13 +1253,13 @@ class AtelierJotsSettingsModal extends Modal {
       return { text: rawDoc, removed: false };
     }
 
-    async promoteMemoToNativeTask(memo, opts = {}) {
-      if (!memo || !memo.body) return false;
-      this._pendingPromoAskIds?.delete(memo.id);
-      const pendingMap = this._getPendingMemoPromosMap();
-      if (pendingMap.has(memo.id)) return true;
+    async promoteJotToNativeTask(jot, opts = {}) {
+      if (!jot || !jot.body) return false;
+      this._pendingPromoAskIds?.delete(jot.id);
+      const pendingMap = this._getPendingJotPromosMap();
+      if (pendingMap.has(jot.id)) return true;
 
-      const lines = String(memo.body).replace(/\r\n/g, "\n").split("\n");
+      const lines = String(jot.body).replace(/\r\n/g, "\n").split("\n");
       let rawTitle = "";
       let titleLineIdx = -1;
       for (let i = 0; i < lines.length; i++) {
@@ -1278,14 +1278,14 @@ class AtelierJotsSettingsModal extends Modal {
         }
       }
       if (!rawTitle) {
-        rawTitle = String(memo.body)
+        rawTitle = String(jot.body)
           .replace(/\s+/g, " ")
           .trim()
           .slice(0, 140);
       }
       if (!rawTitle) return false;
 
-      // Preserve remaining memo prose/embeds as indented `  > note` lines and checklists as subtasks!
+      // Preserve remaining jot prose/embeds as indented `  > note` lines and checklists as subtasks!
       const extraNoteLines = [];
       const extraSubLines = [];
       for (let i = 0; i < lines.length; i++) {
@@ -1309,14 +1309,14 @@ class AtelierJotsSettingsModal extends Modal {
       const existingFile = this.app.vault.getAbstractFileByPath(inboxPath);
       const prevRaw = existingFile ? await this.app.vault.read(existingFile) : null;
 
-      const todayIso = this._getNowMemoStamp().date;
+      const todayIso = this._getNowJotStamp().date;
       const taskLine =
         typeof CORE.buildNativeTaskLine === "function"
           ? CORE.buildNativeTaskLine({
               text: rawTitle,
               list: "Inbox",
               created: todayIso,
-              tags: Array.isArray(memo.tags) ? memo.tags : [],
+              tags: Array.isArray(jot.tags) ? jot.tags : [],
             })
           : `- [ ] ${rawTitle} [list::Inbox] [created::${todayIso}]`;
       if (!taskLine) return false;
@@ -1348,8 +1348,8 @@ class AtelierJotsSettingsModal extends Modal {
       this._justAddedTexts?.add(rawTitle.toLowerCase());
       this.plugin.playSound?.("create");
 
-      const memoFilePath = memo.filePath || this._getNativeMemoMonthPath(memo.date);
-      const memoSnapshot = Object.assign({}, memo);
+      const jotFilePath = jot.filePath || this._getNativeJotMonthPath(jot.date);
+      const jotSnapshot = Object.assign({}, jot);
       const graceMs = Number.isFinite(Number(opts.graceMs)) ? Math.max(0, Number(opts.graceMs)) : 5000;
 
       const revertInboxTask = async () => {
@@ -1370,38 +1370,38 @@ class AtelierJotsSettingsModal extends Modal {
       };
 
       const finalizePromo = async () => {
-        const curEntry = pendingMap.get(memo.id);
+        const curEntry = pendingMap.get(jot.id);
         if (curEntry) {
           if (curEntry.cancelled || curEntry.finalized) return;
           curEntry.finalized = true;
           if (curEntry.timer) clearTimeout(curEntry.timer);
           curEntry.toastHandle?.close?.();
-          pendingMap.delete(memo.id);
+          pendingMap.delete(jot.id);
         }
-        const memoFile = this.app.vault.getAbstractFileByPath(memoFilePath);
-        if (memoFile) {
-          const liveMemoRaw = await this.app.vault.read(memoFile);
-          const { markdown: prunedRaw, removed } = CORE.deleteNativeMemoInMarkdown(liveMemoRaw, memo.id);
+        const jotFile = this.app.vault.getAbstractFileByPath(jotFilePath);
+        if (jotFile) {
+          const liveJotRaw = await this.app.vault.read(jotFile);
+          const { markdown: prunedRaw, removed } = CORE.deleteNativeJotInMarkdown(liveJotRaw, jot.id);
           if (removed) {
-            await this._writeVaultMarkdown(memoFilePath, prunedRaw);
-            if (this._editingMemoId === memo.id) this._editingMemoId = "";
+            await this._writeVaultMarkdown(jotFilePath, prunedRaw);
+            if (this._editingJotId === jot.id) this._editingJotId = "";
           }
         }
         const activeView = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_ATELIER)?.[0]?.view || this;
         await this.plugin.dispatchMutation({
-          paths: [memoFilePath, inboxPath],
+          paths: [jotFilePath, inboxPath],
           originView: activeView,
         });
         activeView?.showUndoToast?.(
           `Moved to Inbox · ${rawTitle.slice(0, 24)}`,
           async () => {
             await revertInboxTask();
-            const liveMemoFile = this.app.vault.getAbstractFileByPath(memoFilePath);
-            const curMemoRaw = liveMemoFile ? await this.app.vault.read(liveMemoFile) : "";
-            const restoredRaw = CORE.upsertNativeMemoInMarkdown(curMemoRaw, memoSnapshot);
-            await this._writeVaultMarkdown(memoFilePath, restoredRaw);
+            const liveJotFile = this.app.vault.getAbstractFileByPath(jotFilePath);
+            const curJotRaw = liveJotFile ? await this.app.vault.read(liveJotFile) : "";
+            const restoredRaw = CORE.upsertNativeJotInMarkdown(curJotRaw, jotSnapshot);
+            await this._writeVaultMarkdown(jotFilePath, restoredRaw);
             await this.plugin.dispatchMutation({
-              paths: [memoFilePath, inboxPath],
+              paths: [jotFilePath, inboxPath],
               originView: activeView,
             });
           },
@@ -1432,19 +1432,19 @@ class AtelierJotsSettingsModal extends Modal {
       };
 
       const cancelPromo = async () => {
-        const curEntry = pendingMap.get(memo.id);
+        const curEntry = pendingMap.get(jot.id);
         if (curEntry) {
           if (curEntry.finalized || curEntry.cancelled) return;
           curEntry.cancelled = true;
           if (curEntry.timer) clearTimeout(curEntry.timer);
           curEntry.toastHandle?.close?.();
-          pendingMap.delete(memo.id);
+          pendingMap.delete(jot.id);
         }
         await revertInboxTask();
         new Notice("Promotion cancelled");
         const activeView = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_ATELIER)?.[0]?.view || this;
         await this.plugin.dispatchMutation({
-          paths: [inboxPath, memoFilePath],
+          paths: [inboxPath, jotFilePath],
           originView: activeView,
         });
       };
@@ -1456,9 +1456,9 @@ class AtelierJotsSettingsModal extends Modal {
 
       const nowMs = Date.now();
       const entry = {
-        memoId: memo.id,
-        memo: memoSnapshot,
-        memoFilePath,
+        jotId: jot.id,
+        jot: jotSnapshot,
+        jotFilePath,
         inboxPath,
         rawTitle,
         insertedBlockLines,
@@ -1474,14 +1474,14 @@ class AtelierJotsSettingsModal extends Modal {
       entry.timer = setTimeout(() => {
         finalizePromo().catch(() => {});
       }, graceMs);
-      pendingMap.set(memo.id, entry);
+      pendingMap.set(jot.id, entry);
 
       await this.plugin.dispatchMutation({ paths: [inboxPath], originView: this });
       return true;
     }
 
-    async promoteMemoToVaultNote(memo) {
-      if (!memo || !memo.body) return "";
+    async promoteJotToVaultNote(jot) {
+      if (!jot || !jot.body) return "";
       const vp =
         typeof this._getVaultPaths === "function"
           ? this._getVaultPaths()
@@ -1490,7 +1490,7 @@ class AtelierJotsSettingsModal extends Modal {
       await this.app.vault.adapter.mkdir(targetDir).catch(() => {});
 
       const firstLine =
-        String(memo.body)
+        String(jot.body)
           .split("\n")
           .map((l) =>
             l
@@ -1503,9 +1503,9 @@ class AtelierJotsSettingsModal extends Modal {
               .replace(/\s+/g, " ")
               .trim()
           )
-          .find(Boolean) || `Jot ${memo.date || ""}`.trim();
+          .find(Boolean) || `Jot ${jot.date || ""}`.trim();
 
-      const safeTitle = firstLine.slice(0, 60).trim() || `Jot-${memo.id}`;
+      const safeTitle = firstLine.slice(0, 60).trim() || `Jot-${jot.id}`;
       let outPath = `${targetDir}/${safeTitle}.md`;
       let suffix = 2;
       while (
@@ -1518,21 +1518,21 @@ class AtelierJotsSettingsModal extends Modal {
 
       const yamlTagLines =
         typeof CORE.formatYamlTagsLines === "function"
-          ? CORE.formatYamlTagsLines(memo.tags || [], { lowercase: true })
+          ? CORE.formatYamlTagsLines(jot.tags || [], { lowercase: true })
           : [];
-      const createdDate = memo.date || this._getNowMemoStamp().date;
+      const createdDate = jot.date || this._getNowJotStamp().date;
       const mdLines = [
         "---",
         "cssclasses:",
         "  - atelier-note",
         `created: "${createdDate}"`,
-        `source_memo: "${memo.id}"`,
+        `source_jot: "${jot.id}"`,
         ...yamlTagLines,
         "---",
         "",
         `# ${safeTitle}`,
         "",
-        String(memo.body).trim(),
+        String(jot.body).trim(),
         "",
       ];
 
@@ -1546,18 +1546,18 @@ class AtelierJotsSettingsModal extends Modal {
       return outPath;
     }
 
-    async attachMediaFilesToMemoComposer(rawFiles, taEl, syncPreview, renderLiveFn = null) {
+    async attachMediaFilesToJotComposer(rawFiles, taEl, syncPreview, renderLiveFn = null) {
       const files = Array.from(rawFiles || []).filter(Boolean);
       if (files.length === 0) return [];
       const vp = typeof this._getVaultPaths === "function" ? this._getVaultPaths() : { mode: "para" };
-      const targetDir = vp.mode === "para" ? "3-resources/Media/Memos" : "Media/Memos";
+      const targetDir = vp.mode === "para" ? "3-resources/Media/Jots" : "Media/Jots";
 
       const embeds = [];
       let failed = 0;
 
       for (const fObj of files) {
         try {
-          const saved = await this.plugin?.saveAttachedFileToVault?.(fObj, targetDir, { fallbackName: "memo-attachment" });
+          const saved = await this.plugin?.saveAttachedFileToVault?.(fObj, targetDir, { fallbackName: "jot-attachment" });
           if (saved?.path) embeds.push(`![[${saved.path}]]`);
           else failed += 1;
         } catch (_) {
@@ -1566,11 +1566,11 @@ class AtelierJotsSettingsModal extends Modal {
       }
 
       if (embeds.length > 0) {
-        const liveTa = taEl && taEl.isConnected ? taEl : this.contentEl?.querySelector?.(".at-memo-ta") || null;
-        const cur = liveTa ? liveTa.value || "" : this._memoComposerDraft || "";
+        const liveTa = taEl && taEl.isConnected ? taEl : this.contentEl?.querySelector?.(".at-jot-ta") || null;
+        const cur = liveTa ? liveTa.value || "" : this._jotComposerDraft || "";
         const sep = cur.trim() ? (cur.endsWith("\n") ? "" : "\n") : "";
         const nextVal = `${cur}${sep}${embeds.join("\n")}\n`;
-        this._memoComposerDraft = nextVal;
+        this._jotComposerDraft = nextVal;
         if (liveTa) {
           liveTa.value = nextVal;
           liveTa.style.height = "auto";
@@ -1583,10 +1583,10 @@ class AtelierJotsSettingsModal extends Modal {
           } else {
             liveTa.dispatchEvent(new Event("input", { bubbles: true }));
           }
-          const liveEd = this.contentEl?.querySelector?.(".at-memo-live-editor:not(.is-hidden)");
+          const liveEd = this.contentEl?.querySelector?.(".at-jot-live-editor:not(.is-hidden)");
           if (liveEd) liveEd.focus();
           else liveTa.focus();
-        } else if (this.activeTab === "memos") {
+        } else if (this.activeTab === "jots") {
           this.render({ preserveScroll: true });
         }
         new Notice(
@@ -1598,17 +1598,17 @@ class AtelierJotsSettingsModal extends Modal {
       return embeds;
     }
 
-    async importLegacyMemosSnapshot(data) {
+    async importLegacyJotsSnapshot(data) {
       const plan =
-        typeof CORE.planLegacyMemosMigration === "function"
-          ? CORE.planLegacyMemosMigration(data?.legacyMemosRaw || "", data?.nativeMemos || [])
+        typeof CORE.planLegacyJotsMigration === "function"
+          ? CORE.planLegacyJotsMigration(data?.legacyJotsRaw || "", data?.nativeJots || [])
           : { newCount: 0, months: [], byMonth: {} };
       if (!plan || plan.newCount === 0) {
         new Notice("All legacy jots are already imported.");
         return 0;
       }
 
-      const dir = this._getNativeMemosDir();
+      const dir = this._getNativeJotsDir();
       if (typeof this.plugin?.ensureVaultFolder === "function") await this.plugin.ensureVaultFolder(dir);
       else await this.app.vault.adapter.mkdir(dir).catch(() => {});
       const touched = [];
@@ -1617,10 +1617,10 @@ class AtelierJotsSettingsModal extends Modal {
         const monthPath = `${dir}/${monthKey}.md`;
         const file = this.app.vault.getAbstractFileByPath(monthPath);
         let raw = file ? await this.app.vault.read(file) : "";
-        const monthMemos = Array.isArray(plan.byMonth[monthKey]) ? plan.byMonth[monthKey] : [];
+        const monthJots = Array.isArray(plan.byMonth[monthKey]) ? plan.byMonth[monthKey] : [];
         // Upsert oldest-to-newest so newest-first insertion preserves exact descending order
-        for (const m of monthMemos.slice().reverse()) {
-          raw = CORE.upsertNativeMemoInMarkdown(raw, m);
+        for (const m of monthJots.slice().reverse()) {
+          raw = CORE.upsertNativeJotInMarkdown(raw, m);
         }
         await this._writeVaultMarkdown(monthPath, raw, dir);
         touched.push(monthPath);
@@ -1632,7 +1632,7 @@ class AtelierJotsSettingsModal extends Modal {
       return plan.newCount;
     }
 
-    _appendInlineMemoTokens(parent, text = "") {
+    _appendInlineJotTokens(parent, text = "") {
       const src = String(text || "");
       const tokenRe =
         /(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|\[\[([^\]\n]+)\]\]|(https?:\/\/[^\s<>()]+)|(?:^|[\s([{"'])#([^\s#.,;:!?()[\]{}"'`]+))/g;
@@ -1661,17 +1661,17 @@ class AtelierJotsSettingsModal extends Modal {
           const beforeText = src.slice(lastIdx, matchStart) + tagLead;
           if (beforeText) parent.appendChild(document.createTextNode(beforeText));
           const tb = parent.createEl("button", {
-            cls: `at-memo-inline-tag${this.memoTag === cleanTag ? " active" : ""}`,
+            cls: `at-jot-inline-tag${this.jotTag === cleanTag ? " active" : ""}`,
             text: `#${cleanTag}`,
             attr: {
               type: "button",
-              "data-memo-tag": cleanTag,
+              "data-jot-tag": cleanTag,
               title: `Filter by #${cleanTag}`,
             },
           });
           tb.addEventListener("click", (e) => {
             e.stopPropagation();
-            this.memoTag = this.memoTag === cleanTag ? "" : cleanTag;
+            this.jotTag = this.jotTag === cleanTag ? "" : cleanTag;
             this.render({ preserveScroll: false });
           });
           lastIdx = m.index + full.length;
@@ -1685,12 +1685,12 @@ class AtelierJotsSettingsModal extends Modal {
         if (full.startsWith("**") && full.endsWith("**") && full.length > 4) {
           parent.createEl("strong", { text: full.slice(2, -2) });
         } else if (full.startsWith("`") && full.endsWith("`") && full.length > 2) {
-          parent.createEl("code", { cls: "at-memo-inline-code", text: full.slice(1, -1) });
+          parent.createEl("code", { cls: "at-jot-inline-code", text: full.slice(1, -1) });
         } else if (full.startsWith("*") && full.endsWith("*") && full.length > 2) {
           parent.createEl("em", { text: full.slice(1, -1) });
         } else if (m[2] && m[3]) {
           const a = parent.createEl("a", {
-            cls: "at-memo-link",
+            cls: "at-jot-link",
             text: m[2],
             attr: { href: m[3], target: "_blank", rel: "noopener noreferrer" },
           });
@@ -1700,7 +1700,7 @@ class AtelierJotsSettingsModal extends Modal {
           const target = parts[0].trim();
           const label = (parts[1] || parts[0]).trim();
           const wl = parent.createEl("button", {
-            cls: "at-memo-wikilink",
+            cls: "at-jot-wikilink",
             text: label,
             attr: { type: "button", title: `Open ${target}` },
           });
@@ -1710,7 +1710,7 @@ class AtelierJotsSettingsModal extends Modal {
           });
         } else if (m[5]) {
           const a = parent.createEl("a", {
-            cls: "at-memo-link",
+            cls: "at-jot-link",
             text: m[5],
             attr: { href: m[5], target: "_blank", rel: "noopener noreferrer" },
           });
@@ -1727,8 +1727,8 @@ class AtelierJotsSettingsModal extends Modal {
       }
     }
 
-    _renderMemoBodyDom(container, memo) {
-      const lines = String(memo.body || "").replace(/\r\n/g, "\n").split("\n");
+    _renderJotBodyDom(container, jot) {
+      const lines = String(jot.body || "").replace(/\r\n/g, "\n").split("\n");
       let inFence = false;
       let fenceMark = "";
       let fenceLines = [];
@@ -1736,7 +1736,7 @@ class AtelierJotsSettingsModal extends Modal {
 
       const flushFence = () => {
         if (fenceLines.length === 0) return;
-        const pre = container.createEl("pre", { cls: "at-memo-codeblock" });
+        const pre = container.createEl("pre", { cls: "at-jot-codeblock" });
         pre.createEl("code", { text: fenceLines.join("\n") });
         fenceLines = [];
       };
@@ -1776,16 +1776,16 @@ class AtelierJotsSettingsModal extends Modal {
           const curIdx = checkboxIdx++;
           const isChecked = cbM[2].toLowerCase() === "x";
           const row = container.createDiv({
-            cls: `at-memo-check-row${isChecked ? " is-done" : ""}`,
+            cls: `at-jot-check-row${isChecked ? " is-done" : ""}`,
           });
           const btn = row.createEl("button", {
-            cls: `at-memo-check-box${isChecked ? " is-checked" : ""}`,
+            cls: `at-jot-check-box${isChecked ? " is-checked" : ""}`,
             attr: {
               type: "button",
               role: "checkbox",
               "aria-checked": isChecked ? "true" : "false",
               "aria-label": isChecked ? "Mark checklist item incomplete" : "Complete checklist item",
-              "data-memo-checkbox-index": String(curIdx),
+              "data-jot-checkbox-index": String(curIdx),
             },
           });
           if (isChecked) {
@@ -1793,65 +1793,65 @@ class AtelierJotsSettingsModal extends Modal {
           }
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            this.toggleNativeMemoCheckbox(memo, curIdx);
+            this.toggleNativeJotCheckbox(jot, curIdx);
           });
-          const lbl = row.createSpan({ cls: "at-memo-check-text" });
-          this._appendInlineMemoTokens(lbl, cbM[3]);
+          const lbl = row.createSpan({ cls: "at-jot-check-text" });
+          this._appendInlineJotTokens(lbl, cbM[3]);
           continue;
         }
 
         const bqM = ln.match(/^\s*>\s?(.*)$/);
         if (bqM) {
-          const bq = container.createEl("blockquote", { cls: "at-memo-quote" });
-          this._appendInlineMemoTokens(bq, bqM[1]);
+          const bq = container.createEl("blockquote", { cls: "at-jot-quote" });
+          this._appendInlineJotTokens(bq, bqM[1]);
           continue;
         }
 
         const hdM = ln.match(/^\s*#{1,6}\s+(.+)$/);
         if (hdM) {
-          const hEl = container.createDiv({ cls: "at-memo-subhead" });
-          this._appendInlineMemoTokens(hEl, hdM[1]);
+          const hEl = container.createDiv({ cls: "at-jot-subhead" });
+          this._appendInlineJotTokens(hEl, hdM[1]);
           continue;
         }
 
         const ulM = ln.match(/^\s*[-*]\s+(.+)$/);
         if (ulM) {
-          const row = container.createDiv({ cls: "at-memo-bullet-row" });
-          row.createSpan({ cls: "at-memo-bullet-dot", attr: { "aria-hidden": "true" } });
-          const txt = row.createSpan({ cls: "at-memo-bullet-text" });
-          this._appendInlineMemoTokens(txt, ulM[1]);
+          const row = container.createDiv({ cls: "at-jot-bullet-row" });
+          row.createSpan({ cls: "at-jot-bullet-dot", attr: { "aria-hidden": "true" } });
+          const txt = row.createSpan({ cls: "at-jot-bullet-text" });
+          this._appendInlineJotTokens(txt, ulM[1]);
           continue;
         }
 
         const cleanedPara = ln.replace(/!\[\[[^\]]+\]\]/g, "").trim();
         if (!cleanedPara) continue;
-        const p = container.createEl("p", { cls: "at-memo-para" });
-        this._appendInlineMemoTokens(p, cleanedPara);
+        const p = container.createEl("p", { cls: "at-jot-para" });
+        this._appendInlineJotTokens(p, cleanedPara);
       }
 
       if (inFence) flushFence();
     }
 
-    _renderMemoMediaGrid(card, memo) {
-      const embeds = Array.isArray(memo.attachments) ? memo.attachments : [];
+    _renderJotMediaGrid(card, jot) {
+      const embeds = Array.isArray(jot.attachments) ? jot.attachments : [];
       if (embeds.length === 0) return;
 
-      const resolved = embeds.map((t) => this._resolveMemoAttachment(t)).filter(Boolean);
+      const resolved = embeds.map((t) => this._resolveJotAttachment(t)).filter(Boolean);
       if (resolved.length === 0) return;
 
       const lightboxPool = resolved.filter((r) => (r.kind === "image" || r.kind === "video") && r.file);
       const grid = card.createDiv({
-        cls: `at-memo-media-grid${resolved.length === 1 ? " is-single" : ""}`,
+        cls: `at-jot-media-grid${resolved.length === 1 ? " is-single" : ""}`,
       });
 
       for (const item of resolved) {
         if (item.kind === "image" && item.src) {
           const figBtn = grid.createEl("button", {
-            cls: "at-memo-media-tile",
+            cls: "at-jot-media-tile",
             attr: { type: "button", title: `Preview ${item.name}`, "aria-label": `Preview ${item.name}` },
           });
           const img = figBtn.createEl("img", {
-            cls: "at-memo-media-img",
+            cls: "at-jot-media-img",
             attr: { src: item.src, alt: item.name, loading: "lazy", decoding: "async" },
           });
           img.addEventListener("error", () => {
@@ -1871,14 +1871,14 @@ class AtelierJotsSettingsModal extends Modal {
           });
         } else if (item.kind === "video" && item.src) {
           const vidBtn = grid.createEl("button", {
-            cls: "at-memo-media-tile is-video",
+            cls: "at-jot-media-tile is-video",
             attr: { type: "button", title: `Play ${item.name}`, "aria-label": `Play ${item.name}` },
           });
           vidBtn.createEl("video", {
-            cls: "at-memo-media-vid",
+            cls: "at-jot-media-vid",
             attr: { src: item.src, muted: "true", playsinline: "true", preload: "metadata" },
           });
-          const badge = vidBtn.createSpan({ cls: "at-memo-media-play" });
+          const badge = vidBtn.createSpan({ cls: "at-jot-media-play" });
           mountAtIcon(badge, "play", { size: 12 });
           vidBtn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -1891,7 +1891,7 @@ class AtelierJotsSettingsModal extends Modal {
           });
         } else {
           const chip = grid.createEl("button", {
-            cls: "at-memo-media-chip",
+            cls: "at-jot-media-chip",
             attr: { type: "button", title: `Open ${item.path}` },
           });
           mountAtIcon(chip, item.kind === "audio" ? "audio" : item.kind === "pdf" ? "book" : "paperclip", { size: 12.5, accent: true });
@@ -1904,7 +1904,7 @@ class AtelierJotsSettingsModal extends Modal {
       }
     }
 
-    openMemoDateInCalendar(dateIso = "") {
+    openJotDateInCalendar(dateIso = "") {
       const target = String(dateIso || "").trim();
       if (!target) return;
       const prep = () => {
@@ -1934,142 +1934,142 @@ class AtelierJotsSettingsModal extends Modal {
       return { tasks, events, total: tasks + events, label: bits.length > 0 ? bits.join(" · ") : "No tasks/events" };
     }
 
-    renderMemos(shell, data) {
+    renderJots(shell, data) {
       const s = this.plugin?.settings || {};
-      const todayStr = this._getNowMemoStamp().date;
-      if (!this._memoFilterInit) {
-        this._memoFilterInit = true;
-        if (!this.memoFilter && s.memosDefaultView) this.memoFilter = s.memosDefaultView;
-        if (!this.memoSort && s.memosDefaultSort) this.memoSort = s.memosDefaultSort;
-        if (!this.memoDensity && s.memosDefaultDensity) this.memoDensity = s.memosDefaultDensity;
-        if (!this._memoLimit && s.memosPageSize) this._memoLimit = Number(s.memosPageSize) || 40;
+      const todayStr = this._getNowJotStamp().date;
+      if (!this._jotFilterInit) {
+        this._jotFilterInit = true;
+        if (!this.jotFilter && s.jotsDefaultView) this.jotFilter = s.jotsDefaultView;
+        if (!this.jotSort && s.jotsDefaultSort) this.jotSort = s.jotsDefaultSort;
+        if (!this.jotDensity && s.jotsDefaultDensity) this.jotDensity = s.jotsDefaultDensity;
+        if (!this._jotLimit && s.jotsPageSize) this._jotLimit = Number(s.jotsPageSize) || 40;
       }
 
-      const allMemos = Array.isArray(data.nativeMemos) ? data.nativeMemos : [];
-      const activeMemos = allMemos.filter((m) => !m.archived);
-      const pinnedCount = activeMemos.filter((m) => m.pinned).length;
-      const mediaCount = activeMemos.filter((m) => (m.attachments || []).length > 0).length;
-      const checklistCount = activeMemos.filter((m) => (m.checklistTotal || 0) > 0).length;
-      const archivedCount = allMemos.filter((m) => m.archived).length;
+      const allJots = Array.isArray(data.nativeJots) ? data.nativeJots : [];
+      const activeJots = allJots.filter((m) => !m.archived);
+      const pinnedCount = activeJots.filter((m) => m.pinned).length;
+      const mediaCount = activeJots.filter((m) => (m.attachments || []).length > 0).length;
+      const checklistCount = activeJots.filter((m) => (m.checklistTotal || 0) > 0).length;
+      const archivedCount = allJots.filter((m) => m.archived).length;
 
       const agendaEnabled = typeof this._atSpaceOn === "function" ? this._atSpaceOn("calendar") : s.showAgendaTab !== false;
-      const showIntentCues = s.memosSmartIntentCues !== false;
-      if (!agendaEnabled && this.memoFilter === "actionable") {
-        this.memoFilter = "all";
+      const showIntentCues = s.jotsSmartIntentCues !== false;
+      if (!agendaEnabled && this.jotFilter === "actionable") {
+        this.jotFilter = "all";
       }
       const actionableCount = showIntentCues && typeof CORE.analyzeSmartJot === "function"
-        ? activeMemos.filter((m) => {
+        ? activeJots.filter((m) => {
             const openChk = Number(m.checklistTotal) > 0 && Number(m.checklistDone || 0) < Number(m.checklistTotal);
             return openChk || CORE.analyzeSmartJot(m.body || "").isActionable;
           }).length
         : 0;
 
-      const autoDeleteEnabled = Boolean(s.memosAutoDeleteEnabled);
+      const autoDeleteEnabled = Boolean(s.jotsAutoDeleteEnabled);
       const autoEval =
-        autoDeleteEnabled && typeof CORE.evaluateMemoAutoDelete === "function"
-          ? CORE.evaluateMemoAutoDelete(
-              allMemos,
+        autoDeleteEnabled && typeof CORE.evaluateJotAutoDelete === "function"
+          ? CORE.evaluateJotAutoDelete(
+              allJots,
               {
-                days: Math.max(1, Number(s.memosAutoDeleteDays) || 30),
-                warnDays: Math.max(0, Number(s.memosAutoDeleteWarnDays ?? 3) || 0),
-                protectPinned: s.memosAutoDeleteProtectPinned !== false,
-                protectMedia: s.memosAutoDeleteProtectMedia !== false,
-                protectChecklists: Boolean(s.memosAutoDeleteProtectChecklists),
-                protectTags: Array.isArray(s.memosAutoDeleteProtectTags) ? s.memosAutoDeleteProtectTags : ["keep", "evergreen"],
-                onlyTags: Array.isArray(s.memosAutoDeleteOnlyTags) ? s.memosAutoDeleteOnlyTags : [],
-                includeArchived: s.memosAutoDeleteIncludeArchived !== false,
+                days: Math.max(1, Number(s.jotsAutoDeleteDays) || 30),
+                warnDays: Math.max(0, Number(s.jotsAutoDeleteWarnDays ?? 3) || 0),
+                protectPinned: s.jotsAutoDeleteProtectPinned !== false,
+                protectMedia: s.jotsAutoDeleteProtectMedia !== false,
+                protectChecklists: Boolean(s.jotsAutoDeleteProtectChecklists),
+                protectTags: Array.isArray(s.jotsAutoDeleteProtectTags) ? s.jotsAutoDeleteProtectTags : ["keep", "evergreen"],
+                onlyTags: Array.isArray(s.jotsAutoDeleteOnlyTags) ? s.jotsAutoDeleteOnlyTags : [],
+                includeArchived: s.jotsAutoDeleteIncludeArchived !== false,
               },
               todayStr
             )
           : { expired: [], expiringSoon: [], byId: new Map(), summary: { expiredCount: 0, expiringSoonCount: 0 } };
 
       const expiringIds = new Set([
-        ...autoEval.expired.map((x) => x.memo.id),
-        ...autoEval.expiringSoon.map((x) => x.memo.id),
+        ...autoEval.expired.map((x) => x.jot.id),
+        ...autoEval.expiringSoon.map((x) => x.jot.id),
       ]);
 
-      if (autoDeleteEnabled && s.memosAutoDeleteSchedule !== "manual" && s.memosLastAutoSweepDate !== todayStr && autoEval.expired.length > 0) {
+      if (autoDeleteEnabled && s.jotsAutoDeleteSchedule !== "manual" && s.jotsLastAutoSweepDate !== todayStr && autoEval.expired.length > 0) {
         setTimeout(() => {
           this.runJotsAutoDeleteSweep({ manual: false }).catch(() => {});
         }, 180);
       }
 
-      const activeSort = this.memoSort || s.memosDefaultSort || "newest";
-      const filteredMemos = CORE.filterNativeMemos(allMemos, {
-        query: this.memoQuery || "",
-        tag: this.memoTag || "",
-        date: this.memoDate || "",
-        view: this.memoFilter || "all",
+      const activeSort = this.jotSort || s.jotsDefaultSort || "newest";
+      const filteredJots = CORE.filterNativeJots(allJots, {
+        query: this.jotQuery || "",
+        tag: this.jotTag || "",
+        date: this.jotDate || "",
+        view: this.jotFilter || "all",
         sort: activeSort,
         expiringIds,
       });
 
-      const heatmap = CORE.buildMemoActivityHeatmap(allMemos, todayStr, 12);
-      const tagsSummary = CORE.extractMemoTagsSummary(allMemos);
+      const heatmap = CORE.buildJotActivityHeatmap(allJots, todayStr, 12);
+      const tagsSummary = CORE.extractJotTagsSummary(allJots);
       const legacyPlan =
-        data.legacyMemosRaw && typeof CORE.planLegacyMemosMigration === "function"
-          ? CORE.planLegacyMemosMigration(data.legacyMemosRaw, allMemos)
+        data.legacyJotsRaw && typeof CORE.planLegacyJotsMigration === "function"
+          ? CORE.planLegacyJotsMigration(data.legacyJotsRaw, allJots)
           : { newCount: 0, months: [], byMonth: {} };
 
-      const activeMemoLayout = ["stream", "cards", "journal"].includes(s.memosLayout) ? s.memosLayout : "stream";
+      const activeJotLayout = ["stream", "cards", "journal"].includes(s.jotsLayout) ? s.jotsLayout : "stream";
       const activeCardStyle = ["elevated", "hairline", "flat"].includes(String(s.bentoCardStyle || "").toLowerCase())
         ? String(s.bentoCardStyle).toLowerCase()
         : "elevated";
       const appWrap = shell.createDiv({
-        cls: "at-memos-app",
+        cls: "at-jots-app",
         attr: {
-          "data-at-memos-layout": activeMemoLayout,
+          "data-at-jots-layout": activeJotLayout,
           "data-at-card-style": activeCardStyle,
         },
       });
 
       // 1. TOP HEADER BAR
-      const head = appWrap.createDiv({ cls: "at-memos-head" });
-      const headLeft = head.createDiv({ cls: "at-memos-head-left" });
+      const head = appWrap.createDiv({ cls: "at-jots-head" });
+      const headLeft = head.createDiv({ cls: "at-jots-head-left" });
       headLeft.createEl("h2", { cls: "at-sec-title", text: "Jots" });
       const isFiltered = Boolean(
-        (this.memoQuery || "").trim() ||
-          this.memoTag ||
-          this.memoDate ||
-          (this.memoFilter && this.memoFilter !== "all")
+        (this.jotQuery || "").trim() ||
+          this.jotTag ||
+          this.jotDate ||
+          (this.jotFilter && this.jotFilter !== "all")
       );
       headLeft.createSpan({
-        cls: "at-memos-count",
-        text: isFiltered ? `${filteredMemos.length} / ${activeMemos.length}` : String(activeMemos.length),
+        cls: "at-jots-count",
+        text: isFiltered ? `${filteredJots.length} / ${activeJots.length}` : String(activeJots.length),
       });
 
-      const headRight = head.createDiv({ cls: "at-memos-head-right" });
-      const searchWrap = headRight.createDiv({ cls: "at-memos-search-wrap" });
-      mountAtIcon(searchWrap, "search", { size: 13, cls: "at-memos-search-ico" });
+      const headRight = head.createDiv({ cls: "at-jots-head-right" });
+      const searchWrap = headRight.createDiv({ cls: "at-jots-search-wrap" });
+      mountAtIcon(searchWrap, "search", { size: 13, cls: "at-jots-search-ico" });
       const searchInp = searchWrap.createEl("input", {
-        cls: "at-memos-search",
+        cls: "at-jots-search",
         type: "text",
         placeholder: "Filter jots, #tags...",
         attr: { "aria-label": "Filter jots" },
       });
-      searchInp.value = this.memoQuery || "";
-      if ((this.memoQuery || "").trim()) {
+      searchInp.value = this.jotQuery || "";
+      if ((this.jotQuery || "").trim()) {
         const clrSearchBtn = searchWrap.createEl("button", {
-          cls: "at-memos-search-clear",
+          cls: "at-jots-search-clear",
           attr: { type: "button", title: "Clear search", "aria-label": "Clear jot search" },
         });
         mountAtIcon(clrSearchBtn, "close", { size: 10.5 });
         clrSearchBtn.addEventListener("click", () => {
-          this.memoQuery = "";
+          this.jotQuery = "";
           this.render({ preserveScroll: false });
         });
       }
       let searchTimer = null;
       searchInp.addEventListener("input", () => {
-        this.memoQuery = searchInp.value;
+        this.jotQuery = searchInp.value;
         const selStart = searchInp.selectionStart ?? searchInp.value.length;
         const selEnd = searchInp.selectionEnd ?? selStart;
         if (searchTimer) clearTimeout(searchTimer);
         searchTimer = setTimeout(async () => {
-          if (this.activeTab !== "memos" || !this.contentEl?.isConnected) return;
+          if (this.activeTab !== "jots" || !this.contentEl?.isConnected) return;
           await this.render({ preserveScroll: true });
-          if (this.activeTab !== "memos") return;
-          const fresh = this.contentEl.querySelector(".at-memos-search");
+          if (this.activeTab !== "jots") return;
+          const fresh = this.contentEl.querySelector(".at-jots-search");
           if (fresh) {
             fresh.focus();
             const ps = Math.min(selStart, fresh.value.length);
@@ -2083,23 +2083,23 @@ class AtelierJotsSettingsModal extends Modal {
       });
 
       // Canonical Order: [Search Input] -> [Cycling Layout Icon] -> [Display ▾ (Sort · Density · Note · Controls — zero duplicated Layout!)]
-      const isCompactMemos = this.memoDensity === "compact";
+      const isCompactJots = this.jotDensity === "compact";
       const sortLabel = activeSort === "oldest" ? "Oldest" : activeSort === "smart" ? "Smart" : "Newest";
-      const curMonthPath = this._getNativeMemoMonthPath(todayStr);
-      const memoDispOpen = Boolean(this._memoDisplayOpen);
-      const hasCustomMemoDisplay = activeSort !== "newest" || isCompactMemos;
-      const autoDays = Math.max(1, Number(s.memosAutoDeleteDays) || 30);
+      const curMonthPath = this._getNativeJotMonthPath(todayStr);
+      const jotDispOpen = Boolean(this._jotDisplayOpen);
+      const hasCustomJotDisplay = activeSort !== "newest" || isCompactJots;
+      const autoDays = Math.max(1, Number(s.jotsAutoDeleteDays) || 30);
 
       const stickyBtn = headRight.createEl("button", {
-        cls: "at-action-btn at-memos-sticky-btn",
+        cls: "at-action-btn at-jots-sticky-btn",
         attr: {
           type: "button",
-          "data-memo-action": "sticky-jot",
+          "data-jot-action": "sticky-jot",
           title: "Open floating Sticky Jot overlay",
           "aria-label": "Open floating Sticky Jot overlay",
         },
       });
-      setAtButtonContent(stickyBtn, "memo", "Sticky", { size: 12.5, accent: true });
+      setAtButtonContent(stickyBtn, "jot", "Sticky", { size: 12.5, accent: true });
       stickyBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         this.openStickyJotOverlay({ triggerEl: stickyBtn });
@@ -2112,57 +2112,57 @@ class AtelierJotsSettingsModal extends Modal {
           { id: "cards", label: "Cards", icon: "layout-cards" },
           { id: "journal", label: "Journal", icon: "book" },
         ],
-        activeMemoLayout,
+        activeJotLayout,
         async (lid) => {
           if (this.plugin?.settings) {
-            this.plugin.settings.memosLayout = lid;
+            this.plugin.settings.jotsLayout = lid;
             await this.plugin.saveSettings?.();
           }
           this.plugin.playSound?.("morph");
           await this.render({ preserveScroll: true });
-          this.contentEl?.querySelector(".at-memos-layout-switch")?.focus({ preventScroll: true });
+          this.contentEl?.querySelector(".at-jots-layout-switch")?.focus({ preventScroll: true });
         },
         {
-          cls: "at-memos-layout-switch",
-          dataAttr: "data-memo-layout",
+          cls: "at-jots-layout-switch",
+          dataAttr: "data-jot-layout",
           ariaLabel: "Jots layout",
-          morphKey: "memos",
+          morphKey: "jots",
         }
       );
 
-      const dispWrap = headRight.createDiv({ cls: `at-display-wrap at-memos-display-wrap${memoDispOpen ? " is-open" : ""}` });
+      const dispWrap = headRight.createDiv({ cls: `at-display-wrap at-jots-display-wrap${jotDispOpen ? " is-open" : ""}` });
       const dispBtn = dispWrap.createEl("button", {
-        cls: `at-action-btn at-display-btn at-memos-display-btn${memoDispOpen ? " is-active" : ""}${autoDeleteEnabled ? " has-auto" : ""}`,
+        cls: `at-action-btn at-display-btn at-jots-display-btn${jotDispOpen ? " is-active" : ""}${autoDeleteEnabled ? " has-auto" : ""}`,
         attr: {
           type: "button",
-          "data-memo-action": "open-display",
-          "data-memo-layout": activeMemoLayout,
-          "data-memo-sort": activeSort,
-          "data-memo-density": isCompactMemos ? "compact" : "cozy",
+          "data-jot-action": "open-display",
+          "data-jot-layout": activeJotLayout,
+          "data-jot-sort": activeSort,
+          "data-jot-density": isCompactJots ? "compact" : "cozy",
           "aria-haspopup": "dialog",
-          "aria-expanded": memoDispOpen ? "true" : "false",
+          "aria-expanded": jotDispOpen ? "true" : "false",
           "aria-label": "Jots display options",
-          title: `Display · ${sortLabel} · ${isCompactMemos ? "Compact" : "Cozy"}${autoDeleteEnabled ? ` · Auto-clean ${autoDays}d` : ""}`,
+          title: `Display · ${sortLabel} · ${isCompactJots ? "Compact" : "Cozy"}${autoDeleteEnabled ? ` · Auto-clean ${autoDays}d` : ""}`,
         },
       });
-      setAtButtonContent(dispBtn, "sliders", "Display", { size: 12.5, accent: memoDispOpen || hasCustomMemoDisplay });
+      setAtButtonContent(dispBtn, "sliders", "Display", { size: 12.5, accent: jotDispOpen || hasCustomJotDisplay });
       if (expiringIds.size > 0) {
-        dispBtn.createSpan({ cls: "at-memos-ctrl-badge", text: String(expiringIds.size), attr: { title: `${expiringIds.size} expiring` } });
+        dispBtn.createSpan({ cls: "at-jots-ctrl-badge", text: String(expiringIds.size), attr: { title: `${expiringIds.size} expiring` } });
       }
       const dispMenu = dispWrap.createDiv({
-        cls: "at-display-menu at-memos-display-menu",
+        cls: "at-display-menu at-jots-display-menu",
         attr: { role: "dialog", "aria-label": "Jots display" },
       });
 
-      let unbindMemoDoc = null;
-      const closeMemoDisp = (restoreFocus = false) => {
-        this._memoDisplayOpen = false;
+      let unbindJotDoc = null;
+      const closeJotDisp = (restoreFocus = false) => {
+        this._jotDisplayOpen = false;
         dispWrap.removeClass("is-open");
         dispBtn.removeClass("is-active");
         dispBtn.setAttribute("aria-expanded", "false");
-        if (unbindMemoDoc) {
-          unbindMemoDoc();
-          unbindMemoDoc = null;
+        if (unbindJotDoc) {
+          unbindJotDoc();
+          unbindJotDoc = null;
         }
         if (restoreFocus) dispBtn.focus({ preventScroll: true });
       };
@@ -2176,18 +2176,18 @@ class AtelierJotsSettingsModal extends Modal {
       mountAtIcon(dispCloseBtn, "close", { size: 12 });
       dispCloseBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        closeMemoDisp(true);
+        closeJotDisp(true);
       });
-      const bindMemoDoc = () => {
-        if (unbindMemoDoc) return;
+      const bindJotDoc = () => {
+        if (unbindJotDoc) return;
         const onDown = (ev) => {
-          if (!dispWrap.isConnected || !dispWrap.contains(ev.target)) closeMemoDisp();
+          if (!dispWrap.isConnected || !dispWrap.contains(ev.target)) closeJotDisp();
         };
         const onKey = (ev) => {
           if (ev.key !== "Escape") return;
           ev.preventDefault();
           ev.stopPropagation();
-          closeMemoDisp(true);
+          closeJotDisp(true);
         };
         const t = setTimeout(() => {
           document.addEventListener("pointerdown", onDown, true);
@@ -2199,7 +2199,7 @@ class AtelierJotsSettingsModal extends Modal {
           document.removeEventListener("keydown", onKey, true);
         };
         const unreg = this._registerCleanup(off);
-        unbindMemoDoc = () => {
+        unbindJotDoc = () => {
           off();
           unreg();
         };
@@ -2207,19 +2207,19 @@ class AtelierJotsSettingsModal extends Modal {
       dispBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         if (dispWrap.hasClass("is-open")) {
-          closeMemoDisp();
+          closeJotDisp();
           return;
         }
-        this._memoDisplayOpen = true;
+        this._jotDisplayOpen = true;
         dispWrap.addClass("is-open");
         dispBtn.addClass("is-active");
         dispBtn.setAttribute("aria-expanded", "true");
-        bindMemoDoc();
+        bindJotDoc();
         dispMenu.querySelector(".at-display-seg-btn.is-active, button")?.focus({ preventScroll: true });
       });
-      if (memoDispOpen) bindMemoDoc();
+      if (jotDispOpen) bindJotDoc();
 
-      const addMemoSeg = (label, items, activeId, dataAttr, onPick) => {
+      const addJotSeg = (label, items, activeId, dataAttr, onPick) => {
         const sec = dispMenu.createDiv({ cls: "at-display-sec" });
         sec.createDiv({ cls: "at-display-sec-lbl", text: label });
         const row = sec.createDiv({ cls: "at-display-seg-row", attr: { role: "radiogroup", "aria-label": label } });
@@ -2234,13 +2234,13 @@ class AtelierJotsSettingsModal extends Modal {
             e.stopPropagation();
             if (on) return;
             onPick(id);
-            this._memoDisplayOpen = true;
+            this._jotDisplayOpen = true;
             this.plugin.playSound?.("morph");
             this.render({ preserveScroll: true });
           });
         }
       };
-      addMemoSeg(
+      addJotSeg(
         "Sort",
         [
           ["newest", "Newest"],
@@ -2248,53 +2248,53 @@ class AtelierJotsSettingsModal extends Modal {
           ["smart", "Smart"],
         ],
         activeSort,
-        "data-memo-sort",
+        "data-jot-sort",
         (id) => {
-          this.memoSort = id;
+          this.jotSort = id;
         }
       );
-      addMemoSeg(
+      addJotSeg(
         "Density",
         [
           ["cozy", "Cozy"],
           ["compact", "Compact"],
         ],
-        isCompactMemos ? "compact" : "cozy",
-        "data-memo-density",
+        isCompactJots ? "compact" : "cozy",
+        "data-jot-density",
         (id) => {
-          this.memoDensity = id;
+          this.jotDensity = id;
         }
       );
       dispMenu.createDiv({ cls: "at-display-divider" });
 
-      const addMemoRow = (icon, label, meta, onClick, attrs = {}) => {
-        const row = dispMenu.createEl("button", { cls: "at-display-row at-memos-display-row", attr: Object.assign({ type: "button" }, attrs) });
+      const addJotRow = (icon, label, meta, onClick, attrs = {}) => {
+        const row = dispMenu.createEl("button", { cls: "at-display-row at-jots-display-row", attr: Object.assign({ type: "button" }, attrs) });
         const left = row.createSpan({ cls: "at-display-row-left" });
         mountAtIcon(left, icon, { size: 12.5 });
         left.createSpan({ cls: "at-display-row-lbl", text: label });
         if (meta) row.createSpan({ cls: `at-display-row-meta${meta.on ? " is-on" : ""}`, text: meta.text });
         row.addEventListener("click", (e) => {
           e.stopPropagation();
-          closeMemoDisp();
+          closeJotDisp();
           onClick();
         });
         return row;
       };
-      addMemoRow(
+      addJotRow(
         "arrow-up-right",
         `Open ${todayStr.slice(0, 7)} note`,
         null,
         async () => {
           if (!this.app.vault.getAbstractFileByPath(curMonthPath)) {
-            const dir = this._getNativeMemosDir();
-            const initial = `---\ncssclasses:\n  - atelier-note\ntype: memos\nmonth: "${todayStr.slice(0, 7)}"\n---\n\n# Memos · ${todayStr.slice(0, 7)}\n\n`;
+            const dir = this._getNativeJotsDir();
+            const initial = `---\ncssclasses:\n  - atelier-note\ntype: jots\nmonth: "${todayStr.slice(0, 7)}"\n---\n\n# Jots · ${todayStr.slice(0, 7)}\n\n`;
             await this._writeVaultMarkdown(curMonthPath, initial, dir);
           }
           await this.openPath(curMonthPath, true);
         },
-        { "data-memo-action": "open-month", title: curMonthPath }
+        { "data-jot-action": "open-month", title: curMonthPath }
       );
-      addMemoRow(
+      addJotRow(
         "settings",
         "Controls & auto-clean",
         expiringIds.size > 0
@@ -2303,136 +2303,136 @@ class AtelierJotsSettingsModal extends Modal {
           ? { text: `${autoDays}d`, on: true }
           : { text: "Off", on: false },
         () => this.openJotsSettingsModal(data),
-        { "data-memo-action": "open-controls" }
+        { "data-jot-action": "open-controls" }
       );
 
       // 2. TWO-COLUMN ARCHITECTURAL LAYOUT (Left Machined Dock + Right Open Editorial Canvas)
       // DOM keeps mainCol first so narrow/mobile single-column keeps Composer immediately on top.
-      const grid = appWrap.createDiv({ cls: "at-memos-grid" });
-      const mainCol = grid.createDiv({ cls: "at-memos-main" });
+      const grid = appWrap.createDiv({ cls: "at-jots-grid" });
+      const mainCol = grid.createDiv({ cls: "at-jots-main" });
 
       // 2A. VIEW FILTER PILLS & ACTIVE FILTER CHIPS (anchored atop the open canvas)
-      const filterBar = mainCol.createDiv({ cls: "at-memos-filters" });
+      const filterBar = mainCol.createDiv({ cls: "at-jots-filters" });
       const viewPills = filterBar.createDiv({
-        cls: "at-memos-view-pills",
+        cls: "at-jots-view-pills",
         attr: { role: "tablist", "aria-label": "Jot views" },
       });
       const views = [
-        { id: "all", label: "All", count: activeMemos.length },
+        { id: "all", label: "All", count: activeJots.length },
         { id: "pinned", label: "Pinned", count: pinnedCount },
-        ...(showIntentCues && agendaEnabled && (actionableCount > 0 || this.memoFilter === "actionable")
+        ...(showIntentCues && agendaEnabled && (actionableCount > 0 || this.jotFilter === "actionable")
           ? [{ id: "actionable", label: "Actionable", count: actionableCount }]
           : []),
         { id: "media", label: "Media", count: mediaCount },
         { id: "tasks", label: "Checklists", count: checklistCount },
-        ...(autoDeleteEnabled && (expiringIds.size > 0 || this.memoFilter === "expiring")
+        ...(autoDeleteEnabled && (expiringIds.size > 0 || this.jotFilter === "expiring")
           ? [{ id: "expiring", label: "Expiring", count: expiringIds.size }]
           : []),
         { id: "archived", label: "Archived", count: archivedCount },
       ];
       for (const vw of views) {
-        const isAct = (this.memoFilter || "all") === vw.id;
+        const isAct = (this.jotFilter || "all") === vw.id;
         if (vw.id !== "all" && !isAct && !(vw.count > 0)) continue;
         const b = viewPills.createEl("button", {
-          cls: `at-memos-view-pill${isAct ? " active" : ""}`,
+          cls: `at-jots-view-pill${isAct ? " active" : ""}`,
           attr: {
             type: "button",
             role: "tab",
             "aria-selected": isAct ? "true" : "false",
-            "data-memo-view": vw.id,
+            "data-jot-view": vw.id,
           },
         });
         b.createSpan({ text: vw.label });
         if (vw.count > 0 || vw.id === "all") {
-          b.createSpan({ cls: "at-memos-pill-cnt", text: String(vw.count) });
+          b.createSpan({ cls: "at-jots-pill-cnt", text: String(vw.count) });
         }
         b.addEventListener("click", () => {
-          if (this.memoFilter === vw.id) return;
-          this.memoFilter = vw.id;
-          this._memoLimit = 40;
+          if (this.jotFilter === vw.id) return;
+          this.jotFilter = vw.id;
+          this._jotLimit = 40;
           this.plugin.playSound?.("click");
           this.render({ preserveScroll: false });
         });
       }
 
-      if (this.memoDate || this.memoTag || (this.memoQuery || "").trim()) {
-        const activeChips = filterBar.createDiv({ cls: "at-memos-active-chips" });
-        if (this.memoDate) {
-          const activeDate = this.memoDate;
+      if (this.jotDate || this.jotTag || (this.jotQuery || "").trim()) {
+        const activeChips = filterBar.createDiv({ cls: "at-jots-active-chips" });
+        if (this.jotDate) {
+          const activeDate = this.jotDate;
           const sched = this._formatDateScheduleSummary(data, activeDate);
           const dChip = activeChips.createEl("button", {
-            cls: "at-memo-active-chip is-date",
+            cls: "at-jot-active-chip is-date",
             attr: { type: "button", "data-clear-filter": "date", title: "Clear date filter" },
           });
           mountAtIcon(dChip, "calendar", { size: 11, accent: true });
           dChip.createSpan({ text: activeDate });
           mountAtIcon(dChip, "close", { size: 10 });
           dChip.addEventListener("click", () => {
-            this.memoDate = "";
+            this.jotDate = "";
             this.render({ preserveScroll: false });
           });
 
           if (agendaEnabled) activeChips.createSpan({
-            cls: `at-memo-date-schedule-badge${sched.total > 0 ? " has-items" : ""}`,
+            cls: `at-jot-date-schedule-badge${sched.total > 0 ? " has-items" : ""}`,
             text: sched.label,
             attr: { "data-scheduled-count": String(sched.total) },
           });
 
           const calJump = (agendaEnabled ? activeChips : document.createElement("div")).createEl("button", {
-            cls: "at-memo-cal-jump",
+            cls: "at-jot-cal-jump",
             attr: {
               type: "button",
-              "data-action": "open-memo-date-calendar",
-              "data-memo-date": activeDate,
+              "data-action": "open-jot-date-calendar",
+              "data-jot-date": activeDate,
               title: `Open ${activeDate} in Calendar Day View`,
             },
           });
           setAtButtonContent(calJump, "arrow-right", "Calendar", { iconPos: "right", size: 11 });
-          calJump.addEventListener("click", () => this.openMemoDateInCalendar(activeDate));
+          calJump.addEventListener("click", () => this.openJotDateInCalendar(activeDate));
         }
-        if (this.memoTag) {
+        if (this.jotTag) {
           const tChip = activeChips.createEl("button", {
-            cls: "at-memo-active-chip is-tag",
+            cls: "at-jot-active-chip is-tag",
             attr: { type: "button", "data-clear-filter": "tag", title: "Clear tag filter" },
           });
           mountAtIcon(tChip, "tag", { size: 11, accent: true });
-          tChip.createSpan({ text: `#${this.memoTag}` });
+          tChip.createSpan({ text: `#${this.jotTag}` });
           mountAtIcon(tChip, "close", { size: 10 });
           tChip.addEventListener("click", () => {
-            this.memoTag = "";
+            this.jotTag = "";
             this.render({ preserveScroll: false });
           });
         }
         const resetBtn = activeChips.createEl("button", {
-          cls: "at-mini-btn ghost at-memos-clear-all",
+          cls: "at-mini-btn ghost at-jots-clear-all",
           text: "Reset",
           attr: { type: "button", "data-clear-filter": "all" },
         });
         resetBtn.addEventListener("click", () => {
-          this.memoQuery = "";
-          this.memoTag = "";
-          this.memoDate = "";
-          this.memoFilter = "all";
+          this.jotQuery = "";
+          this.jotTag = "";
+          this.jotDate = "";
+          this.jotFilter = "all";
           this.render({ preserveScroll: false });
         });
       }
 
       // 3A. INSTANT NATIVE COMPOSER (with Live Visual Editor)
-      const composer = mainCol.createDiv({ cls: "at-memo-composer" });
-      const isLiveMode = s.memosLiveComposer !== false;
+      const composer = mainCol.createDiv({ cls: "at-jot-composer" });
+      const isLiveMode = s.jotsLiveComposer !== false;
       const ta = composer.createEl("textarea", {
-        cls: `at-ed-textarea at-memo-ta${isLiveMode ? " is-live-backed" : ""}`,
+        cls: `at-ed-textarea at-jot-ta${isLiveMode ? " is-live-backed" : ""}`,
         attr: {
           rows: "3",
           placeholder: "Capture a thought, #tag, or - [ ] checklist...",
           "aria-label": "New jot",
-          ...(isLiveMode ? {} : { "data-at-primary-capture": "memos" }),
+          ...(isLiveMode ? {} : { "data-at-primary-capture": "jots" }),
         },
       });
-      ta.value = this._memoComposerDraft || "";
+      ta.value = this._jotComposerDraft || "";
 
       const liveEd = composer.createDiv({
-        cls: `at-memo-live-editor${isLiveMode ? "" : " is-hidden"}`,
+        cls: `at-jot-live-editor${isLiveMode ? "" : " is-hidden"}`,
         attr: {
           contenteditable: "true",
           role: "textbox",
@@ -2440,15 +2440,15 @@ class AtelierJotsSettingsModal extends Modal {
           "aria-label": "New jot visual editor",
           "data-placeholder": "Capture a thought, #tag, or - [ ] checklist...",
           "data-empty": (ta.value || "").length === 0 ? "true" : "false",
-          ...(isLiveMode ? { "data-at-primary-capture": "memos" } : {}),
+          ...(isLiveMode ? { "data-at-primary-capture": "jots" } : {}),
         },
       });
 
-      const previewRow = composer.createDiv({ cls: "at-memo-composer-preview" });
-      const compFoot = composer.createDiv({ cls: "at-memo-composer-foot" });
-      const tools = compFoot.createDiv({ cls: "at-memo-composer-tools" });
-      const submitWrap = compFoot.createDiv({ cls: "at-memo-composer-submit" });
-      const charCountEl = submitWrap.createSpan({ cls: "at-memo-char-count", text: "" });
+      const previewRow = composer.createDiv({ cls: "at-jot-composer-preview" });
+      const compFoot = composer.createDiv({ cls: "at-jot-composer-foot" });
+      const tools = compFoot.createDiv({ cls: "at-jot-composer-tools" });
+      const submitWrap = compFoot.createDiv({ cls: "at-jot-composer-submit" });
+      const charCountEl = submitWrap.createSpan({ cls: "at-jot-char-count", text: "" });
 
       let _syncingFromLive = false;
 
@@ -2469,7 +2469,7 @@ class AtelierJotsSettingsModal extends Modal {
               container.appendChild(document.createTextNode(text.slice(lastIdx, matchStart) + prefix));
             }
             const tagSpan = document.createElement("span");
-            tagSpan.className = "at-memo-live-tag";
+            tagSpan.className = "at-jot-live-tag";
             tagSpan.textContent = tagToken;
             container.appendChild(tagSpan);
           } else {
@@ -2478,13 +2478,13 @@ class AtelierJotsSettingsModal extends Modal {
             }
             const span = document.createElement("span");
             if (full.startsWith("`")) {
-              span.className = "at-memo-live-code";
+              span.className = "at-jot-live-code";
               span.textContent = full;
             } else if (full.startsWith("**")) {
-              span.className = "at-memo-live-bold";
+              span.className = "at-jot-live-bold";
               span.textContent = full;
             } else {
-              span.className = "at-memo-live-link";
+              span.className = "at-jot-live-link";
               span.textContent = full;
             }
             container.appendChild(span);
@@ -2518,13 +2518,13 @@ class AtelierJotsSettingsModal extends Modal {
 
       const createLiveLineEl = (type = "p", text = "", checked = false) => {
         const line = document.createElement("div");
-        line.className = "at-memo-live-line";
+        line.className = "at-jot-live-line";
         line.dataset.lineType = type;
         if (type === "check") {
           line.dataset.checked = checked ? "true" : "false";
           const chkBtn = document.createElement("button");
           chkBtn.type = "button";
-          chkBtn.className = `at-memo-live-chk${checked ? " is-checked" : ""}`;
+          chkBtn.className = `at-jot-live-chk${checked ? " is-checked" : ""}`;
           chkBtn.setAttribute("contenteditable", "false");
           chkBtn.setAttribute("aria-label", checked ? "Uncheck item" : "Check item");
           if (checked) mountAtIcon(chkBtn, "check", { size: 11 });
@@ -2542,18 +2542,18 @@ class AtelierJotsSettingsModal extends Modal {
           line.appendChild(chkBtn);
         } else if (type === "bullet") {
           const dot = document.createElement("span");
-          dot.className = "at-memo-live-bullet";
+          dot.className = "at-jot-live-bullet";
           dot.setAttribute("contenteditable", "false");
           dot.textContent = "•";
           line.appendChild(dot);
         } else if (type === "quote") {
           const bar = document.createElement("span");
-          bar.className = "at-memo-live-qbar";
+          bar.className = "at-jot-live-qbar";
           bar.setAttribute("contenteditable", "false");
           line.appendChild(bar);
         }
         const textSpan = document.createElement("span");
-        textSpan.className = "at-memo-live-text";
+        textSpan.className = "at-jot-live-text";
         appendLiveInlineTokens(textSpan, text);
         line.appendChild(textSpan);
         return line;
@@ -2581,7 +2581,7 @@ class AtelierJotsSettingsModal extends Modal {
 
       const getLineEditableText = (lineEl) => {
         if (!lineEl) return "";
-        if (!lineEl.classList?.contains("at-memo-live-line")) {
+        if (!lineEl.classList?.contains("at-jot-live-line")) {
           return (lineEl.textContent || "").replace(/\u200B/g, "");
         }
         let out = "";
@@ -2596,7 +2596,7 @@ class AtelierJotsSettingsModal extends Modal {
         const lineEls = Array.from(liveEd.children);
         const out = [];
         for (const el of lineEls) {
-          if (!el.classList || !el.classList.contains("at-memo-live-line")) {
+          if (!el.classList || !el.classList.contains("at-jot-live-line")) {
             out.push((el.textContent || "").replace(/\u200B/g, ""));
             continue;
           }
@@ -2623,7 +2623,7 @@ class AtelierJotsSettingsModal extends Modal {
       const syncComposerPreview = () => {
         const val = ta.value || "";
         composer.toggleClass("is-blank", !val.length);
-        this._memoComposerDraft = val;
+        this._jotComposerDraft = val;
         ta.style.height = "auto";
         ta.style.height = `${Math.min(280, Math.max(74, ta.scrollHeight))}px`;
 
@@ -2631,7 +2631,7 @@ class AtelierJotsSettingsModal extends Modal {
         charCountEl.setText(len > 0 ? `${len}` : "");
         previewRow.empty();
         if (len === 0) {
-          if (s.memosShowComposerChips !== false) {
+          if (s.jotsShowComposerChips !== false) {
             previewRow.hidden = false;
             for (const [chipLbl, snippet] of [
               ["#idea", "#idea "],
@@ -2639,7 +2639,7 @@ class AtelierJotsSettingsModal extends Modal {
               ["#keep", "#keep "],
             ]) {
               const qChip = previewRow.createEl("button", {
-                cls: "at-memo-smart-chip",
+                cls: "at-jot-smart-chip",
                 text: chipLbl,
                 attr: { type: "button", title: `Insert ${chipLbl}` },
               });
@@ -2651,31 +2651,31 @@ class AtelierJotsSettingsModal extends Modal {
           return;
         }
         const liveTags =
-          typeof CORE.parseNativeMemosMarkdown === "function"
-            ? CORE.parseNativeMemosMarkdown(`## ${todayStr} 00:00 <!-- memo:tmp -->\n${val}`)[0]?.tags || []
+          typeof CORE.parseNativeJotsMarkdown === "function"
+            ? CORE.parseNativeJotsMarkdown(`## ${todayStr} 00:00 <!-- jot:tmp -->\n${val}`)[0]?.tags || []
             : [];
         const smart =
           typeof CORE.analyzeSmartJot === "function"
             ? CORE.analyzeSmartJot(
                 val,
-                s.memosSmartTagSuggestions !== false ? tagsSummary : [],
-                s.memosSmartDuplicateCheck !== false ? activeMemos : []
+                s.jotsSmartTagSuggestions !== false ? tagsSummary : [],
+                s.jotsSmartDuplicateCheck !== false ? activeJots : []
               )
-            : { suggestedTags: [], similarMemo: null };
-        const showSugg = s.memosSmartTagSuggestions !== false ? smart.suggestedTags : [];
-        const simMemo = s.memosSmartDuplicateCheck !== false ? smart.similarMemo : null;
+            : { suggestedTags: [], similarJot: null };
+        const showSugg = s.jotsSmartTagSuggestions !== false ? smart.suggestedTags : [];
+        const simJot = s.jotsSmartDuplicateCheck !== false ? smart.similarJot : null;
 
-        if (liveTags.length === 0 && showSugg.length === 0 && !simMemo) {
+        if (liveTags.length === 0 && showSugg.length === 0 && !simJot) {
           previewRow.hidden = true;
           return;
         }
         previewRow.hidden = false;
         for (const tg of liveTags.slice(0, 8)) {
-          previewRow.createSpan({ cls: "at-memo-preview-tag", text: `#${tg}` });
+          previewRow.createSpan({ cls: "at-jot-preview-tag", text: `#${tg}` });
         }
         for (const sug of showSugg.slice(0, 3)) {
           const sBtn = previewRow.createEl("button", {
-            cls: "at-memo-suggest-tag",
+            cls: "at-jot-suggest-tag",
             text: `+ #${sug}`,
             attr: { type: "button", title: `Add suggested #${sug}` },
           });
@@ -2685,15 +2685,15 @@ class AtelierJotsSettingsModal extends Modal {
             insertAtCursor(`${needsSpace ? " " : ""}#${sug} `);
           });
         }
-        if (simMemo) {
+        if (simJot) {
           const dupBtn = previewRow.createEl("button", {
-            cls: "at-memo-dup-pill",
-            text: `Similar (${simMemo.date})`,
-            attr: { type: "button", title: `${simMemo.similarity}% match: ${simMemo.excerpt}` },
+            cls: "at-jot-dup-pill",
+            text: `Similar (${simJot.date})`,
+            attr: { type: "button", title: `${simJot.similarity}% match: ${simJot.excerpt}` },
           });
           dupBtn.addEventListener("click", () => {
-            this.memoDate = simMemo.date;
-            this.memoFilter = "all";
+            this.jotDate = simJot.date;
+            this.jotFilter = "all";
             this.render({ preserveScroll: false });
           });
         }
@@ -2704,7 +2704,7 @@ class AtelierJotsSettingsModal extends Modal {
         if (!sel || sel.rangeCount === 0) return null;
         let node = sel.anchorNode;
         while (node && node !== liveEd) {
-          if (node.nodeType === 1 && node.classList?.contains("at-memo-live-line")) return node;
+          if (node.nodeType === 1 && node.classList?.contains("at-jot-live-line")) return node;
           node = node.parentNode;
         }
         return null;
@@ -2729,19 +2729,19 @@ class AtelierJotsSettingsModal extends Modal {
           prefix = m[1] + m[2];
           token = m[3];
           trail = m[4];
-          clsName = "at-memo-live-tag";
+          clsName = "at-jot-live-tag";
         } else if ((m = before.match(/^(.*?)(\*\*[^*\n]+\*\*)$/))) {
           prefix = m[1];
           token = m[2];
-          clsName = "at-memo-live-bold";
+          clsName = "at-jot-live-bold";
         } else if ((m = before.match(/^(.*?)(`[^`\n]+`)$/))) {
           prefix = m[1];
           token = m[2];
-          clsName = "at-memo-live-code";
+          clsName = "at-jot-live-code";
         } else if ((m = before.match(/^(.*?)(\[\[[^\]\n]+\]\])$/))) {
           prefix = m[1];
           token = m[2];
-          clsName = "at-memo-live-link";
+          clsName = "at-jot-live-link";
         }
         if (!clsName) return;
 
@@ -2770,12 +2770,12 @@ class AtelierJotsSettingsModal extends Modal {
             const txt = child.nodeValue || "";
             const lineEl = createLiveLineEl("p", txt);
             liveEd.replaceChild(lineEl, child);
-            setCaretInEl(lineEl.querySelector(".at-memo-live-text"), false);
-          } else if (child.nodeType === 1 && !child.classList.contains("at-memo-live-line")) {
+            setCaretInEl(lineEl.querySelector(".at-jot-live-text"), false);
+          } else if (child.nodeType === 1 && !child.classList.contains("at-jot-live-line")) {
             const txt = (child.textContent || "").replace(/\u200B/g, "");
             const lineEl = createLiveLineEl("p", txt);
             liveEd.replaceChild(lineEl, child);
-            setCaretInEl(lineEl.querySelector(".at-memo-live-text"), false);
+            setCaretInEl(lineEl.querySelector(".at-jot-live-text"), false);
           }
         }
         if (liveEd.children.length === 0) {
@@ -2784,10 +2784,10 @@ class AtelierJotsSettingsModal extends Modal {
 
         const curLine = getActiveLiveLine();
         if (curLine) {
-          let textSpan = curLine.querySelector(".at-memo-live-text");
+          let textSpan = curLine.querySelector(".at-jot-live-text");
           if (!textSpan) {
             textSpan = document.createElement("span");
-            textSpan.className = "at-memo-live-text";
+            textSpan.className = "at-jot-live-text";
             curLine.appendChild(textSpan);
           }
           // Pull any stray text nodes typed directly into curLine into textSpan
@@ -2817,7 +2817,7 @@ class AtelierJotsSettingsModal extends Modal {
             }
             if (nextLine) {
               liveEd.replaceChild(nextLine, curLine);
-              setCaretInEl(nextLine.querySelector(".at-memo-live-text"), true);
+              setCaretInEl(nextLine.querySelector(".at-jot-live-text"), true);
             } else if (textSpan) {
               styleInlineTokenAtCaret(textSpan);
             }
@@ -2831,13 +2831,13 @@ class AtelierJotsSettingsModal extends Modal {
       liveEd.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
           e.preventDefault();
-          commitNewMemo();
+          commitNewJot();
           return;
         }
         const curLine = getActiveLiveLine();
         if (!curLine) return;
         const lt = curLine.dataset.lineType || "p";
-        const textSpan = curLine.querySelector(".at-memo-live-text");
+        const textSpan = curLine.querySelector(".at-jot-live-text");
         const txt = getLineEditableText(curLine);
 
         if (e.key === "Enter" && !e.shiftKey) {
@@ -2845,7 +2845,7 @@ class AtelierJotsSettingsModal extends Modal {
           if ((lt === "check" || lt === "bullet") && txt.trim() === "") {
             const pLine = createLiveLineEl("p", "");
             liveEd.replaceChild(pLine, curLine);
-            setCaretInEl(pLine.querySelector(".at-memo-live-text"), true);
+            setCaretInEl(pLine.querySelector(".at-jot-live-text"), true);
             serializeLiveToTa();
             return;
           }
@@ -2870,7 +2870,7 @@ class AtelierJotsSettingsModal extends Modal {
           const newLine = createLiveLineEl(nextType, afterTxt, false);
           if (curLine.nextSibling) liveEd.insertBefore(newLine, curLine.nextSibling);
           else liveEd.appendChild(newLine);
-          setCaretInEl(newLine.querySelector(".at-memo-live-text"), true);
+          setCaretInEl(newLine.querySelector(".at-jot-live-text"), true);
           serializeLiveToTa();
           return;
         }
@@ -2886,7 +2886,7 @@ class AtelierJotsSettingsModal extends Modal {
               e.preventDefault();
               const pLine = createLiveLineEl("p", txt);
               liveEd.replaceChild(pLine, curLine);
-              setCaretInEl(pLine.querySelector(".at-memo-live-text"), true);
+              setCaretInEl(pLine.querySelector(".at-jot-live-text"), true);
               serializeLiveToTa();
             }
           }
@@ -2894,17 +2894,17 @@ class AtelierJotsSettingsModal extends Modal {
       });
 
       const insertAtCursor = (snippet, ensureNewLine = false) => {
-        if (s.memosLiveComposer !== false && !liveEd.classList.contains("is-hidden")) {
+        if (s.jotsLiveComposer !== false && !liveEd.classList.contains("is-hidden")) {
           if (snippet === "- [ ] ") {
             const curLine = getActiveLiveLine() || liveEd.lastElementChild;
-            if (curLine && curLine.classList?.contains("at-memo-live-line")) {
-              const tSpan = curLine.querySelector(".at-memo-live-text");
+            if (curLine && curLine.classList?.contains("at-jot-live-line")) {
+              const tSpan = curLine.querySelector(".at-jot-live-text");
               const curTxt = ((tSpan ? tSpan.textContent : "") || "").replace(/\u200B/g, "");
               if ((curLine.dataset.lineType || "p") === "p" && curTxt.trim() === "") {
                 const chkLine = createLiveLineEl("check", "", false);
                 liveEd.replaceChild(chkLine, curLine);
                 liveEd.focus();
-                setCaretInEl(chkLine.querySelector(".at-memo-live-text"), true);
+                setCaretInEl(chkLine.querySelector(".at-jot-live-text"), true);
                 serializeLiveToTa();
                 return;
               }
@@ -2912,17 +2912,17 @@ class AtelierJotsSettingsModal extends Modal {
               if (curLine.nextSibling) liveEd.insertBefore(chkLine, curLine.nextSibling);
               else liveEd.appendChild(chkLine);
               liveEd.focus();
-              setCaretInEl(chkLine.querySelector(".at-memo-live-text"), true);
+              setCaretInEl(chkLine.querySelector(".at-jot-live-text"), true);
               serializeLiveToTa();
               return;
             }
           }
           let curLine = getActiveLiveLine() || liveEd.lastElementChild;
-          if (!curLine || !curLine.classList?.contains("at-memo-live-line")) {
+          if (!curLine || !curLine.classList?.contains("at-jot-live-line")) {
             curLine = createLiveLineEl("p", "");
             liveEd.appendChild(curLine);
           }
-          const tSpan = curLine.querySelector(".at-memo-live-text");
+          const tSpan = curLine.querySelector(".at-jot-live-text");
           if (tSpan) {
             const curTxt = (tSpan.textContent || "").replace(/\u200B/g, "");
             const nextTxt = `${curTxt}${snippet}`;
@@ -2949,7 +2949,7 @@ class AtelierJotsSettingsModal extends Modal {
       };
 
       const tagToolBtn = tools.createEl("button", {
-        cls: "at-memo-tool-btn",
+        cls: "at-jot-tool-btn",
         attr: { type: "button", "data-composer-action": "tag", title: "Insert #tag" },
       });
       setAtButtonContent(tagToolBtn, "tag", "#Tag", { size: 12 });
@@ -2961,7 +2961,7 @@ class AtelierJotsSettingsModal extends Modal {
       });
 
       const chkToolBtn = tools.createEl("button", {
-        cls: "at-memo-tool-btn",
+        cls: "at-jot-tool-btn",
         attr: { type: "button", "data-composer-action": "checklist", title: "Insert checklist item" },
       });
       setAtButtonContent(chkToolBtn, "select-check", "Checklist", { size: 12 });
@@ -2969,12 +2969,12 @@ class AtelierJotsSettingsModal extends Modal {
         insertAtCursor("- [ ] ", true);
       });
 
-      const memoAccept = "image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.md,.json,.zip,.epub";
+      const jotAccept = "image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.md,.json,.zip,.epub";
       const fileInput = tools.createEl("input", {
-        cls: "at-memo-file-input",
+        cls: "at-jot-file-input",
         type: "file",
         attr: {
-          accept: memoAccept,
+          accept: jotAccept,
           multiple: "multiple",
           "aria-label": "Attach files to jot",
         },
@@ -2983,12 +2983,12 @@ class AtelierJotsSettingsModal extends Modal {
         const picked = Array.from(fileInput.files || []);
         fileInput.value = "";
         if (picked.length > 0) {
-          await this.attachMediaFilesToMemoComposer(picked, ta, syncComposerPreview, renderLiveFromMarkdown);
+          await this.attachMediaFilesToJotComposer(picked, ta, syncComposerPreview, renderLiveFromMarkdown);
         }
       });
 
       const attachToolBtn = tools.createEl("button", {
-        cls: "at-memo-tool-btn",
+        cls: "at-jot-tool-btn",
         attr: { type: "button", "data-composer-action": "attach", title: "Attach image, PDF, or file" },
       });
       setAtButtonContent(attachToolBtn, "paperclip", "Attach", { size: 12 });
@@ -2996,7 +2996,7 @@ class AtelierJotsSettingsModal extends Modal {
         if (typeof this.plugin?.pickLocalFiles === "function") {
           const picked = await this.plugin.pickLocalFiles({ multiple: true });
           if (picked.length > 0) {
-            await this.attachMediaFilesToMemoComposer(picked, ta, syncComposerPreview, renderLiveFromMarkdown);
+            await this.attachMediaFilesToJotComposer(picked, ta, syncComposerPreview, renderLiveFromMarkdown);
           }
         } else {
           fileInput.click();
@@ -3018,36 +3018,36 @@ class AtelierJotsSettingsModal extends Modal {
         const dropped = Array.from(e.dataTransfer?.files || []);
         if (dropped.length > 0) {
           e.preventDefault();
-          await this.attachMediaFilesToMemoComposer(dropped, ta, syncComposerPreview, renderLiveFromMarkdown);
+          await this.attachMediaFilesToJotComposer(dropped, ta, syncComposerPreview, renderLiveFromMarkdown);
         }
       });
       composer.addEventListener("paste", async (e) => {
         const pastedFiles = Array.from(e.clipboardData?.files || []);
         if (pastedFiles.length > 0) {
           e.preventDefault();
-          await this.attachMediaFilesToMemoComposer(pastedFiles, ta, syncComposerPreview, renderLiveFromMarkdown);
+          await this.attachMediaFilesToJotComposer(pastedFiles, ta, syncComposerPreview, renderLiveFromMarkdown);
         }
       });
 
       const pinToolBtn = tools.createEl("button", {
-        cls: `at-memo-tool-btn${this._memoDraftPinned ? " active" : ""}`,
+        cls: `at-jot-tool-btn${this._jotDraftPinned ? " active" : ""}`,
         attr: {
           type: "button",
           "data-composer-action": "pin",
-          "aria-pressed": this._memoDraftPinned ? "true" : "false",
+          "aria-pressed": this._jotDraftPinned ? "true" : "false",
           title: "Pin new jot",
         },
       });
-      setAtButtonContent(pinToolBtn, "pin", "Pin", { size: 12, accent: Boolean(this._memoDraftPinned) });
+      setAtButtonContent(pinToolBtn, "pin", "Pin", { size: 12, accent: Boolean(this._jotDraftPinned) });
       pinToolBtn.addEventListener("click", () => {
-        this._memoDraftPinned = !this._memoDraftPinned;
-        pinToolBtn.toggleClass("active", this._memoDraftPinned);
-        pinToolBtn.setAttribute("aria-pressed", this._memoDraftPinned ? "true" : "false");
-        setAtButtonContent(pinToolBtn, "pin", "Pin", { size: 12, accent: Boolean(this._memoDraftPinned) });
+        this._jotDraftPinned = !this._jotDraftPinned;
+        pinToolBtn.toggleClass("active", this._jotDraftPinned);
+        pinToolBtn.setAttribute("aria-pressed", this._jotDraftPinned ? "true" : "false");
+        setAtButtonContent(pinToolBtn, "pin", "Pin", { size: 12, accent: Boolean(this._jotDraftPinned) });
       });
 
       const liveToggleBtn = tools.createEl("button", {
-        cls: `at-memo-tool-btn${isLiveMode ? " active" : ""}`,
+        cls: `at-jot-tool-btn${isLiveMode ? " active" : ""}`,
         attr: {
           type: "button",
           "data-composer-action": "live-toggle",
@@ -3057,8 +3057,8 @@ class AtelierJotsSettingsModal extends Modal {
       });
       setAtButtonContent(liveToggleBtn, isLiveMode ? "type-live" : "code-md", isLiveMode ? "Live" : "MD", { size: 11.5, accent: isLiveMode });
       liveToggleBtn.addEventListener("click", async () => {
-        const nextLive = !(s.memosLiveComposer !== false);
-        s.memosLiveComposer = nextLive;
+        const nextLive = !(s.jotsLiveComposer !== false);
+        s.jotsLiveComposer = nextLive;
         await this.plugin.saveSettings?.();
         ta.classList.toggle("is-live-backed", nextLive);
         liveEd.classList.toggle("is-hidden", !nextLive);
@@ -3068,7 +3068,7 @@ class AtelierJotsSettingsModal extends Modal {
         if (nextLive) {
           renderLiveFromMarkdown(ta.value);
           liveEd.focus();
-          setCaretInEl(liveEd.lastElementChild?.querySelector(".at-memo-live-text"), false);
+          setCaretInEl(liveEd.lastElementChild?.querySelector(".at-jot-live-text"), false);
         } else {
           ta.focus();
         }
@@ -3076,30 +3076,30 @@ class AtelierJotsSettingsModal extends Modal {
 
       const modEnterLbl = typeof AT_MOD_PLUS !== "undefined" ? `${AT_MOD_PLUS}Enter` : "Ctrl+Enter";
       const postBtn = submitWrap.createEl("button", {
-        cls: "at-action-btn accent at-memo-post-btn",
+        cls: "at-action-btn accent at-jot-post-btn",
         attr: {
           type: "button",
-          "data-memo-action": "post",
+          "data-jot-action": "post",
           title: `Post jot (${modEnterLbl})`,
         },
       });
       setAtButtonContent(postBtn, "plus", "Post Jot", { size: 12.5 });
 
-      const commitNewMemo = async () => {
+      const commitNewJot = async () => {
         const val = ta.value.trim();
         if (!val) {
-          if (s.memosLiveComposer !== false) liveEd.focus();
+          if (s.jotsLiveComposer !== false) liveEd.focus();
           else ta.focus();
           return;
         }
-        const pinned = Boolean(this._memoDraftPinned);
+        const pinned = Boolean(this._jotDraftPinned);
         ta.value = "";
         renderLiveFromMarkdown("");
         syncComposerPreview();
-        await this.createNativeMemo(val, { pinned });
+        await this.createNativeJot(val, { pinned });
       };
 
-      postBtn.addEventListener("click", commitNewMemo);
+      postBtn.addEventListener("click", commitNewJot);
       ta.addEventListener("input", () => {
         if (!_syncingFromLive) renderLiveFromMarkdown(ta.value);
         syncComposerPreview();
@@ -3107,22 +3107,22 @@ class AtelierJotsSettingsModal extends Modal {
       ta.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
           e.preventDefault();
-          commitNewMemo();
+          commitNewJot();
         }
       });
       syncComposerPreview();
 
-      // 3B. RICH NATIVE MEMO FEED
+      // 3B. RICH NATIVE JOT FEED
       const feed = mainCol.createDiv({
-        cls: `at-memo-feed${this.memoDensity === "compact" ? " is-compact" : ""}`,
+        cls: `at-jot-feed${this.jotDensity === "compact" ? " is-compact" : ""}`,
         attr: {
-          "data-at-memos-layout": activeMemoLayout,
+          "data-at-jots-layout": activeJotLayout,
           "data-at-card-style": activeCardStyle,
         },
       });
 
-      if (filteredMemos.length === 0) {
-        const emp = feed.createDiv({ cls: "at-panel at-memo-empty" });
+      if (filteredJots.length === 0) {
+        const emp = feed.createDiv({ cls: "at-panel at-jot-empty" });
         emp.createEl("h4", {
           cls: "at-panel-title",
           text: isFiltered ? "No matching jots" : "No jots yet",
@@ -3135,10 +3135,10 @@ class AtelierJotsSettingsModal extends Modal {
             attr: { type: "button" },
           });
           clrB.addEventListener("click", () => {
-            this.memoQuery = "";
-            this.memoTag = "";
-            this.memoDate = "";
-            this.memoFilter = "all";
+            this.jotQuery = "";
+            this.jotTag = "";
+            this.jotDate = "";
+            this.jotFilter = "all";
             this.render({ preserveScroll: false });
           });
         } else {
@@ -3150,16 +3150,16 @@ class AtelierJotsSettingsModal extends Modal {
           startB.addEventListener("click", () => ta.focus());
         }
       } else {
-        const visibleLimit = Math.max(40, Number(this._memoLimit) || 40);
-        const visibleMemos = filteredMemos.slice(0, visibleLimit);
+        const visibleLimit = Math.max(40, Number(this._jotLimit) || 40);
+        const visibleJots = filteredJots.slice(0, visibleLimit);
 
-        for (const m of visibleMemos) {
-          const isEditing = this._editingMemoId === m.id;
-          const pendingPromo = this._getPendingMemoPromosMap().get(m.id) || null;
-          const isPulsed = Boolean(this._pulseMemoId && this._pulseMemoId === m.id);
-          if (isPulsed) this._pulseMemoId = "";
+        for (const m of visibleJots) {
+          const isEditing = this._editingJotId === m.id;
+          const pendingPromo = this._getPendingJotPromosMap().get(m.id) || null;
+          const isPulsed = Boolean(this._pulseJotId && this._pulseJotId === m.id);
+          if (isPulsed) this._pulseJotId = "";
           const cardCls = [
-            "at-memo-card",
+            "at-jot-card",
             m.pinned ? "is-pinned" : "",
             m.archived ? "is-archived" : "",
             isEditing ? "is-editing" : "",
@@ -3171,38 +3171,38 @@ class AtelierJotsSettingsModal extends Modal {
 
           const card = feed.createDiv({
             cls: cardCls,
-            attr: { "data-memo-id": m.id },
+            attr: { "data-jot-id": m.id },
           });
 
-          if (activeMemoLayout === "journal") {
-            const railStamp = this._formatMemoJournalRailStamp(m, todayStr);
-            const jRail = card.createDiv({ cls: "at-memo-journal-rail", attr: { "aria-hidden": "true" } });
-            jRail.createSpan({ cls: "at-memo-journal-node" });
-            const jStamp = jRail.createDiv({ cls: "at-memo-journal-stamp" });
-            jStamp.createSpan({ cls: "at-memo-journal-date", text: railStamp.dateLbl });
+          if (activeJotLayout === "journal") {
+            const railStamp = this._formatJotJournalRailStamp(m, todayStr);
+            const jRail = card.createDiv({ cls: "at-jot-journal-rail", attr: { "aria-hidden": "true" } });
+            jRail.createSpan({ cls: "at-jot-journal-node" });
+            const jStamp = jRail.createDiv({ cls: "at-jot-journal-stamp" });
+            jStamp.createSpan({ cls: "at-jot-journal-date", text: railStamp.dateLbl });
             if (railStamp.timeLbl) {
-              jStamp.createSpan({ cls: "at-memo-journal-time", text: railStamp.timeLbl });
+              jStamp.createSpan({ cls: "at-jot-journal-time", text: railStamp.timeLbl });
             }
           }
 
           if (pendingPromo) {
             const remMs = Math.max(200, pendingPromo.expiresAt - Date.now());
             const banner = card.createDiv({
-              cls: "at-memo-promo-banner",
+              cls: "at-jot-promo-banner",
               attr: { role: "status", "aria-live": "polite" },
             });
-            const bLeft = banner.createDiv({ cls: "at-memo-promo-left" });
+            const bLeft = banner.createDiv({ cls: "at-jot-promo-left" });
             mountAtIcon(bLeft, "task", { size: 13, accent: true });
             const cdSpan = bLeft.createSpan({
-              cls: "at-memo-promo-cd",
-              attr: { "data-memo-promo-countdown": "true" },
+              cls: "at-jot-promo-cd",
+              attr: { "data-jot-promo-countdown": "true" },
               text: `Moving to Tasks in ${Math.max(1, Math.ceil(remMs / 1000))}s…`,
             });
-            const bRight = banner.createDiv({ cls: "at-memo-promo-acts" });
+            const bRight = banner.createDiv({ cls: "at-jot-promo-acts" });
             const nowBtn = bRight.createEl("button", {
-              cls: "at-sec-link at-memo-promo-now",
+              cls: "at-sec-link at-jot-promo-now",
               text: "Move now",
-              attr: { type: "button", "data-memo-action": "commit-promo" },
+              attr: { type: "button", "data-jot-action": "commit-promo" },
             });
             nowBtn.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -3210,16 +3210,16 @@ class AtelierJotsSettingsModal extends Modal {
               pendingPromo.commitNow?.();
             });
             const cancelBtn = bRight.createEl("button", {
-              cls: "at-mini-btn active at-memo-promo-cancel",
+              cls: "at-mini-btn active at-jot-promo-cancel",
               text: "Cancel",
-              attr: { type: "button", "data-memo-action": "cancel-promo" },
+              attr: { type: "button", "data-jot-action": "cancel-promo" },
             });
             cancelBtn.addEventListener("click", (e) => {
               e.stopPropagation();
               pendingPromo.toastHandle?.close?.();
               pendingPromo.cancel?.();
             });
-            const progBar = banner.createDiv({ cls: "at-memo-promo-bar" });
+            const progBar = banner.createDiv({ cls: "at-jot-promo-bar" });
             progBar.style.setProperty("--at-promo-ms", `${remMs}ms`);
             const tickId = setInterval(() => {
               if (!cdSpan.isConnected || pendingPromo.cancelled || pendingPromo.finalized) {
@@ -3232,30 +3232,30 @@ class AtelierJotsSettingsModal extends Modal {
             this._registerCleanup?.(() => clearInterval(tickId));
           } else if (agendaEnabled && this._pendingPromoAskIds?.has(m.id)) {
             const askBanner = card.createDiv({
-              cls: "at-memo-promo-banner is-ask",
+              cls: "at-jot-promo-banner is-ask",
               attr: { role: "status", "aria-live": "polite" },
             });
-            const aLeft = askBanner.createDiv({ cls: "at-memo-promo-left" });
+            const aLeft = askBanner.createDiv({ cls: "at-jot-promo-left" });
             mountAtIcon(aLeft, "task", { size: 13, accent: true });
             aLeft.createSpan({
-              cls: "at-memo-promo-cd",
+              cls: "at-jot-promo-cd",
               text: m.checklistTotal > 0 ? "Checklist detected — promote to Task?" : "Task detected — promote to Task?",
             });
-            const aRight = askBanner.createDiv({ cls: "at-memo-promo-acts" });
+            const aRight = askBanner.createDiv({ cls: "at-jot-promo-acts" });
             const promBtn = aRight.createEl("button", {
-              cls: "at-sec-link at-memo-promo-now",
+              cls: "at-sec-link at-jot-promo-now",
               text: "Promote",
-              attr: { type: "button", "data-memo-action": "accept-promo-ask" },
+              attr: { type: "button", "data-jot-action": "accept-promo-ask" },
             });
             promBtn.addEventListener("click", (e) => {
               e.stopPropagation();
               this._pendingPromoAskIds?.delete(m.id);
-              this.promoteMemoToNativeTask(m);
+              this.promoteJotToNativeTask(m);
             });
             const keepBtn = aRight.createEl("button", {
-              cls: "at-mini-btn at-memo-promo-cancel",
+              cls: "at-mini-btn at-jot-promo-cancel",
               text: "Keep as Jot",
-              attr: { type: "button", "data-memo-action": "dismiss-promo-ask" },
+              attr: { type: "button", "data-jot-action": "dismiss-promo-ask" },
             });
             keepBtn.addEventListener("click", (e) => {
               e.stopPropagation();
@@ -3265,19 +3265,19 @@ class AtelierJotsSettingsModal extends Modal {
           }
 
           // Card Header: ONE compact single line — quiet timestamp + pin dot on left, sleek animated action capsule on right
-          const ch = card.createDiv({ cls: "at-memo-head" });
-          const chLeft = ch.createDiv({ cls: "at-memo-head-left" });
+          const ch = card.createDiv({ cls: "at-jot-head" });
+          const chLeft = ch.createDiv({ cls: "at-jot-head-left" });
 
           if (m.pinned) {
             chLeft.createSpan({
-              cls: "at-memo-pin-dot",
+              cls: "at-jot-pin-dot",
               attr: { title: "Pinned", "aria-label": "Pinned" },
             });
           }
 
           const tsBtn = chLeft.createEl("button", {
-            cls: "at-memo-ts",
-            text: this._formatMemoTimestamp(m.timestamp),
+            cls: "at-jot-ts",
+            text: this._formatJotTimestamp(m.timestamp),
             attr: {
               type: "button",
               title: `${m.timestamp} · Filter by ${m.date}`,
@@ -3285,14 +3285,14 @@ class AtelierJotsSettingsModal extends Modal {
           });
           tsBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            this.memoDate = this.memoDate === m.date ? "" : m.date;
+            this.jotDate = this.jotDate === m.date ? "" : m.date;
             this.render({ preserveScroll: false });
           });
 
           if (m.checklistTotal > 0) {
             const allDone = m.checklistDone >= m.checklistTotal;
             const chkPill = chLeft.createSpan({
-              cls: `at-memo-chk-pill${allDone ? " is-done" : ""}`,
+              cls: `at-jot-chk-pill${allDone ? " is-done" : ""}`,
               attr: { title: `${m.checklistDone} of ${m.checklistTotal} done` },
             });
             mountAtIcon(chkPill, "select-check", { size: 10.5, accent: allDone });
@@ -3302,70 +3302,70 @@ class AtelierJotsSettingsModal extends Modal {
           const expInfo = autoDeleteEnabled ? autoEval.byId?.get(m.id) : null;
           if (expInfo && !expInfo.protected && (expInfo.expired || expInfo.expiringSoon)) {
             const expBtn = chLeft.createEl("button", {
-              cls: `at-memo-exp-pill${expInfo.expired ? " is-expired" : ""}`,
+              cls: `at-jot-exp-pill${expInfo.expired ? " is-expired" : ""}`,
               text: expInfo.expired ? "Expired · Keep?" : `${expInfo.daysRemaining}d · Keep?`,
               attr: { type: "button", title: "Click to pin & protect from auto-delete" },
             });
             expBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              this.updateNativeMemo(m, { pinned: true }, { sound: "click", notice: "Pinned & protected from auto-delete" });
+              this.updateNativeJot(m, { pinned: true }, { sound: "click", notice: "Pinned & protected from auto-delete" });
             });
           }
 
-          const primaryAct = this._resolveMemoPrimaryAction(m, agendaEnabled);
+          const primaryAct = this._resolveJotPrimaryAction(m, agendaEnabled);
           const acts = ch.createDiv({
-            cls: "at-memo-card-actions",
+            cls: "at-jot-card-actions",
             attr: { role: "toolbar", "aria-label": "Jot actions" },
           });
 
-          const revealCapsule = acts.createDiv({ cls: "at-memo-reveal-capsule" });
+          const revealCapsule = acts.createDiv({ cls: "at-jot-reveal-capsule" });
 
           const runPrimary = () => {
-            this._closeMemoCardMenu();
+            this._closeJotCardMenu();
             if (primaryAct.kind === "task") {
-              this.promoteMemoToNativeTask(m);
+              this.promoteJotToNativeTask(m);
             } else if (primaryAct.kind === "note") {
-              this.promoteMemoToVaultNote(m);
+              this.promoteJotToVaultNote(m);
             } else {
-              this._editingMemoId = isEditing ? "" : m.id;
+              this._editingJotId = isEditing ? "" : m.id;
               this.render({ preserveScroll: true });
             }
           };
 
           const primaryBtn = revealCapsule.createEl("button", {
-            cls: `at-memo-act-btn is-smart-primary is-kind-${primaryAct.kind}${primaryAct.kind === "edit" && isEditing ? " active" : ""}`,
+            cls: `at-jot-act-btn is-smart-primary is-kind-${primaryAct.kind}${primaryAct.kind === "edit" && isEditing ? " active" : ""}`,
             attr: {
               type: "button",
               title: primaryAct.title,
               "aria-label": primaryAct.title,
-              "data-memo-action": primaryAct.actionName,
+              "data-jot-action": primaryAct.actionName,
             },
           });
           mountAtIcon(primaryBtn, primaryAct.icon, {
             size: 11.5,
             accent: primaryAct.kind === "task",
           });
-          primaryBtn.createSpan({ cls: "at-memo-act-lbl", text: primaryAct.label });
+          primaryBtn.createSpan({ cls: "at-jot-act-lbl", text: primaryAct.label });
           primaryBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             runPrimary();
           });
 
           const pinBtn = revealCapsule.createEl("button", {
-            cls: `at-memo-act-btn is-icon-only is-pin${m.pinned ? " active" : ""}`,
+            cls: `at-jot-act-btn is-icon-only is-pin${m.pinned ? " active" : ""}`,
             attr: {
               type: "button",
               title: m.pinned ? "Unpin jot" : "Pin jot",
               "aria-label": m.pinned ? "Unpin jot" : "Pin jot",
               "aria-pressed": m.pinned ? "true" : "false",
-              "data-memo-action": "pin",
+              "data-jot-action": "pin",
             },
           });
           mountAtIcon(pinBtn, "pin", { size: 12, accent: Boolean(m.pinned) });
           pinBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            this._closeMemoCardMenu();
-            this.updateNativeMemo(
+            this._closeJotCardMenu();
+            this.updateNativeJot(
               m,
               { pinned: !m.pinned },
               { sound: "click", notice: m.pinned ? "Unpinned" : "Pinned to top" }
@@ -3373,20 +3373,20 @@ class AtelierJotsSettingsModal extends Modal {
           });
 
           const moreBtn = acts.createEl("button", {
-            cls: "at-memo-act-btn is-icon-only is-more",
+            cls: "at-jot-act-btn is-icon-only is-more",
             attr: {
               type: "button",
               title: "More actions",
               "aria-label": "More jot actions",
               "aria-haspopup": "menu",
               "aria-expanded": "false",
-              "data-memo-action": "more",
+              "data-jot-action": "more",
             },
           });
           mountAtIcon(moreBtn, "more", { size: 13.5 });
           moreBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            this._openMemoCardMenu(moreBtn, card, m, {
+            this._openJotCardMenu(moreBtn, card, m, {
               agendaEnabled,
               isEditing,
               primaryKind: primaryAct.kind,
@@ -3395,22 +3395,22 @@ class AtelierJotsSettingsModal extends Modal {
 
           // Card Body or Inline Editor
           if (isEditing) {
-            const editWrap = card.createDiv({ cls: "at-memo-edit-wrap" });
+            const editWrap = card.createDiv({ cls: "at-jot-edit-wrap" });
             const editTa = editWrap.createEl("textarea", {
-              cls: "at-ed-textarea at-memo-ta",
+              cls: "at-ed-textarea at-jot-ta",
               attr: { rows: "4", "aria-label": "Edit jot" },
             });
             editTa.value = m.body || "";
 
-            const editRow = editWrap.createDiv({ cls: "at-memo-edit-foot" });
+            const editRow = editWrap.createDiv({ cls: "at-jot-edit-foot" });
             const cancelB = editRow.createEl("button", {
               cls: "at-mini-btn ghost",
               text: "Cancel",
-              attr: { type: "button", "data-memo-action": "cancel-edit" },
+              attr: { type: "button", "data-jot-action": "cancel-edit" },
             });
             const saveB = editRow.createEl("button", {
-              cls: "at-action-btn accent at-memo-save-btn",
-              attr: { type: "button", "data-memo-action": "save-edit" },
+              cls: "at-action-btn accent at-jot-save-btn",
+              attr: { type: "button", "data-jot-action": "save-edit" },
             });
             setAtButtonContent(saveB, "check", "Save", { size: 12 });
 
@@ -3420,14 +3420,14 @@ class AtelierJotsSettingsModal extends Modal {
                 new Notice("Jot cannot be empty.");
                 return;
               }
-              await this.updateNativeMemo(
+              await this.updateNativeJot(
                 m,
                 { body: nextVal },
                 { closeEdit: true, sound: "click", undoLabel: "Jot updated" }
               );
             };
             cancelB.addEventListener("click", () => {
-              this._editingMemoId = "";
+              this._editingJotId = "";
               this.render({ preserveScroll: true });
             });
             saveB.addEventListener("click", commitEdit);
@@ -3437,7 +3437,7 @@ class AtelierJotsSettingsModal extends Modal {
                 commitEdit();
               } else if (e.key === "Escape") {
                 e.preventDefault();
-                this._editingMemoId = "";
+                this._editingJotId = "";
                 this.render({ preserveScroll: true });
               }
             });
@@ -3448,20 +3448,20 @@ class AtelierJotsSettingsModal extends Modal {
               }
             }, 15);
           } else {
-            const bodyEl = card.createDiv({ cls: "at-memo-body is-editable-body" });
-            const isGrid = activeMemoLayout === "cards";
-            const content = isGrid ? bodyEl.createDiv({ cls: "at-memo-preview" }) : bodyEl;
-            this._renderMemoBodyDom(content, m);
+            const bodyEl = card.createDiv({ cls: "at-jot-body is-editable-body" });
+            const isGrid = activeJotLayout === "cards";
+            const content = isGrid ? bodyEl.createDiv({ cls: "at-jot-preview" }) : bodyEl;
+            this._renderJotBodyDom(content, m);
             const edit = () => {
-              this._closeMemoCardMenu();
-              this._editingMemoId = m.id;
+              this._closeJotCardMenu();
+              this._editingJotId = m.id;
               this.render({ preserveScroll: true });
             };
             const read = () => {
               const dialog = new Modal(this.app);
               dialog.setTitle("Jot");
-              const full = dialog.contentEl.createDiv({ cls: "at-memo-reader" });
-              this._renderMemoBodyDom(full, m);
+              const full = dialog.contentEl.createDiv({ cls: "at-jot-reader" });
+              this._renderJotBodyDom(full, m);
               dialog.contentEl.createEl("button", { text: "Edit jot" }).onclick = () => {
                 dialog.close();
                 edit();
@@ -3469,7 +3469,7 @@ class AtelierJotsSettingsModal extends Modal {
               dialog.open();
             };
             if (isGrid) {
-              const more = card.createEl("button", { cls: "at-memo-read-more", text: "Continue reading" });
+              const more = card.createEl("button", { cls: "at-jot-read-more", text: "Continue reading" });
               more.hidden = true;
               more.onclick = read;
               const observer = new ResizeObserver(() => {
@@ -3480,10 +3480,10 @@ class AtelierJotsSettingsModal extends Modal {
               observer.observe(content);
               observer.observe(bodyEl);
             }
-            this._renderMemoMediaGrid(card, m);
+            this._renderJotMediaGrid(card, m);
 
             const interactiveBodySel =
-              "button, a, input, textarea, select, label, pre, code, .at-memo-check-box, .at-memo-inline-tag, .at-memo-wikilink, .at-memo-link, .at-memo-media-tile";
+              "button, a, input, textarea, select, label, pre, code, .at-jot-check-box, .at-jot-inline-tag, .at-jot-wikilink, .at-jot-link, .at-jot-media-tile";
             const openBody = (ev) => {
               if (ev.defaultPrevented || ev.button !== 0) return;
               if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
@@ -3497,7 +3497,7 @@ class AtelierJotsSettingsModal extends Modal {
             bodyEl.addEventListener("click", openBody);
             card.addEventListener("dblclick", (ev) => {
               const t = ev.target && ev.target.nodeType === 1 ? ev.target : ev.target?.parentElement;
-              if (t && t.closest(`.at-memo-head, .at-memo-foot, .at-memo-promo-banner, ${interactiveBodySel}`)) return;
+              if (t && t.closest(`.at-jot-head, .at-jot-foot, .at-jot-promo-banner, ${interactiveBodySel}`)) return;
               if (bodyEl.classList.contains("is-truncated")) read();
               else edit();
             });
@@ -3505,7 +3505,7 @@ class AtelierJotsSettingsModal extends Modal {
 
           // Card Footer: deduplicated #tag pills (omit tags already rendered inline in the body!) + Calendar → + file link
           const renderedInlineTags = new Set(
-            Array.from(card.querySelectorAll(".at-memo-body .at-memo-inline-tag"))
+            Array.from(card.querySelectorAll(".at-jot-body .at-jot-inline-tag"))
               .map((el) => String(el.textContent || "").replace(/^#/, "").trim().toLowerCase())
               .filter(Boolean)
           );
@@ -3517,42 +3517,42 @@ class AtelierJotsSettingsModal extends Modal {
             .slice(0, 8);
           const hasFooterRight = Boolean((agendaEnabled && m.date) || m.filePath);
           if (footerTags.length > 0 || hasFooterRight) {
-            const foot = card.createDiv({ cls: "at-memo-foot" });
-            const tagsWrap = foot.createDiv({ cls: "at-memo-tags" });
+            const foot = card.createDiv({ cls: "at-jot-foot" });
+            const tagsWrap = foot.createDiv({ cls: "at-jot-tags" });
             for (const tg of footerTags) {
-              const isTagAct = String(this.memoTag || "").toLowerCase() === String(tg).toLowerCase();
+              const isTagAct = String(this.jotTag || "").toLowerCase() === String(tg).toLowerCase();
               const tb = tagsWrap.createEl("button", {
-                cls: `at-memo-tag${isTagAct ? " active" : ""}`,
+                cls: `at-jot-tag${isTagAct ? " active" : ""}`,
                 text: `#${tg}`,
                 attr: {
                   type: "button",
-                  "data-memo-tag": tg,
+                  "data-jot-tag": tg,
                   title: `Filter by #${tg}`,
                 },
               });
               tb.addEventListener("click", () => {
-                this.memoTag = isTagAct ? "" : tg;
+                this.jotTag = isTagAct ? "" : tg;
                 this.render({ preserveScroll: false });
               });
             }
-            const footRight = foot.createDiv({ cls: "at-memo-foot-right" });
+            const footRight = foot.createDiv({ cls: "at-jot-foot-right" });
             if (agendaEnabled && m.date) {
               const cardCalBtn = footRight.createEl("button", {
-                cls: "at-memo-cal-jump is-card",
+                cls: "at-jot-cal-jump is-card",
                 attr: {
                   type: "button",
-                  "data-action": "open-memo-date-calendar",
-                  "data-memo-date": m.date,
+                  "data-action": "open-jot-date-calendar",
+                  "data-jot-date": m.date,
                   title: `Open ${m.date} in Calendar`,
                 },
               });
               setAtButtonContent(cardCalBtn, "arrow-right", "Calendar", { iconPos: "right", size: 10.5 });
-              cardCalBtn.addEventListener("click", () => this.openMemoDateInCalendar(m.date));
+              cardCalBtn.addEventListener("click", () => this.openJotDateInCalendar(m.date));
             }
             if (m.filePath) {
               const fname = m.filePath.split("/").pop() || m.filePath;
               const fBtn = footRight.createEl("button", {
-                cls: "at-memo-file-link",
+                cls: "at-jot-file-link",
                 text: fname,
                 attr: { type: "button", title: `Open ${m.filePath}` },
               });
@@ -3561,47 +3561,47 @@ class AtelierJotsSettingsModal extends Modal {
           }
         }
 
-        if (filteredMemos.length > visibleMemos.length) {
-          const rem = filteredMemos.length - visibleMemos.length;
-          const moreWrap = feed.createDiv({ cls: "at-memo-load-more-wrap" });
+        if (filteredJots.length > visibleJots.length) {
+          const rem = filteredJots.length - visibleJots.length;
+          const moreWrap = feed.createDiv({ cls: "at-jot-load-more-wrap" });
           const moreBtn = moreWrap.createEl("button", {
             cls: "at-action-btn",
             text: `Load more (${rem})`,
             attr: { type: "button" },
           });
           moreBtn.addEventListener("click", () => {
-            this._memoLimit = visibleLimit + 40;
+            this._jotLimit = visibleLimit + 40;
             this.render({ preserveScroll: true });
           });
         }
       }
 
       // 4. RIGHT SIDEBAR RAIL
-      const rail = grid.createEl("aside", { cls: "at-memo-rail" });
+      const rail = grid.createEl("aside", { cls: "at-jot-rail" });
 
       // 4A. STATS STRIP
-      const statsStrip = rail.createDiv({ cls: "at-memo-stats" });
+      const statsStrip = rail.createDiv({ cls: "at-jot-stats" });
       const addStat = (val, label) => {
-        const box = statsStrip.createDiv({ cls: "at-memo-stat" });
-        box.createEl("strong", { cls: "at-memo-stat-val", text: String(val) });
-        box.createSpan({ cls: "at-memo-stat-lbl", text: label });
+        const box = statsStrip.createDiv({ cls: "at-jot-stat" });
+        box.createEl("strong", { cls: "at-jot-stat-val", text: String(val) });
+        box.createSpan({ cls: "at-jot-stat-lbl", text: label });
       };
-      addStat(heatmap.totalMemos, "Jots");
+      addStat(heatmap.totalJots, "Jots");
       addStat(heatmap.activeDays, "Days");
       addStat(`${heatmap.streakDays}d`, "Streak");
 
       // 4B. 12-WEEK ACTIVITY HEATMAP
-      const hmPanel = rail.createDiv({ cls: "at-memo-rail-card at-memo-heatmap-panel" });
-      const hmHead = hmPanel.createDiv({ cls: "at-memo-rail-head" });
+      const hmPanel = rail.createDiv({ cls: "at-jot-rail-card at-jot-heatmap-panel" });
+      const hmHead = hmPanel.createDiv({ cls: "at-jot-rail-head" });
       hmHead.createSpan({ cls: "at-panel-meta", text: "ACTIVITY" });
-      if (this.memoDate) {
+      if (this.jotDate) {
         const hmClear = hmHead.createEl("button", {
-          cls: "at-memo-rail-clear",
-          text: `${this.memoDate} ×`,
+          cls: "at-jot-rail-clear",
+          text: `${this.jotDate} ×`,
           attr: { type: "button", title: "Clear active day filter" },
         });
         hmClear.addEventListener("click", () => {
-          this.memoDate = "";
+          this.jotDate = "";
           this.render({ preserveScroll: false });
         });
       } else {
@@ -3609,14 +3609,14 @@ class AtelierJotsSettingsModal extends Modal {
       }
 
       const hmGrid = hmPanel.createDiv({
-        cls: "at-memo-heatmap",
+        cls: "at-jot-heatmap",
         attr: { role: "grid", "aria-label": "12-week jot activity heatmap" },
       });
       for (const day of heatmap.days) {
-        const isSel = this.memoDate === day.date;
+        const isSel = this.jotDate === day.date;
         const isToday = day.date === todayStr;
         const cell = hmGrid.createEl("button", {
-          cls: `at-memo-hm-cell${isSel ? " is-selected" : ""}${isToday ? " is-today" : ""}${day.count > 0 ? " has-memos" : ""}`,
+          cls: `at-jot-hm-cell${isSel ? " is-selected" : ""}${isToday ? " is-today" : ""}${day.count > 0 ? " has-jots" : ""}`,
           attr: {
             type: "button",
             "data-date": day.date,
@@ -3629,69 +3629,69 @@ class AtelierJotsSettingsModal extends Modal {
         });
         cell.addEventListener("click", () => {
           if (day.count === 0 && !isSel) return;
-          this.memoDate = isSel ? "" : day.date;
-          if (this.memoFilter === "archived") this.memoFilter = "all";
+          this.jotDate = isSel ? "" : day.date;
+          if (this.jotFilter === "archived") this.jotFilter = "all";
           this.plugin.playSound?.("click");
           this.render({ preserveScroll: false });
         });
       }
 
-      const hmLegend = hmPanel.createDiv({ cls: "at-memo-hm-legend" });
+      const hmLegend = hmPanel.createDiv({ cls: "at-jot-hm-legend" });
       hmLegend.createSpan({ text: "Less" });
-      const swWrap = hmLegend.createDiv({ cls: "at-memo-hm-swatches", attr: { "aria-hidden": "true" } });
+      const swWrap = hmLegend.createDiv({ cls: "at-jot-hm-swatches", attr: { "aria-hidden": "true" } });
       for (let lv = 0; lv <= 4; lv++) {
-        swWrap.createSpan({ cls: "at-memo-hm-swatch", attr: { "data-level": String(lv) } });
+        swWrap.createSpan({ cls: "at-jot-hm-swatch", attr: { "data-level": String(lv) } });
       }
       hmLegend.createSpan({ text: "More" });
 
-      if (agendaEnabled && this.memoDate) {
-        const selDate = this.memoDate;
+      if (agendaEnabled && this.jotDate) {
+        const selDate = this.jotDate;
         const sched = this._formatDateScheduleSummary(data, selDate);
-        const dayBar = hmPanel.createDiv({ cls: "at-memo-hm-day-bar" });
+        const dayBar = hmPanel.createDiv({ cls: "at-jot-hm-day-bar" });
         dayBar.createSpan({
-          cls: "at-memo-hm-day-meta",
+          cls: "at-jot-hm-day-meta",
           text: sched.label,
         });
         const railCalBtn = dayBar.createEl("button", {
-          cls: "at-memo-cal-jump is-rail",
+          cls: "at-jot-cal-jump is-rail",
           attr: {
             type: "button",
-            "data-action": "open-memo-date-calendar",
-            "data-memo-date": selDate,
+            "data-action": "open-jot-date-calendar",
+            "data-jot-date": selDate,
             title: `Open ${selDate} in Calendar`,
           },
         });
         setAtButtonContent(railCalBtn, "arrow-right", "Calendar", { iconPos: "right", size: 10.5 });
-        railCalBtn.addEventListener("click", () => this.openMemoDateInCalendar(selDate));
+        railCalBtn.addEventListener("click", () => this.openJotDateInCalendar(selDate));
       }
 
-      // 4C. DAILY RESURFACE / FLASHBACK CARD (hidden when < 2 active memos or disabled)
-      if (s.memosShowFlashback !== false && activeMemos.length >= 2) {
-        const pastPool = activeMemos.filter((m) => m.date !== todayStr);
-        const resurfacePool = pastPool.length > 0 ? pastPool : activeMemos;
+      // 4C. DAILY RESURFACE / FLASHBACK CARD (hidden when < 2 active jots or disabled)
+      if (s.jotsShowFlashback !== false && activeJots.length >= 2) {
+        const pastPool = activeJots.filter((m) => m.date !== todayStr);
+        const resurfacePool = pastPool.length > 0 ? pastPool : activeJots;
         const daySeed = Number(todayStr.replace(/-/g, "")) || 1;
-        const pickIdx = Math.abs(daySeed + (Number(this._memoReviewSeed) || 0)) % resurfacePool.length;
+        const pickIdx = Math.abs(daySeed + (Number(this._jotReviewSeed) || 0)) % resurfacePool.length;
         const picked = resurfacePool[pickIdx];
 
         if (picked) {
-          const resCard = rail.createDiv({ cls: "at-memo-rail-card at-memo-resurface" });
-          const resHead = resCard.createDiv({ cls: "at-memo-rail-head" });
-          const resTitle = resHead.createDiv({ cls: "at-memo-resurface-title" });
+          const resCard = rail.createDiv({ cls: "at-jot-rail-card at-jot-resurface" });
+          const resHead = resCard.createDiv({ cls: "at-jot-rail-head" });
+          const resTitle = resHead.createDiv({ cls: "at-jot-resurface-title" });
           mountAtIcon(resTitle, "history", { size: 11.5, accent: true });
           resTitle.createSpan({ cls: "at-panel-meta", text: "FLASHBACK" });
 
           const shufBtn = resHead.createEl("button", {
-            cls: "at-memo-shuffle-btn",
+            cls: "at-jot-shuffle-btn",
             attr: {
               type: "button",
-              "data-memo-action": "shuffle-resurface",
+              "data-jot-action": "shuffle-resurface",
               title: "Show another past jot",
               "aria-label": "Shuffle flashback jot",
             },
           });
           mountAtIcon(shufBtn, "repeat", { size: 11.5 });
           shufBtn.addEventListener("click", () => {
-            this._memoReviewSeed = (Number(this._memoReviewSeed) || 0) + 1;
+            this._jotReviewSeed = (Number(this._jotReviewSeed) || 0) + 1;
             this.plugin.playSound?.("click");
             this.render({ preserveScroll: true });
           });
@@ -3701,39 +3701,39 @@ class AtelierJotsSettingsModal extends Modal {
             .replace(/\s+/g, " ")
             .trim();
           const resBody = resCard.createEl("button", {
-            cls: "at-memo-resurface-body",
+            cls: "at-jot-resurface-body",
             attr: { type: "button", title: `Jump to ${picked.date}` },
           });
           resBody.createSpan({
-            cls: "at-memo-resurface-text",
+            cls: "at-jot-resurface-text",
             text: excerpt.slice(0, 180) + (excerpt.length > 180 ? "…" : ""),
           });
           resBody.addEventListener("click", () => {
-            this.memoDate = picked.date;
-            this.memoFilter = "all";
+            this.jotDate = picked.date;
+            this.jotFilter = "all";
             this.render({ preserveScroll: false });
           });
 
-          const resFoot = resCard.createDiv({ cls: "at-memo-resurface-foot" });
-          resFoot.createSpan({ cls: "at-memo-ts", text: this._formatMemoTimestamp(picked.timestamp) });
+          const resFoot = resCard.createDiv({ cls: "at-jot-resurface-foot" });
+          resFoot.createSpan({ cls: "at-jot-ts", text: this._formatJotTimestamp(picked.timestamp) });
           if (picked.tags && picked.tags.length > 0) {
-            resFoot.createSpan({ cls: "at-memo-resurface-tag", text: `#${picked.tags[0]}` });
+            resFoot.createSpan({ cls: "at-jot-resurface-tag", text: `#${picked.tags[0]}` });
           }
         }
       }
 
       // 4D. TAGS EXPLORER
-      const tagsPanel = rail.createDiv({ cls: "at-memo-rail-card at-memo-tags-panel" });
-      const tagsHead = tagsPanel.createDiv({ cls: "at-memo-rail-head" });
+      const tagsPanel = rail.createDiv({ cls: "at-jot-rail-card at-jot-tags-panel" });
+      const tagsHead = tagsPanel.createDiv({ cls: "at-jot-rail-head" });
       tagsHead.createSpan({ cls: "at-panel-meta", text: "TAGS" });
-      if (this.memoTag) {
+      if (this.jotTag) {
         const clrTag = tagsHead.createEl("button", {
-          cls: "at-memo-rail-clear",
+          cls: "at-jot-rail-clear",
           text: "Reset",
           attr: { type: "button" },
         });
         clrTag.addEventListener("click", () => {
-          this.memoTag = "";
+          this.jotTag = "";
           this.render({ preserveScroll: false });
         });
       } else {
@@ -3741,41 +3741,41 @@ class AtelierJotsSettingsModal extends Modal {
       }
 
       if (tagsSummary.length === 0) {
-        tagsPanel.createDiv({ cls: "at-memo-tags-empty", text: "Use #tags to organize" });
+        tagsPanel.createDiv({ cls: "at-jot-tags-empty", text: "Use #tags to organize" });
       } else {
-        const tagList = tagsPanel.createDiv({ cls: "at-memo-tags-list" });
+        const tagList = tagsPanel.createDiv({ cls: "at-jot-tags-list" });
         for (const item of tagsSummary.slice(0, 28)) {
-          const isAct = String(this.memoTag || "").toLowerCase() === item.tag;
+          const isAct = String(this.jotTag || "").toLowerCase() === item.tag;
           const tb = tagList.createEl("button", {
-            cls: `at-memo-tag-item${isAct ? " active" : ""}`,
+            cls: `at-jot-tag-item${isAct ? " active" : ""}`,
             attr: {
               type: "button",
-              "data-memo-tag": item.tag,
+              "data-jot-tag": item.tag,
               "aria-pressed": isAct ? "true" : "false",
               title: `Filter by #${item.tag} (${item.count})`,
             },
           });
-          tb.createSpan({ cls: "at-memo-tag-name", text: `#${item.tag}` });
-          tb.createSpan({ cls: "at-memo-tag-cnt", text: String(item.count) });
+          tb.createSpan({ cls: "at-jot-tag-name", text: `#${item.tag}` });
+          tb.createSpan({ cls: "at-jot-tag-cnt", text: String(item.count) });
           tb.addEventListener("click", () => {
-            this.memoTag = isAct ? "" : item.tag;
-            if (this.memoFilter === "archived") this.memoFilter = "all";
+            this.jotTag = isAct ? "" : item.tag;
+            if (this.jotFilter === "archived") this.jotFilter = "all";
             this.plugin.playSound?.("click");
             this.render({ preserveScroll: false });
           });
         }
       }
 
-      // 4E. ONE-CLICK LEGACY SNAPSHOT IMPORT (shown ONLY when unmigrated legacy memos exist!)
+      // 4E. ONE-CLICK LEGACY SNAPSHOT IMPORT (shown ONLY when unmigrated legacy jots exist!)
       if (legacyPlan && legacyPlan.newCount > 0) {
-        const legCard = rail.createDiv({ cls: "at-memo-rail-card at-memo-legacy-panel" });
-        const legHead = legCard.createDiv({ cls: "at-memo-rail-head" });
+        const legCard = rail.createDiv({ cls: "at-jot-rail-card at-jot-legacy-panel" });
+        const legHead = legCard.createDiv({ cls: "at-jot-rail-head" });
         legHead.createSpan({ cls: "at-panel-meta", text: "LEGACY SNAPSHOT" });
-        legHead.createSpan({ cls: "at-memo-legacy-cnt", text: String(legacyPlan.newCount) });
+        legHead.createSpan({ cls: "at-jot-legacy-cnt", text: String(legacyPlan.newCount) });
 
         const impBtn = legCard.createEl("button", {
-          cls: "at-action-btn accent at-memo-import-legacy-btn",
-          attr: { type: "button", "data-memo-action": "import-legacy" },
+          cls: "at-action-btn accent at-jot-import-legacy-btn",
+          attr: { type: "button", "data-jot-action": "import-legacy" },
         });
         setAtButtonContent(
           impBtn,
@@ -3786,7 +3786,7 @@ class AtelierJotsSettingsModal extends Modal {
         impBtn.addEventListener("click", async () => {
           impBtn.disabled = true;
           try {
-            await this.importLegacyMemosSnapshot(data);
+            await this.importLegacyJotsSnapshot(data);
           } finally {
             if (impBtn.isConnected) impBtn.disabled = false;
           }
@@ -3806,8 +3806,8 @@ class AtelierJotsSettingsModal extends Modal {
     }
   }
 
-  for (const k of Object.getOwnPropertyNames(_StudioMemosMethods.prototype)) {
-    if (k !== "constructor") AtelierStudioView.prototype[k] = _StudioMemosMethods.prototype[k];
+  for (const k of Object.getOwnPropertyNames(_StudioJotsMethods.prototype)) {
+    if (k !== "constructor") AtelierStudioView.prototype[k] = _StudioJotsMethods.prototype[k];
   }
 })();
 
@@ -4050,12 +4050,12 @@ function openAtelierStickyJotOverlay(plugin, opts = {}) {
     const list = Array.from(rawFiles || []).filter(Boolean);
     if (list.length === 0) return;
     const vp = typeof CORE?.getVaultPaths === "function" ? CORE.getVaultPaths(plugin.app, plugin.settings) : { mode: "para" };
-    const targetDir = vp.mode === "para" ? "3-resources/Media/Memos" : "Media/Memos";
+    const targetDir = vp.mode === "para" ? "3-resources/Media/Jots" : "Media/Jots";
     const embeds = [];
     for (const fObj of list) {
       try {
         if (typeof plugin.saveAttachedFileToVault === "function") {
-          const saved = await plugin.saveAttachedFileToVault(fObj, targetDir, { fallbackName: "memo-attachment" });
+          const saved = await plugin.saveAttachedFileToVault(fObj, targetDir, { fallbackName: "jot-attachment" });
           if (saved?.path) embeds.push(`![[${saved.path}]]`);
         }
       } catch (_) {}
@@ -4076,7 +4076,7 @@ function openAtelierStickyJotOverlay(plugin, opts = {}) {
   });
 
   mkTool("arrow-up-right", "", "Open Jots stream", () => {
-    plugin.activateStudioView?.("memos", true);
+    plugin.activateStudioView?.("jots", true);
   });
 
   foot.appendChild(tools);
@@ -4116,8 +4116,8 @@ function openAtelierStickyJotOverlay(plugin, opts = {}) {
     ta.style.height = `${Math.min(200, Math.max(72, ta.scrollHeight))}px`;
 
     const tags =
-      typeof CORE?.extractMemoTagsFromBody === "function"
-        ? CORE.extractMemoTagsFromBody(val)
+      typeof CORE?.extractJotTagsFromBody === "function"
+        ? CORE.extractJotTagsFromBody(val)
         : [];
     tagsRow.replaceChildren();
     if (tags.length > 0) {
@@ -4156,16 +4156,16 @@ function openAtelierStickyJotOverlay(plugin, opts = {}) {
           ? window.moment().format("HH:mm")
           : `${p2(nowD.getHours())}:${p2(nowD.getMinutes())}`;
       const monthKey = dateStr.slice(0, 7);
-      const memosDir =
-        String(plugin.settings?.nativeMemosPath || "0-planning/Memos")
+      const jotsDir =
+        String(plugin.settings?.nativeJotsPath || "0-planning/Jots")
           .replace(/\\/g, "/")
-          .replace(/^\/+|\/+$/g, "") || "0-planning/Memos";
-      const monthPath = `${memosDir}/${monthKey}.md`;
+          .replace(/^\/+|\/+$/g, "") || "0-planning/Jots";
+      const monthPath = `${jotsDir}/${monthKey}.md`;
       const id =
-        typeof CORE?.generateNativeMemoId === "function"
-          ? CORE.generateNativeMemoId()
+        typeof CORE?.generateNativeJotId === "function"
+          ? CORE.generateNativeJotId()
           : `m_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-      const memoObj = {
+      const jotObj = {
         id,
         timestamp: `${dateStr} ${timeStr}`,
         date: dateStr,
@@ -4176,17 +4176,17 @@ function openAtelierStickyJotOverlay(plugin, opts = {}) {
       };
 
       if (typeof plugin.ensureVaultFolder === "function") {
-        await plugin.ensureVaultFolder(memosDir);
+        await plugin.ensureVaultFolder(jotsDir);
       } else {
-        await plugin.app.vault.adapter.mkdir(memosDir).catch(() => {});
+        await plugin.app.vault.adapter.mkdir(jotsDir).catch(() => {});
       }
 
       const existingFile = plugin.app.vault.getAbstractFileByPath(monthPath);
       const prevRaw = existingFile ? await plugin.app.vault.read(existingFile).catch(() => "") : "";
       const nextRaw =
-        typeof CORE?.upsertNativeMemoInMarkdown === "function"
-          ? CORE.upsertNativeMemoInMarkdown(prevRaw, memoObj)
-          : `${prevRaw ? `${prevRaw.trimEnd()}\n\n` : ""}## ${memoObj.timestamp} <!-- memo:${id} pinned:${memoObj.pinned ? "true" : "false"} archived:false -->\n${rawText}\n`;
+        typeof CORE?.upsertNativeJotInMarkdown === "function"
+          ? CORE.upsertNativeJotInMarkdown(prevRaw, jotObj)
+          : `${prevRaw ? `${prevRaw.trimEnd()}\n\n` : ""}## ${jotObj.timestamp} <!-- jot:${id} pinned:${jotObj.pinned ? "true" : "false"} archived:false -->\n${rawText}\n`;
 
       plugin.recordSelfWrite?.(monthPath);
       if (!existingFile) {

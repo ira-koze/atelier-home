@@ -1,6 +1,6 @@
 /* ==========================================================================
-   THE ATELIER — Wave 11 Native Tasks (Full Planify) & Calendar Events-Only UI
-   (15-tasks-planify-native.css)
+   THE ATELIER — Wave 11 Native Tasks (Full TaskFeed) & Calendar Events-Only UI
+   (15-tasks-taskfeed-native.css)
    Invariants:
    - Zero unsupported pseudo-class selectors (cross-platform WebView safe)
    - Obsidian Noir + Warm Parchment .theme-light parity
@@ -9,18 +9,18 @@
    ========================================================================== */
 
 /* ---------- 0. SPLIT-PANE & PANEL OVERFLOW GUARD (960x840 + CONTAINER) ---------- */
-.atelier-studio-root .at-planify-layout > .at-panel {
+.atelier-studio-root .at-taskfeed-layout > .at-panel {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-.atelier-studio-root .at-planify-layout .at-panel-top {
+.atelier-studio-root .at-taskfeed-layout .at-panel-top {
   min-width: 0;
   max-width: 100%;
 }
 
-.atelier-studio-root .at-planify-layout .at-panel .at-panel-head {
+.atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head {
   flex-wrap: wrap;
   align-items: center;
   row-gap: 8px;
@@ -29,7 +29,7 @@
   max-width: 100%;
 }
 
-.atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+.atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
   flex: 1 1 auto;
   flex-shrink: 1;
   flex-wrap: wrap;
@@ -39,13 +39,13 @@
   gap: 6px;
 }
 
-.atelier-studio-root .at-planify-layout .at-panel .at-panel-head input.at-task-filter-inp {
+.atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head input.at-task-filter-inp {
   max-width: 100%;
   flex-shrink: 1;
 }
 
 @media (max-width: 1160px) {
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
     flex: 1 1 100%;
     flex-shrink: 1;
     flex-wrap: wrap;
@@ -57,7 +57,7 @@
 }
 
 @container at-studio (max-width: 1160px) {
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
     flex: 1 1 100%;
     flex-shrink: 1;
     flex-wrap: wrap;
@@ -427,7 +427,7 @@
   border-top: 1px solid var(--at-border);
 }
 
-.atelier-studio-root .at-migrate-planify-btn {
+.atelier-studio-root .at-migrate-taskfeed-btn {
   appearance: none;
   width: 100%;
   display: inline-flex;
@@ -447,13 +447,13 @@
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-.atelier-studio-root .at-migrate-planify-btn:hover {
+.atelier-studio-root .at-migrate-taskfeed-btn:hover {
   background: color-mix(in srgb, var(--at-accent) 18%, var(--at-surface-2));
   border-color: color-mix(in srgb, var(--at-accent) 58%, transparent);
   transform: translateY(-1px);
 }
 
-/* ---------- 4. INLINE SECTIONS (###) & PLANIFY KANBAN BOARD VIEW ---------- */
+/* ---------- 4. INLINE SECTIONS (###) & TASKFEED KANBAN BOARD VIEW ---------- */
 .atelier-studio-root .at-new-section-bar {
   display: flex;
   align-items: center;
@@ -581,7 +581,7 @@
   min-width: 112px;
 }
 
-/* ---------- 6. NATIVE <dialog> (SAFE PLANIFY MIGRATION & SAVED FILTERS) ---------- */
+/* ---------- 6. NATIVE <dialog> (SAFE TASKFEED MIGRATION & SAVED FILTERS) ---------- */
 dialog.at-native-task-dialog {
   --at-accent: #d9844e;
   --interactive-accent: #d9844e;
@@ -755,7 +755,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   outline-offset: 2px;
 }
 
-/* Planify Migration Dry-Run Preview */
+/* TaskFeed Migration Dry-Run Preview */
   .at-mig-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -945,7 +945,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   color: #3d2286;
 }
 
-.theme-light .atelier-studio-root .at-migrate-planify-btn {
+.theme-light .atelier-studio-root .at-migrate-taskfeed-btn {
   background: rgba(192, 106, 52, 0.11);
   border-color: rgba(192, 106, 52, 0.36);
   color: #8f461a;
@@ -1329,7 +1329,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   background: rgba(244, 238, 228, 0.06);
 }
 
-/* Planify Inline Expandable Task Card (Accordion — Zero Modal Bounce!) */
+/* TaskFeed Inline Expandable Task Card (Accordion — Zero Modal Bounce!) */
 
 .atelier-studio-root .at-inline-ed-title,
 .atelier-studio-root .at-composer-title {
@@ -1593,7 +1593,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   filter: brightness(1.08);
 }
 
-/* Planify Inline Composer Card + Keep Adding */
+/* TaskFeed Inline Composer Card + Keep Adding */
 
 .atelier-studio-root .at-composer-keep-wrap {
   display: inline-flex;
@@ -1613,7 +1613,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 }
 
 /* Tactile Drag-and-Drop Copper Ring Feedback (Sidebar & Subtask Nesting) */
-.atelier-studio-root .at-planify-nav.drag-over {
+.atelier-studio-root .at-taskfeed-nav.drag-over {
   background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
   box-shadow: inset 0 0 0 1.5px var(--at-accent, #d9844e);
   color: var(--at-ink, #f4f0e8);
@@ -1625,7 +1625,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   border-radius: 10px;
 }
 
-/* Two-Way Calendar <-> Native Memos & Tasks Quick-Jot + Month Grid & Agenda Ergonomics */
+/* Two-Way Calendar <-> Native Jots & Tasks Quick-Jot + Month Grid & Agenda Ergonomics */
 .atelier-studio-root .at-cal-layout {
   align-items: start;
   padding-bottom: 32px;
@@ -1673,7 +1673,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   padding: 1.5px 5px;
 }
 
-  .atelier-studio-root .at-cal-memos-block {
+  .atelier-studio-root .at-cal-jots-block {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1684,26 +1684,26 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
     min-width: 0;
   }
 
-  .atelier-studio-root .at-cal-memos-head {
+  .atelier-studio-root .at-cal-jots-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .atelier-studio-root .at-cal-memos-title-wrap {
+  .atelier-studio-root .at-cal-jots-title-wrap {
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
 
-  .atelier-studio-root .at-cal-memos-list {
+  .atelier-studio-root .at-cal-jots-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-.atelier-studio-root .at-cal-memo-card {
+.atelier-studio-root .at-cal-jot-card {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1714,16 +1714,16 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   min-width: 0;
 }
 
-.atelier-studio-root .at-cal-memo-card.is-pinned {
+.atelier-studio-root .at-cal-jot-card.is-pinned {
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, transparent);
 }
 
-  .atelier-studio-root .at-cal-memo-pin {
+  .atelier-studio-root .at-cal-jot-pin {
     color: var(--at-accent, #d9844e);
     font-weight: 600;
   }
 
-  .atelier-studio-root .at-cal-memo-body {
+  .atelier-studio-root .at-cal-jot-body {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -1733,18 +1733,18 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
     word-break: break-word;
   }
 
-  .atelier-studio-root .at-cal-memo-chk-row {
+  .atelier-studio-root .at-cal-jot-chk-row {
     display: flex;
     align-items: flex-start;
     gap: 7px;
   }
 
-  .atelier-studio-root .at-cal-memo-chk-row.is-done .at-cal-memo-chk-txt {
+  .atelier-studio-root .at-cal-jot-chk-row.is-done .at-cal-jot-chk-txt {
     text-decoration: line-through;
     opacity: 0.55;
   }
 
-.atelier-studio-root .at-cal-memo-chk {
+.atelier-studio-root .at-cal-jot-chk {
   width: 15px;
   height: 15px;
   min-width: 15px;
@@ -1753,7 +1753,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   margin-top: 2px;
 }
 
-  .atelier-studio-root .at-cal-memo-tags {
+  .atelier-studio-root .at-cal-jot-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
@@ -1970,7 +1970,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   color: #ffffff;
 }
 
-.theme-light .atelier-studio-root .at-cal-memo-card,
+.theme-light .atelier-studio-root .at-cal-jot-card,
 .theme-light .atelier-studio-root .at-tasks-quickjot-bar {
   background: #f7f3ec;
   border-color: rgba(34, 30, 26, 0.11);
@@ -1993,7 +1993,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   min-width: 0;
 }
 
-.atelier-studio-root .at-side-proj-row-main > .at-planify-nav {
+.atelier-studio-root .at-side-proj-row-main > .at-taskfeed-nav {
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -2788,7 +2788,7 @@ dialog.at-frames-drawer .at-frame-ed-add-row {
 }
 
 /* ---------- 7d. WAVE 14 — SIDEBAR FOOTER + NEW LIST, PINNED BAND, ATTACHMENTS, ACTIONS & DEADLINES ---------- */
-.atelier-studio-root .at-planify-sidebar {
+.atelier-studio-root .at-taskfeed-sidebar {
   scroll-padding-bottom: 56px;
 }
 
@@ -3436,7 +3436,7 @@ dialog.at-frames-drawer .at-frame-ed-add-row {
   .atelier-studio-root .at-filter-pill,
   .atelier-studio-root .at-side-new-list-btn,
   .atelier-studio-root .at-side-footer-new-list,
-  .atelier-studio-root .at-migrate-planify-btn,
+  .atelier-studio-root .at-migrate-taskfeed-btn,
   .atelier-studio-root .at-inline-ed-pill,
   .atelier-studio-root .at-inline-ed-act-btn {
     min-height: 36px;
@@ -3549,7 +3549,7 @@ body.theme-light .at-task-color-swatch.is-active {
   .atelier-studio-root .at-task-tag-pill,
   .atelier-studio-root .at-side-new-list-btn,
   .atelier-studio-root .at-side-footer-new-list,
-  .atelier-studio-root .at-migrate-planify-btn,
+  .atelier-studio-root .at-migrate-taskfeed-btn,
   .atelier-studio-root .at-board-col,
   .atelier-studio-root .at-board-card,
   .atelier-studio-root .at-vp-row,

@@ -2022,7 +2022,7 @@
     display: none;
   }
 
-  .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-planify-nav,
+  .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-taskfeed-nav,
   .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-shelf-nav {
     width: auto !important;
     flex: 0 0 auto;
@@ -2105,7 +2105,7 @@
     display: none;
   }
 
-  .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-planify-nav,
+  .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-taskfeed-nav,
   .atelier-studio-root .at-books-sidebar .at-shelf-group-body .at-shelf-nav {
     width: auto !important;
     flex: 0 0 auto;

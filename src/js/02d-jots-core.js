@@ -1,17 +1,17 @@
 /* ==========================================================================
-   MEMOS WAVE 11 PURE CORE — 100% Obsidian-Native Memos App
-   Canonical Monthly Markdown Storage (0-planning/Memos/YYYY-MM.md),
+   JOTS WAVE 11 PURE CORE — 100% Obsidian-Native Jots App
+   Canonical Monthly Markdown Storage (0-planning/Jots/YYYY-MM.md),
    Immutable Upsert/Delete/Checklist Toggle, Filtering, 12-Week Activity
    Heatmap, Tag Explorer Summary & Non-Destructive Legacy Snapshot Migration
    ========================================================================== */
 
-(function extendCoreWithNativeMemos() {
+(function extendCoreWithNativeJots() {
   const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-  const MEMO_H2_RE =
-    /^##\s+(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{1,2}:\d{2})(?::\d{2})?)?\s*(?:<!--\s*memo:([^\s>]+)([^>]*)-->)?\s*$/i;
-  const MEMO_LEGACY_H3_RE =
-    /^###\s+(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{1,2}:\d{2})(?::\d{2})?)?(?:\s*·\s*(.+?))?(?:\s*%%memo:([^%]+)%%)?\s*$/;
-  const MEMO_CHECKBOX_RE = /^(\s*[-*]\s*)\[([ xX])\](\s+.*)$/;
+  const JOT_H2_RE =
+    /^##\s+(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{1,2}:\d{2})(?::\d{2})?)?\s*(?:<!--\s*jot:([^\s>]+)([^>]*)-->)?\s*$/i;
+  const JOT_LEGACY_H3_RE =
+    /^###\s+(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{1,2}:\d{2})(?::\d{2})?)?(?:\s*·\s*(.+?))?(?:\s*%%jot:([^%]+)%%)?\s*$/;
+  const JOT_CHECKBOX_RE = /^(\s*[-*]\s*)\[([ xX])\](\s+.*)$/;
   const CODE_FENCE_RE = /^\s*(```|~~~)/;
 
   function isValidIsoDate(s) {
@@ -67,17 +67,17 @@
     return { date, time, timestamp: `${date} ${time}` };
   }
 
-  function normalizeMemoTimestamp(memo = {}) {
-    const rawTs = String(memo.timestamp || memo.ts || "").trim();
+  function normalizeJotTimestamp(jot = {}) {
+    const rawTs = String(jot.timestamp || jot.ts || "").trim();
     const tsM = rawTs.match(/^(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{1,2}:\d{2}))?/);
     if (tsM && isValidIsoDate(tsM[1])) {
       const date = tsM[1];
-      const time = normalizeTime(tsM[2] || memo.time || "00:00");
+      const time = normalizeTime(tsM[2] || jot.time || "00:00");
       return { date, time, timestamp: `${date} ${time}` };
     }
-    if (isValidIsoDate(memo.date)) {
-      const date = String(memo.date).trim();
-      const time = normalizeTime(memo.time || "00:00");
+    if (isValidIsoDate(jot.date)) {
+      const date = String(jot.date).trim();
+      const time = normalizeTime(jot.time || "00:00");
       return { date, time, timestamp: `${date} ${time}` };
     }
     return nowLocalTimestamp();
@@ -120,7 +120,7 @@
       .replace(/%%[\s\S]*?%%/g, " ");
   }
 
-  function extractMemoTagsFromBody(body = "") {
+  function extractJotTagsFromBody(body = "") {
     const clean = stripCodeAndUrls(body);
     const matches = clean.match(/(?:^|[\s([{"'])#([^\s#.,;:!?()[\]{}"'`]+)/g) || [];
     const raw = [];
@@ -145,7 +145,7 @@
     return out;
   }
 
-  function extractMemoAttachmentsFromBody(body = "") {
+  function extractJotAttachmentsFromBody(body = "") {
     const lines = String(body || "").replace(/\r\n/g, "\n").split("\n");
     const kept = [];
     let inFence = false;
@@ -180,7 +180,7 @@
     return out;
   }
 
-  function countMemoChecklist(body = "") {
+  function countJotChecklist(body = "") {
     const lines = String(body || "").replace(/\r\n/g, "\n").split("\n");
     let total = 0;
     let done = 0;
@@ -199,7 +199,7 @@
         continue;
       }
       if (inFence) continue;
-      const cm = ln.match(MEMO_CHECKBOX_RE);
+      const cm = ln.match(JOT_CHECKBOX_RE);
       if (cm) {
         total += 1;
         if (cm[2].toLowerCase() === "x") done += 1;
@@ -218,7 +218,7 @@
     };
   }
 
-  function scanNativeMemoBlocks(mdText = "") {
+  function scanNativeJotBlocks(mdText = "") {
     const src = String(mdText || "").replace(/\r\n/g, "\n");
     const lines = src.split("\n");
     let lineIdx = 0;
@@ -235,7 +235,7 @@
       }
     }
 
-    // 2. Scan memo blocks (tracking code fences so ## inside code blocks never split a memo)
+    // 2. Scan jot blocks (tracking code fences so ## inside code blocks never split a jot)
     const blocks = [];
     let cur = null;
     let inFence = false;
@@ -282,7 +282,7 @@
         if (inFence) continue;
       }
 
-      const h2 = ln.match(MEMO_H2_RE);
+      const h2 = ln.match(JOT_H2_RE);
       if (h2 && isValidIsoDate(h2[1])) {
         if (blocks.length === 0 && !cur) preambleEndLine = i;
         flush(i);
@@ -303,7 +303,7 @@
         continue;
       }
 
-      const h3 = ln.match(MEMO_LEGACY_H3_RE);
+      const h3 = ln.match(JOT_LEGACY_H3_RE);
       if (h3 && isValidIsoDate(h3[1])) {
         if (blocks.length === 0 && !cur) preambleEndLine = i;
         flush(i);
@@ -340,11 +340,11 @@
       "---",
       "cssclasses:",
       "  - atelier-note",
-      "type: memos",
+      "type: jots",
       `month: "${cleanMonth}"`,
       "---",
       "",
-      `# Memos · ${cleanMonth}`,
+      `# Jots · ${cleanMonth}`,
     ].join("\n");
   }
 
@@ -359,22 +359,22 @@
   }
 
   Object.assign(CORE, {
-    extractMemoTagsFromBody,
-    generateNativeMemoId() {
+    extractJotTagsFromBody,
+    generateNativeJotId() {
       const tsPart = Date.now().toString(36);
       const randPart = Math.random().toString(36).slice(2, 6).padEnd(4, "0");
       return `m_${tsPart}${randPart}`;
     },
 
-    parseNativeMemosMarkdown(mdText = "", filePath = "") {
-      const { blocks } = scanNativeMemoBlocks(mdText);
+    parseNativeJotsMarkdown(mdText = "", filePath = "") {
+      const { blocks } = scanNativeJotBlocks(mdText);
       const pathStr = String(filePath || "");
       const out = [];
       for (const blk of blocks) {
         if (!blk.body) continue;
-        const tags = extractMemoTagsFromBody(blk.body);
-        const attachments = extractMemoAttachmentsFromBody(blk.body);
-        const { checklistTotal, checklistDone } = countMemoChecklist(blk.body);
+        const tags = extractJotTagsFromBody(blk.body);
+        const attachments = extractJotAttachmentsFromBody(blk.body);
+        const { checklistTotal, checklistDone } = countJotChecklist(blk.body);
         out.push({
           id: blk.id,
           timestamp: blk.timestamp,
@@ -393,29 +393,29 @@
       return out;
     },
 
-    formatNativeMemoBlock(memo = {}) {
-      const obj = memo && typeof memo === "object" ? memo : {};
-      const id = String(obj.id || "").trim() || CORE.generateNativeMemoId();
-      const { timestamp } = normalizeMemoTimestamp(obj);
+    formatNativeJotBlock(jot = {}) {
+      const obj = jot && typeof jot === "object" ? jot : {};
+      const id = String(obj.id || "").trim() || CORE.generateNativeJotId();
+      const { timestamp } = normalizeJotTimestamp(obj);
       const pinned = Boolean(obj.pinned);
       const archived = Boolean(obj.archived);
       const cleanBody = String(obj.body ?? obj.text ?? "")
         .replace(/\r\n/g, "\n")
         .trim();
-      const header = `## ${timestamp} <!-- memo:${id} pinned:${pinned ? "true" : "false"} archived:${archived ? "true" : "false"} -->`;
+      const header = `## ${timestamp} <!-- jot:${id} pinned:${pinned ? "true" : "false"} archived:${archived ? "true" : "false"} -->`;
       return cleanBody ? `${header}\n${cleanBody}` : header;
     },
 
-    upsertNativeMemoInMarkdown(mdText = "", memo = {}) {
-      const obj = memo && typeof memo === "object" ? memo : {};
-      const id = String(obj.id || "").trim() || CORE.generateNativeMemoId();
-      const tsInfo = normalizeMemoTimestamp(obj);
+    upsertNativeJotInMarkdown(mdText = "", jot = {}) {
+      const obj = jot && typeof jot === "object" ? jot : {};
+      const id = String(obj.id || "").trim() || CORE.generateNativeJotId();
+      const tsInfo = normalizeJotTimestamp(obj);
       const cleanBody = String(obj.body ?? obj.text ?? "")
         .replace(/\r\n/g, "\n")
         .trim();
       if (!cleanBody) return String(mdText || "");
 
-      const normalizedMemo = {
+      const normalizedJot = {
         id,
         timestamp: tsInfo.timestamp,
         date: tsInfo.date,
@@ -424,7 +424,7 @@
         pinned: Boolean(obj.pinned),
         archived: Boolean(obj.archived),
       };
-      const formatted = CORE.formatNativeMemoBlock(normalizedMemo);
+      const formatted = CORE.formatNativeJotBlock(normalizedJot);
       const rawSrc = String(mdText || "").replace(/\r\n/g, "\n");
 
       if (!rawSrc.trim()) {
@@ -432,10 +432,10 @@
         return `${preamble}\n\n${formatted}\n`;
       }
 
-      const { lines, blocks, preambleEndLine } = scanNativeMemoBlocks(rawSrc);
+      const { lines, blocks, preambleEndLine } = scanNativeJotBlocks(rawSrc);
       const formattedLines = formatted.split("\n");
 
-      // In-place update when memo.id already exists
+      // In-place update when jot.id already exists
       const existing = blocks.find((b) => b.id === id);
       if (existing) {
         const nextLines = [
@@ -446,7 +446,7 @@
         return `${nextLines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\n*$/, "")}\n`;
       }
 
-      // Insert newest-first (before the first existing block whose timestamp <= new memo timestamp)
+      // Insert newest-first (before the first existing block whose timestamp <= new jot timestamp)
       if (blocks.length === 0) {
         const prefix = rawSrc.replace(/\n*$/, "");
         return `${prefix}\n\n${formatted}\n`;
@@ -469,13 +469,13 @@
       return `${parts.join("\n\n").replace(/\n{3,}/g, "\n\n").replace(/\n*$/, "")}\n`;
     },
 
-    deleteNativeMemoInMarkdown(mdText = "", memoId = "") {
+    deleteNativeJotInMarkdown(mdText = "", jotId = "") {
       const rawSrc = String(mdText || "").replace(/\r\n/g, "\n");
-      const targetId = typeof memoId === "object" && memoId ? String(memoId.id || "").trim() : String(memoId || "").trim();
+      const targetId = typeof jotId === "object" && jotId ? String(jotId.id || "").trim() : String(jotId || "").trim();
       if (!targetId || !rawSrc.trim()) {
         return { markdown: rawSrc, removed: false };
       }
-      const { lines, blocks } = scanNativeMemoBlocks(rawSrc);
+      const { lines, blocks } = scanNativeJotBlocks(rawSrc);
       const target = blocks.find((b) => b.id === targetId);
       if (!target) {
         return { markdown: rawSrc, removed: false };
@@ -496,15 +496,15 @@
       };
     },
 
-    toggleMemoChecklistLine(mdText = "", memoId = "", checkboxIndex = 0) {
+    toggleJotChecklistLine(mdText = "", jotId = "", checkboxIndex = 0) {
       const rawSrc = String(mdText || "").replace(/\r\n/g, "\n");
-      const targetId = typeof memoId === "object" && memoId ? String(memoId.id || "").trim() : String(memoId || "").trim();
+      const targetId = typeof jotId === "object" && jotId ? String(jotId.id || "").trim() : String(jotId || "").trim();
       const targetIdx = Number(checkboxIndex);
       if (!targetId || !Number.isInteger(targetIdx) || targetIdx < 0 || !rawSrc.trim()) {
         return rawSrc;
       }
 
-      const { lines, blocks } = scanNativeMemoBlocks(rawSrc);
+      const { lines, blocks } = scanNativeJotBlocks(rawSrc);
       const target = blocks.find((b) => b.id === targetId);
       if (!target) return rawSrc;
 
@@ -527,7 +527,7 @@
           continue;
         }
         if (inFence) continue;
-        const cm = ln.match(MEMO_CHECKBOX_RE);
+        const cm = ln.match(JOT_CHECKBOX_RE);
         if (!cm) continue;
         if (cbCount === targetIdx) {
           const nextState = cm[2].toLowerCase() === "x" ? " " : "x";
@@ -541,8 +541,8 @@
       return changed ? lines.join("\n") : rawSrc;
     },
 
-    filterNativeMemos(memos = [], opts = {}) {
-      const list = Array.isArray(memos) ? memos : [];
+    filterNativeJots(jots = [], opts = {}) {
+      const list = Array.isArray(jots) ? jots : [];
       const cfg = opts && typeof opts === "object" ? opts : {};
       const rawView = String(cfg.view || "all").trim().toLowerCase();
       const view = rawView === "checklists" ? "tasks" : rawView || "all";
@@ -629,17 +629,17 @@
       return filtered;
     },
 
-    buildMemoActivityHeatmap(memos = [], endDateIso = "", weeks = 12) {
+    buildJotActivityHeatmap(jots = [], endDateIso = "", weeks = 12) {
       const safeWeeks = Math.max(1, Math.min(52, Math.floor(Number(weeks) || 12)));
       const endDate = isValidIsoDate(endDateIso) ? String(endDateIso).trim() : nowLocalTimestamp().date;
-      const list = Array.isArray(memos) ? memos : [];
+      const list = Array.isArray(jots) ? jots : [];
 
       const countByDate = new Map();
-      let totalMemos = 0;
+      let totalJots = 0;
 
       for (const m of list) {
         if (!m || typeof m !== "object" || m.archived) continue;
-        totalMemos += 1;
+        totalJots += 1;
         const d = isValidIsoDate(m.date)
           ? String(m.date).trim()
           : isValidIsoDate(String(m.timestamp || "").slice(0, 10))
@@ -672,7 +672,7 @@
         });
       }
 
-      // Compute current writing streak ending on endDate (with 1-day grace if endDate has no memo yet)
+      // Compute current writing streak ending on endDate (with 1-day grace if endDate has no jot yet)
       let streakDays = 0;
       let cursor = endDate;
       if ((countByDate.get(cursor) || 0) === 0) {
@@ -691,23 +691,23 @@
       return {
         weeks: safeWeeks,
         days,
-        totalMemos,
+        totalJots,
         activeDays,
         streakDays,
       };
     },
 
-    extractMemoTagsSummary(memos = []) {
-      const list = Array.isArray(memos) ? memos : [];
+    extractJotTagsSummary(jots = []) {
+      const list = Array.isArray(jots) ? jots : [];
       const counts = new Map();
       for (const m of list) {
         if (!m || typeof m !== "object" || m.archived) continue;
-        const mTags = Array.isArray(m.tags) ? m.tags : extractMemoTagsFromBody(m.body || "");
-        const seenInMemo = new Set();
+        const mTags = Array.isArray(m.tags) ? m.tags : extractJotTagsFromBody(m.body || "");
+        const seenInJot = new Set();
         for (const rawTag of mTags) {
           const clean = String(rawTag || "").trim().replace(/^#+/, "").toLowerCase();
-          if (!clean || seenInMemo.has(clean)) continue;
-          seenInMemo.add(clean);
+          if (!clean || seenInJot.has(clean)) continue;
+          seenInJot.add(clean);
           counts.set(clean, (counts.get(clean) || 0) + 1);
         }
       }
@@ -716,9 +716,9 @@
         .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
     },
 
-    planLegacyMemosMigration(snapshotMd = "", existingMemos = []) {
+    planLegacyJotsMigration(snapshotMd = "", existingJots = []) {
       const src = String(snapshotMd || "").replace(/\r\n/g, "\n");
-      const existing = Array.isArray(existingMemos) ? existingMemos : [];
+      const existing = Array.isArray(existingJots) ? existingJots : [];
 
       const existingIds = new Set();
       const existingFingerprints = new Set();
@@ -731,14 +731,14 @@
         if (fp !== "|") existingFingerprints.add(fp);
       }
 
-      // Collect candidates from both legacy Memos-Stream/Snapshot parser AND H2 blocks
+      // Collect candidates from both legacy Jots-Stream/Snapshot parser AND H2 blocks
       const candidates = [];
-      const legacyParsed = typeof CORE.parseMemosMarkdown === "function" ? CORE.parseMemosMarkdown(src) : [];
+      const legacyParsed = typeof CORE.parseJotsMarkdown === "function" ? CORE.parseJotsMarkdown(src) : [];
       for (const lm of legacyParsed) {
         if (!lm || !String(lm.text || "").trim()) continue;
-        const tsInfo = normalizeMemoTimestamp({ ts: lm.ts });
+        const tsInfo = normalizeJotTimestamp({ ts: lm.ts });
         const rawId = String(lm.id || "").trim();
-        const isGenericId = !rawId || /^memo-\d+$/i.test(rawId);
+        const isGenericId = !rawId || /^jot-\d+$/i.test(rawId);
         const body = String(lm.text || "").trim();
         const stableId = isGenericId
           ? `m_leg_${simpleHash(`${tsInfo.timestamp}|${body.slice(0, 100)}`)}`
@@ -753,8 +753,8 @@
         });
       }
 
-      // Also tolerate H2 legacy snapshots if parseMemosMarkdown found nothing or missed H2 entries
-      const h2Parsed = CORE.parseNativeMemosMarkdown(src, "");
+      // Also tolerate H2 legacy snapshots if parseJotsMarkdown found nothing or missed H2 entries
+      const h2Parsed = CORE.parseNativeJotsMarkdown(src, "");
       for (const hm of h2Parsed) {
         if (!hm || !String(hm.body || "").trim()) continue;
         candidates.push({
@@ -773,7 +773,7 @@
       let totalLegacy = 0;
       let skippedExisting = 0;
       const byMonth = {};
-      const memos = [];
+      const jots = [];
 
       for (const cand of candidates) {
         const body = String(cand.body || "").trim();
@@ -788,16 +788,16 @@
         const isDup =
           existingFingerprints.has(fp) ||
           (idLow && existingIds.has(idLow)) ||
-          (rawIdLow && !/^memo-\d+$/i.test(rawIdLow) && existingIds.has(rawIdLow));
+          (rawIdLow && !/^jot-\d+$/i.test(rawIdLow) && existingIds.has(rawIdLow));
 
         if (isDup) {
           skippedExisting += 1;
           continue;
         }
 
-        const tags = extractMemoTagsFromBody(body);
-        const attachments = extractMemoAttachmentsFromBody(body);
-        const { checklistTotal, checklistDone } = countMemoChecklist(body);
+        const tags = extractJotTagsFromBody(body);
+        const attachments = extractJotAttachmentsFromBody(body);
+        const { checklistTotal, checklistDone } = countJotChecklist(body);
         const monthKey = isValidIsoDate(cand.date) ? cand.date.slice(0, 7) : nowLocalTimestamp().date.slice(0, 7);
 
         const nativeObj = {
@@ -816,28 +816,28 @@
         };
         if (!byMonth[monthKey]) byMonth[monthKey] = [];
         byMonth[monthKey].push(nativeObj);
-        memos.push(nativeObj);
+        jots.push(nativeObj);
       }
 
       const months = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
       for (const mk of months) {
         byMonth[mk].sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
       }
-      memos.sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
+      jots.sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
 
       return {
         totalLegacy,
         skippedExisting,
-        newCount: memos.length,
+        newCount: jots.length,
         byMonth,
         months,
-        memos,
+        jots,
       };
     },
 
-    analyzeSmartJot(rawBody = "", existingTags = [], existingMemos = [], opts = {}) {
+    analyzeSmartJot(rawBody = "", existingTags = [], existingJots = [], opts = {}) {
       const body = String(rawBody || "").replace(/\r\n/g, "\n").trim();
-      const presentTags = new Set(extractMemoTagsFromBody(body));
+      const presentTags = new Set(extractJotTagsFromBody(body));
       const clean = stripCodeAndUrls(body).toLowerCase();
 
       const SMART_TAG_RULES = [
@@ -903,8 +903,8 @@
       const primaryIntent = isActionable ? "task" : isLongOrReference ? "note" : "jot";
 
       // 3. Duplicate / similar jot detection
-      let similarMemo = null;
-      if (Array.isArray(existingMemos) && existingMemos.length > 0 && words.length >= 3) {
+      let similarJot = null;
+      if (Array.isArray(existingJots) && existingJots.length > 0 && words.length >= 3) {
         const STOP = new Set([
           "the", "and", "for", "that", "this", "with", "from", "have", "are", "was", "were",
           "not", "but", "you", "your", "just", "about", "into", "out", "all", "can", "will",
@@ -915,7 +915,7 @@
           const excludeId = String(opts.excludeId || "");
           const threshold = Number(opts.similarityThreshold) || 0.45;
           let bestSim = 0;
-          for (const m of existingMemos) {
+          for (const m of existingJots) {
             if (!m || m.archived || (excludeId && m.id === excludeId)) continue;
             const mClean = stripCodeAndUrls(m.body || "").toLowerCase();
             const mWords = mClean.split(/[^a-z0-9_-]+/).filter((w) => w.length >= 3 && !STOP.has(w));
@@ -931,7 +931,7 @@
             if (sim >= threshold && sim > bestSim && (inter >= 3 || sim >= 0.7)) {
               bestSim = sim;
               const excerpt = String(m.body || "").replace(/\s+/g, " ").trim();
-              similarMemo = {
+              similarJot = {
                 id: m.id,
                 date: m.date,
                 timestamp: m.timestamp,
@@ -949,12 +949,12 @@
         hasDateCue,
         isLongOrReference,
         primaryIntent,
-        similarMemo,
+        similarJot,
       };
     },
 
-    evaluateMemoAutoDelete(memos = [], config = {}, todayIso = "") {
-      const list = Array.isArray(memos) ? memos : [];
+    evaluateJotAutoDelete(jots = [], config = {}, todayIso = "") {
+      const list = Array.isArray(jots) ? jots : [];
       const cfg = config && typeof config === "object" ? config : {};
       const today = isValidIsoDate(todayIso) ? String(todayIso).trim() : nowLocalTimestamp().date;
       const todayDt = parseUtcIso(today);
@@ -1002,7 +1002,7 @@
         }
 
         if (protectReason) {
-          const info = { memo: m, ageDays, daysRemaining: null, protected: true, reason: protectReason, expired: false, expiringSoon: false };
+          const info = { jot: m, ageDays, daysRemaining: null, protected: true, reason: protectReason, expired: false, expiringSoon: false };
           protectedList.push(info);
           byId.set(m.id, info);
           continue;
@@ -1012,7 +1012,7 @@
         const isExpired = ageDays >= maxDays;
         const isSoon = !isExpired && warnDays > 0 && daysRemaining <= warnDays;
         const info = {
-          memo: m,
+          jot: m,
           ageDays,
           daysRemaining,
           protected: false,
@@ -1042,12 +1042,12 @@
       };
     },
 
-    deleteMultipleNativeMemosInMarkdown(mdText = "", memoIds = []) {
-      const idSet = memoIds instanceof Set ? memoIds : new Set(Array.isArray(memoIds) ? memoIds.map((x) => String(x || "").trim()).filter(Boolean) : []);
+    deleteMultipleNativeJotsInMarkdown(mdText = "", jotIds = []) {
+      const idSet = jotIds instanceof Set ? jotIds : new Set(Array.isArray(jotIds) ? jotIds.map((x) => String(x || "").trim()).filter(Boolean) : []);
       let cur = String(mdText || "").replace(/\r\n/g, "\n");
       let removedCount = 0;
       for (const id of idSet) {
-        const res = CORE.deleteNativeMemoInMarkdown(cur, id);
+        const res = CORE.deleteNativeJotInMarkdown(cur, id);
         if (res.removed) {
           cur = res.markdown;
           removedCount += 1;
@@ -1056,15 +1056,15 @@
       return { markdown: cur, removedCount };
     },
 
-    archiveMultipleNativeMemosInMarkdown(mdText = "", memoIds = []) {
-      const idSet = memoIds instanceof Set ? memoIds : new Set(Array.isArray(memoIds) ? memoIds.map((x) => String(x || "").trim()).filter(Boolean) : []);
+    archiveMultipleNativeJotsInMarkdown(mdText = "", jotIds = []) {
+      const idSet = jotIds instanceof Set ? jotIds : new Set(Array.isArray(jotIds) ? jotIds.map((x) => String(x || "").trim()).filter(Boolean) : []);
       let cur = String(mdText || "").replace(/\r\n/g, "\n");
       if (idSet.size === 0 || !cur.trim()) return { markdown: cur, archivedCount: 0 };
-      const parsed = CORE.parseNativeMemosMarkdown(cur, "");
+      const parsed = CORE.parseNativeJotsMarkdown(cur, "");
       let archivedCount = 0;
       for (const m of parsed) {
         if (idSet.has(m.id) && !m.archived) {
-          cur = CORE.upsertNativeMemoInMarkdown(cur, Object.assign({}, m, { archived: true }));
+          cur = CORE.upsertNativeJotInMarkdown(cur, Object.assign({}, m, { archived: true }));
           archivedCount += 1;
         }
       }

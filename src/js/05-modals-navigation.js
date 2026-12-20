@@ -21,8 +21,8 @@ function _navSpaceEnabled(settings, tabId) {
       return s.showContentTab !== false;
     case "library":
       return s.showLibraryTab !== false;
-    case "memos":
-      return s.showMemosTab !== false;
+    case "jots":
+      return s.showJotsTab !== false;
     case "gallery":
       return Boolean(s.showGalleryTab);
     case "bookmarks":
@@ -59,7 +59,7 @@ function _navEnabledTabs(settings) {
     ["library", "Books"],
     ["gallery", "Gallery"],
     ["bookmarks", "Bookmarks"],
-    ["memos", "Jots"],
+    ["jots", "Jots"],
     ["ecosystem", "Homelab"],
   ];
   const tabs = defs.filter(([id]) => _navSpaceEnabled(s, id));
@@ -160,7 +160,7 @@ class AtelierCommandModal extends Modal {
     const agendaOn = spaceOn("calendar");
     const studioOn = spaceOn("studio");
     const libraryOn = spaceOn("library");
-    const memosOn = spaceOn("memos");
+    const jotSpaceEnabled = spaceOn("jots");
     const galleryOn = spaceOn("gallery");
     const bookmarksOn = spaceOn("bookmarks");
     const homelabOn = spaceOn("ecosystem");
@@ -172,7 +172,7 @@ class AtelierCommandModal extends Modal {
     const hasCapture =
       typeof CORE.hasQuickCaptureSpace === "function"
         ? CORE.hasQuickCaptureSpace(s)
-        : agendaOn || studioOn || memosOn || bookmarksOn;
+        : agendaOn || studioOn || jotSpaceEnabled || bookmarksOn;
 
     const overdue = agendaOn ? (data.openTasks || []).filter((t) => !t.isEmail && t.due && t.due < todayStr) : [];
     const cmds = [];
@@ -214,7 +214,7 @@ class AtelierCommandModal extends Modal {
         group: "Actions",
         icon: "sync",
         title: "Sync Now",
-        sub: "Homelab, Planify & snapshots",
+        sub: "Homelab, tasks & snapshots",
         run: () => {
           v.invalidateCache(false, "", true);
           v.runSyncNow();
@@ -460,7 +460,7 @@ class AtelierCommandModal extends Modal {
         group: "Actions",
         icon: "upgrade",
         title: "What's New & Check for Updates",
-        sub: `Changelog & safe OTA check · v${v.plugin?.manifest?.version || "1.0.0"}`,
+        sub: `Release notes · v${v.plugin?.manifest?.version || "1.0.1"}`,
         run: () => v.plugin.openUpdatesModal?.(),
       },
       {
@@ -519,12 +519,12 @@ class AtelierCommandModal extends Modal {
       }
     );
 
-    if (memosOn || typeof v.plugin?.toggleStickyJotOverlay === "function") {
+    if (jotSpaceEnabled || typeof v.plugin?.toggleStickyJotOverlay === "function") {
       cmds.push({
         id: "cmd:sticky-jot",
         kind: "cmd",
         group: "Actions",
-        icon: "memo",
+        icon: "jot",
         title: "Toggle Sticky Jot Overlay",
         sub: "Floating quick-jot note anywhere",
         run: () => v.plugin.toggleStickyJotOverlay?.(),
@@ -542,7 +542,7 @@ class AtelierCommandModal extends Modal {
       calendar: { icon: "calendar", sub: "Tasks & Calendar" },
       studio: { icon: "script", sub: "Scripts & Storyboards" },
       library: { icon: "book", sub: "Reading Now & Highlights" },
-      memos: { icon: "edit", sub: "Quick thoughts & tags" },
+      jots: { icon: "edit", sub: "Quick thoughts & tags" },
       gallery: { icon: "image", sub: "Moodboard & media" },
       bookmarks: { icon: "bookmark", sub: "Saved links & flows" },
       ecosystem: { icon: "server", sub: "Homelab & services" },
@@ -551,8 +551,8 @@ class AtelierCommandModal extends Modal {
     for (const [id, label] of enabledTabs) {
       const m = navMeta[id] || { icon: "layout-bento", sub: "Custom Studio" };
       const cmdId =
-        id === "memos"
-          ? "cmd:memos-stream"
+        id === "jots"
+          ? "cmd:jots-stream"
           : id === "overview"
           ? "cmd:tab-home"
           : id === "studio"
@@ -567,7 +567,7 @@ class AtelierCommandModal extends Modal {
         kind: "cmd",
         group: "Navigate",
         icon: m.icon,
-        title: id === "memos" ? "Open Jots" : `Go to ${label}`,
+        title: id === "jots" ? "Open Jots" : `Go to ${label}`,
         sub: `${m.sub}${tabHint(id)}`,
         run: () => _navGo(v, id),
       });
@@ -650,7 +650,7 @@ class AtelierCommandModal extends Modal {
           { id: "calendar", flag: "showAgendaTab", icon: "calendar" },
           { id: "studio", flag: "showContentTab", icon: "script" },
           { id: "library", flag: "showLibraryTab", icon: "book" },
-          { id: "memos", flag: "showMemosTab", icon: "memo" },
+          { id: "jots", flag: "showJotsTab", icon: "jot" },
           { id: "gallery", flag: "showGalleryTab", icon: "image" },
           { id: "bookmarks", flag: "showBookmarksTab", icon: "bookmark" },
           { id: "ecosystem", flag: "showServerTab", icon: "server" },
@@ -748,7 +748,7 @@ class AtelierCommandModal extends Modal {
 
     if (spaceOn("calendar")) {
       const listNames = Array.from(
-        new Set([...(data.planifyLists || []), ...(data.openTasks || []).map((t) => t.listName).filter(Boolean)])
+        new Set([...(data.taskfeedLists || []), ...(data.openTasks || []).map((t) => t.listName).filter(Boolean)])
       );
       for (const ln of listNames) {
         items.push({
@@ -815,27 +815,27 @@ class AtelierCommandModal extends Modal {
       }
     }
 
-    if (spaceOn("memos")) {
-      const cleanMemoSnip = (raw) =>
+    if (spaceOn("jots")) {
+      const cleanJotSnip = (raw) =>
         typeof CORE.extractCleanSnippet === "function"
           ? CORE.extractCleanSnippet(raw, 80)
           : String(raw || "").replace(/\s+/g, " ").trim().slice(0, 80);
-      for (const m of (data.nativeMemos || []).filter((x) => x && !x.archived && x.body).slice(0, 80)) {
-        const title = cleanMemoSnip(m.body);
+      for (const m of (data.nativeJots || []).filter((x) => x && !x.archived && x.body).slice(0, 80)) {
+        const title = cleanJotSnip(m.body);
         if (!title) continue;
         const subBits = [m.date || "", ...(Array.isArray(m.tags) ? m.tags.slice(0, 3).map((tg) => `#${tg}`) : [])].filter(Boolean);
         items.push({
-          id: `memo:${m.id || `${m.date}:${title.slice(0, 20)}`}`,
-          kind: "memo",
+          id: `jot:${m.id || `${m.date}:${title.slice(0, 20)}`}`,
+          kind: "jot",
           group: "Jots",
-          icon: "memo",
+          icon: "jot",
           title,
           sub: subBits.join(" · ") || "Jot",
           run: () =>
-            _navGo(v, "memos", {
+            _navGo(v, "jots", {
               beforeRender: () => {
-                v.memoDate = m.date || "";
-                v.memoFilter = "all";
+                v.jotDate = m.date || "";
+                v.jotFilter = "all";
               },
             }),
         });
@@ -1043,10 +1043,10 @@ class AtelierCommandModal extends Modal {
       contentItems: [],
       booksCatalog: { books: [] },
       echoQuotes: [],
-      planifyLists: [],
+      taskfeedLists: [],
       triageItems: [],
       bookmarks: [],
-      nativeMemos: [],
+      nativeJots: [],
       recentNotes: [],
     };
     const todayStr = window.moment().format("YYYY-MM-DD");
@@ -1172,7 +1172,7 @@ class AtelierCommandModal extends Modal {
         if (prefix === ">") return arr.filter((x) => x.kind === "cmd");
         if (prefix === "t:") return arr.filter((x) => x.kind === "task" || x.kind === "list");
         if (prefix === "b:") return arr.filter((x) => x.kind === "book");
-        if (prefix === "m:") return arr.filter((x) => x.kind === "memo");
+        if (prefix === "m:") return arr.filter((x) => x.kind === "jot");
         if (prefix === "k:") return arr.filter((x) => x.kind === "bookmark");
         if (prefix === "h:") return arr.filter((x) => x.kind === "homelab");
         return arr.filter((x) => !x.commandOnly);
@@ -1268,7 +1268,7 @@ class AtelierCommandModal extends Modal {
                   item.kind === "book" ||
                   item.kind === "list" ||
                   item.kind === "bookmark" ||
-                  item.kind === "memo" ||
+                  item.kind === "jot" ||
                   item.kind === "homelab"
                 ? 14
                 : item.isInternal
@@ -1422,7 +1422,7 @@ class AtelierShortcutsModal extends Modal {
         calendar: "a",
         studio: "c",
         library: "b",
-        memos: "j",
+        jots: "j",
         gallery: "g",
         bookmarks: "m",
         ecosystem: "l",
@@ -3065,7 +3065,7 @@ class AtelierUpdatesModal extends Modal {
 
   onOpen() {
     this._render();
-    const curVer = String(this.plugin?.manifest?.version || "1.0.0");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.1");
     if (this.plugin?.settings && this.plugin.settings.lastSeenChangelogVersion !== curVer) {
       this.plugin.settings.lastSeenChangelogVersion = curVer;
       this.plugin.saveSettings?.().catch?.(() => {});
@@ -3078,14 +3078,14 @@ class AtelierUpdatesModal extends Modal {
     styleAtelierModal(this, this.plugin?.settings?.accentPreset || "copper");
     if (modalEl) modalEl.addClass("at-updates-modal");
 
-    const curVer = String(this.plugin?.manifest?.version || "1.0.0");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.1");
 
     const head = contentEl.createDiv({ cls: "at-panel-head at-modal-head" });
     head.createEl("h2", { text: "Atelier Updates & What's New" });
     head.createSpan({ cls: "at-panel-meta", text: `v${curVer} · Community` });
 
     contentEl.createEl("a", { text:"View releases on GitHub", attr: {
-      href:"https://github.com/ira-koze/atelier-home/releases", target:"_blank", rel:"noopener noreferrer"
+      href:"https://github.com/ira-koze/atelier-home-releases/releases", target:"_blank", rel:"noopener noreferrer"
     }});
     const clWrap = contentEl.createDiv({ cls: "at-upd-cl-list" });
     for (const rel of Array.isArray(ATELIER_CHANGELOG) ? ATELIER_CHANGELOG : []) {

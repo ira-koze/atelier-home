@@ -242,7 +242,7 @@ class AtelierCaptureModal extends Modal {
       }
       if (id === "calendar") return pluginSettings.showAgendaTab !== false;
       if (id === "studio") return pluginSettings.showContentTab !== false;
-      if (id === "memos") return pluginSettings.showMemosTab !== false;
+      if (id === "jots") return pluginSettings.showJotsTab !== false;
       if (id === "bookmarks") return Boolean(pluginSettings.showBookmarksTab);
       return true;
     };
@@ -255,7 +255,7 @@ class AtelierCaptureModal extends Modal {
     if (qcSpaceOn("studio")) {
       activeKinds.push(["idea", "Script", "Script"]);
     }
-    if (qcSpaceOn("memos")) {
+    if (qcSpaceOn("jots")) {
       activeKinds.push(["jot", "Jot", "Quick Jot"]);
     }
     if (qcSpaceOn("bookmarks")) {
@@ -273,7 +273,7 @@ class AtelierCaptureModal extends Modal {
     for (const [val, _lbl, optText] of activeKinds) {
       kindSel.createEl("option", { value: val, text: optText });
     }
-    const requestedKind = this.opts.defaultKind === "script" ? "idea" : this.opts.defaultKind === "planify" ? "task" : this.opts.defaultKind;
+    const requestedKind = this.opts.defaultKind === "script" ? "idea" : this.opts.defaultKind === "taskfeed" ? "task" : this.opts.defaultKind;
     if (requestedKind && activeKinds.some(([v]) => v === requestedKind)) {
       kindSel.value = requestedKind;
     } else {
@@ -329,7 +329,7 @@ class AtelierCaptureModal extends Modal {
       cls: "at-qc-chip-sel at-qc-list-sel",
       attr: { "aria-label": "Task List" },
     });
-    const availLists = Array.isArray(this.opts.planifyLists) ? this.opts.planifyLists : [];
+    const availLists = Array.isArray(this.opts.taskfeedLists) ? this.opts.taskfeedLists : [];
     listSel.createEl("option", { value: "", text: "Daily note" });
     for (const ln of new Set([...availLists, this.opts.defaultList].filter(Boolean))) {
       listSel.createEl("option", { value: ln, text: ln });
@@ -492,7 +492,7 @@ class AtelierCaptureModal extends Modal {
 
     const syncNlpPreview = () => {
       nlpPreviewRow.empty();
-      if (kindSel.value !== "task" && kindSel.value !== "planify") {
+      if (kindSel.value !== "task" && kindSel.value !== "taskfeed") {
         nlpPreviewRow.style.display = "none";
         return;
       }
@@ -528,7 +528,7 @@ class AtelierCaptureModal extends Modal {
       }
       const mode = kindSel.value;
       const isIdea = mode === "idea";
-      const isTask = mode === "task" || mode === "planify";
+      const isTask = mode === "task" || mode === "taskfeed";
       const isJot = mode === "jot";
       const isBookmark = mode === "bookmark";
       const showList = isTask && Boolean(this.opts.defaultList);
@@ -608,7 +608,7 @@ class AtelierCaptureModal extends Modal {
         let scriptFileToOpen = null;
         let scriptNoticeMsg = "";
         let shouldAutoOpenScript = false;
-        if (kindSel.value === "task" || kindSel.value === "planify") {
+        if (kindSel.value === "task" || kindSel.value === "taskfeed") {
           const parsed =
             typeof CORE.parseQuickAddTask === "function"
               ? CORE.parseQuickAddTask(val, today, availLists)
@@ -689,25 +689,25 @@ class AtelierCaptureModal extends Modal {
             new Notice(`Task added to ${CORE.formatDateDisplay(targetDue, df, today)}`);
           }
         } else if (kindSel.value === "jot") {
-          if (studioView && typeof studioView.createNativeMemo === "function") {
-            await studioView.createNativeMemo(val, {});
+          if (studioView && typeof studioView.createNativeJot === "function") {
+            await studioView.createNativeJot(val, {});
           } else {
-            const memosDir =
-              String(pluginSettings?.nativeMemosPath || "0-planning/Memos")
+            const jotsDir =
+              String(pluginSettings?.nativeJotsPath || "0-planning/Jots")
                 .trim()
-                .replace(/^\/+|\/+$/g, "") || "0-planning/Memos";
+                .replace(/^\/+|\/+$/g, "") || "0-planning/Jots";
             const monthKey = today.slice(0, 7);
-            const memoPath = `${memosDir}/${monthKey}.md`;
-            writtenPath = memoPath;
-            this.opts.recordSelfWrite?.(memoPath);
-            await this.app.vault.adapter.mkdir(memosDir).catch(() => {});
-            let mf = this.app.vault.getAbstractFileByPath(memoPath);
+            const jotPath = `${jotsDir}/${monthKey}.md`;
+            writtenPath = jotPath;
+            this.opts.recordSelfWrite?.(jotPath);
+            await this.app.vault.adapter.mkdir(jotsDir).catch(() => {});
+            let mf = this.app.vault.getAbstractFileByPath(jotPath);
             const timeStr = window.moment ? window.moment().format("HH:mm") : "12:00";
             const entry = `- **${today} ${timeStr}** ${val}`;
             if (!mf) {
               mf = await this.app.vault.create(
-                memoPath,
-                `---\ntype: atelier-memos\nmonth: ${monthKey}\n---\n\n# Jots · ${monthKey}\n\n${entry}\n`
+                jotPath,
+                `---\ntype: atelier-jots\nmonth: ${monthKey}\n---\n\n# Jots · ${monthKey}\n\n${entry}\n`
               );
             } else {
               await this.app.vault.process(mf, (d) => `${d.endsWith("\n") || !d ? "" : "\n"}${entry}\n`);
@@ -879,7 +879,7 @@ class AtelierTaskModal extends Modal {
     styleAtelierModal(this, this.view?.plugin?.settings?.accentPreset || "copper");
 
     let chosenList = t.listName || "";
-    const isListTask = Boolean(t.isPlanify || t.isNativeTask);
+    const isListTask = Boolean(t.isTaskFeed || t.isNativeTask);
     const resolveContextLabel = () => (isListTask ? (chosenList || "Inbox") : (t.source || "Task"));
     const resolveProjectDotColor = (overrideColor) =>
       overrideColor ||
@@ -1023,7 +1023,7 @@ class AtelierTaskModal extends Modal {
     const allLists = Array.from(
       new Set([
         ...(this.view._cachedData?.nativeTaskLists || []),
-        ...(this.view._cachedData?.planifyLists || []),
+        ...(this.view._cachedData?.taskfeedLists || []),
         ...(this.view._cachedData?.openTasks || []).map((x) => x.listName).filter(Boolean),
         chosenList,
       ].filter(Boolean))
@@ -1766,9 +1766,9 @@ class AtelierTaskModal extends Modal {
       );
     }
     addMoreItem(
-      "memo",
+      "jot",
       "Demote to Jot",
-      "modal-demote-task-memo",
+      "modal-demote-task-jot",
       "Demote back to a native Jot (preserves notes & subtasks, with Undo)",
       async () => {
         const liveState = {
@@ -1778,8 +1778,8 @@ class AtelierTaskModal extends Modal {
           tags: taskTagsCtrl.getTags().map((x) => `#${x}`).join(" "),
         };
         this.close();
-        if (typeof this.view.demoteTaskToMemo === "function") {
-          await this.view.demoteTaskToMemo(t, liveState, { graceMs: 0 });
+        if (typeof this.view.demoteTaskToJot === "function") {
+          await this.view.demoteTaskToJot(t, liveState, { graceMs: 0 });
         }
       }
     );
@@ -1879,7 +1879,7 @@ class AtelierTaskModal extends Modal {
           ...(tagsChanged ? { tags: editedTags } : {}),
         };
         const movingLocation = chosenLocValue && chosenLocValue !== curLocValue;
-        if (t.isPlanify && !t.isNativeTask && chosenLocValue.startsWith("list:")) {
+        if (t.isTaskFeed && !t.isNativeTask && chosenLocValue.startsWith("list:")) {
           upd.listName = chosenLocValue.slice(5);
         }
         await this.view.updateTaskDetails(t, upd);
@@ -1918,7 +1918,7 @@ class AtelierTaskModal extends Modal {
             startTime: upd.startTime,
             endTime: upd.endTime,
           });
-          if (chosenLocValue.startsWith("list:") && (!t.isPlanify || t.isNativeTask)) {
+          if (chosenLocValue.startsWith("list:") && (!t.isTaskFeed || t.isNativeTask)) {
             await this.view.moveTaskToList(updatedRef, chosenLocValue.slice(5));
           } else if (chosenLocValue.startsWith("file:")) {
             const targetPath = chosenLocValue.slice(5);
@@ -2415,7 +2415,7 @@ class AtelierScheduleModal extends Modal {
     destSel.createEl("option", { value: "daily", text: "Daily Note (Obsidian)" });
     destSel.createEl("option", { value: "event", text: "Calendar Event" });
     destSel.createEl("option", {
-      value: "planify",
+      value: "taskfeed",
       text: "Native Task List",
     });
     destSel.value = defaultTarget;
@@ -2426,7 +2426,7 @@ class AtelierScheduleModal extends Modal {
     priSel.createEl("option", { value: "high", text: "High Priority" });
     priSel.createEl("option", { value: "urgent", text: "Urgent Priority" });
 
-    const planLists = Array.isArray(this.view._cachedData?.planifyLists) ? this.view._cachedData.planifyLists : [];
+    const planLists = Array.isArray(this.view._cachedData?.taskfeedLists) ? this.view._cachedData.taskfeedLists : [];
     const listLbl = form.createEl("label", {
       text: "Task List",
     });
@@ -2475,7 +2475,7 @@ class AtelierScheduleModal extends Modal {
 
     const syncDestUi = () => {
       const isEvent = destSel.value === "event";
-      const showList = destSel.value === "planify" && planLists.length > 0;
+      const showList = destSel.value === "taskfeed" && planLists.length > 0;
       listLbl.style.display = showList ? "block" : "none";
       listSel.style.display = showList ? "block" : "none";
       priSel.style.display = isEvent ? "none" : "";
@@ -2533,7 +2533,7 @@ class AtelierScheduleModal extends Modal {
             });
           }
         } else {
-          if (destSel.value === "planify" && typeof this.view.addNativeQuickTask === "function") {
+          if (destSel.value === "taskfeed" && typeof this.view.addNativeQuickTask === "function") {
             await this.view.addNativeQuickTask(val, {
               defaultList: listSel.value || "Inbox",
               defaultDue: chosenDate,
@@ -2550,7 +2550,7 @@ class AtelierScheduleModal extends Modal {
               endTime: finalStart ? finalEnd : "",
               remind: finalStart ? (Number(remSel.value || 0) === 0 ? "off" : Number(remSel.value)) : "",
               target: destSel.value,
-              listName: destSel.value === "planify" ? listSel.value : "",
+              listName: destSel.value === "taskfeed" ? listSel.value : "",
               priority: priSel.value,
             });
           }
@@ -2811,7 +2811,7 @@ class AtelierShelvesModal extends Modal {
       const row = list.createDiv({ cls: "at-shelf-mgr-row" });
       const inp = row.createEl("input", { type: "text", cls: "at-shelf-mgr-inp" });
       inp.value = name;
-      row.createSpan({ cls: "at-planify-count", text: String(count) });
+      row.createSpan({ cls: "at-taskfeed-count", text: String(count) });
 
       const saveB = row.createEl("button", { cls: "at-mini-btn", text: "Rename", attr: { type: "button" } });
       const doRename = async () => {

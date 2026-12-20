@@ -94,7 +94,7 @@
       {
         id: "lists",
         optional: true,
-        target: T("button.at-planify-nav.active", { up: 1 }),
+        target: T("button.at-taskfeed-nav.active", { up: 1 }),
         title: "Smart lists",
         body: "Inbox, Today, Upcoming and the rest update live. Projects below keep their colour everywhere, including the calendar.",
         placement: "right",
@@ -290,11 +290,11 @@
       },
     ],
 
-    memos: () => [
+    jots: () => [
       {
         id: "compose",
         optional: true,
-        target: T("textarea.at-memo-ta"),
+        target: T("textarea.at-jot-ta"),
         title: "Jot it before it's gone",
         body: "Type a thought, #tag it, or start a line with - [ ] for a checklist. ⌘Enter posts.",
         do: { event: "focus", hint: "Click into the composer" },
@@ -302,20 +302,20 @@
       {
         id: "chips",
         optional: true,
-        target: T(".at-memo-smart-chip", { up: 1 }),
+        target: T(".at-jot-smart-chip", { up: 1 }),
         title: "One-tap tags",
         body: "Tap a chip to tag what you're writing. Your most used tags show up here over time.",
       },
       {
         id: "stored",
         optional: true,
-        target: T(".at-memo-cal-jump"),
+        target: T(".at-jot-cal-jump"),
         title: "Plain Markdown, on its day",
         body: "Every jot lives in a monthly note in your vault. Calendar shows it on the day you wrote it.",
       },
       {
-        id: "choose-memos",
-        choose: "memos",
+        id: "choose-jots",
+        choose: "jots",
         target: null,
         title: "Pick a reading feel",
         body: "Stream, Cards or Journal — it changes as you tap.",
@@ -325,7 +325,7 @@
     homelab: () => [
       {
         id: "health",
-        target: T("button.at-planify-nav.active"),
+        target: T("button.at-taskfeed-nav.active"),
         title: "Sync Health",
         body: "One glance tells you whether your vault, tasks and services are in step. Problems float to the top.",
         placement: "right",
@@ -335,7 +335,7 @@
         optional: true,
         target: T(".at-vitals-strip"),
         title: "Server vitals",
-        body: "CPU, memory, storage and network from your server, refreshed quietly in the background.",
+        body: "CPU, RAM, storage and network from your server, refreshed quietly in the background.",
       },
       {
         id: "add",
@@ -402,7 +402,7 @@
       { key: "readingGoalYearly", label: "Yearly goal", options: [[12, "12 books"], [24, "24 books"], [52, "52 books"]] },
       { key: "opticalCoverStyle", label: "Covers", options: [["editorial", "Editorial"], ["halation", "Film glow"]] },
     ],
-    memos: [{ key: "memosLayout", label: "Layout", options: [["stream", "Stream"], ["cards", "Cards"], ["journal", "Journal"]] }],
+    jots: [{ key: "jotsLayout", label: "Layout", options: [["stream", "Stream"], ["cards", "Cards"], ["journal", "Journal"]] }],
     gallery: [{ key: "galleryLayout", label: "Layout", options: [["masonry", "Masonry"], ["grid", "Grid"], ["cards", "Cards"], ["cinema", "Cinema"]] }],
   };
 
@@ -412,7 +412,7 @@
     content: "CONTENT",
     books: "BOOKS",
     bookmarks: "BOOKMARKS",
-    memos: "JOTS",
+    jots: "JOTS",
     homelab: "HOMELAB",
     gallery: "GALLERY",
   };
@@ -423,7 +423,7 @@
     content: "studio",
     books: "library",
     bookmarks: "bookmarks",
-    memos: "memos",
+    jots: "jots",
     homelab: "ecosystem",
     gallery: "gallery",
   };
@@ -458,7 +458,7 @@
     if (key === "ambientAurora") return ["subtle", "atmospheric", "off"].includes(s.ambientAurora) ? s.ambientAurora : "subtle";
     if (key === "ambientAuroraPalette") return s.ambientAuroraPalette === "aurora" ? "aurora" : "accent";
     if (key === "contentViewMode") return s.contentViewMode === "list" ? "list" : "cards";
-    if (key === "memosLayout") return s.memosLayout || "stream";
+    if (key === "jotsLayout") return s.jotsLayout || "stream";
     if (key === "galleryLayout") return s.galleryLayout || "masonry";
     return s[key];
   }

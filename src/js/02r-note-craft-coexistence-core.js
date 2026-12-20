@@ -41,7 +41,7 @@
   ]);
 
   const INTERNAL_FRONTMATTER_KEY_RE =
-    /^(?:atelier_|at_|caldav_|synced_at|sync_id|memo_id|bookmark_id|cover_cache|last_opened_ms|epub_cfi|canvas_layout|resurface_|email_fid|feed_id)/i;
+    /^(?:atelier_|at_|caldav_|synced_at|sync_id|jot_id|bookmark_id|cover_cache|last_opened_ms|epub_cfi|canvas_layout|resurface_|email_fid|feed_id)/i;
 
   function safeObj(val) {
     return val && typeof val === "object" && !Array.isArray(val) ? val : {};
@@ -80,7 +80,7 @@
     const baseNoExt = getBasenameNoExt(clean);
     const vp = safeObj(s.vaultPaths);
 
-    const memosDir = normPath(s.nativeMemosPath || "0-planning/Memos");
+    const jotsDir = normPath(s.nativeJotsPath || "0-planning/Jots");
     const tasksDir = normPath(s.nativeTasksPath || "0-planning/Tasks");
     const habitsPath = normPath(s.nativeHabitsPath || "0-planning/Habits.md");
     const bookmarksDir = normPath(s.nativeBookmarksPath || "3-resources/Bookmarks");
@@ -116,9 +116,9 @@
         return { kind: "bookmarks", spaceId: "bookmarks", label: "Bookmarks" };
       }
 
-      // Memos / Jots monthly logs
-      if (pathStartsWithDir(lower, memosDir)) {
-        return { kind: "memos", spaceId: "memos", label: "Jots" };
+      // Jots / Jots monthly logs
+      if (pathStartsWithDir(lower, jotsDir)) {
+        return { kind: "jots", spaceId: "jots", label: "Jots" };
       }
 
       // Native Tasks lists
@@ -165,8 +165,8 @@
       if (rawType === "daily" || rawType === "daily-note" || rawType === "journal") {
         return { kind: "daily", spaceId: "overview", label: "Daily Note" };
       }
-      if (rawType === "memos" || rawType === "memo" || rawType === "jots" || rawType === "jot") {
-        return { kind: "memos", spaceId: "memos", label: "Jots" };
+      if (rawType === "jots" || rawType === "jot") {
+        return { kind: "jots", spaceId: "jots", label: "Jots" };
       }
       if (rawType === "habits" || rawType === "habit") {
         return { kind: "habits", spaceId: "calendar", label: "Habits" };
@@ -184,8 +184,8 @@
 
     const contentSample = String(m.content || m.sample || "");
     if (contentSample) {
-      if (/<!--\s*memo:[^\n>]*-->/i.test(contentSample)) {
-        return { kind: "memos", spaceId: "memos", label: "Jots" };
+      if (/<!--\s*jot:[^\n>]*-->/i.test(contentSample)) {
+        return { kind: "jots", spaceId: "jots", label: "Jots" };
       }
       if (/%%caldav:[^%\n]+%%/i.test(contentSample)) {
         return { kind: "events", spaceId: "calendar", label: "Agenda" };
@@ -265,8 +265,8 @@
 
     const swallowLeadingSpace = (idx) => (idx > 0 && s[idx - 1] === " " && !overlapsCodeSpan(idx - 1, idx, codeSpans) ? idx - 1 : idx);
 
-    // 1. HTML machine comments: <!-- memo:... --> and <!-- at-... -->
-    const htmlCommentRe = /<!--\s*(?:memo:|at-)[\s\S]*?-->/gi;
+    // 1. HTML machine comments: <!-- jot:... --> and <!-- at-... -->
+    const htmlCommentRe = /<!--\s*(?:jot:|at-)[\s\S]*?-->/gi;
     let m;
     while ((m = htmlCommentRe.exec(s)) !== null) {
       const start = m.index;

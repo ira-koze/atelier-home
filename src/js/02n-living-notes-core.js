@@ -197,9 +197,9 @@
 
       const sDt = parseIsoUtc(startDate);
       const eDt = parseIsoUtc(endDate);
-      const sameMonth = sDt && eDt && sDt.getUTCMonth() === eDt.getUTCMonth() && sDt.getUTCFullYear() === eDt.getUTCFullYear();
+      const matchingMonth = sDt && eDt && sDt.getUTCMonth() === eDt.getUTCMonth() && sDt.getUTCFullYear() === eDt.getUTCFullYear();
       const sLbl = formatShortDate(startDate);
-      const eLbl = sameMonth && eDt ? String(eDt.getUTCDate()) : formatShortDate(endDate);
+      const eLbl = matchingMonth && eDt ? String(eDt.getUTCDate()) : formatShortDate(endDate);
       label = `${sLbl}–${eLbl}, ${eDt ? eDt.getUTCFullYear() : year}`;
       shortLabel = `W${String(week).padStart(2, "0")} · ${sLbl}–${eLbl}`;
 

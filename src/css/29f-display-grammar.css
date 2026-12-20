@@ -306,7 +306,7 @@
   flex-shrink: 0;
 }
 
-.atelier-studio-root .at-memos-head-right {
+.atelier-studio-root .at-jots-head-right {
   flex-wrap: wrap;
 }
 
@@ -696,25 +696,25 @@
 }
 
 /* Shared spacing for space headers. Keep the home canvas and reader independent. */
-.atelier-studio-root:is([data-active-space="content"], [data-active-space="gallery"], [data-active-space="books"], [data-active-space="memos"], [data-active-space="bookmarks"], [data-active-space="homelab"], [data-active-space="email"]) .at-topbar {
+.atelier-studio-root:is([data-active-space="content"], [data-active-space="gallery"], [data-active-space="books"], [data-active-space="jots"], [data-active-space="bookmarks"], [data-active-space="homelab"], [data-active-space="email"]) .at-topbar {
   margin-bottom: 16px;
 }
 .atelier-studio-root .at-sec-head:is(.at-gal-head, .at-bm-head, .at-books-head, .at-homelab-head, .at-email-head),
-.atelier-studio-root .at-memos-app .at-memos-head {
+.atelier-studio-root .at-jots-app .at-jots-head {
   margin: 0 0 12px;
   padding-block: 0 8px;
   gap: 8px 12px;
   min-height: 0;
 }
-.atelier-studio-root :is(.at-sec-head, .at-memos-head, .at-habits-studio-top) :is(.at-top-actions, .at-memos-head-right, .at-habits-studio-acts) {
+.atelier-studio-root :is(.at-sec-head, .at-jots-head, .at-habits-studio-top) :is(.at-top-actions, .at-jots-head-right, .at-habits-studio-acts) {
   gap: 8px;
   flex-wrap: wrap;
   min-width: 0;
 }
-.atelier-studio-root :is(.at-sec-head, .at-memos-head, .at-habits-studio-top) :is(.at-action-btn, .at-display-btn) {
+.atelier-studio-root :is(.at-sec-head, .at-jots-head, .at-habits-studio-top) :is(.at-action-btn, .at-display-btn) {
   min-height: 32px;
 }
-.atelier-studio-root :is(.at-sec-head, .at-dg-menu, .at-content-controls, .at-memos-app, .at-habits-studio-top, .at-bm-top-row, .at-gallery-applied) :is(button, input, select):focus-visible {
+.atelier-studio-root :is(.at-sec-head, .at-dg-menu, .at-content-controls, .at-jots-app, .at-habits-studio-top, .at-bm-top-row, .at-gallery-applied) :is(button, input, select):focus-visible {
   outline: 2px solid var(--at-accent, #b58cca);
   outline-offset: 2px;
 }
@@ -754,17 +754,17 @@
   .atelier-studio-root .at-content-stage-head > .at-content-title-wrap { display: contents; }
   .atelier-studio-root .at-content-title-wrap > .at-content-mode-seg { grid-column: 1 / -1; }
 }
-.atelier-studio-root .at-memos-app { gap: 12px; }
-.atelier-studio-root .at-memos-app .at-memos-head { margin-bottom: 0; }
-.atelier-studio-root .at-memos-app .at-memo-composer.is-blank:not(:focus-within):not(.is-drag-attach) {
+.atelier-studio-root .at-jots-app { gap: 12px; }
+.atelier-studio-root .at-jots-app .at-jots-head { margin-bottom: 0; }
+.atelier-studio-root .at-jots-app .at-jot-composer.is-blank:not(:focus-within):not(.is-drag-attach) {
   padding: 8px 12px;
   border-radius: 12px;
   min-height: 0;
 }
-.atelier-studio-root .at-memo-composer.is-blank:not(:focus-within):not(.is-drag-attach) > :is(.at-memo-composer-foot, .at-memo-composer-preview) {
+.atelier-studio-root .at-jot-composer.is-blank:not(:focus-within):not(.is-drag-attach) > :is(.at-jot-composer-foot, .at-jot-composer-preview) {
   display: none;
 }
-.atelier-studio-root .at-memo-composer.is-blank:not(:focus-within) > :is(.at-memo-ta, .at-memo-live-editor) {
+.atelier-studio-root .at-jot-composer.is-blank:not(:focus-within) > :is(.at-jot-ta, .at-jot-live-editor) {
   height: 26px !important;
   min-height: 0 !important;
   box-sizing: border-box;
@@ -774,7 +774,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.atelier-studio-root .at-memo-composer.is-blank:not(:focus-within) .at-memo-live-editor::before {
+.atelier-studio-root .at-jot-composer.is-blank:not(:focus-within) .at-jot-live-editor::before {
   max-width: calc(100% - 4px);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -836,7 +836,7 @@
 .atelier-studio-root .at-projects-more { align-self: flex-start; margin: 4px 12px; }
 .at-qa-list-popover .at-qa-list-opt { flex-shrink: 0; }
 @media (pointer: coarse) {
-  .atelier-studio-root :is(.at-sec-head, .at-memos-head, .at-habits-studio-top, .at-dg-menu, .at-bm-top-row) :is(.at-action-btn, .at-dg-item, .at-mini-btn, .at-display-seg-btn) { min-height: 40px; }
+  .atelier-studio-root :is(.at-sec-head, .at-jots-head, .at-habits-studio-top, .at-dg-menu, .at-bm-top-row) :is(.at-action-btn, .at-dg-item, .at-mini-btn, .at-display-seg-btn) { min-height: 40px; }
 }
 
 .atelier-studio-root .at-content-bar-left .at-stage-select { display: none; }

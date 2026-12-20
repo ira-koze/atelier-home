@@ -14,7 +14,7 @@
  *        - Masonry / Grid / Cinema layouts & Moodboards / Manage views (renderGallery)
  *
  * Companion Space Modules (auto-concatenated in numeric order by build.mjs):
- *   - 12b-view-studio-memos.js         — Native Jots / Memos stream
+ *   - 12b-view-studio-jots.js         — Native Jots / Jots stream
  *   - 12c-view-studio-profile.js       — Unified User Profile & Atelier Wrapped
  *   - 12d-view-studio-media.js         — Clean Media Manager (Manage mode)
  *   - 12e-view-studio-habits.js        — Native Habit Tracker grid & Rest Mode

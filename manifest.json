@@ -1,9 +1,9 @@
 {
   "id": "atelier-home",
   "name": "Atelier Home",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.8.0",
-  "description": "Plan tasks, capture memos, browse bookmarks and read EPUBs from a dashboard in your vault.",
+  "description": "Plan tasks, capture jots, browse bookmarks and read EPUBs from a dashboard in your vault.",
   "author": "ira-koze",
   "isDesktopOnly": true
 }

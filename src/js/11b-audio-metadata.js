@@ -1,4 +1,4 @@
-// Read the MP4 movie atom without loading the recording into memory.
+// Read the MP4 movie atom without loading the recording into RAM.
 async function atelierAudioMetadata(url, size, signal) {
   if (!Number.isSafeInteger(size) || size < 8) return null;
   async function range(start, count) {

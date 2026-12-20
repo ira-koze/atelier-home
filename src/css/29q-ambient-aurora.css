@@ -291,14 +291,14 @@
   --at-ray-x: 42px;
 }
 
-.atelier-studio-root[data-active-space="memos"] .at-aurora-stage {
+.atelier-studio-root[data-active-space="jots"] .at-aurora-stage {
   --at-space-aurora-mul: 0.9;
 }
-.atelier-studio-root[data-active-space="memos"] .at-aurora-ray-1 {
+.atelier-studio-root[data-active-space="jots"] .at-aurora-ray-1 {
   --at-ray-rot: -22deg;
   --at-ray-x: -24px;
 }
-.atelier-studio-root[data-active-space="memos"] .at-aurora-ray-4 {
+.atelier-studio-root[data-active-space="jots"] .at-aurora-ray-4 {
   --at-ray-rot: -25deg;
   --at-ray-x: -20px;
 }

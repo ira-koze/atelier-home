@@ -1,21 +1,21 @@
 # Atelier Home
 
-A desktop dashboard for Obsidian. Plan your day, capture a memo, organize bookmarks or open an EPUB without leaving your vault. The standalone community edition works without an Atelier Hub installation, account or activation key.
+A desktop dashboard for Obsidian. Plan your day, capture a jot, organize bookmarks or open an EPUB without leaving your vault. The standalone community edition works without an Atelier Hub installation, account or activation key.
 
-## Try version 1.0.0
+## Try version 1.0.1
 
 Start in a new vault or back up your existing one. This is an initial community build. It has been exercised in a simulated Obsidian environment, with native desktop testing still pending.
 
-1. Download **main.js**, **manifest.json** and **styles.css** from [GitHub Releases](https://github.com/ira-koze/atelier-home/releases/tag/1.0.0). The automatic source archives do not contain the built plugin.
+1. Download **main.js**, **manifest.json** and **styles.css** from [GitHub Releases](https://github.com/ira-koze/atelier-home-releases/releases/tag/1.0.1). The automatic source archives do not contain the built plugin.
 2. Place the three files directly in `.obsidian/plugins/atelier-home/` inside your test vault. Use your custom configuration folder if you changed it.
 3. Reload Obsidian. In **Settings → Community plugins**, enable community plugins and switch on **Atelier Home**.
-4. Open the command palette and run **Open Atelier Studio Dashboard**. Choose **Capture** to add your first item. Automatic startup is off by default.
+4. Open the command palette and run **Open Atelier Studio Dashboard**. Choose **Capture** to add your first item. Automatic startup is off by default. Enable the Bookmarks space in settings to display it.
 
 Use only one edition per vault. Other editions may use the same plugin ID. To update manually, close Obsidian and replace only those three files. Preserve your settings file.
 
 ## Files and privacy
 
-The dashboard reads vault content and metadata. Creating, editing, organizing or deleting items can change notes and attachments. Default locations include `0-planning/Tasks`, `0-planning/Memos` and `3-resources/Bookmarks`. Review folder settings before using an existing vault. Plugin settings are stored in the vault configuration directory. Treat settings, calendar URLs and connection information as private when syncing or sharing.
+The dashboard reads vault content and metadata. Creating, editing, organizing or deleting items can change notes and attachments. Default locations include `0-planning/Tasks`, `0-planning/Jots` and `3-resources/Bookmarks`. Review folder settings before using an existing vault. This version uses a new Jots folder and entry format, and reads imported tasks from `3-resources/Integrations/Synced/Imported-Tasks.md`. Older files and settings are not automatically migrated. Test with a copy first. Plugin settings are stored in the vault configuration directory. Treat settings, calendar URLs and connection information as private when syncing or sharing.
 
 The dashboard works locally. External images and embedded content can contact their hosts. Online features can send searches, location, book information or URLs to providers such as Open Library, Google Books, Open-Meteo and bookmark sites. Calendar feeds and server integrations contact configured endpoints. Automatic bookmark and library lookups are disabled by default.
 

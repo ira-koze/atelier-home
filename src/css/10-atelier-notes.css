@@ -1,6 +1,6 @@
 /* ==========================================================================
    ATELIER NATIVE OBSIDIAN NOTES & 3-ZONE TASK DRAG-AND-DROP CRAFT
-   Styles all notes with `cssclasses: [atelier-note]`, notes embedding an
+   Styles all notes using the atelier-note CSS class, notes embedding an
    `atelier` live widget (tagged O(1) via JS), and optionally all vault notes
    (`at-style-all-notes`) across both Obsidian Live Preview and Reading View.
    ========================================================================== */
@@ -1806,7 +1806,7 @@ body.theme-light .at-lb-dismiss {
 
 /* ==========================================================================
    WAVE 4 — Native Full Calendar, Things 3 Logbook & Batch Bar,
-   ObsiBrain Migrator, Direct EPUB/PDF Book Upload & Memos Stream
+   ObsiBrain Migrator, Direct EPUB/PDF Book Upload & Jots Stream
    ========================================================================== */
 
 /* Native Full Calendar Focus Mode */
@@ -2108,8 +2108,8 @@ body.theme-light .at-lb-dismiss {
   font-size: 12px;
 }
 
-/* Memos Stream Connector inside Homelab */
-.at-memo-composer {
+/* Jots Stream Connector inside Homelab */
+.at-jot-composer {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2121,27 +2121,27 @@ body.theme-light .at-lb-dismiss {
 }
 
 
-.at-memo-ta {
+.at-jot-ta {
   min-height: 58px;
   resize: vertical;
   background: rgba(16, 15, 14, 0.55) !important;
   border: 1px solid rgba(244, 238, 228, 0.12) !important;
 }
 
-.at-memo-composer-foot {
+.at-jot-composer-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-.at-memo-feed {
+.at-jot-feed {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.at-memo-card {
+.at-jot-card {
   padding: 12px 14px;
   border-radius: 12px;
   background: rgba(244, 238, 228, 0.03);
@@ -2152,12 +2152,12 @@ body.theme-light .at-lb-dismiss {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.at-memo-card:hover {
+.at-jot-card:hover {
   border-color: rgba(244, 238, 228, 0.16);
   background: rgba(244, 238, 228, 0.045);
 }
 
-.at-memo-head {
+.at-jot-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2165,14 +2165,14 @@ body.theme-light .at-lb-dismiss {
 }
 
 
-.at-memo-ts {
+.at-jot-ts {
   height: auto;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: rgba(244, 238, 228, 0.48);
 }
 
-.at-memo-src {
+.at-jot-src {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -2183,12 +2183,12 @@ body.theme-light .at-lb-dismiss {
   color: rgba(244, 238, 228, 0.58);
 }
 
-.at-memo-src.is-remote {
+.at-jot-src.is-remote {
   background: rgba(217, 132, 78, 0.15);
   color: var(--at-accent, #d9844e);
 }
 
-.at-memo-body {
+.at-jot-body {
   font-size: 13.5px;
   line-height: 1.52;
   color: var(--at-ink, #f4f0e8);
@@ -2196,7 +2196,7 @@ body.theme-light .at-lb-dismiss {
   word-break: break-word;
 }
 
-.at-memo-foot {
+.at-jot-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2204,8 +2204,8 @@ body.theme-light .at-lb-dismiss {
   flex-wrap: wrap;
 }
 
-.at-memo-tags,
-.at-memo-acts {
+.at-jot-tags,
+.at-jot-acts {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2213,7 +2213,7 @@ body.theme-light .at-lb-dismiss {
 }
 
 
-.at-memo-tag {
+.at-jot-tag {
   height: auto;
   box-sizing: border-box;
   font-size: 11px;
@@ -2225,7 +2225,7 @@ body.theme-light .at-lb-dismiss {
   cursor: pointer;
 }
 
-.at-memo-tag:hover {
+.at-jot-tag:hover {
   background: rgba(217, 132, 78, 0.22);
 }
 

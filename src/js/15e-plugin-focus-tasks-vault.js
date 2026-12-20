@@ -1837,7 +1837,7 @@ Object.assign(AtelierHomePlugin.prototype, {
       const qTa = document.createElement("textarea");
       qTa.className = "at-bnb-ta";
       qTa.rows = 2;
-      qTa.placeholder = "Paste or type a memorable quote… (Cmd/Ctrl+Enter to add)";
+      qTa.placeholder = "Paste or type a favorite quote… (Cmd/Ctrl+Enter to add)";
       form.appendChild(qTa);
 
       const subRow = document.createElement("div");

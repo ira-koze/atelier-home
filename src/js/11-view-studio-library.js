@@ -1997,7 +1997,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       kb.last_opened_ms = nowMs;
       kb.status = nextStatusLocal;
 
-      // Optimistic in-memory cache update so Books & Home reflect the new Last Read timestamp immediately
+      // Optimistic in-RAM cache update so Books & Home reflect the new Last Read timestamp immediately
       if (this._cachedData && typeof this._cachedData === "object") {
         if (!this._cachedData.readingState || typeof this._cachedData.readingState !== "object") {
           this._cachedData.readingState = { books: {} };
@@ -2322,7 +2322,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       }
       if (!anchorBtn || !kb) return;
       const menu = document.body.createDiv({
-        cls: "at-memo-more-menu at-book-more-menu",
+        cls: "at-jot-more-menu at-book-more-menu",
         attr: { role: "menu", "aria-label": `Actions for ${kb.title || "book"}` },
       });
       _applyDialogThemeVars(menu, this.plugin?.settings?.accentPreset);
@@ -2368,12 +2368,12 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
 
       const addItem = (icon, label, onClick, opts = {}) => {
         const btn = menu.createEl("button", {
-          cls: `at-memo-more-item${opts.accent ? " is-accent" : ""}`,
+          cls: `at-jot-more-item${opts.accent ? " is-accent" : ""}`,
           attr: Object.assign({ type: "button", role: "menuitem" }, opts.attr || {}),
         });
-        const icoWrap = btn.createSpan({ cls: "at-memo-more-ico", attr: { "aria-hidden": "true" } });
+        const icoWrap = btn.createSpan({ cls: "at-jot-more-ico", attr: { "aria-hidden": "true" } });
         mountAtIcon(icoWrap, icon, { size: 13.5, accent: Boolean(opts.accent) });
-        btn.createSpan({ cls: "at-memo-more-lbl", text: label });
+        btn.createSpan({ cls: "at-jot-more-lbl", text: label });
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           dismiss(false);
@@ -2471,7 +2471,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
             const cb = row.createEl("input", { type: "checkbox" });
             cb.checked = isIn;
             row.createSpan({ cls: "at-bsp-name", text: sname });
-            row.createSpan({ cls: "at-planify-count", text: String(members.length) });
+            row.createSpan({ cls: "at-taskfeed-count", text: String(members.length) });
             cb.addEventListener("change", async () => {
               this.plugin.settings.libraryCustomShelves = CORE.toggleCustomShelfMembership(
                 this.getCustomShelvesMap(),
@@ -2580,7 +2580,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
           const row = listWrap.createDiv({ cls: "at-custom-shelf-row" });
           const inp = row.createEl("input", { cls: "at-lib-dlg-inp", type: "text", attr: { "aria-label": `Rename ${name}` } });
           inp.value = name;
-          row.createSpan({ cls: "at-planify-count", text: String(count) });
+          row.createSpan({ cls: "at-taskfeed-count", text: String(count) });
           const renB = row.createEl("button", { cls: "at-mini-btn", text: "Rename", attr: { type: "button" } });
           const doRename = async () => {
             const nextName = inp.value.trim();
@@ -4377,7 +4377,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       quoteField.createEl("label", { text: "Quote" });
       const quoteTa = quoteField.createEl("textarea", {
         cls: "at-lib-dlg-ta",
-        attr: { rows: "4", placeholder: "Paste or write a memorable passage… (Cmd/Ctrl+Enter to add)" },
+        attr: { rows: "4", placeholder: "Paste or write a favorite passage… (Cmd/Ctrl+Enter to add)" },
       });
 
       const metaGrid = body.createDiv({ cls: "at-book-meta-grid" });
@@ -5385,7 +5385,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       const quotesHead = quotesSec.createDiv({ cls: "at-book-sec-head" });
       const quotesHeadLeft = quotesHead.createDiv({ cls: "at-book-sec-title-wrap" });
       quotesHeadLeft.createSpan({ cls: "at-lib-field-lbl", text: "Quotes" });
-      const quotesCountBadge = quotesHeadLeft.createSpan({ cls: "at-planify-count", text: "0" });
+      const quotesCountBadge = quotesHeadLeft.createSpan({ cls: "at-taskfeed-count", text: "0" });
       const toggleAddQuoteBtn = quotesHead.createEl("button", {
         cls: "at-mini-btn active at-book-add-quote-btn",
         attr: { type: "button", "data-action": "toggle-add-quote", "aria-expanded": "false" },
@@ -5400,7 +5400,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       const actionsHead = actionsSec.createDiv({ cls: "at-book-sec-head" });
       const actionsHeadLeft = actionsHead.createDiv({ cls: "at-book-sec-title-wrap" });
       actionsHeadLeft.createSpan({ cls: "at-lib-field-lbl", text: "Action Items" });
-      const actionsCountBadge = actionsHeadLeft.createSpan({ cls: "at-planify-count", text: "0" });
+      const actionsCountBadge = actionsHeadLeft.createSpan({ cls: "at-taskfeed-count", text: "0" });
       const toggleAddActBtn = actionsHead.createEl("button", {
         cls: "at-mini-btn at-book-add-action-btn",
         attr: { type: "button", "data-action": "toggle-add-action", "aria-expanded": "false" },
@@ -5718,7 +5718,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
         const comp = quoteComposerHost.createDiv({ cls: "at-book-quote-composer" });
         const qTa = comp.createEl("textarea", {
           cls: "at-lib-dlg-ta",
-          attr: { rows: "3", placeholder: "Paste or write a memorable quote… (Cmd/Ctrl+Enter to add)" },
+          attr: { rows: "3", placeholder: "Paste or write a favorite quote… (Cmd/Ctrl+Enter to add)" },
         });
         const metaRow = comp.createDiv({ cls: "at-book-meta-grid" });
         const chInp = metaRow.createEl("input", {
@@ -5882,7 +5882,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
       const advSumLeft = advSum.createDiv({ cls: "at-book-advanced-sum-left" });
       mountAtIcon(advSumLeft, "chevron-right", { size: 12, cls: "at-book-adv-caret" });
       advSumLeft.createSpan({ text: "Series, Tags & Field Locks" });
-      const advLockBadge = advSum.createSpan({ cls: "at-planify-count at-book-adv-lock-badge" });
+      const advLockBadge = advSum.createSpan({ cls: "at-taskfeed-count at-book-adv-lock-badge" });
       syncAdvLockBadge = () => {
         if (lockedSet.size > 0) {
           advLockBadge.style.display = "";
@@ -6631,17 +6631,17 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
 
       const addSideItemTo = (container, label, count, isAct, onClick, opts = {}) => {
         const b = container.createEl("button", {
-          cls: `at-planify-nav at-shelf-nav${isAct ? " active" : ""}${opts.extraCls ? ` ${opts.extraCls}` : ""}`,
+          cls: `at-taskfeed-nav at-shelf-nav${isAct ? " active" : ""}${opts.extraCls ? ` ${opts.extraCls}` : ""}`,
           attr: { type: "button", ...(opts.attrs || {}) },
         });
-        const left = b.createDiv({ cls: "at-planify-nav-left" });
+        const left = b.createDiv({ cls: "at-taskfeed-nav-left" });
         if (opts.icon) {
           mountAtIcon(left, opts.icon, { size: 12.5, accent: isAct });
         } else if (opts.dotColor) {
           const dot = left.createSpan({ cls: "at-proj-dot" });
           dot.style.background = opts.dotColor;
         }
-        left.createSpan({ cls: "at-planify-nav-label", text: label });
+        left.createSpan({ cls: "at-taskfeed-nav-label", text: label });
         const rightWrap = b.createDiv({ cls: "at-shelf-nav-right" });
         if (typeof opts.onEdit === "function") {
           const ed = rightWrap.createSpan({
@@ -6661,7 +6661,7 @@ function openAtelierBookToMarkdownModal(app, plugin, opts = {}) {
             }
           });
         }
-        rightWrap.createSpan({ cls: "at-planify-count", text: String(count) });
+        rightWrap.createSpan({ cls: "at-taskfeed-count", text: String(count) });
         b.addEventListener("click", onClick);
 
         if (opts.dropCategory) {

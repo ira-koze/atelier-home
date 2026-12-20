@@ -6,3 +6,4 @@ data.json
 *.pem
 .obsidian/
 *.sync-conflict-*
+/main.js

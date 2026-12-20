@@ -128,7 +128,7 @@ class AtelierSettingTab extends PluginSettingTab {
       { id: "calendar", flag: "showAgendaTab", defaultOn: true, label: "Agenda", desc: "Tasks and calendar", icon: "calendar", chord: "a", category: "core" },
       { id: "studio", flag: "showContentTab", defaultOn: true, label: "Content", labels: { creator: "Content", builder: "Studio", writer: "Writing", minimal: "Content" }, desc: "Scripts and storyboards", icon: "script", chord: "c", category: "create" },
       { id: "library", flag: "showLibraryTab", defaultOn: true, label: "Books", desc: "Your reading room", icon: "book", chord: "b", category: "collect" },
-      { id: "memos", flag: "showMemosTab", defaultOn: true, label: "Jots", desc: "Quick thoughts", icon: "memo", chord: "j", category: "capture" },
+      { id: "jots", flag: "showJotsTab", defaultOn: true, label: "Jots", desc: "Quick thoughts", icon: "jot", chord: "j", category: "capture" },
       { id: "gallery", flag: "showGalleryTab", defaultOn: false, label: "Gallery", desc: "Visual moodboard", icon: "image", chord: "g", category: "collect" },
       { id: "bookmarks", flag: "showBookmarksTab", defaultOn: false, label: "Bookmarks", desc: "Saved links", icon: "bookmark", chord: "m", category: "collect" },
       { id: "email", flag: "showEmailTab", defaultOn: false, label: "Inbox", desc: "Email triage queue", icon: "mail", chord: "e", category: "capture" },
@@ -191,7 +191,7 @@ class AtelierSettingTab extends PluginSettingTab {
     const map = {
       bookmarks: [counts.bookmarks, "link", "links"],
       library: [counts.books, "book", "books"],
-      memos: [counts.memos, "jot", "jots"],
+      jots: [counts.jots, "jot", "jots"],
       gallery: [counts.gallery, "item", "items"],
       studio: [counts.scripts, "script", "scripts"],
       calendar: [counts.tasks, "list", "lists"],
@@ -1247,7 +1247,7 @@ class AtelierSettingTab extends PluginSettingTab {
       typeof CORE !== "undefined" && typeof CORE.countSeenSpaceGuides === "function"
         ? CORE.countSeenSpaceGuides(s)
         : { seen: Object.keys(s.seenSpaceIntros || {}).filter((k) => s.seenSpaceIntros?.[k] === true).length, total: 11 };
-    const wtNames = { overview: "Home", calendar: "Agenda", content: "Content", books: "Books", bookmarks: "Bookmarks", memos: "Jots", homelab: "Homelab", gallery: "Gallery" };
+    const wtNames = { overview: "Home", calendar: "Agenda", content: "Content", books: "Books", bookmarks: "Bookmarks", jots: "Jots", homelab: "Homelab", gallery: "Gallery" };
     const wtHasFn = typeof CORE !== "undefined" && typeof CORE.hasSpaceWalkthrough === "function" && typeof startAtelierSpaceWalkthrough === "function";
     const wtOrdered = wtHasFn ? Object.keys(wtNames).filter((id) => CORE.hasSpaceWalkthrough(id)) : [];
     const wtDoneMap = s.spaceWalkthroughsDone && typeof s.spaceWalkthroughsDone === "object" ? s.spaceWalkthroughsDone : {};
@@ -1585,7 +1585,7 @@ class AtelierSettingTab extends PluginSettingTab {
             })
           );
       }
-    } else if (sp.id === "memos") {
+    } else if (sp.id === "jots") {
       this._addSegmentedSetting(body, {
         name: "Jots layout",
         options: [
@@ -1593,12 +1593,12 @@ class AtelierSettingTab extends PluginSettingTab {
           { value: "cards", label: "Cards" },
           { value: "journal", label: "Journal" },
         ],
-        value: ["stream", "cards", "journal"].includes(s.memosLayout) ? s.memosLayout : "stream",
+        value: ["stream", "cards", "journal"].includes(s.jotsLayout) ? s.jotsLayout : "stream",
         category: "Spaces",
-        keywords: "jots memos layout stream cards journal view",
+        keywords: "jots layout stream cards journal view",
         evtOpts,
         onSelect: async (v) => {
-          s.memosLayout = ["stream", "cards", "journal"].includes(v) ? v : "stream";
+          s.jotsLayout = ["stream", "cards", "journal"].includes(v) ? v : "stream";
           await saveAndRefresh();
         },
       });
@@ -1606,24 +1606,24 @@ class AtelierSettingTab extends PluginSettingTab {
       const flashRow = new Setting(body)
         .setName("On This Day flashbacks")
         .addToggle((t) =>
-          t.setValue(s.memosShowFlashback !== false).onChange(async (v) => {
-            s.memosShowFlashback = v;
+          t.setValue(s.jotsShowFlashback !== false).onChange(async (v) => {
+            s.jotsShowFlashback = v;
             await saveAndRefresh();
           })
         );
-      this._tagSearch(flashRow.settingEl, "Spaces", "jots memos flashback on this day memories");
+      this._tagSearch(flashRow.settingEl, "Spaces", "jots flashback on this day recollections");
 
       const smartRow = new Setting(body)
         .setName("Smart jot suggestions")
         .addToggle((t) =>
-          t.setValue(s.memosSmartTagSuggestions !== false).onChange(async (v) => {
-            s.memosSmartTagSuggestions = v;
-            s.memosSmartIntentCues = v;
-            s.memosSmartDuplicateCheck = v;
+          t.setValue(s.jotsSmartTagSuggestions !== false).onChange(async (v) => {
+            s.jotsSmartTagSuggestions = v;
+            s.jotsSmartIntentCues = v;
+            s.jotsSmartDuplicateCheck = v;
             await saveAndRefresh();
           })
         );
-      this._tagSearch(smartRow.settingEl, "Spaces", "jots memos smart tag suggestions intent duplicate");
+      this._tagSearch(smartRow.settingEl, "Spaces", "jots smart tag suggestions intent duplicate");
 
       const promRow = new Setting(body)
         .setName("Checklist & task jot on post")
@@ -1632,24 +1632,24 @@ class AtelierSettingTab extends PluginSettingTab {
             .addOption("ask", "Always ask")
             .addOption("auto", "Always promote (5s)")
             .addOption("manual", "Manual")
-            .setValue(String(s.memosTaskPromoteMode || "ask"))
+            .setValue(String(s.jotsTaskPromoteMode || "ask"))
             .onChange(async (v) => {
-              s.memosTaskPromoteMode = v;
+              s.jotsTaskPromoteMode = v;
               await saveAndRefresh();
             })
         );
-      this._tagSearch(promRow.settingEl, "Spaces", "jots memos task promote checklist post");
+      this._tagSearch(promRow.settingEl, "Spaces", "jots task promote checklist post");
 
       const autoDelRow = new Setting(body)
         .setName("Auto-delete expired jots")
-        .setDesc(`${Math.max(1, Number(s.memosAutoDeleteDays) || 30)} day retention`)
+        .setDesc(`${Math.max(1, Number(s.jotsAutoDeleteDays) || 30)} day retention`)
         .addToggle((t) =>
-          t.setValue(Boolean(s.memosAutoDeleteEnabled)).onChange(async (v) => {
-            s.memosAutoDeleteEnabled = v;
+          t.setValue(Boolean(s.jotsAutoDeleteEnabled)).onChange(async (v) => {
+            s.jotsAutoDeleteEnabled = v;
             await saveAndRefresh();
           })
         );
-      this._tagSearch(autoDelRow.settingEl, "Spaces", "jots memos auto delete expired retention");
+      this._tagSearch(autoDelRow.settingEl, "Spaces", "jots auto delete expired retention");
 
       const ctrlRow = new Setting(body)
         .setName("Retention & feed rules")
@@ -3982,7 +3982,7 @@ class AtelierSettingTab extends PluginSettingTab {
 
     const homeOn = s.showHomeTab !== false;
     const coverStyleLbl = s.opticalCoverStyle === "halation" ? "Film Glow" : capWord(s.opticalCoverStyle || "editorial");
-    const { body: homeMoreBody, setSummary: setHomeMoreSummary } = this._addDisclosureGroup(heroBody, {
+    const { body: homeOptionsBody, setSummary: setHomeOptionsSummary } = this._addDisclosureGroup(heroBody, {
       id: "appearance-home-widgets",
       title: "Home widgets, cover style & daily log",
       summary: `${coverStyleLbl} · ${s.maxOverviewTasks || 5} tasks`,
@@ -3991,7 +3991,7 @@ class AtelierSettingTab extends PluginSettingTab {
       evtOpts,
     });
 
-    this._addSegmentedSetting(homeMoreBody, {
+    this._addSegmentedSetting(homeOptionsBody, {
       name: "Home Daily Log style",
       desc: "Keep the classic inline strip or use an elevated card look on Home",
       options: [
@@ -4010,7 +4010,7 @@ class AtelierSettingTab extends PluginSettingTab {
       },
     });
 
-    this._addSegmentedSetting(homeMoreBody, {
+    this._addSegmentedSetting(homeOptionsBody, {
       name: "Canvas grid spacing",
       options: [
         { value: "compact", label: "Compact" },
@@ -4028,7 +4028,7 @@ class AtelierSettingTab extends PluginSettingTab {
       },
     });
 
-    this._addSegmentedSetting(homeMoreBody, {
+    this._addSegmentedSetting(homeOptionsBody, {
       name: "Cover treatment",
       options: [
         { value: "editorial", label: "Editorial" },
@@ -4043,14 +4043,14 @@ class AtelierSettingTab extends PluginSettingTab {
       onSelect: async (v) => {
         s.opticalCoverStyle = v || "editorial";
         const lbl = s.opticalCoverStyle === "halation" ? "Film Glow" : capWord(s.opticalCoverStyle);
-        setHomeMoreSummary(`${lbl} · ${s.maxOverviewTasks || 5} tasks`);
+        setHomeOptionsSummary(`${lbl} · ${s.maxOverviewTasks || 5} tasks`);
         this.plugin.playSound?.("click");
         this._syncAtelierLook();
         await saveAndRefresh();
       },
     });
 
-    this._addSegmentedSetting(homeMoreBody, {
+    this._addSegmentedSetting(homeOptionsBody, {
       name: "Cover aspect framing",
       options: [
         { value: "auto", label: "Auto" },
@@ -4070,7 +4070,7 @@ class AtelierSettingTab extends PluginSettingTab {
       },
     });
 
-    const loupeNote = homeMoreBody.createDiv({
+    const loupeNote = homeOptionsBody.createDiv({
       cls: "at-set-quiet-notice",
       attr: { "data-aperture-loupe-note": "1" },
     });
@@ -4095,7 +4095,7 @@ class AtelierSettingTab extends PluginSettingTab {
     }
 
     if (!homeOn && !searchMode) {
-      const offRow = homeMoreBody.createDiv({ cls: "at-set-quiet-notice" });
+      const offRow = homeOptionsBody.createDiv({ cls: "at-set-quiet-notice" });
       offRow.createSpan({ text: "Home space is off" });
       const enBtn = offRow.createEl("button", { cls: "at-set-inline-link", text: "Enable Home", attr: { type: "button" } });
       enBtn.addEventListener(
@@ -4108,7 +4108,7 @@ class AtelierSettingTab extends PluginSettingTab {
         evtOpts
       );
     } else {
-      const canvasSet = new Setting(homeMoreBody)
+      const canvasSet = new Setting(homeOptionsBody)
         .setName("Canvas Studio")
         .addButton((b) =>
           b
@@ -4140,7 +4140,7 @@ class AtelierSettingTab extends PluginSettingTab {
         );
       this._tagSearch(canvasSet.settingEl, "Appearance", "interactive canvas studio bento widgets custom tab home layout");
 
-      const maxTasksSetting = new Setting(homeMoreBody).setName("Tasks shown on Home");
+      const maxTasksSetting = new Setting(homeOptionsBody).setName("Tasks shown on Home");
       this._tagSearch(maxTasksSetting.settingEl, "Appearance", "tasks shown on home max overview limit slider home layout");
       const maxTasksVal = maxTasksSetting.controlEl.createSpan({
         cls: "at-slider-val",
@@ -4155,7 +4155,7 @@ class AtelierSettingTab extends PluginSettingTab {
             s.maxOverviewTasks = v;
             maxTasksVal.setText(String(v));
             const lbl = s.opticalCoverStyle === "halation" ? "Film Glow" : capWord(s.opticalCoverStyle || "editorial");
-            setHomeMoreSummary(`${lbl} · ${v} tasks`);
+            setHomeOptionsSummary(`${lbl} · ${v} tasks`);
             this.debounceSetting("maxOverviewTasks", saveAndRefresh, 160);
           })
       );
@@ -4168,7 +4168,7 @@ class AtelierSettingTab extends PluginSettingTab {
         ["showBookshelfFooter", "Books & Areas footer", "bookshelf areas footer home layout"],
       ];
       for (const [key, title, kw] of homeToggles) {
-        const row = new Setting(homeMoreBody).setName(title).addToggle((t) =>
+        const row = new Setting(homeOptionsBody).setName(title).addToggle((t) =>
           t.setValue(Boolean(s[key])).onChange(async (v) => {
             s[key] = v;
             await saveAndRefresh();
@@ -4195,7 +4195,7 @@ class AtelierSettingTab extends PluginSettingTab {
           ? s.homeSectionOrder
           : ["today", "content", "projects", "books"];
 
-      const orderBox = homeMoreBody.createDiv({ cls: "at-order-box" });
+      const orderBox = homeOptionsBody.createDiv({ cls: "at-order-box" });
       this._tagSearch(orderBox, "Appearance", "home section order reorder layout");
       const orderHead = orderBox.createDiv({ cls: "at-order-head" });
       const orderTitleWrap = orderHead.createDiv();
@@ -5293,7 +5293,7 @@ class AtelierSettingTab extends PluginSettingTab {
     this._tagSearch(
       tasksQuickJotRow.settingEl,
       "Schedule",
-      "show quick jot tasks capture bar collapsible hide memo note planning"
+      "show quick jot tasks capture bar collapsible hide jot note planning"
     );
 
     const hideCalPaneRow = new Setting(tasksPlanBody)
@@ -5609,7 +5609,7 @@ class AtelierSettingTab extends PluginSettingTab {
     const folderSpecs = [
       { key: "nativeTasksPath", label: "Tasks folder", ph: "0-planning/Tasks", active: s.showAgendaTab !== false, kw: "native markdown tasks folder path" },
       { key: "nativeBooksPath", label: "Books folder", ph: "3-resources/Books", active: s.showLibraryTab !== false, kw: "native vault books epub pdf folder path" },
-      { key: "nativeMemosPath", label: "Jots folder", ph: "0-planning/Memos", active: s.showMemosTab !== false, kw: "native jots memos folder path" },
+      { key: "nativeJotsPath", label: "Jots folder", ph: "0-planning/Jots", active: s.showJotsTab !== false, kw: "native jots folder path" },
       { key: "nativeHabitsPath", label: "Habits note", ph: "0-planning/Habits.md", active: s.showHabits !== false, kw: "native habits tracker note path" },
       { key: "nativeBookmarksPath", label: "Bookmarks folder", ph: "3-resources/Bookmarks", active: Boolean(s.showBookmarksTab), kw: "native bookmarks folder path" },
       { key: "mediaRootFolder", label: "Media folder", ph: "assets", active: Boolean(s.showGalleryTab), kw: "default media gallery folder assets path" },
@@ -5960,7 +5960,7 @@ class AtelierSettingTab extends PluginSettingTab {
     }
 
     // Updates, What's New & Safe OTA Check Card
-    const curVer = String(this.plugin?.manifest?.version || "1.0.0");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.1");
     const verBadge = document.createElement("span");
     verBadge.className = "at-set-count-chip";
     verBadge.textContent = `v${curVer} · Community`;

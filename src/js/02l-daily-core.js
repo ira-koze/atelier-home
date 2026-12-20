@@ -645,7 +645,7 @@
    * - Vault tasks (`0-planning/Tasks/*.md`) due, scheduled, or completed on `dateStr`
    * - Synced calendar events on `dateStr`
    * - Habits due on `dateStr`
-   * - Native memos / jots written on `dateStr`
+   * - Native jots / jots written on `dateStr`
    * - Touched notes (Capacities-style notes created/modified on `dateStr`)
    * - 7-day Week Strip, daily log streak & year/week temporal depth
    */
@@ -850,9 +850,9 @@
     }
     const habitsDoneCount = habitsDue.filter((h) => h.done).length;
 
-    // 5. Memos / jots logged on `cleanDate`
+    // 5. Jots / jots logged on `cleanDate`
     const jots = [];
-    for (const m of Array.isArray(sources.memos) ? sources.memos : []) {
+    for (const m of Array.isArray(sources.jots) ? sources.jots : []) {
       if (!m || m.archived) continue;
       const mDate = String(m.date || (m.timestamp || "").slice(0, 10)).trim();
       if (mDate !== cleanDate) continue;

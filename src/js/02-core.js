@@ -279,16 +279,16 @@ const CORE = {
     // Template-named notes anywhere (e.g. "Project Template.md", "daily_note_template.md")
     if (/(?:^|[\s_-])templates?\.md$/i.test(baseLower)) return false;
 
-    // Exclude Native Memos folder from Tasks scanning (Memos has its own dedicated checklists/view)
-    const memosDir = String(opts?.nativeMemosPath || "0-planning/Memos")
+    // Exclude Native Jots folder from Tasks scanning (Jots has its own dedicated checklists/view)
+    const jotsDir = String(opts?.nativeJotsPath || "0-planning/Jots")
       .replace(/\\/g, "/")
       .replace(/^\/+|\/+$/g, "")
       .toLowerCase();
-    if (memosDir && lower.startsWith(`${memosDir}/`)) return false;
+    if (jotsDir && lower.startsWith(`${jotsDir}/`)) return false;
 
-    // In 3-resources/Integrations/Synced/, only Planify-Tasks.md and Email-Snapshot.md are task sources
+    // In 3-resources/Integrations/Synced/, only Imported-Tasks.md and Email-Snapshot.md are task sources
     if (/(^|\/)3-resources\/integrations\/synced\//.test(lower)) {
-      if (baseLower === "planify-tasks.md") return opts?.allowPlanify !== false;
+      if (baseLower === "imported-tasks.md") return opts?.allowTaskFeed !== false;
       if (baseLower === "email-snapshot.md") return opts?.allowEmail !== false;
       return false;
     }
@@ -356,7 +356,7 @@ const CORE = {
     if (!cleanText || CORE.isTemplatePlaceholderTask(cleanText)) return null;
 
     const p = meta.path || "";
-    const isPlanify = p.includes("Planify-Tasks");
+    const isTaskFeed = p.includes("Imported-Tasks");
     const isEmail = p.includes("Email-Snapshot");
     return {
       path: p,
@@ -378,12 +378,12 @@ const CORE = {
       reminderDisabled: parsedRemind.reminderDisabled,
       reminderLabel: parsedRemind.reminderLabel,
       isOverdueOrToday: Boolean(due && due <= todayStr),
-      isPlanify,
+      isTaskFeed,
       isEmail,
       listName,
       caldavHref,
-      source: isPlanify
-        ? listName || "Planify"
+      source: isTaskFeed
+        ? listName || "Tasks"
         : isEmail
         ? "Email"
         : due
@@ -394,7 +394,7 @@ const CORE = {
 
   isGenericTaskList(name) {
     const norm = String(name || "").toLowerCase().replace(/['’]/g, "").trim();
-    const genericLists = ["inbox", "to-do", "todo", "tasks", "general", "default", "planify"];
+    const genericLists = ["inbox", "to-do", "todo", "tasks", "general", "default", "taskfeed"];
     
 
     return !norm || genericLists.includes(norm);
@@ -462,12 +462,12 @@ const CORE = {
     };
 
     const specificKeys = new Set();
-    const specificPlanifyTitles = new Set();
+    const specificTaskFeedTitles = new Set();
     const skippedGenericDonors = [];
     for (const t of tasks) {
       if (t.listName && !CORE.isGenericTaskList(t.listName)) {
         specificKeys.add(normKey(t));
-        if (t.isPlanify) specificPlanifyTitles.add(normTitle(t));
+        if (t.isTaskFeed) specificTaskFeedTitles.add(normTitle(t));
       }
     }
 
@@ -482,7 +482,7 @@ const CORE = {
     for (const t of tasks) {
       const baseKey = normKey(t);
       const isGeneric = !t.isNativeTask && CORE.isGenericTaskList(t.listName);
-      if (isGeneric && (specificKeys.has(baseKey) || (t.isPlanify && specificPlanifyTitles.has(normTitle(t))))) {
+      if (isGeneric && (specificKeys.has(baseKey) || (t.isTaskFeed && specificTaskFeedTitles.has(normTitle(t))))) {
         if ((t.subtasks?.length || 0) > 0) skippedGenericDonors.push(t);
         continue;
       }
@@ -512,19 +512,19 @@ const CORE = {
     const isInbox = Boolean(t.isNativeTask && String(t.listName || "").toLowerCase() === "inbox");
     return (
       (t.isOverdueOrToday ? 100 : 0) +
-      (t.isPlanify ? 50 : 0) +
+      (t.isTaskFeed ? 50 : 0) +
       (t.priority === "high" ? 30 : 0) +
       (isInbox ? 12 : 0) +
       (t.created ? 4 : 0)
     );
   },
 
-  filterOverviewTasks(tasks, planifyMode = "due-only") {
+  filterOverviewTasks(tasks, taskfeedMode = "due-only") {
     return tasks.filter((t) => {
       if (t.isEmail) return false;
-      if (!t.isPlanify) return true;
-      if (planifyMode === "all") return true;
-      if (planifyMode === "separate") return false;
+      if (!t.isTaskFeed) return true;
+      if (taskfeedMode === "all") return true;
+      if (taskfeedMode === "separate") return false;
       return t.isOverdueOrToday || t.priority === "high";
     });
   },
@@ -1127,7 +1127,7 @@ const CORE = {
     return fm;
   },
 
-  parsePlanifyListNames(rawText = "") {
+  parseTaskFeedListNames(rawText = "") {
     const lists = [];
     const seen = new Set();
     const add = (name) => {
@@ -3945,7 +3945,7 @@ const CORE = {
         estimateMin: t.estimateMin || 0,
         kind: "task",
         date: t.due || todayStr,
-        listName: t.listName || (t.isPlanify ? "Planify" : ""),
+        listName: t.listName || (t.isTaskFeed ? "Tasks" : ""),
         priority: t.priority || "",
         color: t.color || "",
         note: t.note || "",
@@ -4182,7 +4182,7 @@ const CORE = {
     return String(rawLine || "")
       .replace(/\s*%%caldav:[^%]+%%/gi, "")
       .replace(/\s*\[list::[^\]]+\]/gi, "")
-      .replace(/\s*#planify\b/gi, "")
+      .replace(/\s*#taskfeed\b/gi, "")
       .replace(/\s{2,}/g, " ")
       .trimEnd();
   },
@@ -4762,7 +4762,7 @@ const CORE = {
       ["Psychology & Mastery", /\b(habit|atomic|mind|psycholog|focus|deep work|mastery|brain|behavior|thinking|happiness|cognitive|discipline|flow|dopamine|influence|subconscious)\b/],
       ["Philosophy & Consciousness", /\b(meditation|stoic|seneca|aurelius|spiritual|tao|zen|buddh|awakening|conscious|meaning|existential|philosophy|wisdom|soul|alchemist|truth)\b/],
       ["Esoteric & Hermetics", /\b(hermetic|kybalion|occult|magic|tarot|kabbalah|alchemy|esoteric|mystic|secret teachings|anacalypsis|emerald|gnostic)\b/],
-      ["History & Culture", /\b(history|empire|civilization|revolution|biography|memoir|autobiography|war|nation|century|africa|rome|greece|black|america)\b/],
+      ["History & Culture", /\b(history|empire|civilization|revolution|biography|jotir|autobiography|war|nation|century|africa|rome|greece|black|america)\b/],
       ["Literature & Fiction", /\b(novel|fable|stories|poems|poetry|fiction|chronicles|tales|dostoevsky|tolstoy|kafka|dune|1984)\b/],
     ];
     for (const [cat, re] of rules) {
@@ -4772,7 +4772,7 @@ const CORE = {
     return "Craft & Reference";
   },
 
-  parseMemosMarkdown(mdText = "") {
+  parseJotsMarkdown(mdText = "") {
     const out = [];
     const lines = String(mdText || "").replace(/\r\n/g, "\n").split("\n");
     let inFm = false;
@@ -4783,11 +4783,11 @@ const CORE = {
       if (body) {
         const tagMatches = body.match(/#[a-zA-Z0-9/_-]+/g) || [];
         out.push({
-          id: cur.id || `memo-${out.length + 1}`,
+          id: cur.id || `jot-${out.length + 1}`,
           ts: cur.ts || "",
           source: cur.source || "local",
           tags: CORE.normalizeObsidianTags(tagMatches, { lowercase: true }),
-          text: body.replace(/\s*%%memo:[^%]+%%/g, "").trim(),
+          text: body.replace(/\s*%%jot:[^%]+%%/g, "").trim(),
           startLine: cur.startLine,
           endLine: cur.lastNonBlankLine,
           format: "heading",
@@ -4805,7 +4805,7 @@ const CORE = {
         if (ln.trim() === "---") inFm = false;
         continue;
       }
-      const hm = ln.match(/^###\s+(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)(?:\s*·\s*(.+?))?(?:\s*%%memo:([^%]+)%%)?\s*$/);
+      const hm = ln.match(/^###\s+(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)(?:\s*·\s*(.+?))?(?:\s*%%jot:([^%]+)%%)?\s*$/);
       if (hm) {
         flush();
         cur = {
@@ -4821,14 +4821,14 @@ const CORE = {
       const bulletM = ln.match(/^\s*-\s+\*\*(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)\*\*\s*(?:—|-|:)?\s*(.+)$/);
       if (bulletM) {
         flush();
-        const idM = bulletM[2].match(/%%memo:([^%]+)%%/);
-        const body = bulletM[2].replace(/\s*%%memo:[^%]+%%/g, "").trim();
+        const idM = bulletM[2].match(/%%jot:([^%]+)%%/);
+        const body = bulletM[2].replace(/\s*%%jot:[^%]+%%/g, "").trim();
         if (body) {
           const tagMatches = body.match(/#[a-zA-Z0-9/_-]+/g) || [];
           out.push({
-            id: idM ? idM[1].trim() : `memo-${out.length + 1}`,
+            id: idM ? idM[1].trim() : `jot-${out.length + 1}`,
             ts: bulletM[1].trim(),
-            source: idM ? "memos" : "local",
+            source: idM ? "jots" : "local",
             tags: CORE.normalizeObsidianTags(tagMatches, { lowercase: true }),
             text: body,
             startLine: i,
@@ -4847,46 +4847,46 @@ const CORE = {
     return out;
   },
 
-  _resolveMemoTarget(lines, mdText, memo) {
-    if (!memo) return null;
+  _resolveJotTarget(lines, mdText, jot) {
+    if (!jot) return null;
     if (
-      typeof memo === "object" &&
-      Number.isInteger(memo.startLine) &&
-      Number.isInteger(memo.endLine) &&
-      memo.startLine >= 0 &&
-      memo.endLine >= memo.startLine &&
-      memo.endLine < lines.length
+      typeof jot === "object" &&
+      Number.isInteger(jot.startLine) &&
+      Number.isInteger(jot.endLine) &&
+      jot.startLine >= 0 &&
+      jot.endLine >= jot.startLine &&
+      jot.endLine < lines.length
     ) {
-      const startLn = lines[memo.startLine] || "";
+      const startLn = lines[jot.startLine] || "";
       const isHeading = /^###\s+\d{4}-\d{2}-\d{2}/.test(startLn);
       const isBullet = /^\s*-\s+\*\*\d{4}-\d{2}-\d{2}/.test(startLn);
       if (isHeading || isBullet) {
         return {
-          ...memo,
-          format: memo.format || (isBullet ? "bullet" : "heading"),
+          ...jot,
+          format: jot.format || (isBullet ? "bullet" : "heading"),
         };
       }
     }
-    const parsed = CORE.parseMemosMarkdown(mdText);
-    if (typeof memo === "string") {
-      return parsed.find((m) => m.id === memo) || null;
+    const parsed = CORE.parseJotsMarkdown(mdText);
+    if (typeof jot === "string") {
+      return parsed.find((m) => m.id === jot) || null;
     }
-    if (typeof memo === "object") {
+    if (typeof jot === "object") {
       return (
-        parsed.find((m) => memo.id && m.id === memo.id) ||
-        parsed.find((m) => memo.ts && m.ts === memo.ts && memo.text && m.text === memo.text) ||
+        parsed.find((m) => jot.id && m.id === jot.id) ||
+        parsed.find((m) => jot.ts && m.ts === jot.ts && jot.text && m.text === jot.text) ||
         null
       );
     }
     return null;
   },
 
-  updateMemoInMarkdown(mdText = "", memo = null, newText = "", newTags = []) {
+  updateJotInMarkdown(mdText = "", jot = null, newText = "", newTags = []) {
     const src = String(mdText || "").replace(/\r\n/g, "\n");
     const clean = String(newText || "").trim();
-    if (!clean || !memo) return src;
+    if (!clean || !jot) return src;
     const lines = src.split("\n");
-    const target = CORE._resolveMemoTarget(lines, src, memo);
+    const target = CORE._resolveJotTarget(lines, src, jot);
     if (!target) return src;
 
     const extraTags = CORE.normalizeObsidianTags(newTags, { lowercase: true })
@@ -4898,7 +4898,7 @@ const CORE = {
     let replacementLines;
     if (target.format === "bullet") {
       const origLine = lines[target.startLine] || "";
-      const idM = origLine.match(/\s*(%%memo:[^%]+%%)\s*$/);
+      const idM = origLine.match(/\s*(%%jot:[^%]+%%)\s*$/);
       const idSuffix = idM ? ` ${idM[1]}` : "";
       const tsLabel = target.ts || "";
       replacementLines = [`- **${tsLabel}** ${body.replace(/\n+/g, " ")}${idSuffix}`];
@@ -4914,16 +4914,16 @@ const CORE = {
     return nextLines.join("\n");
   },
 
-  deleteMemoInMarkdown(mdText = "", memo = null) {
+  deleteJotInMarkdown(mdText = "", jot = null) {
     const src = String(mdText || "").replace(/\r\n/g, "\n");
-    if (!memo) return src;
+    if (!jot) return src;
     const lines = src.split("\n");
-    const target = CORE._resolveMemoTarget(lines, src, memo);
+    const target = CORE._resolveJotTarget(lines, src, jot);
     if (!target) return src;
 
     let delStart = target.startLine;
     let delEnd = target.endLine;
-    // Consume one trailing blank separator line so deleting a memo does not leave excess empty lines
+    // Consume one trailing blank separator line so deleting a jot does not leave excess empty lines
     if (delEnd + 1 < lines.length && lines[delEnd + 1].trim() === "") {
       delEnd += 1;
     } else if (delStart > 0 && lines[delStart - 1].trim() === "" && delEnd === lines.length - 1) {
@@ -4933,7 +4933,7 @@ const CORE = {
     return nextLines.join("\n").replace(/\n{3,}/g, "\n\n");
   },
 
-  formatMemoMarkdownEntry(text = "", tags = [], ts = "") {
+  formatJotMarkdownEntry(text = "", tags = [], ts = "") {
     const clean = String(text || "").trim();
     if (!clean) return "";
     let stamp = ts;
@@ -5501,7 +5501,7 @@ const CORE = {
       chord: "h",
       icon: "home",
       category: "core",
-      pairsWith: ["calendar", "memos"],
+      pairsWith: ["calendar", "jots"],
       captureKind: "task",
     },
     {
@@ -5514,7 +5514,7 @@ const CORE = {
       chord: "a",
       icon: "calendar",
       category: "core",
-      pairsWith: ["overview", "memos"],
+      pairsWith: ["overview", "jots"],
       captureKind: "task",
     },
     {
@@ -5540,7 +5540,7 @@ const CORE = {
       chord: "b",
       icon: "book",
       category: "collect",
-      pairsWith: ["memos", "overview"],
+      pairsWith: ["jots", "overview"],
       captureKind: "book",
     },
     {
@@ -5570,14 +5570,14 @@ const CORE = {
       captureKind: "bookmark",
     },
     {
-      id: "memos",
-      flag: "showMemosTab",
+      id: "jots",
+      flag: "showJotsTab",
       defaultOn: true,
       label: "Jots",
       labels: {},
       desc: "Quick thoughts",
       chord: "j",
-      icon: "memo",
+      icon: "jot",
       category: "capture",
       pairsWith: ["calendar", "overview"],
       captureKind: "jot",
@@ -5743,7 +5743,7 @@ const CORE = {
     const hasTasks = on("calendar");
     const hasHabits = s.showHabits !== false && (Boolean(s.showHabits === true && (on("calendar") || on("overview"))) || Boolean(opts && opts.hasHabits));
     const hasReading = on("library");
-    const hasCreative = on("studio") || on("memos") || on("gallery");
+    const hasCreative = on("studio") || on("jots") || on("gallery");
     const hasBookmarks = on("bookmarks");
 
     if (hasTasks) scopes.add("tasks");
@@ -5881,9 +5881,9 @@ const CORE = {
     const trimDir = (v, fb) => String(v || fb).trim().replace(/^\/+|\/+$/g, "") || fb;
     const bmDir = `${trimDir(s.nativeBookmarksPath, "3-resources/Bookmarks")}/`;
     const booksDir = `${trimDir(s.nativeBooksPath, "3-resources/Books")}/`;
-    const memosDir = `${trimDir(s.nativeMemosPath, "0-planning/Memos")}/`;
+    const jotsDir = `${trimDir(s.nativeJotsPath, "0-planning/Jots")}/`;
     const tasksDir = `${trimDir(s.nativeTasksPath, "0-planning/Tasks")}/`;
-    const counts = { bookmarks: 0, books: 0, memos: 0, gallery: 0, scripts: 0, tasks: 0, homelab: 0, notes: 0 };
+    const counts = { bookmarks: 0, books: 0, jots: 0, gallery: 0, scripts: 0, tasks: 0, homelab: 0, notes: 0 };
     for (const raw of Array.isArray(filePaths) ? filePaths : []) {
       const p = String(raw || "");
       if (!p || p.startsWith(".obsidian/") || p.startsWith("4-archives/") || p.includes(".sync-conflict-")) continue;
@@ -5893,7 +5893,7 @@ const CORE = {
       if (p.startsWith(bmDir) || p === "Bookmarks.md" || p === "3-resources/Bookmarks.md") counts.bookmarks++;
       if (p.startsWith(booksDir) && (ext === "epub" || ext === "pdf" || ext === "md")) counts.books++;
       else if (ext === "epub") counts.books++;
-      if (p.startsWith(memosDir) && ext === "md") counts.memos++;
+      if (p.startsWith(jotsDir) && ext === "md") counts.jots++;
       if (p.startsWith(tasksDir) && ext === "md") counts.tasks++;
       if (p.startsWith("1-projects/content/scripts/") && ext === "md") counts.scripts++;
       if (/^(png|jpe?g|webp|gif|avif|svg|mp4|webm|mov|m4v)$/.test(ext) && !low.includes("/covers/") && !low.includes("cover")) {

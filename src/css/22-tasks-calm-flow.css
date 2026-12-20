@@ -17,21 +17,21 @@
 }
 
 /* ---------- 1. SIDEBAR ALIGNMENT & ZERO LABEL/COUNT COLLISIONS ---------- */
-.atelier-studio-root .at-planify-sidebar .at-planify-nav {
+.atelier-studio-root .at-taskfeed-sidebar .at-taskfeed-nav {
   gap: 8px;
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
 }
 
-.atelier-studio-root .at-planify-sidebar .at-planify-nav-left {
+.atelier-studio-root .at-taskfeed-sidebar .at-taskfeed-nav-left {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   gap: 8px;
 }
 
-.atelier-studio-root .at-planify-sidebar .at-planify-nav-label {
+.atelier-studio-root .at-taskfeed-sidebar .at-taskfeed-nav-label {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -39,7 +39,7 @@
   white-space: nowrap;
 }
 
-.atelier-studio-root .at-planify-sidebar .at-planify-count {
+.atelier-studio-root .at-taskfeed-sidebar .at-taskfeed-count {
   flex-shrink: 0;
   margin-left: auto;
   text-align: right;
@@ -67,8 +67,8 @@
     border-color: rgba(244, 238, 228, 0.1);
   }
 
-  .atelier-studio-root .at-side-proj-row:hover .at-side-proj-row-main .at-planify-count,
-  .atelier-studio-root .at-side-proj-row:focus-within .at-side-proj-row-main .at-planify-count {
+  .atelier-studio-root .at-side-proj-row:hover .at-side-proj-row-main .at-taskfeed-count,
+  .atelier-studio-root .at-side-proj-row:focus-within .at-side-proj-row-main .at-taskfeed-count {
     opacity: 0;
   }
 }
@@ -969,7 +969,7 @@
   color: #f8b4aa;
 }
 
-/* Soften bottom Memos Quick-Jot strip */
+/* Soften bottom Jots Quick-Jot strip */
 .atelier-studio-root .at-tasks-quickjot-bar {
   margin-top: 12px;
   padding: 8px 10px;
@@ -1170,7 +1170,7 @@
     transition: none !important;
   }
 
-  .at-memo-promo-bar,
+  .at-jot-promo-bar,
   .at-undo-countdown-bar {
     animation: none !important;
   }
@@ -1186,23 +1186,23 @@
   }
 }
 
-.atelier-studio-root .at-memo-card.is-promoting,
-.atelier-studio-root .at-cal-memo-card.is-promoting {
+.atelier-studio-root .at-jot-card.is-promoting,
+.atelier-studio-root .at-cal-jot-card.is-promoting {
   position: relative;
   overflow: hidden;
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, rgba(244, 238, 228, 0.14));
   background: color-mix(in srgb, var(--at-accent, #d9844e) 7%, rgba(20, 20, 26, 0.96));
 }
 
-.atelier-studio-root .at-memo-card.is-promoting .at-memo-body,
-.atelier-studio-root .at-memo-card.is-promoting .at-memo-head,
-.atelier-studio-root .at-cal-memo-card.is-promoting .at-cal-memo-body,
-.atelier-studio-root .at-cal-memo-card.is-promoting .at-cal-memo-meta {
+.atelier-studio-root .at-jot-card.is-promoting .at-jot-body,
+.atelier-studio-root .at-jot-card.is-promoting .at-jot-head,
+.atelier-studio-root .at-cal-jot-card.is-promoting .at-cal-jot-body,
+.atelier-studio-root .at-cal-jot-card.is-promoting .at-cal-jot-meta {
   opacity: 0.45;
   transition: opacity 160ms ease;
 }
 
-.atelier-studio-root .at-memo-card.is-promoting .at-memo-card-actions {
+.atelier-studio-root .at-jot-card.is-promoting .at-jot-card-actions {
   display: none !important;
 }
 
@@ -1216,7 +1216,7 @@
   background: color-mix(in srgb, var(--at-accent, #d9844e) 8%, rgba(20, 20, 26, 0.96)) !important;
 }
 
-.atelier-studio-root .at-memo-promo-banner,
+.atelier-studio-root .at-jot-promo-banner,
 .atelier-studio-root .at-task-demote-banner {
   position: relative;
   overflow: hidden;
@@ -1242,13 +1242,13 @@
   padding: 10px 13px;
 }
 
-.atelier-studio-root .at-memo-promo-banner.is-compact {
+.atelier-studio-root .at-jot-promo-banner.is-compact {
   padding: 6px 9px;
   margin-bottom: 6px;
   font-size: 11.5px;
 }
 
-  .atelier-studio-root .at-memo-promo-left {
+  .atelier-studio-root .at-jot-promo-left {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -1259,30 +1259,30 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .atelier-studio-root .at-memo-promo-cd {
+  .atelier-studio-root .at-jot-promo-cd {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .atelier-studio-root .at-memo-promo-acts {
+  .atelier-studio-root .at-jot-promo-acts {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
   }
 
-.atelier-studio-root .at-memo-promo-now {
+.atelier-studio-root .at-jot-promo-now {
   height: auto;
   font-size: 11.5px !important;
   color: var(--at-muted, #a69f96) !important;
 }
 
-.atelier-studio-root .at-memo-promo-now:hover {
+.atelier-studio-root .at-jot-promo-now:hover {
   color: var(--at-ink, #f4f0e8) !important;
 }
 
-.atelier-studio-root .at-memo-promo-cancel {
+.atelier-studio-root .at-jot-promo-cancel {
   height: 24px !important;
   min-height: 24px !important;
   padding: 0 10px !important;
@@ -1290,7 +1290,7 @@
   font-size: 11.5px !important;
 }
 
-.at-memo-promo-bar,
+.at-jot-promo-bar,
 .at-undo-countdown-bar {
   position: absolute;
   left: 0;
@@ -1331,8 +1331,8 @@
   background: rgba(244, 238, 228, 0.08);
 }
 
-/* Calendar Day/Agenda Memo -> Task subtle trigger */
-.atelier-studio-root .at-cal-memo-meta {
+/* Calendar Day/Agenda Jot -> Task subtle trigger */
+.atelier-studio-root .at-cal-jot-meta {
   font-size: 10.5px;
   color: var(--at-faint, #756e66);
   font-variant-numeric: tabular-nums;
@@ -1341,7 +1341,7 @@
   gap: 6px;
 }
 
-.atelier-studio-root .at-cal-memo-promo-btn {
+.atelier-studio-root .at-cal-jot-promo-btn {
   appearance: none;
   margin-left: auto;
   display: inline-flex;
@@ -1361,9 +1361,9 @@
   transition: opacity 130ms ease, background-color 130ms ease, border-color 130ms ease, color 130ms ease;
 }
 
-.atelier-studio-root .at-cal-memo-card:hover .at-cal-memo-promo-btn,
-.atelier-studio-root .at-cal-memo-promo-btn:hover,
-.atelier-studio-root .at-cal-memo-promo-btn:focus-visible {
+.atelier-studio-root .at-cal-jot-card:hover .at-cal-jot-promo-btn,
+.atelier-studio-root .at-cal-jot-promo-btn:hover,
+.atelier-studio-root .at-cal-jot-promo-btn:focus-visible {
   opacity: 1;
   color: #f6cfa9;
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 45%, transparent);
@@ -1428,19 +1428,19 @@ dialog.at-event-edit-dialog .at-flow-pill:hover {
 }
 
 /* Warm Parchment Light Mode parity for 5s countdown & Flow bar */
-.theme-light .atelier-studio-root .at-memo-card.is-promoting,
-.theme-light .atelier-studio-root .at-cal-memo-card.is-promoting,
+.theme-light .atelier-studio-root .at-jot-card.is-promoting,
+.theme-light .atelier-studio-root .at-cal-jot-card.is-promoting,
 .theme-light .atelier-studio-root .at-focus-item.is-demoting {
   background: rgba(184, 98, 44, 0.06) !important;
   border-color: rgba(184, 98, 44, 0.38) !important;
 }
 
-.theme-light .atelier-studio-root .at-memo-promo-banner {
+.theme-light .atelier-studio-root .at-jot-promo-banner {
   background: rgba(184, 98, 44, 0.09);
   border-color: rgba(184, 98, 44, 0.25);
 }
 
-.theme-light .atelier-studio-root .at-memo-promo-left {
+.theme-light .atelier-studio-root .at-jot-promo-left {
   color: #8f461a;
 }
 

@@ -33,7 +33,33 @@ test('daily review counts previously reviewed quotes toward the goal', () => {
   assert.ok(progress.remaining.every(item => item.id !== 'a'));
 });
 test('Inbox mirrors yield to a named project', () => {
-  const task = {text:'Draft proposal', due:'2026-12-20', isPlanify:true};
+  const task = {text:'Draft proposal', due:'2026-12-20', isTaskFeed:true};
   const items = core.dedupeTasks(['Inbox','Project'].map(listName => ({...task,listName})));
   assert.deepEqual(items.map(t => t.listName), ['Project']);
+});
+
+test('jots keep their content and flags across an edit', () => {
+  const entry = {id:'sample-id',timestamp:'2026-12-20 12:05',body:'A quick thought #ideas',pinned:true};
+  const text = core.upsertNativeJotInMarkdown('',entry);
+  const revised = core.upsertNativeJotInMarkdown(text,{...entry,body:'Revised #ideas'});
+  const items = core.parseNativeJotsMarkdown(revised,'0-planning/Jots/2026-12.md');
+  assert.equal(items.length,1);
+  assert.equal(items[0].pinned,true);
+  assert.equal(items[0].body,'Revised #ideas');
+  assert.equal(items[0].id,entry.id);
+});
+test('imported tasks retain the project name and due date', () => {
+  const line = '- [ ] draft proposal [list::Project] [due::2026-12-20] #taskfeed';
+  const task = core.parseTaskLine(line,{path:'3-resources/Integrations/Synced/Imported-Tasks.md',line:1,basename:'Imported-Tasks'},'2026-12-20');
+  assert.equal(task.isTaskFeed,true);
+  assert.equal(task.source,'Project');
+  assert.equal(task.text,'Draft proposal');
+  assert.equal(task.due,'2026-12-20');
+});
+test('publish only the three installation files with community naming', () => {
+  const fs = require('node:fs');
+  assert.deepEqual(fs.readdirSync('dist').sort(),['main.js','manifest.json','styles.css']);
+  for(const file of [...fs.readdirSync('dist').map(name=>'dist/'+name),'README.md','LICENSE','NOTICE','versions.json']){
+    assert.doesNotMatch(fs.readFileSync(file,'utf8'),/planify|memo/i,file);
+  }
 });

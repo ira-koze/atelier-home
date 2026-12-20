@@ -7,7 +7,7 @@
  *   Owns the Agenda space topbar/routing shell, all four calendar surface
  *   renderers (Day, Week, Month, Year), proportional timegrid drag/resize/
  *   overlap layout, CalDAV / Nextcloud event CRUD & sync, shared task/project
- *   visual metadata helpers, and Calendar <-> Native Memos / Vault transitions.
+ *   visual metadata helpers, and Calendar <-> Native Jots / Vault transitions.
  *
  * Section Map & Key Prototype Methods (mounted onto AtelierStudioView.prototype):
  *   1. Agenda Shell & Routing
@@ -22,15 +22,15 @@
  *      - _formatCalendarEventTitle, _runCalendarSyncCli, _matchEventLine,
  *        updateCalendarEvent, deleteCalendarEvent, openCalendarConnectDialog,
  *        openCalendarEventModal, pushCalendarEventToNextcloud
- *   5. Calendar <-> Native Memos & Cross-Space Vault Transitions
- *      - _getNativeMemosDir, quickJotToNativeMemos, toggleCalendarMemoCheckbox,
- *        renderDateMemosSection, promoteCalendarEventToTask,
- *        demoteCalendarEventToMemo, convertTaskToVaultNote, demoteTaskToMemo
+ *   5. Calendar <-> Native Jots & Cross-Space Vault Transitions
+ *      - _getNativeJotsDir, quickJotToNativeJots, toggleCalendarJotCheckbox,
+ *        renderDateJotsSection, promoteCalendarEventToTask,
+ *        demoteCalendarEventToJot, convertTaskToVaultNote, demoteTaskToJot
  *
  * Dependencies & Sibling Modules:
  *   - Requires AtelierStudioView defined in 07-view-studio-shell.js
  *   - Uses CORE helpers from 02-core.js, 02c-tasks-native-core.js,
- *     02d-memos-core.js, and 02e-planner-core.js
+ *     02d-jots-core.js, and 02e-planner-core.js
  *   - Cooperates with 09b-view-studio-tasks.js (Native Tasks Space) and
  *     09c-view-studio-day-planning.js (Day Planning, Time Frames & Rollover)
  * ============================================================================
@@ -240,9 +240,9 @@
       subtitle.setText(rows.length ? rows.length + (rows.length === 1 ? " scheduled item" : " scheduled items") : "No plans");
       const marker = marks()[iso];
       if (marker?.note) {
-        const memo = button(agenda, marker.note, "Edit day note", () => editDay(iso));
-        memo.addClass("at-month-note");
-        memo.style.borderLeftColor = marker.color;
+        const jot = button(agenda, marker.note, "Edit day note", () => editDay(iso));
+        jot.addClass("at-month-note");
+        jot.style.borderLeftColor = marker.color;
       }
       if (!rows.length) agenda.createSpan({ text: this.data ? "No tasks or events scheduled" : "Loading schedule…" });
       for (const item of rows) {
@@ -842,7 +842,7 @@
       this._renderCalendarWorkdaySetup(shell, this.plugin.settings.timeFormat || "12h");
     }
 
-    if (this.calMode === "tasks") this.renderPlanifyTasksView(shell, data, todayStr);
+    if (this.calMode === "tasks") this.renderTaskFeedTasksView(shell, data, todayStr);
     else if (this.calMode === "habits") this.renderHabitsStudio?.(shell, data, todayStr);
     else if (this.calMode === "day") this.renderDayView(shell, data, todayStr);
     else if (this.calMode === "week") this.renderWeekView(shell, data, todayStr);
@@ -1716,7 +1716,7 @@
       chip.createDiv({ cls: "at-block-title", text: t.text });
 
       if (b.density === "tall") {
-        const metaBits = [t.listName || (t.isPlanify ? "Planify" : ""), t.priority === "high" ? "High" : ""].filter(Boolean);
+        const metaBits = [t.listName || (t.isTaskFeed ? "Tasks" : ""), t.priority === "high" ? "High" : ""].filter(Boolean);
         if (metaBits.length > 0) {
           chip.createDiv({ cls: "at-block-meta", text: metaBits.join(" · ") });
         }
@@ -2071,8 +2071,8 @@
       }
     }
 
-    // Two-Way Calendar <-> Native Memos section + Quick Jot bar for selectedDate
-    this.renderDateMemosSection(actPanel, data, this.selectedDate, todayStr, df);
+    // Two-Way Calendar <-> Native Jots section + Quick Jot bar for selectedDate
+    this.renderDateJotsSection(actPanel, data, this.selectedDate, todayStr, df);
 
     const allOverdue = data.openTasks.filter((t) => !t.isEmail && t.due && t.due < todayStr);
     const overdueExpanded = Boolean(this._dayOverdueExpanded);
@@ -3081,8 +3081,8 @@
       });
     }
 
-    // Two-Way Calendar <-> Native Memos section + Quick Jot bar for selectedDate
-    this.renderDateMemosSection(agendaPanel, data, this.selectedDate, todayStr, df);
+    // Two-Way Calendar <-> Native Jots section + Quick Jot bar for selectedDate
+    this.renderDateJotsSection(agendaPanel, data, this.selectedDate, todayStr, df);
 
     const allMonthOverdue = data.openTasks.filter((t) => !t.isEmail && t.due && t.due < todayStr);
     const overdue = allMonthOverdue.slice(0, 5);
@@ -3825,7 +3825,7 @@
     }
     syncEvColor();
 
-    // Clean 2-way Calendar Event lifecycle strip (Event -> Task / Event -> Memo)
+    // Clean 2-way Calendar Event lifecycle strip (Event -> Task / Event -> Jot)
     const evFlowStrip = form.createDiv({ cls: "at-dlg-flow-strip" });
     evFlowStrip.createSpan({ cls: "at-dlg-flow-lbl", text: "Flow" });
     const evFlowActs = evFlowStrip.createDiv({ cls: "at-dlg-flow-acts" });
@@ -3846,14 +3846,14 @@
       dlg.close();
       await this.promoteCalendarEventToTask(liveEv);
     });
-    const jotsSpaceOn = typeof this._atSpaceOn === "function" ? this._atSpaceOn("memos") : this.plugin.settings.showMemosTab !== false;
+    const jotsSpaceOn = typeof this._atSpaceOn === "function" ? this._atSpaceOn("jots") : this.plugin.settings.showJotsTab !== false;
     if (jotsSpaceOn) {
-      const evToMemoBtn = evFlowActs.createEl("button", {
+      const evToJotBtn = evFlowActs.createEl("button", {
         cls: "at-mini-btn ghost at-flow-pill",
-        attr: { type: "button", "data-action": "event-to-memo", title: "Demote this event into a native Jot" },
+        attr: { type: "button", "data-action": "event-to-jot", title: "Demote this event into a native Jot" },
       });
-      setAtButtonContent(evToMemoBtn, "memo", "Demote to Jot", { size: 12 });
-      evToMemoBtn.addEventListener("click", async () => {
+      setAtButtonContent(evToJotBtn, "jot", "Demote to Jot", { size: 12 });
+      evToJotBtn.addEventListener("click", async () => {
         const liveEv = {
           ...ev,
           title: titleInp.value.trim() || evFmt.title,
@@ -3862,7 +3862,7 @@
           endTime: startInp.value ? endInp.value : "",
         };
         dlg.close();
-        await this.demoteCalendarEventToMemo(liveEv);
+        await this.demoteCalendarEventToJot(liveEv);
       });
     }
 
@@ -4042,17 +4042,17 @@
   }
 
   /* --------------------------------------------------------------------------
-     SECTION 5 — CALENDAR <-> NATIVE MEMOS & CROSS-SPACE TRANSITIONS
+     SECTION 5 — CALENDAR <-> NATIVE JOTS & CROSS-SPACE TRANSITIONS
      -------------------------------------------------------------------------- */
-  _getNativeMemosDir() {
+  _getNativeJotsDir() {
     return (
-      String(this.plugin.settings.nativeMemosPath || "0-planning/Memos")
+      String(this.plugin.settings.nativeJotsPath || "0-planning/Jots")
         .trim()
-        .replace(/^\/+|\/+$/g, "") || "0-planning/Memos"
+        .replace(/^\/+|\/+$/g, "") || "0-planning/Jots"
     );
   }
 
-  async quickJotToNativeMemos(rawText, targetDateIso = "") {
+  async quickJotToNativeJots(rawText, targetDateIso = "") {
     const cleanBody = String(rawText || "").replace(/\r\n/g, "\n").trim();
     if (!cleanBody) return null;
     const nowM = window.moment ? window.moment() : null;
@@ -4062,10 +4062,10 @@
       ? String(targetDateIso).trim()
       : todayIso;
     const monthKey = date.slice(0, 7);
-    const memosDir = this._getNativeMemosDir();
-    const filePath = `${memosDir}/${monthKey}.md`;
-    const id = typeof CORE.generateNativeMemoId === "function" ? CORE.generateNativeMemoId() : `m_${Date.now().toString(36)}`;
-    const memoObj = {
+    const jotsDir = this._getNativeJotsDir();
+    const filePath = `${jotsDir}/${monthKey}.md`;
+    const id = typeof CORE.generateNativeJotId === "function" ? CORE.generateNativeJotId() : `m_${Date.now().toString(36)}`;
+    const jotObj = {
       id,
       date,
       time: nowHHMM,
@@ -4080,18 +4080,18 @@
     this.plugin.recordSelfWrite(filePath);
     this._dirtyPaths.add(filePath);
     if (!file) {
-      await this.app.vault.adapter.mkdir(memosDir).catch(() => {});
+      await this.app.vault.adapter.mkdir(jotsDir).catch(() => {});
       const initialMd =
-        typeof CORE.upsertNativeMemoInMarkdown === "function"
-          ? CORE.upsertNativeMemoInMarkdown("", memoObj)
-          : `---\ntype: memos\nmonth: "${monthKey}"\n---\n\n# Memos · ${monthKey}\n\n## ${memoObj.timestamp} <!-- memo:${id} pinned:false archived:false -->\n${cleanBody}\n`;
+        typeof CORE.upsertNativeJotInMarkdown === "function"
+          ? CORE.upsertNativeJotInMarkdown("", jotObj)
+          : `---\ntype: jots\nmonth: "${monthKey}"\n---\n\n# Jots · ${monthKey}\n\n## ${jotObj.timestamp} <!-- jot:${id} pinned:false archived:false -->\n${cleanBody}\n`;
       file = await this.app.vault.create(filePath, initialMd);
     } else {
       prevContent = await this.app.vault.read(file);
       await this.app.vault.process(file, (data) =>
-        typeof CORE.upsertNativeMemoInMarkdown === "function"
-          ? CORE.upsertNativeMemoInMarkdown(data, memoObj)
-          : `${String(data || "").trimEnd()}\n\n## ${memoObj.timestamp} <!-- memo:${id} pinned:false archived:false -->\n${cleanBody}\n`
+        typeof CORE.upsertNativeJotInMarkdown === "function"
+          ? CORE.upsertNativeJotInMarkdown(data, jotObj)
+          : `${String(data || "").trimEnd()}\n\n## ${jotObj.timestamp} <!-- jot:${id} pinned:false archived:false -->\n${cleanBody}\n`
       );
     }
     this.invalidateCache(true, filePath);
@@ -4104,75 +4104,75 @@
       this._dirtyPaths.add(filePath);
       if (prevContent !== null) {
         await this.app.vault.modify(f, prevContent);
-      } else if (typeof CORE.deleteNativeMemoInMarkdown === "function") {
-        await this.app.vault.process(f, (data) => CORE.deleteNativeMemoInMarkdown(data, id).markdown);
+      } else if (typeof CORE.deleteNativeJotInMarkdown === "function") {
+        await this.app.vault.process(f, (data) => CORE.deleteNativeJotInMarkdown(data, id).markdown);
       }
       this.invalidateCache(true, filePath);
       await this.plugin.dispatchMutation({ paths: [filePath], originView: this });
     });
     await this.plugin.dispatchMutation({ paths: [filePath], originView: this });
-    return { ...memoObj, filePath };
+    return { ...jotObj, filePath };
   }
 
-  async toggleCalendarMemoCheckbox(memo, checkboxIndex = 0) {
-    if (!memo || !memo.filePath || typeof CORE.toggleMemoChecklistLine !== "function") return;
-    const file = this.app.vault.getAbstractFileByPath(memo.filePath);
+  async toggleCalendarJotCheckbox(jot, checkboxIndex = 0) {
+    if (!jot || !jot.filePath || typeof CORE.toggleJotChecklistLine !== "function") return;
+    const file = this.app.vault.getAbstractFileByPath(jot.filePath);
     if (!file) return;
     this.plugin.recordSelfWrite(file.path);
     this._dirtyPaths.add(file.path);
-    await this.app.vault.process(file, (data) => CORE.toggleMemoChecklistLine(data, memo.id, checkboxIndex));
+    await this.app.vault.process(file, (data) => CORE.toggleJotChecklistLine(data, jot.id, checkboxIndex));
     this.invalidateCache(true, file.path);
     this.plugin.playSound?.("check");
     await this.plugin.dispatchMutation({ paths: [file.path], originView: this });
   }
 
-  renderDateMemosSection(parentEl, data, dateIso, todayStr, df) {
-    if (typeof this._atSpaceOn === "function" && !this._atSpaceOn("memos")) return;
-    const allMemos = Array.isArray(data.nativeMemos) ? data.nativeMemos : [];
-    const dayMemos = allMemos
+  renderDateJotsSection(parentEl, data, dateIso, todayStr, df) {
+    if (typeof this._atSpaceOn === "function" && !this._atSpaceOn("jots")) return;
+    const allJots = Array.isArray(data.nativeJots) ? data.nativeJots : [];
+    const dayJots = allJots
       .filter((m) => m && !m.archived && m.date === dateIso)
       .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
 
-    const sec = parentEl.createDiv({ cls: "at-cal-memos-block", attr: { "data-cal-memos-date": dateIso } });
-    const head = sec.createDiv({ cls: "at-cal-memos-head" });
-    const headLeft = head.createDiv({ cls: "at-cal-memos-title-wrap" });
+    const sec = parentEl.createDiv({ cls: "at-cal-jots-block", attr: { "data-cal-jots-date": dateIso } });
+    const head = sec.createDiv({ cls: "at-cal-jots-head" });
+    const headLeft = head.createDiv({ cls: "at-cal-jots-title-wrap" });
     mountAtIcon(headLeft, "note", { size: 12, accent: true });
-    headLeft.createSpan({ cls: "at-panel-meta", text: dayMemos.length > 0 ? `JOTS (${dayMemos.length})` : "JOTS" });
-    const openMemosBtn = head.createEl("button", {
-      cls: "at-sec-link at-cal-memos-link",
+    headLeft.createSpan({ cls: "at-panel-meta", text: dayJots.length > 0 ? `JOTS (${dayJots.length})` : "JOTS" });
+    const openJotsBtn = head.createEl("button", {
+      cls: "at-sec-link at-cal-jots-link",
       text: "Open in Jots →",
-      attr: { type: "button", "data-action": "open-in-memos", "data-memo-date": dateIso },
+      attr: { type: "button", "data-action": "open-in-jots", "data-jot-date": dateIso },
     });
-    openMemosBtn.addEventListener("click", () => {
-      this._atGoSpace("memos", () => {
-        this.memoDate = dayMemos.length > 0 ? dateIso : "";
+    openJotsBtn.addEventListener("click", () => {
+      this._atGoSpace("jots", () => {
+        this.jotDate = dayJots.length > 0 ? dateIso : "";
       });
     });
 
-    if (dayMemos.length > 0) {
-      const list = sec.createDiv({ cls: "at-cal-memos-list" });
+    if (dayJots.length > 0) {
+      const list = sec.createDiv({ cls: "at-cal-jots-list" });
       const tf = this.plugin.settings.timeFormat || "12h";
-      for (const m of dayMemos) {
-        const pendingCalPromo = this.plugin._pendingMemoPromos?.get(m.id) || null;
+      for (const m of dayJots) {
+        const pendingCalPromo = this.plugin._pendingJotPromos?.get(m.id) || null;
         const mCard = list.createDiv({
-          cls: `at-cal-memo-card${m.pinned ? " is-pinned" : ""}${pendingCalPromo ? " is-promoting" : ""}`,
-          attr: { "data-memo-id": m.id },
+          cls: `at-cal-jot-card${m.pinned ? " is-pinned" : ""}${pendingCalPromo ? " is-promoting" : ""}`,
+          attr: { "data-jot-id": m.id },
         });
         if (pendingCalPromo) {
           const remMs = Math.max(200, pendingCalPromo.expiresAt - Date.now());
-          const banner = mCard.createDiv({ cls: "at-memo-promo-banner is-compact", attr: { role: "status", "aria-live": "polite" } });
-          const bLeft = banner.createDiv({ cls: "at-memo-promo-left" });
+          const banner = mCard.createDiv({ cls: "at-jot-promo-banner is-compact", attr: { role: "status", "aria-live": "polite" } });
+          const bLeft = banner.createDiv({ cls: "at-jot-promo-left" });
           mountAtIcon(bLeft, "task", { size: 12, accent: true });
           const cdSpan = bLeft.createSpan({
-            cls: "at-memo-promo-cd",
-            attr: { "data-memo-promo-countdown": "true" },
+            cls: "at-jot-promo-cd",
+            attr: { "data-jot-promo-countdown": "true" },
             text: `To Tasks in ${Math.max(1, Math.ceil(remMs / 1000))}s…`,
           });
-          const bRight = banner.createDiv({ cls: "at-memo-promo-acts" });
+          const bRight = banner.createDiv({ cls: "at-jot-promo-acts" });
           const nowB = bRight.createEl("button", {
-            cls: "at-sec-link at-memo-promo-now",
+            cls: "at-sec-link at-jot-promo-now",
             text: "Now",
-            attr: { type: "button", "data-memo-action": "commit-promo" },
+            attr: { type: "button", "data-jot-action": "commit-promo" },
           });
           nowB.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -4180,16 +4180,16 @@
             pendingCalPromo.commitNow?.();
           });
           const canB = bRight.createEl("button", {
-            cls: "at-mini-btn active at-memo-promo-cancel",
+            cls: "at-mini-btn active at-jot-promo-cancel",
             text: "Cancel",
-            attr: { type: "button", "data-memo-action": "cancel-promo" },
+            attr: { type: "button", "data-jot-action": "cancel-promo" },
           });
           canB.addEventListener("click", (e) => {
             e.stopPropagation();
             pendingCalPromo.toastHandle?.close?.();
             pendingCalPromo.cancel?.();
           });
-          const progBar = banner.createDiv({ cls: "at-memo-promo-bar" });
+          const progBar = banner.createDiv({ cls: "at-jot-promo-bar" });
           progBar.style.setProperty("--at-promo-ms", `${remMs}ms`);
           const tickId = setInterval(() => {
             if (!cdSpan.isConnected || pendingCalPromo.cancelled || pendingCalPromo.finalized) {
@@ -4200,16 +4200,16 @@
           }, 250);
           this._registerCleanup?.(() => clearInterval(tickId));
         }
-        const mMeta = mCard.createDiv({ cls: "at-cal-memo-meta" });
+        const mMeta = mCard.createDiv({ cls: "at-cal-jot-meta" });
         const timeStr = m.time && typeof CORE.formatTimeDisplay === "function" ? CORE.formatTimeDisplay(m.time, tf) : m.time || "";
-        if (timeStr) mMeta.createSpan({ cls: "at-cal-memo-time", text: timeStr });
-        if (m.pinned) mMeta.createSpan({ cls: "at-cal-memo-pin", text: "Pinned" });
-        if (!pendingCalPromo && typeof this.promoteMemoToNativeTask === "function") {
+        if (timeStr) mMeta.createSpan({ cls: "at-cal-jot-time", text: timeStr });
+        if (m.pinned) mMeta.createSpan({ cls: "at-cal-jot-pin", text: "Pinned" });
+        if (!pendingCalPromo && typeof this.promoteJotToNativeTask === "function") {
           const promCalBtn = mMeta.createEl("button", {
-            cls: "at-cal-memo-promo-btn",
+            cls: "at-cal-jot-promo-btn",
             attr: {
               type: "button",
-              "data-memo-action": "to-task",
+              "data-jot-action": "to-task",
               title: "Promote jot to Task (5s grace)",
               "aria-label": "Promote jot to task",
             },
@@ -4217,11 +4217,11 @@
           setAtButtonContent(promCalBtn, "task", "Task", { size: 11 });
           promCalBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            this.promoteMemoToNativeTask(m);
+            this.promoteJotToNativeTask(m);
           });
         }
 
-        const bodyEl = mCard.createDiv({ cls: "at-cal-memo-body" });
+        const bodyEl = mCard.createDiv({ cls: "at-cal-jot-body" });
         const lines = String(m.body || "").replace(/\r\n/g, "\n").split("\n");
         let cbIdx = 0;
         let inFence = false;
@@ -4234,30 +4234,30 @@
           if (cm) {
             const idx = cbIdx++;
             const checked = cm[1].toLowerCase() === "x";
-            const row = bodyEl.createDiv({ cls: `at-cal-memo-chk-row${checked ? " is-done" : ""}` });
+            const row = bodyEl.createDiv({ cls: `at-cal-jot-chk-row${checked ? " is-done" : ""}` });
             const cbBtn = row.createEl("button", {
-              cls: `at-check-btn at-cal-memo-chk${checked ? " checked" : ""}`,
+              cls: `at-check-btn at-cal-jot-chk${checked ? " checked" : ""}`,
               attr: {
                 type: "button",
                 role: "checkbox",
                 "aria-checked": checked ? "true" : "false",
-                "data-memo-id": m.id,
-                "data-memo-checkbox-index": String(idx),
+                "data-jot-id": m.id,
+                "data-jot-checkbox-index": String(idx),
               },
             });
             if (checked) mountAtIcon(cbBtn, "check", { size: 9.5, strokeWidth: 2 });
             cbBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              this.toggleCalendarMemoCheckbox(m, idx);
+              this.toggleCalendarJotCheckbox(m, idx);
             });
-            row.createSpan({ cls: "at-cal-memo-chk-txt", text: cm[2].trim() });
+            row.createSpan({ cls: "at-cal-jot-chk-txt", text: cm[2].trim() });
           } else if (ln.trim()) {
-            const p = bodyEl.createDiv({ cls: "at-cal-memo-line" });
+            const p = bodyEl.createDiv({ cls: "at-cal-jot-line" });
             p.setText(ln.replace(/(^|\s)#([^\s#.,;:!?()[\]{}"']+)/g, "$1").replace(/\s{2,}/g, " ").trim() || ln.trim());
           }
         }
         if (Array.isArray(m.tags) && m.tags.length > 0) {
-          const tRow = mCard.createDiv({ cls: "at-cal-memo-tags" });
+          const tRow = mCard.createDiv({ cls: "at-cal-jot-tags" });
           for (const tg of m.tags.slice(0, 5)) {
             const tb = tRow.createEl("button", {
               cls: "at-task-tag-pill",
@@ -4265,9 +4265,9 @@
               attr: { type: "button", title: `Filter #${tg} in Jots` },
             });
             tb.addEventListener("click", () => {
-              this._atGoSpace("memos", () => {
-                this.memoTag = tg;
-                this.memoDate = "";
+              this._atGoSpace("jots", () => {
+                this.jotTag = tg;
+                this.jotDate = "";
               });
             });
           }
@@ -4293,7 +4293,7 @@
       const val = jotInp.value.trim();
       if (!val) return;
       jotInp.value = "";
-      await this.quickJotToNativeMemos(val, dateIso);
+      await this.quickJotToNativeJots(val, dateIso);
     };
     jotBtn.addEventListener("click", commitCalJot);
     jotInp.addEventListener("keydown", (e) => {
@@ -4396,13 +4396,13 @@
     return true;
   }
 
-  async demoteCalendarEventToMemo(ev) {
+  async demoteCalendarEventToJot(ev) {
     if (!ev) return false;
     const evFmt = typeof this._formatCalendarEventTitle === "function" ? this._formatCalendarEventTitle(ev.title || "") : { title: String(ev.title || "") };
     const cleanTitle = String(evFmt.title || ev.title || "").trim();
     if (!cleanTitle) return false;
     const datePart = ev.date ? ` (${ev.date}${ev.startTime ? ` ${ev.startTime}${ev.endTime ? `–${ev.endTime}` : ""}` : ""})` : "";
-    const res = await this.quickJotToNativeMemos(`${cleanTitle}${datePart} #calendar`, ev.date || "");
+    const res = await this.quickJotToNativeJots(`${cleanTitle}${datePart} #calendar`, ev.date || "");
     if (!res) return false;
     this.plugin.playSound?.("click");
     this.showUndoToast(
@@ -4411,7 +4411,7 @@
         const liveFile = this.app.vault.getAbstractFileByPath(res.filePath);
         if (!liveFile) return;
         const curRaw = await this.app.vault.read(liveFile);
-        const { markdown: prunedRaw, removed } = CORE.deleteNativeMemoInMarkdown(curRaw, res.id);
+        const { markdown: prunedRaw, removed } = CORE.deleteNativeJotInMarkdown(curRaw, res.id);
         if (removed) {
           this.plugin.recordSelfWrite(res.filePath);
           this._dirtyPaths.add(res.filePath);
@@ -4421,23 +4421,23 @@
         }
       },
       {
-        icon: "memo",
+        icon: "jot",
         durationMs: 6000,
-        ...(typeof this._atSpaceOn !== "function" || this._atSpaceOn("memos") ? { secondaryLabel: "View" } : {}),
+        ...(typeof this._atSpaceOn !== "function" || this._atSpaceOn("jots") ? { secondaryLabel: "View" } : {}),
         onSecondary: () => {
           const prep = () => {
-            this.memoFilter = "all";
-            this.memoDate = "";
-            this.memoTag = "";
-            this.memoQuery = "";
-            this.memoSort = "newest";
-            this._pulseMemoId = res.id;
+            this.jotFilter = "all";
+            this.jotDate = "";
+            this.jotTag = "";
+            this.jotQuery = "";
+            this.jotSort = "newest";
+            this._pulseJotId = res.id;
             this.invalidateCache(true, res.filePath);
           };
-          if (typeof this._atGoSpace === "function") this._atGoSpace("memos", prep);
+          if (typeof this._atGoSpace === "function") this._atGoSpace("jots", prep);
           else {
             prep();
-            this.activeTab = "memos";
+            this.activeTab = "jots";
             this.render({ preserveScroll: false });
           }
         },
@@ -4553,7 +4553,7 @@
     return { path: notePath, title: noteBase };
   }
 
-  async demoteTaskToMemo(task, state = null, opts = {}) {
+  async demoteTaskToJot(task, state = null, opts = {}) {
     if (!task) return false;
     const srcFile = task.file || (task.path ? this.app.vault.getAbstractFileByPath(task.path) : null);
     if (!srcFile) return false;
@@ -4582,59 +4582,59 @@
     if (subs.length > 0) {
       bodyParts.push(subs.map((sb) => `- [${sb.done ? "x" : " "}] ${sb.text}`).join("\n"));
     }
-    const memoBody = bodyParts.join("\n").trim();
+    const entryBody = bodyParts.join("\n").trim();
 
-    const stamp = typeof this._getNowMemoStamp === "function" ? this._getNowMemoStamp() : null;
+    const stamp = typeof this._getNowJotStamp === "function" ? this._getNowJotStamp() : null;
     const nowM = window.moment ? window.moment() : null;
     const todayIso = stamp?.date || (nowM ? nowM.format("YYYY-MM-DD") : new Date().toISOString().slice(0, 10));
     const nowHHMM = stamp?.time || (nowM ? nowM.format("HH:mm") : new Date().toTimeString().slice(0, 5));
-    const memosDir = typeof this._getNativeMemosDir === "function" ? this._getNativeMemosDir() : "0-planning/Memos";
-    const memoFilePath = `${memosDir}/${todayIso.slice(0, 7)}.md`;
-    const memoId =
-      typeof CORE.generateNativeMemoId === "function"
-        ? CORE.generateNativeMemoId()
+    const jotsDir = typeof this._getNativeJotsDir === "function" ? this._getNativeJotsDir() : "0-planning/Jots";
+    const jotFilePath = `${jotsDir}/${todayIso.slice(0, 7)}.md`;
+    const jotId =
+      typeof CORE.generateNativeJotId === "function"
+        ? CORE.generateNativeJotId()
         : `m_${Date.now().toString(36)}`;
-    const memoObj = {
-      id: memoId,
+    const jotObj = {
+      id: jotId,
       date: todayIso,
       time: nowHHMM,
       timestamp: `${todayIso} ${nowHHMM}`,
-      body: memoBody,
+      body: entryBody,
       pinned: false,
       archived: false,
     };
 
-    // 1. Write the Memo immediately so zero context can be lost
-    let memoFile = this.app.vault.getAbstractFileByPath(memoFilePath);
-    const prevMemoRaw = memoFile ? await this.app.vault.read(memoFile) : null;
-    const nextMemoRaw =
-      typeof CORE.upsertNativeMemoInMarkdown === "function"
-        ? CORE.upsertNativeMemoInMarkdown(prevMemoRaw || "", memoObj)
-        : `${prevMemoRaw ? `${prevMemoRaw.trimEnd()}\n\n` : ""}## ${memoObj.timestamp} <!-- memo:${memoId} pinned:false archived:false -->\n${memoBody}\n`;
-    await this.app.vault.adapter.mkdir(memosDir).catch(() => {});
-    this.plugin.recordSelfWrite(memoFilePath);
-    this._dirtyPaths.add(memoFilePath);
-    if (memoFile) {
-      await this.app.vault.modify(memoFile, nextMemoRaw);
+    // 1. Write the Jot immediately so zero context can be lost
+    let jotFile = this.app.vault.getAbstractFileByPath(jotFilePath);
+    const prevJotRaw = jotFile ? await this.app.vault.read(jotFile) : null;
+    const nextJotRaw =
+      typeof CORE.upsertNativeJotInMarkdown === "function"
+        ? CORE.upsertNativeJotInMarkdown(prevJotRaw || "", jotObj)
+        : `${prevJotRaw ? `${prevJotRaw.trimEnd()}\n\n` : ""}## ${jotObj.timestamp} <!-- jot:${jotId} pinned:false archived:false -->\n${entryBody}\n`;
+    await this.app.vault.adapter.mkdir(jotsDir).catch(() => {});
+    this.plugin.recordSelfWrite(jotFilePath);
+    this._dirtyPaths.add(jotFilePath);
+    if (jotFile) {
+      await this.app.vault.modify(jotFile, nextJotRaw);
     } else {
-      await this.app.vault.create(memoFilePath, nextMemoRaw);
+      await this.app.vault.create(jotFilePath, nextJotRaw);
     }
-    this.invalidateCache(true, memoFilePath);
+    this.invalidateCache(true, jotFilePath);
     this.plugin.playSound?.("click");
 
-    const removeStagedMemo = async () => {
-      const liveMemoFile = this.app.vault.getAbstractFileByPath(memoFilePath);
-      if (!liveMemoFile) return;
-      const curRaw = await this.app.vault.read(liveMemoFile);
-      const { markdown: prunedRaw, removed } = CORE.deleteNativeMemoInMarkdown(curRaw, memoId);
-      this.plugin.recordSelfWrite(memoFilePath);
-      this._dirtyPaths.add(memoFilePath);
-      if (prevMemoRaw === null && (!removed || !/<!--\s*memo:/i.test(prunedRaw))) {
-        await this.app.vault.delete(liveMemoFile).catch(() => this.app.vault.modify(liveMemoFile, ""));
+    const removeStagedJot = async () => {
+      const liveJotFile = this.app.vault.getAbstractFileByPath(jotFilePath);
+      if (!liveJotFile) return;
+      const curRaw = await this.app.vault.read(liveJotFile);
+      const { markdown: prunedRaw, removed } = CORE.deleteNativeJotInMarkdown(curRaw, jotId);
+      this.plugin.recordSelfWrite(jotFilePath);
+      this._dirtyPaths.add(jotFilePath);
+      if (prevJotRaw === null && (!removed || !/<!--\s*jot:/i.test(prunedRaw))) {
+        await this.app.vault.delete(liveJotFile).catch(() => this.app.vault.modify(liveJotFile, ""));
       } else if (removed) {
-        await this.app.vault.modify(liveMemoFile, prunedRaw);
+        await this.app.vault.modify(liveJotFile, prunedRaw);
       }
-      this.invalidateCache(true, memoFilePath);
+      this.invalidateCache(true, jotFilePath);
     };
 
     const removeSourceTask = async () => {
@@ -4678,13 +4678,13 @@
       const { prevTaskContent } = await removeSourceTask();
       const activeView = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_ATELIER)?.[0]?.view || this;
       await this.plugin.dispatchMutation({
-        paths: [srcFile.path, memoFilePath],
+        paths: [srcFile.path, jotFilePath],
         originView: activeView,
       });
       activeView?.showUndoToast?.(
         `Moved to Jots · ${cleanTitle.slice(0, 24)}`,
         async () => {
-          await removeStagedMemo();
+          await removeStagedJot();
           const liveSrc = this.app.vault.getAbstractFileByPath(srcFile.path) || srcFile;
           if (liveSrc) {
             this.plugin.recordSelfWrite(liveSrc.path);
@@ -4693,28 +4693,28 @@
             this.invalidateCache(true, liveSrc.path);
           }
           await this.plugin.dispatchMutation({
-            paths: [srcFile.path, memoFilePath],
+            paths: [srcFile.path, jotFilePath],
             originView: activeView,
           });
         },
         {
-          icon: "memo",
+          icon: "jot",
           durationMs: 6500,
-          ...(typeof activeView._atSpaceOn !== "function" || activeView._atSpaceOn("memos") ? { secondaryLabel: "View" } : {}),
+          ...(typeof activeView._atSpaceOn !== "function" || activeView._atSpaceOn("jots") ? { secondaryLabel: "View" } : {}),
           onSecondary: () => {
             const prep = () => {
-              activeView.memoFilter = "all";
-              activeView.memoDate = "";
-              activeView.memoTag = "";
-              activeView.memoQuery = "";
-              activeView.memoSort = "newest";
-              activeView._pulseMemoId = memoId;
-              activeView.invalidateCache(true, memoFilePath);
+              activeView.jotFilter = "all";
+              activeView.jotDate = "";
+              activeView.jotTag = "";
+              activeView.jotQuery = "";
+              activeView.jotSort = "newest";
+              activeView._pulseJotId = jotId;
+              activeView.invalidateCache(true, jotFilePath);
             };
-            if (typeof activeView._atGoSpace === "function") activeView._atGoSpace("memos", prep);
+            if (typeof activeView._atGoSpace === "function") activeView._atGoSpace("jots", prep);
             else {
               prep();
-              activeView.activeTab = "memos";
+              activeView.activeTab = "jots";
               activeView.render({ preserveScroll: false });
             }
           },
@@ -4731,11 +4731,11 @@
         curEntry.toastHandle?.close?.();
         pendingMap.delete(subKey);
       }
-      await removeStagedMemo();
+      await removeStagedJot();
       new Notice("Demotion cancelled");
       const activeView = this.app?.workspace?.getLeavesOfType?.(VIEW_TYPE_ATELIER)?.[0]?.view || this;
       await this.plugin.dispatchMutation({
-        paths: [memoFilePath, srcFile.path],
+        paths: [jotFilePath, srcFile.path],
         originView: activeView,
       });
     };
@@ -4749,8 +4749,8 @@
     const entry = {
       subKey,
       task,
-      memoId,
-      memoFilePath,
+      jotId,
+      jotFilePath,
       startedAt: nowMs,
       expiresAt: nowMs + graceMs,
       cancelled: false,
@@ -4768,7 +4768,7 @@
       `Moving to Jots in 5s… · ${cleanTitle.slice(0, 22)}`,
       cancelDemote,
       {
-        icon: "memo",
+        icon: "jot",
         actionLabel: "Cancel",
         secondaryLabel: "Move now",
         onSecondary: finalizeDemote,
@@ -4778,7 +4778,7 @@
       }
     );
 
-    await this.plugin.dispatchMutation({ paths: [memoFilePath], originView: this });
+    await this.plugin.dispatchMutation({ paths: [jotFilePath], originView: this });
     return true;
   }
   }

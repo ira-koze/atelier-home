@@ -361,7 +361,7 @@
     const tasksOn = spaceOn("calendar");
     const readingOn = spaceOn("library");
     const studioOn = spaceOn("studio");
-    const memosOn = spaceOn("memos");
+    const jotSpaceEnabled = spaceOn("jots");
     const galleryOn = spaceOn("gallery");
     const bookmarksOn = spaceOn("bookmarks");
     const homelabOn = Boolean(safeSettings.showServerTab);
@@ -832,49 +832,49 @@
     }
 
     // =========================================================================
-    // 4. CREATIVE, MEMOS & GALLERY ANALYTICS
+    // 4. CREATIVE, JOTS & GALLERY ANALYTICS
     // =========================================================================
-    const rawMemos =
-      Array.isArray(safeData.nativeMemos) && safeData.nativeMemos.length > 0
-        ? safeData.nativeMemos
-        : Array.isArray(safeData.memos)
-          ? safeData.memos
+    const rawJots =
+      Array.isArray(safeData.nativeJots) && safeData.nativeJots.length > 0
+        ? safeData.nativeJots
+        : Array.isArray(safeData.jots)
+          ? safeData.jots
           : [];
-    const activeMemos = rawMemos.filter((m) => m && typeof m === "object" && !m.archived);
+    const activeJots = rawJots.filter((m) => m && typeof m === "object" && !m.archived);
 
-    let memosTotal = activeMemos.length;
-    let memosStreak = 0;
+    let jotsTotal = activeJots.length;
+    let jotsStreak = 0;
     let activeDays = 0;
-    if (typeof CORE.buildMemoActivityHeatmap === "function" && activeMemos.length > 0) {
-      const hm = CORE.buildMemoActivityHeatmap(activeMemos, today, 12);
-      memosTotal = Number(hm.totalMemos) || activeMemos.length;
-      memosStreak = Number(hm.streakDays) || 0;
+    if (typeof CORE.buildJotActivityHeatmap === "function" && activeJots.length > 0) {
+      const hm = CORE.buildJotActivityHeatmap(activeJots, today, 12);
+      jotsTotal = Number(hm.totalJots) || activeJots.length;
+      jotsStreak = Number(hm.streakDays) || 0;
       activeDays = Number(hm.activeDays) || 0;
-    } else if (activeMemos.length > 0) {
+    } else if (activeJots.length > 0) {
       const daySet = new Set();
-      for (const m of activeMemos) {
+      for (const m of activeJots) {
         const d = extractIsoDate(m.date || m.timestamp || m.ts || "");
         if (d) daySet.add(d);
       }
       activeDays = daySet.size;
       let cursor = daySet.has(today) ? today : daySet.has(addUtcDays(today, -1)) ? addUtcDays(today, -1) : "";
       while (cursor && daySet.has(cursor)) {
-        memosStreak += 1;
+        jotsStreak += 1;
         cursor = addUtcDays(cursor, -1);
       }
     }
 
-    let memosThisWeek = 0;
-    const memoDates = [];
-    for (const m of activeMemos) {
+    let jotsThisWeek = 0;
+    const jotDates = [];
+    for (const m of activeJots) {
       const d = extractIsoDate(m.date || m.timestamp || m.ts || "");
       if (d) {
-        memoDates.push(d);
+        jotDates.push(d);
         const age = diffUtcDays(d, today);
-        if (Number.isFinite(age) && age >= 0 && age < 7) memosThisWeek += 1;
+        if (Number.isFinite(age) && age >= 0 && age < 7) jotsThisWeek += 1;
       }
     }
-    const creativeTimelineWeeks = buildWeeklyTimeline(memoDates, today, 8, weekStartsOn);
+    const creativeTimelineWeeks = buildWeeklyTimeline(jotDates, today, 8, weekStartsOn);
 
     const contentItems = Array.isArray(safeData.contentItems) ? safeData.contentItems : [];
     let scriptsActive = 0;
@@ -973,7 +973,7 @@
       }
     }
 
-    const writingDates = [...(memosOn ? memoDates : []), ...dailyDatesPastOrToday];
+    const writingDates = [...(jotSpaceEnabled ? jotDates : []), ...dailyDatesPastOrToday];
     const writingTimelineWeeks = buildWeeklyTimeline(writingDates, today, 8, weekStartsOn);
 
     // =========================================================================
@@ -1163,14 +1163,14 @@
     const habitsAvgRate30 = habitSummaries.length > 0 ? Math.round(habitsRate30Sum / habitSummaries.length) : 0;
 
     // Creative sub-breakdowns (for Jots-only, Content-only, Gallery-only)
-    const memoTagCounts = new Map();
-    for (const m of Array.isArray(safeData.nativeMemos) ? safeData.nativeMemos : []) {
+    const jotTagCounts = new Map();
+    for (const m of Array.isArray(safeData.nativeJots) ? safeData.nativeJots : []) {
       for (const tg of Array.isArray(m?.tags) ? m.tags : []) {
         const clean = String(tg || "").replace(/^#+/, "").trim().toLowerCase();
-        if (clean) memoTagCounts.set(clean, (memoTagCounts.get(clean) || 0) + 1);
+        if (clean) jotTagCounts.set(clean, (jotTagCounts.get(clean) || 0) + 1);
       }
     }
-    const topMemoTags = Array.from(memoTagCounts.entries())
+    const topJotTags = Array.from(jotTagCounts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 8)
       .map(([tag, count]) => ({ tag, count }));
@@ -1194,9 +1194,9 @@
       .sort((a, b) => b.count - a.count)
       .slice(0, 6);
 
-    const creativeEnabledKinds = (studioOn ? 1 : 0) + (memosOn ? 1 : 0) + (galleryOn ? 1 : 0);
+    const creativeEnabledKinds = (studioOn ? 1 : 0) + (jotSpaceEnabled ? 1 : 0) + (galleryOn ? 1 : 0);
     const creativeLabel =
-      creativeEnabledKinds > 1 ? "Studio" : studioOn ? "Content" : galleryOn ? "Gallery" : memosOn ? "Jots" : "Studio";
+      creativeEnabledKinds > 1 ? "Studio" : studioOn ? "Content" : galleryOn ? "Gallery" : jotSpaceEnabled ? "Jots" : "Studio";
 
     // Quiet Homelab & Email overview signals
     const hlConnectors = Array.isArray(safeSettings.homelabConnectors)
@@ -1226,8 +1226,8 @@
       }
     }
     const notesByDay = new Map();
-    if (memosOn) {
-      for (const d of memoDates) {
+    if (jotSpaceEnabled) {
+      for (const d of jotDates) {
         if (d && d <= today) notesByDay.set(d, (notesByDay.get(d) || 0) + 1);
       }
     }
@@ -1485,14 +1485,14 @@
     const activeSpacesCount =
       (tasksOn && openTasks.length + mergedDone.length + ongoingProjects.length > 0 ? 1 : 0) +
       (readingOn && unifiedBooks.length + highlightsTotal + totalMinutes > 0 ? 1 : 0) +
-      ((studioOn || memosOn || galleryOn) && memosTotal + scriptsActive + scriptsPublished + canvasesTotal + galleryTotal > 0 ? 1 : 0) +
+      ((studioOn || jotSpaceEnabled || galleryOn) && jotsTotal + scriptsActive + scriptsPublished + canvasesTotal + galleryTotal > 0 ? 1 : 0) +
       (bookmarksOn && totalBm > 0 ? 1 : 0) +
       (habitsOn && habitSummaries.length > 0 ? 1 : 0);
 
     const totalActionsThisWeek =
       (tasksOn ? completedThisWeek : 0) +
       (readingOn ? readingDaysThisWeek : 0) +
-      (memosOn ? memosThisWeek : 0) +
+      (jotSpaceEnabled ? jotsThisWeek : 0) +
       dailyNotesThisWeek +
       (bookmarksOn ? bmAddedThisWeek : 0) +
       notesEdited7d;
@@ -1504,7 +1504,7 @@
       allActiveDaySet.size === 0 &&
       (!tasksOn || (openTasks.length === 0 && mergedDone.length === 0)) &&
       (!readingOn || unifiedBooks.length === 0) &&
-      (!memosOn || memosTotal === 0) &&
+      (!jotSpaceEnabled || jotsTotal === 0) &&
       (!studioOn || scriptsActive + scriptsPublished === 0) &&
       (!galleryOn || galleryTotal === 0) &&
       (!bookmarksOn || totalBm === 0) &&
@@ -1655,11 +1655,11 @@
       },
       creative: {
         label: creativeLabel,
-        memosTotal,
-        memosThisWeek,
-        memosStreak,
+        jotsTotal,
+        jotsThisWeek,
+        jotsStreak,
         activeDays,
-        topMemoTags,
+        topJotTags,
         scriptsActive,
         scriptsPublished,
         stageBreakdown,
@@ -2024,13 +2024,13 @@
     if (habits.enabled && habits.total > 0) {
       highlights.push({ key: "habits", label: "Habits", value: `${habits.avgRate30 || 0}%`, sub: `${habits.total} tracked`, weight: (habits.avgRate30 || 0) * 3 });
     }
-    if ((on("studio") || on("memos") || on("gallery")) && (creative.memosTotal + creative.scriptsPublished + creative.galleryTotal > 0)) {
+    if ((on("studio") || on("jots") || on("gallery")) && (creative.jotsTotal + creative.scriptsPublished + creative.galleryTotal > 0)) {
       highlights.push({
         key: "creative",
         label: creative.label || "Studio",
-        value: String(creative.scriptsPublished > 0 ? creative.scriptsPublished : creative.memosTotal || creative.galleryTotal),
-        sub: creative.scriptsPublished > 0 ? "shipped" : creative.memosTotal > 0 ? "jots" : "visuals",
-        weight: (creative.scriptsPublished * 40) + creative.memosTotal * 6 + creative.galleryTotal * 4,
+        value: String(creative.scriptsPublished > 0 ? creative.scriptsPublished : creative.jotsTotal || creative.galleryTotal),
+        sub: creative.scriptsPublished > 0 ? "shipped" : creative.jotsTotal > 0 ? "jots" : "visuals",
+        weight: (creative.scriptsPublished * 40) + creative.jotsTotal * 6 + creative.galleryTotal * 4,
       });
     }
     if (on("bookmarks") && bookmarks.total > 0) {
@@ -2198,12 +2198,12 @@
     const tasksOn = spaceOn("calendar");
     const readingOn = spaceOn("library");
     const studioOn = spaceOn("studio");
-    const memosOn = spaceOn("memos");
+    const jotSpaceEnabled = spaceOn("jots");
     const galleryOn = spaceOn("gallery");
     const bookmarksOn = spaceOn("bookmarks");
     const rawHabitsList = Array.isArray(safeData.habits) ? safeData.habits.filter((h) => h && !h.archived) : [];
     const habitsOn = safeSettings.showHabits !== false && (safeSettings.showHabits === true || rawHabitsList.length > 0);
-    const creativeOn = studioOn || memosOn || galleryOn;
+    const creativeOn = studioOn || jotSpaceEnabled || galleryOn;
 
     const rawProfileName = String(safeSettings.greetingName || safeSettings.userName || "").trim();
     const displayName = rawProfileName || "Atelier";
@@ -2681,15 +2681,15 @@
     }
 
     let jotsCapturedYear = 0;
-    const memoTagCounts = new Map();
-    if (memosOn) {
-      const rawMemos =
-        Array.isArray(safeData.nativeMemos) && safeData.nativeMemos.length > 0
-          ? safeData.nativeMemos
-          : Array.isArray(safeData.memos)
-            ? safeData.memos
+    const jotTagCounts = new Map();
+    if (jotSpaceEnabled) {
+      const rawJots =
+        Array.isArray(safeData.nativeJots) && safeData.nativeJots.length > 0
+          ? safeData.nativeJots
+          : Array.isArray(safeData.jots)
+            ? safeData.jots
             : [];
-      for (const m of rawMemos) {
+      for (const m of rawJots) {
         if (!m || typeof m !== "object" || m.archived) continue;
         const rawTs = m.timestamp || m.ts || m.created || m.date || "";
         const iso = extractIsoDate(rawTs);
@@ -2703,11 +2703,11 @@
         }
         for (const tg of Array.isArray(m.tags) ? m.tags : []) {
           const clean = String(tg || "").replace(/^#+/, "").trim().toLowerCase();
-          if (clean) memoTagCounts.set(clean, (memoTagCounts.get(clean) || 0) + 1);
+          if (clean) jotTagCounts.set(clean, (jotTagCounts.get(clean) || 0) + 1);
         }
       }
     }
-    const topMemoTags = Array.from(memoTagCounts.entries())
+    const topJotTags = Array.from(jotTagCounts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 4)
       .map(([tag, count]) => ({ tag, count }));
@@ -2855,7 +2855,7 @@
       (tasksOn ? 1 : 0) +
       (readingOn ? 1 : 0) +
       (studioOn ? 1 : 0) +
-      (memosOn ? 1 : 0) +
+      (jotSpaceEnabled ? 1 : 0) +
       (galleryOn ? 1 : 0) +
       (bookmarksOn ? 1 : 0);
 
@@ -2873,7 +2873,7 @@
     const focusScore = Math.round(focusMinutesYear / 12) + focusSessionsYear * 2;
     const creativeScore =
       (studioOn ? scriptsShippedYear * 15 + scriptsWorkedYear * 5 : 0) +
-      (memosOn ? jotsCapturedYear * 2 : 0) +
+      (jotSpaceEnabled ? jotsCapturedYear * 2 : 0) +
       (galleryOn ? galleryArtifactsYear * 2 + galleryBoardsCount * 4 : 0);
 
     let archetype;
@@ -3003,13 +3003,13 @@
         weight: scriptsShippedYear * 24 + 24,
       });
     }
-    if (memosOn && jotsCapturedYear > 0) {
+    if (jotSpaceEnabled && jotsCapturedYear > 0) {
       candidateHeadlines.push({
         id: "jots",
         label: "Jots Captured",
         value: jotsCapturedYear.toLocaleString(),
         sub: "quick thoughts",
-        icon: "memo",
+        icon: "jot",
         weight: jotsCapturedYear * 2 + 18,
       });
     }
@@ -3175,13 +3175,13 @@
           icon: "script",
         });
       }
-      if (memosOn) {
+      if (jotSpaceEnabled) {
         creativeMetrics.push({
           id: "jots-captured",
           label: "Jots Captured",
           value: jotsCapturedYear.toLocaleString(),
           sub: "fleeting thoughts kept",
-          icon: "memo",
+          icon: "jot",
         });
       }
       if (galleryOn) {
@@ -3198,7 +3198,7 @@
         slide5HeroValue = String(scriptsShippedYear);
         slide5HeroLabel = scriptsShippedYear === 1 ? "Script Shipped" : "Scripts Shipped";
         slide5Title = "Ideas shaped all the way to release";
-      } else if (memosOn && jotsCapturedYear > 0) {
+      } else if (jotSpaceEnabled && jotsCapturedYear > 0) {
         slide5HeroValue = jotsCapturedYear.toLocaleString();
         slide5HeroLabel = jotsCapturedYear === 1 ? "Jot Captured" : "Jots Captured";
         slide5Title = "Small thoughts caught before they faded";
@@ -3371,7 +3371,7 @@
         heroLabel: slide5HeroLabel,
         metrics: creativeMetrics.slice(0, 3),
         featuredWorkTitle: topScriptTitle || recentNoteTitlesYear[0] || "",
-        topTags: topMemoTags,
+        topTags: topJotTags,
       },
       {
         index: 5,
@@ -3402,7 +3402,7 @@
         tasks: tasksOn,
         reading: readingOn,
         studio: studioOn,
-        memos: memosOn,
+        jots: jotSpaceEnabled,
         gallery: galleryOn,
         bookmarks: bookmarksOn,
         habits: habitsOn,
@@ -3454,7 +3454,7 @@
         topFolders,
         recentNoteTitles: recentNoteTitlesYear,
         topScriptTitle,
-        topMemoTags,
+        topJotTags,
         topHabit,
       },
       archetype,
@@ -3527,7 +3527,7 @@
             topFolders: [],
             recentNoteTitles: [],
             topScriptTitle: "",
-            topMemoTags: [],
+            topJotTags: [],
             topHabit: null,
           }
         : w.personal || {},
@@ -3616,7 +3616,7 @@
       const scriptNote = !hideTitles && personal.topScriptTitle ? ` · featured: ${personal.topScriptTitle}` : "";
       lines.push(`- **Scripts:** ${totals.scriptsShipped} shipped (${totals.scriptsWorked} total${scriptNote})`);
     }
-    if (spaces.memos && totals.jotsCaptured > 0) {
+    if (spaces.jots && totals.jotsCaptured > 0) {
       lines.push(`- **Jots Captured:** ${totals.jotsCaptured.toLocaleString()}`);
     }
     if (spaces.gallery && totals.galleryArtifacts > 0) {

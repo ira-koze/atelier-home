@@ -122,7 +122,7 @@
 }
 
 .atelier-studio-root .at-check-btn.prio-urgent,
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.prio-urgent,
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) .at-check-btn.prio-urgent,
 .atelier-studio-root .at-day-layout .at-check-btn.prio-urgent,
 .atelier-studio-root .at-cal-layout .at-check-btn.prio-urgent {
   border-color: var(--at-prio-urgent, #e05a5a);
@@ -131,7 +131,7 @@
 }
 
 .atelier-studio-root .at-check-btn.prio-high,
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.prio-high,
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) .at-check-btn.prio-high,
 .atelier-studio-root .at-day-layout .at-check-btn.prio-high,
 .atelier-studio-root .at-cal-layout .at-check-btn.prio-high {
   border-color: var(--at-prio-high, #e0a444);
@@ -140,7 +140,7 @@
 }
 
 .atelier-studio-root .at-check-btn.prio-normal,
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.prio-normal,
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) .at-check-btn.prio-normal,
 .atelier-studio-root .at-day-layout .at-check-btn.prio-normal,
 .atelier-studio-root .at-cal-layout .at-check-btn.prio-normal {
   border-color: var(--at-prio-normal, #5b9bd5);
@@ -149,7 +149,7 @@
 }
 
 .atelier-studio-root .at-check-btn.prio-low,
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-check-btn.prio-low,
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) .at-check-btn.prio-low,
 .atelier-studio-root .at-day-layout .at-check-btn.prio-low,
 .atelier-studio-root .at-cal-layout .at-check-btn.prio-low {
   border-color: var(--at-prio-low, #6da88d);

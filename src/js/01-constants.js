@@ -196,7 +196,7 @@ const DEFAULT_SETTINGS = {
   uiRadius: "balanced", // "sharp" | "balanced" | "soft"
   uiDensity: "comfortable", // "compact" | "comfortable" | "spacious"
   bentoCardStyle: "elevated", // "elevated" | "hairline" | "flat"
-  memosLayout: "stream", // "stream" | "cards" | "journal"
+  jotsLayout: "stream", // "stream" | "cards" | "journal"
   galleryLayout: "masonry", // "masonry" | "grid" | "cards" | "cinema"
   habitsStyle: "matrix", // "matrix" | "checklist" | "rings"
   profileStyle: "editorial", // "editorial" | "compact" | "focus"
@@ -243,32 +243,32 @@ const DEFAULT_SETTINGS = {
   mediaMeta: {},
   showGalleryTab: false,
   showBookmarksTab: false,
-  showMemosTab: true,
-  nativeMemosPath: "0-planning/Memos",
-  memosDefaultView: "all", // "all" | "pinned" | "media" | "tasks" | "actionable"
-  memosDefaultSort: "newest", // "newest" | "oldest" | "smart"
-  memosDefaultDensity: "cozy", // "cozy" | "compact"
-  memosPageSize: 40,
-  memosShowFlashback: true,
-  memosShowComposerChips: true,
-  memosLiveComposer: true,
-  memosSmartTagSuggestions: true,
-  memosSmartAutoTagOnPost: false,
-  memosSmartIntentCues: true,
-  memosSmartDuplicateCheck: true,
-  memosTaskPromoteMode: "ask", // "ask" | "auto" | "manual"
-  memosAutoDeleteEnabled: false,
-  memosAutoDeleteDays: 30,
-  memosAutoDeleteMode: "delete", // "delete" | "archive-file" | "archive"
-  memosAutoDeleteSchedule: "daily", // "daily" | "manual"
-  memosAutoDeleteProtectPinned: true,
-  memosAutoDeleteProtectMedia: true,
-  memosAutoDeleteProtectChecklists: false,
-  memosAutoDeleteProtectTags: ["keep", "evergreen"],
-  memosAutoDeleteOnlyTags: [],
-  memosAutoDeleteIncludeArchived: true,
-  memosAutoDeleteWarnDays: 3,
-  memosLastAutoSweepDate: "",
+  showJotsTab: true,
+  nativeJotsPath: "0-planning/Jots",
+  jotsDefaultView: "all", // "all" | "pinned" | "media" | "tasks" | "actionable"
+  jotsDefaultSort: "newest", // "newest" | "oldest" | "smart"
+  jotsDefaultDensity: "cozy", // "cozy" | "compact"
+  jotsPageSize: 40,
+  jotsShowFlashback: true,
+  jotsShowComposerChips: true,
+  jotsLiveComposer: true,
+  jotsSmartTagSuggestions: true,
+  jotsSmartAutoTagOnPost: false,
+  jotsSmartIntentCues: true,
+  jotsSmartDuplicateCheck: true,
+  jotsTaskPromoteMode: "ask", // "ask" | "auto" | "manual"
+  jotsAutoDeleteEnabled: false,
+  jotsAutoDeleteDays: 30,
+  jotsAutoDeleteMode: "delete", // "delete" | "archive-file" | "archive"
+  jotsAutoDeleteSchedule: "daily", // "daily" | "manual"
+  jotsAutoDeleteProtectPinned: true,
+  jotsAutoDeleteProtectMedia: true,
+  jotsAutoDeleteProtectChecklists: false,
+  jotsAutoDeleteProtectTags: ["keep", "evergreen"],
+  jotsAutoDeleteOnlyTags: [],
+  jotsAutoDeleteIncludeArchived: true,
+  jotsAutoDeleteWarnDays: 3,
+  jotsLastAutoSweepDate: "",
   galleryColumns: 4,
   galleryFavorites: [],
   galleryBoards: {},
@@ -474,8 +474,8 @@ const DEFAULT_SETTINGS = {
 const ATELIER_PRIVACY_BLOG_URL = "https://shop.irakozehornet.com/blog/how-atelier-works-and-privacy";
 
 const ATELIER_CHANGELOG = Object.freeze([{
-  version:"1.0.0", title:"Community edition", date:"2026-12-20",
-  items:["Open the dashboard from the command palette.", "Plan tasks, capture memos and read EPUBs without a Hub account."]
+  version:"1.0.1", title:"Community edition", date:"2026-12-20",
+  items:["Open the dashboard from the command palette.", "Plan tasks, capture jots and read EPUBs without a Hub account."]
 }]);
 
 const normalizeTitle = (name) => {

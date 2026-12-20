@@ -22,7 +22,7 @@ const AT_CANVAS_TAB_ICONS = [
   "schedule-plan",
   "link-2",
   "layers",
-  "memo",
+  "jot",
   "bookmark",
   "image",
   "server",
@@ -373,7 +373,7 @@ function renderAtelierWidgetConfigFields(grid, { app, view, widget, def, draft, 
     const listSel = listField.createEl("select", { attr: { "data-field": "listName" } });
     listSel.createEl("option", { value: "", text: "Any List" });
     const listNames = new Set([
-      ...(Array.isArray(data.planifyLists) ? data.planifyLists : []),
+      ...(Array.isArray(data.taskfeedLists) ? data.taskfeedLists : []),
       ...(Array.isArray(data.nativeTaskLists) ? data.nativeTaskLists : []),
       ...(Array.isArray(data.openTasks) ? data.openTasks.map((t) => t.listName || t.source).filter(Boolean) : []),
     ]);
@@ -7369,9 +7369,9 @@ class AtelierCanvasJsonModal extends Modal {
             });
           }
 
-          if (!isMicro && s.showMemosTab !== false) {
+          if (!isMicro && s.showJotsTab !== false) {
             const link = acts.createEl("button", { cls: "at-sec-link at-adp-link", text: "Jots →", attr: { type: "button" } });
-            link.addEventListener("click", () => this._lpNavigate?.("memos"));
+            link.addEventListener("click", () => this._lpNavigate?.("jots"));
           }
 
           if (showComposer) {
@@ -7407,8 +7407,8 @@ class AtelierCanvasJsonModal extends Modal {
               const val = String(inp.value || "").trim();
               if (!val) return;
               inp.value = "";
-              if (typeof this.createNativeMemo === "function") await this.createNativeMemo(val);
-              else if (typeof this.addQuickMemo === "function") await this.addQuickMemo(val);
+              if (typeof this.createNativeJot === "function") await this.createNativeJot(val);
+              else if (typeof this.addQuickJot === "function") await this.addQuickJot(val);
             };
             sendBtn.addEventListener("click", submitJot);
             inp.addEventListener("keydown", (e) => {
@@ -8867,7 +8867,7 @@ class AtelierCanvasJsonModal extends Modal {
         }
         if (vitals.ram_pct !== null && vitals.ram_pct !== undefined) {
           const ram = Math.round(Number(vitals.ram_pct));
-          const sub = vitals.ram_used_gb && vitals.ram_total_gb ? `${vitals.ram_used_gb} / ${vitals.ram_total_gb} GB` : "Memory";
+          const sub = vitals.ram_used_gb && vitals.ram_total_gb ? `${vitals.ram_used_gb} / ${vitals.ram_total_gb} GB` : "RAM";
           addTile("RAM", `${ram}%`, sub, ram >= 90 ? "err" : ram >= 75 ? "warn" : "ok");
         }
         if (vitals.disk_pct !== null && vitals.disk_pct !== undefined) {
@@ -9105,7 +9105,7 @@ class AtelierCanvasJsonModal extends Modal {
         calendar: "showAgendaTab",
         studio: "showContentTab",
         library: "showLibraryTab",
-        memos: "showMemosTab",
+        jots: "showJotsTab",
         gallery: "showGalleryTab",
         bookmarks: "showBookmarksTab",
         ecosystem: "showServerTab",
@@ -9147,8 +9147,8 @@ class AtelierCanvasJsonModal extends Modal {
       if (low.includes(".sync-conflict-")) return true;
       const s = this.plugin.settings;
       const tasksDir = String(s.nativeTasksPath || "0-planning/Tasks").replace(/\/+$/, "").toLowerCase();
-      const memosDir = String(s.nativeMemosPath || "0-planning/Memos").replace(/\/+$/, "").toLowerCase();
-      if (low.startsWith(`${tasksDir}/`) || low.startsWith(`${memosDir}/`)) return true;
+      const jotsDir = String(s.nativeJotsPath || "0-planning/Jots").replace(/\/+$/, "").toLowerCase();
+      if (low.startsWith(`${tasksDir}/`) || low.startsWith(`${jotsDir}/`)) return true;
       if (stubs) {
         const dailyDir = String(this._cachedData?.vp?.dailyDir || "0-planning/1-daily").toLowerCase();
         if (low.startsWith(`${dailyDir}/`) || low.startsWith("0-planning/1-daily/")) return true;
@@ -9721,7 +9721,7 @@ class AtelierCanvasJsonModal extends Modal {
           "aria-label": "Open Time & World Clock Studio",
         },
       });
-      const openTimeModal = (ev) => {
+      const openClockDialog = (ev) => {
         ev?.stopPropagation?.();
         if (typeof this.openTimeStudioModal === "function") {
           this.openTimeStudioModal({ format: rawFmt });
@@ -9731,12 +9731,12 @@ class AtelierCanvasJsonModal extends Modal {
       };
       panel.addEventListener("click", (ev) => {
         if (ev.target?.closest?.("button, input, form, a")) return;
-        openTimeModal(ev);
+        openClockDialog(ev);
       });
       panel.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          openTimeModal(ev);
+          openClockDialog(ev);
         }
       });
 

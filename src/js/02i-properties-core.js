@@ -97,7 +97,7 @@
     "yearly",
     "area",
     "task-list",
-    "memos",
+    "jots",
     "bookmarks",
   ]);
 
@@ -157,7 +157,7 @@
     yearly: "Yearly",
     area: "Area",
     "task-list": "Tasks",
-    memos: "Memos",
+    jots: "Jots",
     bookmarks: "Bookmarks",
     person: "Person",
     template: "Template",

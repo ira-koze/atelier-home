@@ -450,7 +450,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
             : null;
 
     const mutex = createPathMutex();
-    const memorySecretFallback = new Map();
+    const sessionSecretFallback = new Map();
     const secretNamespace = (() => {
       const vaultId =
         typeof app.vault.getName === "function"
@@ -824,7 +824,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
         const val = ls.getItem(secretNamespace + safeKey);
         return val === null ? null : String(val);
       }
-      return memorySecretFallback.has(safeKey) ? memorySecretFallback.get(safeKey) : null;
+      return sessionSecretFallback.has(safeKey) ? sessionSecretFallback.get(safeKey) : null;
     }
 
     async function setSecret(key, val) {
@@ -845,7 +845,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
         ls.setItem(secretNamespace + safeKey, val);
         return;
       }
-      memorySecretFallback.set(safeKey, val);
+      sessionSecretFallback.set(safeKey, val);
     }
 
     async function deleteSecret(key) {
@@ -863,7 +863,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
         ls.removeItem(secretNamespace + safeKey);
         return;
       }
-      memorySecretFallback.delete(safeKey);
+      sessionSecretFallback.delete(safeKey);
     }
 
     async function invokeHub(command, payload) {
@@ -1304,9 +1304,9 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
   }
 
   // =========================================================================
-  // 3. MEMORY ADAPTER (Deterministic Headless Adapter for Tests & Previews)
+  // 3. RAM ADAPTER (Deterministic Headless Adapter for Tests & Previews)
   // =========================================================================
-  function createMemoryAdapter(seedFiles, opts) {
+  function createTransientAdapter(seedFiles, opts) {
     const options = opts && typeof opts === "object" ? opts : {};
     const files = new Map();
     const dirs = new Set();
@@ -1565,7 +1565,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
       }
       throw new AtelierPlatformError(
         "HTTP_MOCK_NOT_CONFIGURED",
-        `Memory adapter has no mock HTTP handler for ${req.method} ${req.url}`
+        `RAM adapter has no mock HTTP handler for ${req.method} ${req.url}`
       );
     }
 
@@ -1623,7 +1623,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
 
     function platformInfo() {
       return {
-        runtime: "memory",
+        runtime: "RAM",
         os: options.os || detectRuntimeOs(null),
         isDesktop: options.isMobile ? false : true,
         isMobile: Boolean(options.isMobile),
@@ -1635,7 +1635,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
           hubIpc: true,
           ftsSearch: false,
         },
-        vaultRoot: options.vaultRoot || "memory://vault",
+        vaultRoot: options.vaultRoot || "ram://vault",
         appVersion: options.appVersion || "test",
       };
     }
@@ -1679,8 +1679,8 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
   // =========================================================================
   function detectAndCreateAdapter(ctx) {
     const c = ctx && typeof ctx === "object" ? ctx : {};
-    if (c.forceRuntime === "memory") {
-      return createMemoryAdapter(c.seedFiles || {}, c);
+    if (c.forceRuntime === "RAM") {
+      return createTransientAdapter(c.seedFiles || {}, c);
     }
     if (c.forceRuntime === "obsidian" || (c.app && c.app.vault)) {
       return createObsidianAdapter(c.app, c.plugin || null, c);
@@ -1701,7 +1701,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
     if (c.forceRuntime === "tauri" || detectedTauriInvoke) {
       return createTauriAdapter(detectedTauriInvoke, c.vaultRoot || "", c);
     }
-    return createMemoryAdapter(c.seedFiles || {}, c);
+    return createTransientAdapter(c.seedFiles || {}, c);
   }
 
   return Object.freeze({
@@ -1715,7 +1715,7 @@ const ATELIER_PLATFORM = (function createAtelierPlatformModule() {
     validateExternalUrl,
     createObsidianAdapter,
     createTauriAdapter,
-    createMemoryAdapter,
+    createTransientAdapter,
     detectAndCreateAdapter,
   });
 })();

@@ -21,8 +21,8 @@
     books: "books",
     gallery: "gallery",
     bookmarks: "bookmarks",
-    memos: "memos",
-    jots: "memos",
+    jots: "jots",
+    jots: "jots",
     ecosystem: "homelab",
     homelab: "homelab",
     email: "email",
@@ -214,17 +214,17 @@
       skipLabel: "Skip",
       controls: Object.freeze([]),
     }),
-    memos: Object.freeze({
-      id: "memos",
+    jots: Object.freeze({
+      id: "jots",
       kicker: "JOTS",
       title: "Pick a reading feel for quick Jots",
       desc: "Capture fleeting thoughts in plain Markdown with smooth card, stream, or journal layouts.",
-      icon: "memo",
+      icon: "jot",
       primaryLabel: "Apply",
       skipLabel: "Skip",
       controls: Object.freeze([
         Object.freeze({
-          key: "memosLayout",
+          key: "jotsLayout",
           label: "Layout",
           options: Object.freeze([
             Object.freeze({ value: "stream", label: "Stream" }),
@@ -431,7 +431,7 @@
         ? opts.enabledTabIds
         : typeof CORE !== "undefined" && typeof CORE.getEnabledStudioTabs === "function"
         ? CORE.getEnabledStudioTabs(s).map((pair) => pair[0])
-        : ["overview", "calendar", "studio", "library", "memos"]
+        : ["overview", "calendar", "studio", "library", "jots"]
     );
     const hasTimerPill = Boolean(opts.hasTimerPill);
     const hasProfile = s.showProfileButton !== false;
@@ -507,12 +507,12 @@
       });
     }
 
-    if (enabledSet.has("memos")) {
+    if (enabledSet.has("jots")) {
       steps.push({
-        id: "memos",
-        tabId: "memos",
-        selector: '.at-tab-btn[data-tour-tab="memos"]',
-        icon: "memo",
+        id: "jots",
+        tabId: "jots",
+        selector: '.at-tab-btn[data-tour-tab="jots"]',
+        icon: "jot",
         kicker: "JOTS",
         title: "Instant Markdown thoughts",
         desc: "Drop quick ideas, links, or checklists in Cards, Stream, or Journal view — always stored as clean local Markdown.",
@@ -977,8 +977,8 @@ function renderSpaceGuidedSetupBanner(container, spaceId, plugin, view) {
       s.contentViewMode = draft.contentViewMode === "list" ? "list" : "cards";
     } else if (canonicalId === "gallery") {
       s.galleryLayout = ["masonry", "grid", "cards", "cinema"].includes(draft.galleryLayout) ? draft.galleryLayout : "masonry";
-    } else if (canonicalId === "memos") {
-      s.memosLayout = ["stream", "cards", "journal"].includes(draft.memosLayout) ? draft.memosLayout : "stream";
+    } else if (canonicalId === "jots") {
+      s.jotsLayout = ["stream", "cards", "journal"].includes(draft.jotsLayout) ? draft.jotsLayout : "stream";
     }
 
     await plugin.saveSettings?.().catch(() => {});

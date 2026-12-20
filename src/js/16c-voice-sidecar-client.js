@@ -3,7 +3,7 @@
    Mobile-safe HTTP + WebSocket client for 127.0.0.1:<port>
    ========================================================================== */
 (() => {
-  const hc = new Map(), sp = new Map(), memOv = new Map(), J = JSON.stringify, S = String, E = (m) => new Error(m), F = Object.freeze;
+  const hc = new Map(), sp = new Map(), ramOverview = new Map(), J = JSON.stringify, S = String, E = (m) => new Error(m), F = Object.freeze;
   const { max, min, round, floor, sqrt } = Math, gt = globalThis;
   const q = (f) => { try { return f(); } catch (_) {} };
   const LOCAL_KEY = "atelier-voice-device-v1";
@@ -129,7 +129,7 @@
     const plt = nv ? S((nv.platform || "") + (nv.userAgent || "")) : "";
     const os = S(o.os || hw?.os || (nos ? nos.platform().replace("win32", "windows") : /Win/i.test(plt) ? "windows" : /Mac|iPhone|iPad/i.test(plt) ? "darwin" : "linux")).toLowerCase();
     const arch = S(o.arch || hw?.arch || nos?.arch?.() || (/arm64|aarch64/i.test(plt) ? "arm64" : "x86_64")).toLowerCase();
-    const ramGb = Number(o.ramGb ?? hw?.ram_gb ?? (nos ? round(nos.totalmem() / 1073741824) : Number(nv?.deviceMemory) || 0));
+    const ramGb = Number(o.ramGb ?? hw?.ram_gb ?? (nos ? round(nos.totalmem() / 1073741824) : 0));
     return { os, arch, ramGb, isMobile: mob, isAppleSilicon: !!(o.isAppleSilicon ?? hw?.is_apple_silicon ?? (!mob && os === "darwin" && /arm64|aarch64/.test(arch))), hasCuda: !!(o.hasCuda ?? hw?.has_cuda), gpuVramGb: Number(o.gpuVramGb ?? hw?.gpu_vram_gb ?? 0), label: mob ? "Mobile" : os === "darwin" ? "Mac" : "PC" };
   }
 
@@ -143,7 +143,7 @@
   const ls = () => { try { return typeof localStorage !== "undefined" ? (localStorage.getItem(LOCAL_KEY), localStorage) : null; } catch (_) { return null; } };
   function readDeviceVoiceOverride() {
     try {
-      const l = ls(), raw = l ? l.getItem(LOCAL_KEY) : memOv.get(LOCAL_KEY);
+      const l = ls(), raw = l ? l.getItem(LOCAL_KEY) : ramOverview.get(LOCAL_KEY);
       const obj = raw ? JSON.parse(raw) : {};
       return obj && typeof obj === "object" ? obj : {};
     } catch (_) { return {}; }
@@ -151,11 +151,11 @@
   function writeDeviceVoiceOverride(patch = {}) {
     const next = { ...readDeviceVoiceOverride() };
     for (const k of OV_KEYS) if (patch[k] !== undefined) next[k] = patch[k];
-    try { const l = ls(), str = J(next); l ? l.setItem(LOCAL_KEY, str) : memOv.set(LOCAL_KEY, str); } catch (_) {}
+    try { const l = ls(), str = J(next); l ? l.setItem(LOCAL_KEY, str) : ramOverview.set(LOCAL_KEY, str); } catch (_) {}
     return next;
   }
   function clearDeviceVoiceOverride() {
-    try { const l = ls(); l ? l.removeItem(LOCAL_KEY) : memOv.delete(LOCAL_KEY); } catch (_) {}
+    try { const l = ls(); l ? l.removeItem(LOCAL_KEY) : ramOverview.delete(LOCAL_KEY); } catch (_) {}
   }
   function getEffectiveVoiceSettings(settings = {}, opts = {}) {
     const s = settings && typeof settings === "object" ? settings : {};

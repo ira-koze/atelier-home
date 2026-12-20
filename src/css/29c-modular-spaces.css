@@ -264,7 +264,7 @@
 .atelier-studio-root[data-at-radius="sharp"] .at-bm-card,
 .atelier-studio-root[data-at-radius="sharp"] .at-book-card,
 .atelier-studio-root[data-at-radius="sharp"] .at-gal-card,
-.atelier-studio-root[data-at-radius="sharp"] .at-memo-card,
+.atelier-studio-root[data-at-radius="sharp"] .at-jot-card,
 .atelier-studio-root[data-at-radius="sharp"] .at-content-card,
 .atelier-modal[data-at-radius="sharp"] {
   border-radius: var(--at-radius-lg, 8px);
@@ -287,7 +287,7 @@
 .atelier-studio-root[data-at-radius="soft"] .at-bm-card,
 .atelier-studio-root[data-at-radius="soft"] .at-book-card,
 .atelier-studio-root[data-at-radius="soft"] .at-gal-card,
-.atelier-studio-root[data-at-radius="soft"] .at-memo-card,
+.atelier-studio-root[data-at-radius="soft"] .at-jot-card,
 .atelier-studio-root[data-at-radius="soft"] .at-content-card,
 .atelier-modal[data-at-radius="soft"] {
   border-radius: var(--at-radius-lg, 22px);

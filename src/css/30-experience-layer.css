@@ -44,8 +44,8 @@
   view-transition-name: at-tl-bookmarks;
 }
 
-.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="memos"] > .at-nav-label {
-  view-transition-name: at-tl-memos;
+.atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="jots"] > .at-nav-label {
+  view-transition-name: at-tl-jots;
 }
 
 .atelier-studio-root.at-vt-live > .atelier-studio-shell > .at-topbar .at-nav-pill[data-tab-id="ecosystem"] > .at-nav-label {
@@ -167,8 +167,8 @@ html[data-at-hop="far"][data-at-from="gallery"]::view-transition-old(at-tl-galle
 html[data-at-hop="far"][data-at-from="gallery"]::view-transition-new(at-tl-gallery),
 html[data-at-hop="far"][data-at-from="bookmarks"]::view-transition-old(at-tl-bookmarks),
 html[data-at-hop="far"][data-at-from="bookmarks"]::view-transition-new(at-tl-bookmarks),
-html[data-at-hop="far"][data-at-from="memos"]::view-transition-old(at-tl-memos),
-html[data-at-hop="far"][data-at-from="memos"]::view-transition-new(at-tl-memos),
+html[data-at-hop="far"][data-at-from="jots"]::view-transition-old(at-tl-jots),
+html[data-at-hop="far"][data-at-from="jots"]::view-transition-new(at-tl-jots),
 html[data-at-hop="far"][data-at-from="ecosystem"]::view-transition-old(at-tl-ecosystem),
 html[data-at-hop="far"][data-at-from="ecosystem"]::view-transition-new(at-tl-ecosystem) {
   animation-duration: 120ms;
@@ -186,8 +186,8 @@ html[data-at-hop="far"][data-at-to="gallery"]::view-transition-old(at-tl-gallery
 html[data-at-hop="far"][data-at-to="gallery"]::view-transition-new(at-tl-gallery),
 html[data-at-hop="far"][data-at-to="bookmarks"]::view-transition-old(at-tl-bookmarks),
 html[data-at-hop="far"][data-at-to="bookmarks"]::view-transition-new(at-tl-bookmarks),
-html[data-at-hop="far"][data-at-to="memos"]::view-transition-old(at-tl-memos),
-html[data-at-hop="far"][data-at-to="memos"]::view-transition-new(at-tl-memos),
+html[data-at-hop="far"][data-at-to="jots"]::view-transition-old(at-tl-jots),
+html[data-at-hop="far"][data-at-to="jots"]::view-transition-new(at-tl-jots),
 html[data-at-hop="far"][data-at-to="ecosystem"]::view-transition-old(at-tl-ecosystem),
 html[data-at-hop="far"][data-at-to="ecosystem"]::view-transition-new(at-tl-ecosystem) {
   animation-delay: 200ms;
@@ -206,7 +206,7 @@ html[data-at-nav]::view-transition-group(at-tl-studio),
 html[data-at-nav]::view-transition-group(at-tl-library),
 html[data-at-nav]::view-transition-group(at-tl-gallery),
 html[data-at-nav]::view-transition-group(at-tl-bookmarks),
-html[data-at-nav]::view-transition-group(at-tl-memos),
+html[data-at-nav]::view-transition-group(at-tl-jots),
 html[data-at-nav]::view-transition-group(at-tl-ecosystem) {
   z-index: 4;
   animation-duration: 360ms;
@@ -232,8 +232,8 @@ html[data-at-nav]::view-transition-old(at-tl-gallery),
 html[data-at-nav]::view-transition-new(at-tl-gallery),
 html[data-at-nav]::view-transition-old(at-tl-bookmarks),
 html[data-at-nav]::view-transition-new(at-tl-bookmarks),
-html[data-at-nav]::view-transition-old(at-tl-memos),
-html[data-at-nav]::view-transition-new(at-tl-memos),
+html[data-at-nav]::view-transition-old(at-tl-jots),
+html[data-at-nav]::view-transition-new(at-tl-jots),
 html[data-at-nav]::view-transition-old(at-tl-ecosystem),
 html[data-at-nav]::view-transition-new(at-tl-ecosystem) {
   animation-duration: 320ms;
@@ -465,14 +465,14 @@ html[data-at-nav][data-at-ink="enter"]::view-transition-new(at-nav-ink) {
 /* Sticky side rails clear the bar. */
 .atelier-studio-root.at-sticky-chrome .at-books-sidebar,
 .atelier-studio-root.at-sticky-chrome .at-bm-sidebar,
-.atelier-studio-root.at-sticky-chrome .at-memo-rail {
+.atelier-studio-root.at-sticky-chrome .at-jot-rail {
   top: calc(var(--at-chrome-h, 0px) + 12px);
   transition: top 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-books-sidebar,
 .atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-bm-sidebar,
-.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-memo-rail {
+.atelier-studio-root.at-sticky-chrome.at-chrome-tucked .at-jot-rail {
   top: 12px;
 }
 
@@ -1901,14 +1901,14 @@ button.at-chord-item:focus-visible {
     max-width: 100%;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell {
     flex-wrap: wrap;
     row-gap: 8px;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
     flex: 1 0 100%;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
     flex: 1 0 100%;
     justify-content: space-between;
     gap: 8px;
@@ -1916,37 +1916,37 @@ button.at-chord-item:focus-visible {
     border-left: none;
     border-top: 1px solid var(--at-border);
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
     flex: 1 1 auto;
     min-width: 0;
   }
 }
 @container at-studio (max-width: 560px) {
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer .at-proj-view-pager {
     flex: 1 1 0;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer .at-proj-pager-current {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer .at-proj-pager-current {
     flex: 1 1 auto;
     min-width: 0;
     justify-content: center;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-btns {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer-btns {
     flex: 0 0 auto;
     width: auto;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer-new-list {
     padding-inline: 12px;
   }
 }
 /* Project management can be opened beside the smart list rail on phones. */
-.atelier-studio-root .at-planify-sidebar button.at-project-tools { display: none; }
+.atelier-studio-root .at-taskfeed-sidebar button.at-project-tools { display: none; }
 @container at-studio (max-width: 560px) {
-  .atelier-studio-root .at-tasks-view .at-planify-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
+  .atelier-studio-root .at-tasks-view .at-taskfeed-sidebar.at-sidebar-shell > .at-sidebar-rail-shell {
     flex: 1 1 0;
     min-width: 0;
     width: auto;
   }
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell button.at-project-tools {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell button.at-project-tools {
     display: inline-flex;
     flex: none;
     padding: 0;
@@ -1954,11 +1954,11 @@ button.at-chord-item:focus-visible {
     min-height: 40px;
     justify-content: center;
   }
-  .atelier-studio-root .at-planify-sidebar button.at-project-tools[aria-expanded="true"] {
+  .atelier-studio-root .at-taskfeed-sidebar button.at-project-tools[aria-expanded="true"] {
     color: var(--at-accent);
     background: var(--at-accent-soft);
   }
-  .atelier-studio-root .at-tasks-view .at-planify-sidebar.at-sidebar-shell:not(.has-project-tools) > .at-side-footer {
+  .atelier-studio-root .at-tasks-view .at-taskfeed-sidebar.at-sidebar-shell:not(.has-project-tools) > .at-side-footer {
     display: none;
   }
 }
@@ -2701,15 +2701,15 @@ button.at-chord-item:focus-visible {
 @container at-studio (max-width: 330px) {
   .atelier-studio-root .at-hero-dock > button.at-btn { padding-inline: 11px; }
   .atelier-studio-root .at-brief-foot > .at-top-actions > button.at-mini-btn { padding-inline: 7px; }
-  .atelier-studio-root .at-tasks-view.at-planify-layout > .at-panel .at-panel-head.at-tasks-stage-head { column-gap: 2px; }
+  .atelier-studio-root .at-tasks-view.at-taskfeed-layout > .at-panel .at-panel-head.at-tasks-stage-head { column-gap: 2px; }
   .atelier-studio-root .at-tasks-view .at-tasks-stage-head .at-rollover-btn,
   .atelier-studio-root .at-tasks-view .at-tasks-stage-head.has-search .at-rollover-btn { margin-inline-start: 0; padding-inline: 4px; }
   .atelier-studio-root .at-cal-toolbar .at-top-actions .at-cal-nav-cluster button.at-cal-today-btn { padding-inline: 4px !important; }
   .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn .at-lib-display-lbl,
   .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn .at-lib-display-caret,
-  .atelier-studio-root .at-memos-head-right button.at-memos-display-btn .at-btn-lbl { display: none; }
+  .atelier-studio-root .at-jots-head-right button.at-jots-display-btn .at-btn-lbl { display: none; }
   .atelier-studio-root .at-books-stage-controls button.at-lib-display-btn,
-  .atelier-studio-root .at-memos-head-right button.at-memos-display-btn {
+  .atelier-studio-root .at-jots-head-right button.at-jots-display-btn {
     padding-inline: 8px;
     min-width: 40px;
     justify-content: center;

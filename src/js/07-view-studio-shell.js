@@ -31,7 +31,7 @@ class AtelierStudioView extends ItemView {
     this.studioKbIdx = -1;
     this._visibleStudioItems = [];
     this.homelabSection = "sync"; // "sync" | "store" | "email" | "pihole" | "apps" | "social" | "homeassistant"
-    this.planifyFilter = "all";
+    this.taskfeedFilter = "all";
     this.taskListFilter = "today"; // "today" | "upcoming" | "overdue" | "projects" | "logbook" | "all" | "list:<name>" | "proj:<path>"
     this.taskSearchQuery = "";
     this.taskListLimit = 50;
@@ -43,16 +43,16 @@ class AtelierStudioView extends ItemView {
     this.taskActiveSavedFilterId = "";
     this._taskDrafts = new Map();
     this.calendarFullScreen = false;
-    this.memoQuery = "";
-    this.memoFilter = "all"; // "all" | "pinned" | "media" | "tasks" | "archived"
-    this.memoTag = "";
-    this.memoDate = "";
-    this.memoSort = "newest"; // "newest" | "oldest"
-    this._editingMemoId = "";
-    this._memoReviewSeed = 0;
-    this._memoDraftPinned = false;
-    this._memoComposerDraft = "";
-    this._memoLimit = 40;
+    this.jotQuery = "";
+    this.jotFilter = "all"; // "all" | "pinned" | "media" | "tasks" | "archived"
+    this.jotTag = "";
+    this.jotDate = "";
+    this.jotSort = "newest"; // "newest" | "oldest"
+    this._editingJotId = "";
+    this._jotReviewSeed = 0;
+    this._jotDraftPinned = false;
+    this._jotComposerDraft = "";
+    this._jotLimit = 40;
     this.libFilter = "reading"; // "reading" | "kavita" | "downloaded" | "highlights" | "vault"
     this.libCategory = "all";
     this.galleryFilter = "all"; // "all" | "image" | "video" | "audio"
@@ -113,7 +113,7 @@ class AtelierStudioView extends ItemView {
     this._canvasMetaCache = new Map();
     this._bookQuoteCache = new Map();
     this._snapshotCache = new Map();
-    this._nativeMemoCache = new Map();
+    this._nativeJotCache = new Map();
     this._noteMetaCache = new Map();
     this._storeCache = new Map();
     this._studioDerivedCache = null;
@@ -178,8 +178,8 @@ class AtelierStudioView extends ItemView {
     const savedBm = String(s.bookmarkViewMode || "").toLowerCase();
     if (savedBm === "masonry" || savedBm === "cards") this.bmLayout = "cards";
     else if (savedBm === "compact" || savedBm === "list") this.bmLayout = savedBm;
-    this.memoDensity = s.memosDefaultDensity || "cozy";
-    this.memoFilter = "all";
+    this.jotDensity = s.jotsDefaultDensity || "cozy";
+    this.jotFilter = "all";
     this.adaptiveSeedOffset = 0;
     this.showAllOverviewTasks = false;
     if (this._expandedTaskWidgets && typeof this._expandedTaskWidgets.clear === "function") {
@@ -318,7 +318,7 @@ class AtelierStudioView extends ItemView {
       this._canvasMetaCache.delete(dirtyPath);
       this._bookQuoteCache.delete(dirtyPath);
       this._snapshotCache.delete(dirtyPath);
-      this._nativeMemoCache.delete(dirtyPath);
+      this._nativeJotCache.delete(dirtyPath);
       this._noteMetaCache.delete(dirtyPath);
       this._storeCache.delete(dirtyPath);
       if (dirtyPath.startsWith("3-resources/Integrations/Synced/")) this._syncedJsonCache = null;
@@ -330,7 +330,7 @@ class AtelierStudioView extends ItemView {
       this._canvasMetaCache.clear();
       this._bookQuoteCache.clear();
       this._snapshotCache.clear();
-      this._nativeMemoCache.clear();
+      this._nativeJotCache.clear();
       this._noteMetaCache.clear();
       this._storeCache.clear();
       this._syncedJsonCache = null;
@@ -661,7 +661,7 @@ class AtelierStudioView extends ItemView {
 
   /** Spaces with their own primary capture CTA: the topbar Capture steps aside for them. */
   _spaceOwnsCapture(tabId) {
-    return ["bookmarks", "library", "gallery", "memos", "ecosystem"].includes(String(tabId || ""));
+    return ["bookmarks", "library", "gallery", "jots", "ecosystem"].includes(String(tabId || ""));
   }
 
   /** Native capture wins over Quick Capture when standalone, or when no task/idea space is on. */
@@ -715,7 +715,7 @@ class AtelierStudioView extends ItemView {
     if (s.showLibraryTab) baseTabs.push(["library", "Books"]);
     if (s.showGalleryTab) baseTabs.push(["gallery", "Gallery"]);
     if (s.showBookmarksTab) baseTabs.push(["bookmarks", "Bookmarks"]);
-    if (s.showMemosTab !== false) baseTabs.push(["memos", "Jots"]);
+    if (s.showJotsTab !== false) baseTabs.push(["jots", "Jots"]);
     if (s.showEmailTab) baseTabs.push(["email", "Inbox"]);
     if (s.showServerTab) baseTabs.push(["ecosystem", "Homelab"]);
     const customTabs = Array.isArray(s.customCanvasTabs) ? s.customCanvasTabs : [];
@@ -1125,9 +1125,9 @@ class AtelierStudioView extends ItemView {
         this.render({ preserveScroll: true });
         return;
       }
-      if (this.activeTab === "memos" && this._editingMemoId) {
+      if (this.activeTab === "jots" && this._editingJotId) {
         e.preventDefault();
-        this._editingMemoId = "";
+        this._editingJotId = "";
         this.render({ preserveScroll: true });
         return;
       }
@@ -1172,10 +1172,10 @@ class AtelierStudioView extends ItemView {
     }
     if (e.key === "n" || e.key === "c") {
       e.preventDefault();
-      if (this.activeTab === "memos") {
-        const memoTa = this.contentEl.querySelector(".at-memo-composer .at-memo-ta");
-        if (memoTa) {
-          memoTa.focus();
+      if (this.activeTab === "jots") {
+        const jotTa = this.contentEl.querySelector(".at-jot-composer .at-jot-ta");
+        if (jotTa) {
+          jotTa.focus();
           return;
         }
       }
@@ -1586,7 +1586,7 @@ class AtelierStudioView extends ItemView {
           any("tasks", "schedule", "projects", "smart-brief", "hero", "daily-momentum"),
       scripts: isProfile ? on("studio") : on("studio") || any("content-pipeline"),
       books: isProfile ? on("library") : on("library") || any("books-reading"),
-      memos: isProfile ? on("memos") : on("memos") || any("quick-jot"),
+      jots: isProfile ? on("jots") : on("jots") || any("quick-jot"),
     };
   }
 
@@ -1773,7 +1773,7 @@ class AtelierStudioView extends ItemView {
       this._canvasMetaCache.clear();
       this._bookQuoteCache.clear();
       this._snapshotCache.clear();
-      this._nativeMemoCache.clear();
+      this._nativeJotCache.clear();
       this._noteMetaCache.clear();
       this._storeCache.clear();
       this._syncedJsonCache = null;
@@ -1789,17 +1789,17 @@ class AtelierStudioView extends ItemView {
     const files = this.app.vault.getMarkdownFiles();
     // A migration archive is durable evidence that native Markdown owns tasks.
     // Never allow a stale CalDAV snapshot to resurrect migrated/deleted tasks.
-    const nativeTaskMigrationComplete = files.some((f) => /^4-archives\/Planify-Tasks-migrated-.*\.md$/i.test(f.path));
-    const legacyPlanify = this.plugin.settings.enablePlanify === true && !nativeTaskMigrationComplete;
+    const nativeTaskMigrationComplete = files.some((f) => /^4-archives\/Imported-Tasks-migrated-.*\.md$/i.test(f.path));
+    const legacyTaskFeed = this.plugin.settings.enableTaskFeed === true && !nativeTaskMigrationComplete;
     const vp = CORE.detectVaultPaths(files.map((f) => f.path), this.plugin.settings.vaultPaths);
     const nativeTasksDir =
       String(this.plugin.settings.nativeTasksPath || "0-planning/Tasks")
         .trim()
         .replace(/^\/+|\/+$/g, "") || "0-planning/Tasks";
-    const nativeMemosDir =
-      String(this.plugin.settings.nativeMemosPath || "0-planning/Memos")
+    const nativeJotsDir =
+      String(this.plugin.settings.nativeJotsPath || "0-planning/Jots")
         .trim()
-        .replace(/^\/+|\/+$/g, "") || "0-planning/Memos";
+        .replace(/^\/+|\/+$/g, "") || "0-planning/Jots";
     const nativeBooksDir =
       String(this.plugin.settings.nativeBooksPath || vp.booksDir || "3-resources/Books")
         .trim()
@@ -1861,7 +1861,7 @@ class AtelierStudioView extends ItemView {
 
     const dailyDirLow = String(vp.dailyDir || "0-planning/1-daily").toLowerCase().replace(/^\/+|\/+$/g, "");
     const tasksDirLow = nativeTasksDir.toLowerCase();
-    const memosDirLow = nativeMemosDir.toLowerCase();
+    const jotsDirLow = nativeJotsDir.toLowerCase();
 
     for (const f of files) {
       const p = f.path;
@@ -1869,7 +1869,7 @@ class AtelierStudioView extends ItemView {
         syncConflicts.push({ name: f.basename, path: p });
         continue;
       }
-      if (!legacyPlanify && p === "3-resources/Integrations/Synced/Planify-Tasks.md") continue;
+      if (!legacyTaskFeed && p === "3-resources/Integrations/Synced/Imported-Tasks.md") continue;
       if (p.startsWith("4-archives/") || p.startsWith("assets/")) continue;
 
       const cache = this.app.metadataCache.getFileCache(f) || {};
@@ -1889,8 +1889,8 @@ class AtelierStudioView extends ItemView {
         normLowPath.startsWith("3-resources/integrations/") ||
         normLowPath.startsWith(`${tasksDirLow}/`) ||
         normLowPath.startsWith("0-planning/tasks/") ||
-        normLowPath.startsWith(`${memosDirLow}/`) ||
-        normLowPath.startsWith("0-planning/memos/");
+        normLowPath.startsWith(`${jotsDirLow}/`) ||
+        normLowPath.startsWith("0-planning/jots/");
       if (!isNoteSystemExcluded) {
         const fSize = Number(f.stat?.size) || 0;
         const fMtime = Number(f.stat?.mtime) || 0;
@@ -1951,10 +1951,10 @@ class AtelierStudioView extends ItemView {
       }
 
       if (scanGates.tasks) {
-        // Smart Task Scanner guard: exclude Templates, Archives, Homelab/Integration docs & native memos
+        // Smart Task Scanner guard: exclude Templates, Archives, Homelab/Integration docs & native jots
         const listItems = cache.listItems || [];
         const isNativeTaskFile = p.startsWith(`${nativeTasksDir}/`);
-        const isNativeMemoFile = p.startsWith(`${nativeMemosDir}/`);
+        const isNativeJotFile = p.startsWith(`${nativeJotsDir}/`);
         const isExcludedDocOrTemplate =
           fmType === "template" ||
           fm.template === true ||
@@ -1969,16 +1969,16 @@ class AtelierStudioView extends ItemView {
           /(?:_template| template)\.md$/.test(normLowPath);
         const isCoreTaskEligible =
           typeof CORE.isTaskEligibleVaultFile === "function"
-            ? CORE.isTaskEligibleVaultFile(p, { frontmatter: fm, nativeMemosPath: nativeMemosDir, allowPlanify: legacyPlanify })
+            ? CORE.isTaskEligibleVaultFile(p, { frontmatter: fm, nativeJotsPath: nativeJotsDir, allowTaskFeed: legacyTaskFeed })
             : true;
-        const isTaskEligibleFile = !isNativeMemoFile && !isExcludedDocOrTemplate && isCoreTaskEligible;
+        const isTaskEligibleFile = !isNativeJotFile && !isExcludedDocOrTemplate && isCoreTaskEligible;
 
         const shouldScanTasks =
           isTaskEligibleFile &&
           (isNativeTaskFile ||
             listItems.some((li) => li.task !== undefined) ||
             this._dirtyPaths.has(p) ||
-            p.includes("Planify-Tasks") ||
+            p.includes("Imported-Tasks") ||
             p.includes("Email-Snapshot") ||
             p.startsWith("0-planning/1-daily/") ||
             p.startsWith(`${vp.dailyDir}/`) ||
@@ -2025,7 +2025,7 @@ class AtelierStudioView extends ItemView {
     const snapKeys = [
       ...(needsHomelabSnaps ? ["Store-Snapshot", "Social-Snapshot", "Pihole-Snapshot", "Homelab-Apps"] : []),
       ...(needsHomelabSnaps || needsEmailTriage ? ["Email-Snapshot"] : []),
-      ...(scanGates.tasks ? [...(legacyPlanify ? ["Planify-Tasks"] : []), "Calendar-Events", "Nextcloud-Events"] : []),
+      ...(scanGates.tasks ? [...(legacyTaskFeed ? ["Imported-Tasks"] : []), "Calendar-Events", "Nextcloud-Events"] : []),
       ...(scanGates.books ? ["Books-Library", "Grimoire-Library"] : []),
     ];
     const recentBookNotes = scanGates.books
@@ -2106,7 +2106,7 @@ class AtelierStudioView extends ItemView {
               fileTasks: cached.fileTasks,
               fileCompletedToday: cached.fileCompletedToday || [],
               fileCompletedAll: cached.fileCompletedAll || [],
-              planifyListNames: cached.planifyListNames || [],
+              taskfeedListNames: cached.taskfeedListNames || [],
             };
           }
           let fileOpenCount = 0;
@@ -2114,7 +2114,7 @@ class AtelierStudioView extends ItemView {
           const fileTasks = [];
           const fileCompletedToday = [];
           const fileCompletedAll = [];
-          let planifyListNames = [];
+          let taskfeedListNames = [];
           const nativeListName = isNativeTaskFile ? String(fm?.list || f.basename || "").trim() : "";
           let nativeSections = [];
           const isTodayDaily = p === `${vp.dailyDir}/${todayStr}.md` || p === `0-planning/1-daily/${todayStr}.md`;
@@ -2128,8 +2128,8 @@ class AtelierStudioView extends ItemView {
             : todayStr;
           try {
             const text = force || isDirty ? await readFreshOnce(f) : await this.app.vault.cachedRead(f);
-            if (p.includes("Planify-Tasks")) {
-              planifyListNames = CORE.parsePlanifyListNames(text);
+            if (p.includes("Imported-Tasks")) {
+              taskfeedListNames = CORE.parseTaskFeedListNames(text);
             }
             if (isNativeTaskFile && typeof CORE.parseNativeTaskFileSections === "function") {
               nativeSections = CORE.parseNativeTaskFileSections(text);
@@ -2212,7 +2212,7 @@ class AtelierStudioView extends ItemView {
                       .replace(/\[[a-zA-Z0-9_-]+::[^\]]*\]/g, "")
                       .replace(/%%caldav:[^%]+%%/gi, "")
                       .replace(/[📅✅⏳🛫🔁]\s*\d{4}-\d{2}-\d{2}/g, "")
-                      .replace(/#(planify|task|tasks)\b/gi, "")
+                      .replace(/#(taskfeed|task|tasks)\b/gi, "")
                       .replace(/\s+/g, " ")
                       .trim();
                     if (cleanDone) {
@@ -2223,8 +2223,8 @@ class AtelierStudioView extends ItemView {
                         file: f,
                         date: logDate,
                         rawLine,
-                        source: p.includes("Planify-Tasks")
-                          ? (listM ? listM[1].trim() : "Planify")
+                        source: p.includes("Imported-Tasks")
+                          ? (listM ? listM[1].trim() : "Tasks")
                           : isNativeTaskFile
                           ? (listM ? listM[1].trim() : nativeListName || f.basename)
                           : isTodayDaily
@@ -2281,10 +2281,10 @@ class AtelierStudioView extends ItemView {
                 }
               }
             }
-            this._fileTaskCache.set(p, { mtime, todayStr, nativeListName, nativeSections, fileOpenCount, fileDoneCount, fileTasks, fileCompletedToday, fileCompletedAll, planifyListNames });
+            this._fileTaskCache.set(p, { mtime, todayStr, nativeListName, nativeSections, fileOpenCount, fileDoneCount, fileTasks, fileCompletedToday, fileCompletedAll, taskfeedListNames });
             if (isDirty) this._dirtyPaths.delete(p);
           } catch (_) {}
-          return { f, p, fm, isOngoingProject, isNativeTaskFile: Boolean(isNativeTaskFile), nativeListName, nativeSections, fileOpenCount, fileDoneCount, fileTasks, fileCompletedToday, fileCompletedAll, planifyListNames };
+          return { f, p, fm, isOngoingProject, isNativeTaskFile: Boolean(isNativeTaskFile), nativeListName, nativeSections, fileOpenCount, fileDoneCount, fileTasks, fileCompletedToday, fileCompletedAll, taskfeedListNames };
         })
       ),
       Promise.all(
@@ -2461,12 +2461,12 @@ class AtelierStudioView extends ItemView {
     const recentNotes = topRecent.map((c) => noteEntryByPath.get(c.p)).filter(Boolean);
     const stubNotes = topStubs.map((c) => noteEntryByPath.get(c.p)).filter(Boolean);
 
-    const planifyListSet = new Map();
-    const registerPlanifyList = (name) => {
+    const taskfeedListSet = new Map();
+    const registerTaskFeedList = (name) => {
       const clean = String(name || "").trim();
       if (!clean) return;
       const k = clean.toLowerCase();
-      if (!planifyListSet.has(k)) planifyListSet.set(k, clean);
+      if (!taskfeedListSet.has(k)) taskfeedListSet.set(k, clean);
     };
     const nativeListPaths = {};
     const nativeListSections = {};
@@ -2492,9 +2492,9 @@ class AtelierStudioView extends ItemView {
           completedLogRaw.push(logObj);
         }
       }
-      for (const ln of res.planifyListNames || []) registerPlanifyList(ln);
+      for (const ln of res.taskfeedListNames || []) registerTaskFeedList(ln);
       if (res.isNativeTaskFile && res.nativeListName) {
-        registerPlanifyList(res.nativeListName);
+        registerTaskFeedList(res.nativeListName);
         if (!nativeListPaths[res.nativeListName]) {
           nativeListPaths[res.nativeListName] = res.p;
           nativeTaskLists.push(res.nativeListName);
@@ -2595,7 +2595,7 @@ class AtelierStudioView extends ItemView {
     for (const item of snapResults) {
       if (!item) continue;
       snapshots[item.key] = { fm: item.fm, body: item.body };
-      if (item.key === "Calendar-Events" || item.key === "Nextcloud-Events" || item.key === "Planify-Tasks") {
+      if (item.key === "Calendar-Events" || item.key === "Nextcloud-Events" || item.key === "Imported-Tasks") {
         mergeParsedEvents(CORE.parseEventsMarkdown(item.body, `3-resources/Integrations/Synced/${item.key}.md`));
       }
       if (item.key === "Homelab-Apps") homelabApps = CORE.parseHomelabAppsMarkdown(item.body);
@@ -2744,13 +2744,13 @@ class AtelierStudioView extends ItemView {
     }
 
     const syncState = syncStateRaw;
-    if (legacyPlanify && syncState?.providers?.calendar?.meta?.mode !== "events-only") {
+    if (legacyTaskFeed && syncState?.providers?.calendar?.meta?.mode !== "events-only") {
       // Only current task files and headings define lists. Sync metadata can outlive deletions.
     }
     for (const t of dedupedTasks) {
-      if (t.listName) registerPlanifyList(t.listName);
+      if (t.listName) registerTaskFeedList(t.listName);
     }
-    const planifyLists = Array.from(planifyListSet.values());
+    const taskfeedLists = Array.from(taskfeedListSet.values());
 
     books.sort((a, b) => {
       const r = (s) => (s === "reading" ? 1 : s === "toread" ? 2 : 3);
@@ -2758,8 +2758,8 @@ class AtelierStudioView extends ItemView {
       return d !== 0 ? d : b.mtime - a.mtime;
     });
 
-    const dedupedPlanifyCount = dedupedTasks.filter((t) => t.isPlanify).length;
-    this.plugin.updateStatusBar(snapshots, syncConflicts.length, syncState, dedupedPlanifyCount);
+    const dedupedTaskFeedCount = dedupedTasks.filter((t) => t.isTaskFeed).length;
+    this.plugin.updateStatusBar(snapshots, syncConflicts.length, syncState, dedupedTaskFeedCount);
     this.plugin._listening ??= createAtelierListening(this.plugin);
     const readingStats = CORE.computeReadingStats(atelierCombinedReadingLog(readingState.readingLog, this.plugin._listening.seconds), todayStr);
 
@@ -2912,26 +2912,26 @@ class AtelierStudioView extends ItemView {
       }
     }
 
-    // 100% Native Obsidian Memos (0-planning/Memos/*.md) — mtime-cached, skipped when Jots & quick-jot are off
-    const nativeMemoFiles = scanGates.memos
-      ? files.filter((f) => f.path.startsWith(`${nativeMemosDir}/`) && !f.path.includes(".sync-conflict-"))
+    // 100% Native Obsidian Jots (0-planning/Jots/*.md) — mtime-cached, skipped when Jots & quick-jot are off
+    const nativeJotFiles = scanGates.jots
+      ? files.filter((f) => f.path.startsWith(`${nativeJotsDir}/`) && !f.path.includes(".sync-conflict-"))
       : [];
-    const nativeMemoBatches = await Promise.all(
-      nativeMemoFiles.map(async (mf) => {
+    const nativeJotBatches = await Promise.all(
+      nativeJotFiles.map(async (mf) => {
         const mp = mf.path;
         const mtime = mf.stat?.mtime || 0;
         const isDirty = this._dirtyPaths.has(mp);
-        const cached = !force && !isDirty ? this._nativeMemoCache.get(mp) : null;
+        const cached = !force && !isDirty ? this._nativeJotCache.get(mp) : null;
         if (cached && cached.mtime === mtime) {
           return cached.items;
         }
         try {
           const raw = force || isDirty ? await readFreshOnce(mf) : await this.app.vault.cachedRead(mf);
           const items =
-            typeof CORE.parseNativeMemosMarkdown === "function"
-              ? CORE.parseNativeMemosMarkdown(raw, mp)
+            typeof CORE.parseNativeJotsMarkdown === "function"
+              ? CORE.parseNativeJotsMarkdown(raw, mp)
               : [];
-          this._nativeMemoCache.set(mp, { mtime, items });
+          this._nativeJotCache.set(mp, { mtime, items });
           if (isDirty) this._dirtyPaths.delete(mp);
           return items;
         } catch (_) {
@@ -2939,62 +2939,62 @@ class AtelierStudioView extends ItemView {
         }
       })
     );
-    const nativeMemos = [];
+    const nativeJots = [];
     const seenNativeIds = new Set();
-    for (const batch of nativeMemoBatches) {
+    for (const batch of nativeJotBatches) {
       for (const item of batch) {
         if (!item || !item.id || seenNativeIds.has(item.id)) continue;
         seenNativeIds.add(item.id);
-        nativeMemos.push(item);
+        nativeJots.push(item);
       }
     }
-    nativeMemos.sort((a, b) => {
+    nativeJots.sort((a, b) => {
       const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
       if (pinDiff !== 0) return pinDiff;
       return String(b.timestamp || "").localeCompare(String(a.timestamp || ""));
     });
 
-    // Read-only scan of optional legacy Memos snapshot files for explicit one-click migration (never mutated silently)
-    const memos = [];
-    const seenMemoKeys = new Set();
+    // Read-only scan of optional legacy Jots snapshot files for explicit one-click migration (never mutated silently)
+    const jots = [];
+    const seenJotKeys = new Set();
     const legacyChunks = [];
-    const legacyMemosFiles = [];
-    if (scanGates.memos) {
+    const legacyJotsFiles = [];
+    if (scanGates.jots) {
       for (const mp of [
-        "3-resources/Integrations/Synced/Memos-Snapshot.md",
-        "3-resources/Integrations/Synced/Memos-Stream.md",
-        "Dump/Memos.md",
+        "3-resources/Integrations/Synced/Jots-Snapshot.md",
+        "3-resources/Integrations/Synced/Jots-Stream.md",
+        "Dump/Jots.md",
       ]) {
         const mf = this.app.vault.getAbstractFileByPath(mp);
         if (!mf) continue;
         try {
-          const rawMemo = force || this._dirtyPaths.has(mp) ? await readFreshOnce(mf) : await this.app.vault.cachedRead(mf);
+          const rawJot = force || this._dirtyPaths.has(mp) ? await readFreshOnce(mf) : await this.app.vault.cachedRead(mf);
           this._dirtyPaths.delete(mp);
-          if (rawMemo && rawMemo.trim()) {
-            legacyChunks.push(rawMemo);
-            legacyMemosFiles.push(mp);
+          if (rawJot && rawJot.trim()) {
+            legacyChunks.push(rawJot);
+            legacyJotsFiles.push(mp);
           }
-          for (const m of CORE.parseMemosMarkdown(rawMemo)) {
+          for (const m of CORE.parseJotsMarkdown(rawJot)) {
             const mk = `${m.ts}|${m.text.slice(0, 60).toLowerCase()}`;
-            if (seenMemoKeys.has(mk)) continue;
-            seenMemoKeys.add(mk);
-            memos.push({ ...m, path: mp });
+            if (seenJotKeys.has(mk)) continue;
+            seenJotKeys.add(mk);
+            jots.push({ ...m, path: mp });
           }
         } catch (_) {}
       }
     }
-    memos.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
-    const legacyMemosRaw = legacyChunks.join("\n\n");
+    jots.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
+    const legacyJotsRaw = legacyChunks.join("\n\n");
 
     const taskTagSet = new Map();
     for (const t of dedupedTasks) {
       for (const tg of t.tags || []) {
         const k = String(tg || "").toLowerCase();
-        if (k && k !== "planify" && !taskTagSet.has(k)) taskTagSet.set(k, tg);
+        if (k && k !== "taskfeed" && !taskTagSet.has(k)) taskTagSet.set(k, tg);
       }
     }
     const allTaskTags = Array.from(taskTagSet.values()).sort((a, b) => a.localeCompare(b));
-    const hasActivePlanifyTasks = dedupedPlanifyCount;
+    const hasActiveTaskFeedTasks = dedupedTaskFeedCount;
 
     // Opt-in Homelab Vitals (ensure Canvas homelab-vitals widget has live data even if Homelab tab is hidden)
     let homelabVitals = null;
@@ -3208,17 +3208,17 @@ class AtelierStudioView extends ItemView {
       _emailTriageScanned: needsEmailTriage,
       recentNotes,
       stubNotes,
-      memos,
-      nativeMemos,
-      nativeMemosDir,
-      legacyMemosRaw,
-      legacyMemosFiles,
-      planifyLists,
+      jots,
+      nativeJots,
+      nativeJotsDir,
+      legacyJotsRaw,
+      legacyJotsFiles,
+      taskfeedLists,
       nativeTaskLists,
       nativeListPaths,
       nativeListSections,
       allTaskTags,
-      hasActivePlanifyTasks,
+      hasActiveTaskFeedTasks,
       tasksByDate,
       eventsByDate,
       contentItems,
@@ -3285,7 +3285,7 @@ class AtelierStudioView extends ItemView {
     const kind = CORE.getSpaceDef(this.activeTab)?.captureKind;
     const opts = {
       view: this,
-      planifyLists: this._cachedData?.planifyLists || [],
+      taskfeedLists: this._cachedData?.taskfeedLists || [],
       recordSelfWrite: (p) => this.plugin.recordSelfWrite(p),
       accentPreset: this.plugin.settings.accentPreset || "copper",
       ...(this.activeTab === "studio"
@@ -3501,8 +3501,8 @@ class AtelierStudioView extends ItemView {
       const curIndent = (m ? m[1] : "").replace(/\t/g, "  ").length;
       if (curIndent < 2) return data;
       let promoted = CORE.promoteSubtaskLine(raw);
-      if (file.path.includes("Planify-Tasks") && !/#planify\b/i.test(promoted)) {
-        promoted = `${promoted.trimEnd()} #planify`;
+      if (file.path.includes("Imported-Tasks") && !/#taskfeed\b/i.test(promoted)) {
+        promoted = `${promoted.trimEnd()} #taskfeed`;
       }
       lines.splice(idx, 1);
       let insertAt = idx;
@@ -3629,7 +3629,7 @@ class AtelierStudioView extends ItemView {
         const lines = data.split("\n");
         const dstIdxOrig = this.resolveTaskLineIndex(lines, parentTask);
         if (dstIdxOrig < 0) return data;
-        // Remove ALL shadow mirrors of draggedTask so Planify duplicates never remain at top level!
+        // Remove ALL shadow mirrors of draggedTask so TaskFeed duplicates never remain at top level!
         const mirrorIdxs = this.findShadowMirrorLines(lines, draggedTask).filter((i) => i !== dstIdxOrig);
         if (mirrorIdxs.length === 0) return data;
         const primaryIdx = mirrorIdxs[0];
@@ -3742,7 +3742,7 @@ class AtelierStudioView extends ItemView {
     if (!draggedTask || !targetTask || draggedTask === targetTask) return;
     if (draggedTask.path !== targetTask.path) {
       // Different file: move into target's file right next to targetTask
-      if (targetTask.isPlanify && targetTask.listName) {
+      if (targetTask.isTaskFeed && targetTask.listName) {
         await this.moveTaskToList(draggedTask, targetTask.listName);
       } else {
         await this.moveTaskToVaultFile(draggedTask, targetTask.path, targetTask.source || targetTask.path);
@@ -3763,7 +3763,7 @@ class AtelierStudioView extends ItemView {
       const srcBlk = CORE.extractTaskBlock(lines, srcIdx);
       if (dstIdx >= srcBlk.start && dstIdx < srcBlk.end) return data;
       const blockToInsert = srcBlk.blockLines.slice();
-      if (targetTask.isPlanify && targetTask.listName && draggedTask.listName !== targetTask.listName) {
+      if (targetTask.isTaskFeed && targetTask.listName && draggedTask.listName !== targetTask.listName) {
         blockToInsert[0] = CORE.rewriteTaskList(blockToInsert[0], targetTask.listName);
       }
       lines.splice(srcBlk.start, srcBlk.blockLines.length);
@@ -3878,8 +3878,8 @@ class AtelierStudioView extends ItemView {
         const idx = this.resolveSubtaskLineIndex(lines, sub);
         if (idx < 0) return data;
         let promoted = CORE.rewriteTaskDueDate(CORE.promoteSubtaskLine(lines[idx]), dest.date || todayStr);
-        if (srcFile.path.includes("Planify-Tasks") && !/#planify\b/i.test(promoted)) {
-          promoted = `${promoted.trimEnd()} #planify`;
+        if (srcFile.path.includes("Imported-Tasks") && !/#taskfeed\b/i.test(promoted)) {
+          promoted = `${promoted.trimEnd()} #taskfeed`;
         }
         lines.splice(idx, 1);
         lines.splice(idx, 0, promoted);
@@ -3901,7 +3901,7 @@ class AtelierStudioView extends ItemView {
       path: sub.path,
       file: srcFile,
       line: sub.line,
-      isPlanify: srcFile.path.includes("Planify-Tasks"),
+      isTaskFeed: srcFile.path.includes("Imported-Tasks"),
     };
     if (dest.kind === "list" && dest.listName) {
       await this.moveTaskToList(syntheticTask, dest.listName);
@@ -4007,7 +4007,7 @@ class AtelierStudioView extends ItemView {
     await this.plugin.dispatchMutation({ paths: [file.path], originView: this });
   }
 
-  insertPlanifyTaskLine(data, listName, line) {
+  insertTaskFeedTaskLine(data, listName, line) {
     if (listName) {
       const lines = data.split("\n");
       const targetLower = listName.toLowerCase();
@@ -4065,7 +4065,7 @@ class AtelierStudioView extends ItemView {
     const primaryIdx = this.resolveTaskLineIndex(lines, task);
     if (primaryIdx < 0) return [];
     const matched = [primaryIdx];
-    if (!task.isPlanify || !task.path.includes("Planify-Tasks")) return matched;
+    if (!task.isTaskFeed || !task.path.includes("Imported-Tasks")) return matched;
     const norm = (s) => CORE.unescapeIcsText(s || "").toLowerCase().replace(/\s+/g, " ").trim();
     const targetTitle = norm(task.text);
     const targetKey = `${targetTitle}|${task.due || ""}`;
@@ -4077,7 +4077,7 @@ class AtelierStudioView extends ItemView {
       const ln = lm ? lm[1].trim() : "";
       const lineIsGeneric = CORE.isGenericTaskList(ln);
       if (!lineIsGeneric && ln.toLowerCase() !== (task.listName || "").toLowerCase()) continue;
-      const parsed = CORE.parseTaskLine(line, { path: task.path, line: i, basename: "Planify-Tasks" }, "");
+      const parsed = CORE.parseTaskLine(line, { path: task.path, line: i, basename: "Imported-Tasks" }, "");
       if (!parsed) continue;
       const sameTitle = norm(parsed.text) === targetTitle;
       const exactMatch = `${norm(parsed.text)}|${parsed.due || ""}` === targetKey;
@@ -4561,16 +4561,16 @@ class AtelierStudioView extends ItemView {
   async moveTaskToList(task, targetListName) {
     const cleanTarget = String(targetListName || "").trim();
     const srcFile = task?.file || (task?.path ? this.app.vault.getAbstractFileByPath(task.path) : null);
-    if (!srcFile || !cleanTarget || ((task.isPlanify || task.isNativeTask) && task.listName === cleanTarget)) return;
+    if (!srcFile || !cleanTarget || ((task.isTaskFeed || task.isNativeTask) && task.listName === cleanTarget)) return;
 
     const nativePaths = this._cachedData?.nativeListPaths || {};
     const nativeTargetPath =
       nativePaths[cleanTarget] ||
       Object.entries(nativePaths).find(([k]) => k.toLowerCase() === cleanTarget.toLowerCase())?.[1] ||
       "";
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
-    const isAlreadyInPlanify = srcFile.path.includes("Planify-Tasks");
-    const useNativeTarget = Boolean(nativeTargetPath) || !isAlreadyInPlanify;
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
+    const isAlreadyInTaskFeed = srcFile.path.includes("Imported-Tasks");
+    const useNativeTarget = Boolean(nativeTargetPath) || !isAlreadyInTaskFeed;
 
     if (useNativeTarget) {
       const nativeDir =
@@ -4642,7 +4642,7 @@ class AtelierStudioView extends ItemView {
       return;
     }
 
-    if (isAlreadyInPlanify) {
+    if (isAlreadyInTaskFeed) {
       const prevContent = await this.app.vault.read(srcFile);
       this.plugin.recordSelfWrite(srcFile.path);
       this._dirtyPaths.add(srcFile.path);
@@ -4654,7 +4654,7 @@ class AtelierStudioView extends ItemView {
           const orig = lines[idx] || "";
           const promoted = orig.replace(/^\s+/, "");
           let next = CORE.rewriteTaskList(promoted, cleanTarget);
-          if (!/#planify\b/i.test(next)) next = `${next.trimEnd()} #planify`;
+          if (!/#taskfeed\b/i.test(next)) next = `${next.trimEnd()} #taskfeed`;
           lines[idx] = next;
           changed = true;
         }
@@ -4671,7 +4671,7 @@ class AtelierStudioView extends ItemView {
       return;
     }
 
-    // Cross-file move from Daily Note or Vault Project -> Planify-Tasks.md under targetListName
+    // Cross-file move from Daily Note or Vault Project -> Imported-Tasks.md under targetListName
     let planFile = this.app.vault.getAbstractFileByPath(planPath);
     if (!planFile) {
       await this.app.vault.adapter.mkdir("3-resources/Integrations/Synced").catch(() => {});
@@ -4695,12 +4695,12 @@ class AtelierStudioView extends ItemView {
     if (extractedBlock.length === 0) return;
 
     let headLine = CORE.rewriteTaskList(extractedBlock[0].replace(/^\s+/, ""), cleanTarget);
-    if (!/#planify\b/i.test(headLine)) headLine = `${headLine.trimEnd()} #planify`;
+    if (!/#taskfeed\b/i.test(headLine)) headLine = `${headLine.trimEnd()} #taskfeed`;
     extractedBlock[0] = headLine;
 
     this.plugin.recordSelfWrite(planFile.path);
     this._dirtyPaths.add(planFile.path);
-    await this.app.vault.process(planFile, (data) => this.insertPlanifyTaskLine(data, cleanTarget, extractedBlock.join("\n")));
+    await this.app.vault.process(planFile, (data) => this.insertTaskFeedTaskLine(data, cleanTarget, extractedBlock.join("\n")));
 
     this.showUndoToast(`Moved to ${cleanTarget}`, async () => {
       this.plugin.recordSelfWrite(srcFile.path);
@@ -4714,12 +4714,12 @@ class AtelierStudioView extends ItemView {
     await this.plugin.dispatchMutation({ paths: [srcFile.path, planFile.path], originView: this });
   }
 
-  async addPlanifyTask(rawText, dueDate = "", listName = "") {
+  async addTaskFeedTask(rawText, dueDate = "", listName = "") {
     const today = window.moment().format("YYYY-MM-DD");
     const parsed = CORE.parseQuickTaskInput(rawText, today);
     const text = parsed.text;
     if (!text) return;
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
     this.plugin.recordSelfWrite(planPath);
     let file = this.app.vault.getAbstractFileByPath(planPath);
     if (!file) {
@@ -4734,9 +4734,9 @@ class AtelierStudioView extends ItemView {
     const dueTag = finalDue ? ` [due::${finalDue}]` : "";
     const timeTag = parsed.startTime ? (parsed.endTime ? ` [time::${parsed.startTime}-${parsed.endTime}]` : ` [time::${parsed.startTime}]`) : "";
     const repTag = parsed.repeat ? ` [repeat::${parsed.repeat}]` : "";
-    const line = `- [ ] ${text}${listTag}${priTag}${dueTag}${timeTag}${repTag} #planify`;
-    await this.app.vault.process(file, (data) => this.insertPlanifyTaskLine(data, listName, line));
-    new Notice(listName ? `Added to ${listName}.` : "Added to Planify.");
+    const line = `- [ ] ${text}${listTag}${priTag}${dueTag}${timeTag}${repTag} #taskfeed`;
+    await this.app.vault.process(file, (data) => this.insertTaskFeedTaskLine(data, listName, line));
+    new Notice(listName ? `Added to ${listName}.` : "Added to Tasks.");
     await this.plugin.dispatchMutation({ paths: [planPath], originView: this });
   }
 
@@ -5011,8 +5011,8 @@ class AtelierStudioView extends ItemView {
     this._justAddedTexts.add(clean.toLowerCase());
 
     let editedPath = "";
-    if (target === "planify") {
-      const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+    if (target === "taskfeed") {
+      const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
       editedPath = planPath;
       this.plugin.recordSelfWrite(planPath);
       let file = this.app.vault.getAbstractFileByPath(planPath);
@@ -5022,9 +5022,9 @@ class AtelierStudioView extends ItemView {
       }
       this._dirtyPaths.add(planPath);
       const listTag = listName ? ` [list::${listName}]` : "";
-      const line = `- [ ] ${clean}${listTag}${priTag} [due::${targetDate}]${timeTag}${remindTag}${repTag} #planify`;
-      await this.app.vault.process(file, (data) => this.insertPlanifyTaskLine(data, listName, line));
-      new Notice(`Scheduled in Planify (${prettyDate}${prettyTime ? " · " + prettyTime : ""})`);
+      const line = `- [ ] ${clean}${listTag}${priTag} [due::${targetDate}]${timeTag}${remindTag}${repTag} #taskfeed`;
+      await this.app.vault.process(file, (data) => this.insertTaskFeedTaskLine(data, listName, line));
+      new Notice(`Scheduled in Tasks (${prettyDate}${prettyTime ? " · " + prettyTime : ""})`);
     } else {
       const dailyDir = this._getDailyDir();
       const { file, path: dailyPath } = await this.plugin.ensureDailyNote(targetDate, {
@@ -5249,10 +5249,10 @@ class AtelierStudioView extends ItemView {
     await this.plugin.dispatchMutation({ paths: touchedPaths, originView: this });
   }
 
-  async addQuickMemo(rawText, tags = []) {
+  async addQuickJot(rawText, tags = []) {
     const clean = String(rawText || "").trim();
     if (!clean) return;
-    if (typeof this.createNativeMemo === "function") {
+    if (typeof this.createNativeJot === "function") {
       const extraTags =
         typeof CORE.normalizeObsidianTags === "function"
           ? CORE.normalizeObsidianTags(tags, { lowercase: true })
@@ -5260,18 +5260,18 @@ class AtelierStudioView extends ItemView {
               .map((t) => `#${t}`)
               .join(" ")
           : "";
-      return this.createNativeMemo(extraTags ? `${clean} ${extraTags}` : clean);
+      return this.createNativeJot(extraTags ? `${clean} ${extraTags}` : clean);
     }
-    const memoPath = "3-resources/Integrations/Synced/Memos-Stream.md";
+    const jotPath = "3-resources/Integrations/Synced/Jots-Stream.md";
     const stamp = window.moment ? window.moment().format("YYYY-MM-DD HH:mm") : new Date().toISOString().slice(0, 16).replace("T", " ");
-    const entry = CORE.formatMemoMarkdownEntry(clean, tags, stamp);
+    const entry = CORE.formatJotMarkdownEntry(clean, tags, stamp);
     if (!entry) return;
-    this.plugin.recordSelfWrite(memoPath);
-    let file = this.app.vault.getAbstractFileByPath(memoPath);
+    this.plugin.recordSelfWrite(jotPath);
+    let file = this.app.vault.getAbstractFileByPath(jotPath);
     if (!file) {
       await this.app.vault.adapter.mkdir("3-resources/Integrations/Synced").catch(() => {});
-      const initial = `---\ncssclasses:\n  - atelier-note\ntype: memos\nstatus: Local Stream\nsynced_at: "${stamp}"\n---\n\n# Memos Stream\n\n${entry}`;
-      file = await this.app.vault.create(memoPath, initial);
+      const initial = `---\ncssclasses:\n  - atelier-note\ntype: jots\nstatus: Local Stream\nsynced_at: "${stamp}"\n---\n\n# Jots Stream\n\n${entry}`;
+      file = await this.app.vault.create(jotPath, initial);
     } else {
       await this.app.vault.process(file, (data) => {
         const h1 = data.match(/^#\s+[^\n]*\n+/m);
@@ -5282,15 +5282,15 @@ class AtelierStudioView extends ItemView {
         const fm = data.match(/^---[\s\S]*?---\n*/);
         if (fm) {
           const pos = fm[0].length;
-          return `${data.slice(0, pos)}\n# Memos Stream\n\n${entry}\n${data.slice(pos).replace(/^\n+/, "")}`;
+          return `${data.slice(0, pos)}\n# Jots Stream\n\n${entry}\n${data.slice(pos).replace(/^\n+/, "")}`;
         }
         return `${entry}\n${data}`;
       });
     }
-    this._dirtyPaths.add(memoPath);
+    this._dirtyPaths.add(jotPath);
     this.plugin.playSound?.("create");
     new Notice("Jot saved ✓");
-    await this.plugin.dispatchMutation({ paths: [memoPath], originView: this });
+    await this.plugin.dispatchMutation({ paths: [jotPath], originView: this });
   }
 
   async addQuickTaskForDate(dateStr, rawText, details = {}) {
@@ -5809,7 +5809,7 @@ class AtelierStudioView extends ItemView {
     const hasBooks = this._isSpaceOn("library");
     const hasGallery = this._isSpaceOn("gallery");
     const hasBookmarks = this._isSpaceOn("bookmarks");
-    const hasMemos = this._isSpaceOn("memos");
+    const hasJots = this._isSpaceOn("jots");
     const hasHomelab = this._isSpaceOn("ecosystem");
     const hasProfile = this._isSpaceOn("profile");
     const hasCanvas = hasHome || (Array.isArray(s.customCanvasTabs) && s.customCanvasTabs.length > 0);
@@ -5942,7 +5942,7 @@ class AtelierStudioView extends ItemView {
       ...(hasBooks ? [{ title: "Open Books Library", sub: "Jump · Space", run: () => this.navigateToTab("library") }] : []),
       ...(hasGallery ? [{ title: "Open Gallery", sub: "Jump · Space", run: () => this.navigateToTab("gallery") }] : []),
       ...(hasBookmarks ? [{ title: "Open Bookmarks", sub: "Jump · Space", run: () => this.navigateToTab("bookmarks") }] : []),
-      ...(hasMemos ? [{ title: "Open Jots", sub: "Jump · Space", run: () => this.navigateToTab("memos") }] : []),
+      ...(hasJots ? [{ title: "Open Jots", sub: "Jump · Space", run: () => this.navigateToTab("jots") }] : []),
       ...(hasHomelab ? [{ title: "Open Homelab", sub: "Jump · Space", run: () => this.navigateToTab("ecosystem") }] : []),
       ...(hasProfile ? [{ title: "Open Profile & Studio Insights", sub: "Jump · Unified Stats & Analytics", run: () => this.openProfileDashboard("overview") }] : []),
       { title: "Open Atelier Settings", sub: "Command · Spaces & Preferences", run: () => { this.app.setting.open(); this.app.setting.openTabById("atelier-home"); } },
@@ -5962,14 +5962,14 @@ class AtelierStudioView extends ItemView {
       } else if (hit.kind === "bookmark") {
         if (typeof this.openBookmarkLink === "function") this.openBookmarkLink(hit.bookmark);
         else if (hit.bookmark?.url && /^https?:\/\//i.test(hit.bookmark.url)) window.open(hit.bookmark.url, "_blank", "noopener,noreferrer");
-      } else if (hit.kind === "memo") {
-        this.navigateToTab("memos", {
+      } else if (hit.kind === "jot") {
+        this.navigateToTab("jots", {
           beforeRender: () => {
-            this.memoDate = hit.memo?.date || "";
-            this.memoFilter = "all";
+            this.jotDate = hit.jot?.date || "";
+            this.jotFilter = "all";
           },
           fallback: () => {
-            if (hit.memo?.path) this.openPath(hit.memo.path, true);
+            if (hit.jot?.path) this.openPath(hit.jot.path, true);
           },
         });
       } else if (hit.kind === "quote") {
@@ -6084,18 +6084,18 @@ class AtelierStudioView extends ItemView {
               8
             )
           : [];
-        const memoHits = hasMemos
+        const jotHits = hasJots
           ? rankFuzzy(
-              (data.nativeMemos || []).filter((m) => m && !m.archived && m.body),
+              (data.nativeJots || []).filter((m) => m && !m.archived && m.body),
               (m) => String(m.body || "").split("\n")[0].slice(0, 80),
               (m) => `${m.date || ""} ${(m.tags || []).join(" ")}`,
               2,
-              (m) => ({ kind: "memo", title: String(m.body || "").replace(/\s+/g, " ").trim().slice(0, 64), sub: `Jot · ${m.date || ""}`, memo: m }),
+              (m) => ({ kind: "jot", title: String(m.body || "").replace(/\s+/g, " ").trim().slice(0, 64), sub: `Jot · ${m.date || ""}`, jot: m }),
               5
             )
           : [];
         const listNames = hasAgenda
-          ? Array.from(new Set([...(data.planifyLists || []), ...(data.openTasks || []).map((t) => t.listName).filter(Boolean)]))
+          ? Array.from(new Set([...(data.taskfeedLists || []), ...(data.openTasks || []).map((t) => t.listName).filter(Boolean)]))
           : [];
         const listHits = hasAgenda
           ? rankFuzzy(
@@ -6153,7 +6153,7 @@ class AtelierStudioView extends ItemView {
           ...scriptHits,
           ...bookHits,
           ...bookmarkHits,
-          ...memoHits,
+          ...jotHits,
           ...taskHits,
           ...quoteHits,
           ...fileHits,
@@ -6182,8 +6182,8 @@ class AtelierStudioView extends ItemView {
             ? "book"
             : h.kind === "bookmark"
             ? "bookmark"
-            : h.kind === "memo"
-            ? "memo"
+            : h.kind === "jot"
+            ? "jot"
             : h.kind === "quote"
             ? "card-export"
             : h.kind === "list"
@@ -6576,7 +6576,7 @@ class AtelierStudioView extends ItemView {
       }
     }
     else if (this.activeTab === "bookmarks") this.renderBookmarks(shell, data);
-    else if (this.activeTab === "memos") this.renderMemos(shell, data);
+    else if (this.activeTab === "jots") this.renderJots(shell, data);
     else if (this.activeTab === "profile") this.renderProfile?.(shell, data);
     else if (this.activeTab === "email") {
       if (typeof this.renderEmailTriage === "function") {

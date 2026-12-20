@@ -191,8 +191,8 @@
       type: "quick-jot",
       label: "Quick Jot & Rhythm",
       category: "capture",
-      icon: "memo",
-      description: "Daily rhythm overview paired with instant 2-way scratchpad and native memo capture.",
+      icon: "jot",
+      description: "Daily rhythm overview paired with instant 2-way scratchpad and native jot capture.",
       defaultColSpan: 5,
       minColSpan: 4,
       maxColSpan: 12,
@@ -626,7 +626,7 @@
     calendar: "Agenda",
     studio: "Content",
     library: "Books",
-    memos: "Jots",
+    jots: "Jots",
     gallery: "Gallery",
     bookmarks: "Bookmarks",
     ecosystem: "Homelab",
@@ -639,7 +639,7 @@
     calendar: "showAgendaTab",
     studio: "showContentTab",
     library: "showLibraryTab",
-    memos: "showMemosTab",
+    jots: "showJotsTab",
     gallery: "showGalleryTab",
     bookmarks: "showBookmarksTab",
     ecosystem: "showServerTab",
@@ -676,8 +676,8 @@
         return s.showContentTab !== false;
       case "library":
         return s.showLibraryTab !== false;
-      case "memos":
-        return s.showMemosTab !== false;
+      case "jots":
+        return s.showJotsTab !== false;
       case "gallery":
         return Boolean(s.showGalleryTab);
       case "bookmarks":
@@ -721,7 +721,7 @@
         if (Array.isArray(tabs) && tabs.length > 0) return tabs;
       } catch (_) {}
     }
-    const order = ["overview", "calendar", "studio", "library", "gallery", "bookmarks", "memos", "ecosystem", "email"];
+    const order = ["overview", "calendar", "studio", "library", "gallery", "bookmarks", "jots", "ecosystem", "email"];
     const tabs = order.filter((id) => canvasSpaceEnabled(s, id)).map((id) => [id, canvasSpaceLabel(id, s)]);
     for (const ct of Array.isArray(s.customCanvasTabs) ? s.customCanvasTabs : []) {
       if (ct && typeof ct.id === "string" && ct.id.startsWith("canvas-") && ct.name) tabs.push([ct.id, String(ct.name)]);

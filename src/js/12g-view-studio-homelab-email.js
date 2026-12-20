@@ -7,10 +7,10 @@
  *   1. Synced Homelab Telemetry Bundle & Formatting Helpers:
  *        getSyncedHomelabBundle (shared with 08b Canvas & 11 Library),
  *        pickHomelabAppIcon, formatHomelabUptime,
- *        formatHomelabTimestamp (shared with 12b Memos),
+ *        formatHomelabTimestamp (shared with 12b Jots),
  *        humanizeNetdataAlarmName
- *   2. Legacy Synced-Stream Memo Helpers:
- *        updateMemoItem, deleteMemoItem
+ *   2. Legacy Synced-Stream Jot Helpers:
+ *        updateJotItem, deleteJotItem
  *   3. Email Inbox Triage Space (Tri-Source + 4-Provider Connect Guide):
  *        _resolveEmailTriageItems (shared with 08b Canvas),
  *        _formatEmailRelativeTime, renderEmailTriage
@@ -150,7 +150,7 @@
     if (/freshrss|miniflux|feed|rss/.test(low)) return safe("rss", "globe");
     if (/navidrome|feishin|music|jellyfin|plex|materialious/.test(low)) return safe("music", "audio");
     if (/wallos|maybe|ghostfolio|invoice|ezbook|wealth|sub/.test(low)) return safe("wallet", "layers");
-    if (/memo|note|papra/.test(low)) return "script";
+    if (/jot|note|papra/.test(low)) return "script";
     if (/search|searx|chat|webui|ollama/.test(low)) return "search";
     return safe("globe", "compass");
   }
@@ -221,56 +221,56 @@
       .join(" ");
   }
 
-  async updateMemoItem(memo, newText) {
+  async updateJotItem(jot, newText) {
     const clean = String(newText || "").trim();
-    if (!memo || !clean) return false;
-    const memoPath = memo.path || "3-resources/Integrations/Synced/Memos-Stream.md";
-    const f = this.app.vault.getAbstractFileByPath(memoPath);
+    if (!jot || !clean) return false;
+    const jotPath = jot.path || "3-resources/Integrations/Synced/Jots-Stream.md";
+    const f = this.app.vault.getAbstractFileByPath(jotPath);
     if (!f) {
       new Notice("Could not locate jot note file.");
       return false;
     }
-    this.plugin.recordSelfWrite(memoPath);
+    this.plugin.recordSelfWrite(jotPath);
     await this.app.vault.process(f, (raw) => {
-      if (typeof CORE.updateMemoInMarkdown === "function") {
-        return CORE.updateMemoInMarkdown(raw, memo, clean);
+      if (typeof CORE.updateJotInMarkdown === "function") {
+        return CORE.updateJotInMarkdown(raw, jot, clean);
       }
-      const prev = String(memo.text || "").trim();
+      const prev = String(jot.text || "").trim();
       return prev && raw.includes(prev) ? raw.replace(prev, clean) : raw;
     });
-    this._dirtyPaths?.add(memoPath);
-    this._editingMemoKey = "";
+    this._dirtyPaths?.add(jotPath);
+    this._editingJotKey = "";
     new Notice("Jot updated");
-    await this.plugin.dispatchMutation({ paths: [memoPath], originView: this, force: true });
+    await this.plugin.dispatchMutation({ paths: [jotPath], originView: this, force: true });
     return true;
   }
 
-  async deleteMemoItem(memo) {
-    if (!memo) return false;
-    const memoPath = memo.path || "3-resources/Integrations/Synced/Memos-Stream.md";
-    const f = this.app.vault.getAbstractFileByPath(memoPath);
+  async deleteJotItem(jot) {
+    if (!jot) return false;
+    const jotPath = jot.path || "3-resources/Integrations/Synced/Jots-Stream.md";
+    const f = this.app.vault.getAbstractFileByPath(jotPath);
     if (!f) return false;
     const prevRaw = await this.app.vault.read(f);
-    this.plugin.recordSelfWrite(memoPath);
+    this.plugin.recordSelfWrite(jotPath);
     await this.app.vault.process(f, (raw) => {
-      if (typeof CORE.deleteMemoInMarkdown === "function") {
-        return CORE.deleteMemoInMarkdown(raw, memo);
+      if (typeof CORE.deleteJotInMarkdown === "function") {
+        return CORE.deleteJotInMarkdown(raw, jot);
       }
       const lines = raw.replace(/\r\n/g, "\n").split("\n");
-      if (Number.isInteger(memo.startLine) && Number.isInteger(memo.endLine) && memo.startLine >= 0 && memo.endLine >= memo.startLine) {
-        lines.splice(memo.startLine, memo.endLine - memo.startLine + 1);
+      if (Number.isInteger(jot.startLine) && Number.isInteger(jot.endLine) && jot.startLine >= 0 && jot.endLine >= jot.startLine) {
+        lines.splice(jot.startLine, jot.endLine - jot.startLine + 1);
         return lines.join("\n").replace(/\n{3,}/g, "\n\n");
       }
       return raw;
     });
-    this._dirtyPaths?.add(memoPath);
-    this._editingMemoKey = "";
-    await this.plugin.dispatchMutation({ paths: [memoPath], originView: this, force: true });
+    this._dirtyPaths?.add(jotPath);
+    this._editingJotKey = "";
+    await this.plugin.dispatchMutation({ paths: [jotPath], originView: this, force: true });
     this.showUndoToast("Jot deleted", async () => {
-      this.plugin.recordSelfWrite(memoPath);
+      this.plugin.recordSelfWrite(jotPath);
       await this.app.vault.modify(f, prevRaw);
-      this._dirtyPaths?.add(memoPath);
-      await this.plugin.dispatchMutation({ paths: [memoPath], originView: this, force: true });
+      this._dirtyPaths?.add(jotPath);
+      await this.plugin.dispatchMutation({ paths: [jotPath], originView: this, force: true });
     });
     return true;
   }
@@ -841,10 +841,10 @@
 
   renderEcosystem(shell, data) {
     const s = this.plugin.settings;
-    if (this.homelabSection === "memos") {
+    if (this.homelabSection === "jots") {
       this.homelabSection = "sync";
-      if (s.showMemosTab !== false && typeof this.renderMemos === "function") {
-        this.activeTab = "memos";
+      if (s.showJotsTab !== false && typeof this.renderJots === "function") {
+        this.activeTab = "jots";
         this.render({ preserveScroll: false });
         return;
       }
@@ -954,8 +954,8 @@
     const allIds = [...navItems, ...homelabItems].map((x) => x.id);
     if (!allIds.includes(this.homelabSection)) this.homelabSection = "sync";
 
-    const layout = shell.createDiv({ cls: "at-planify-layout at-homelab-layout" });
-    const sideOuter = layout.createDiv({ cls: "at-planify-sidebar at-sidebar-shell at-homelab-sidebar" });
+    const layout = shell.createDiv({ cls: "at-taskfeed-layout at-homelab-layout" });
+    const sideOuter = layout.createDiv({ cls: "at-taskfeed-sidebar at-sidebar-shell at-homelab-sidebar" });
     const { track: side } = createAtelierRail(sideOuter, {
       axis: "auto",
       size: "sidebar",
@@ -964,13 +964,13 @@
     });
     const addSide = (item) => {
       const b = side.createEl("button", {
-        cls: `at-planify-nav${this.homelabSection === item.id ? " active" : ""}`,
+        cls: `at-taskfeed-nav${this.homelabSection === item.id ? " active" : ""}`,
         attr: { type: "button" },
       });
-      const left = b.createSpan({ cls: "at-planify-nav-left" });
+      const left = b.createSpan({ cls: "at-taskfeed-nav-left" });
       if (item.icon) mountAtIcon(left, item.icon, { size: 12.5, accent: this.homelabSection === item.id });
       left.createSpan({ text: item.label });
-      b.createSpan({ cls: "at-planify-count", text: item.badge });
+      b.createSpan({ cls: "at-taskfeed-count", text: item.badge });
       b.addEventListener("click", () => {
         this.homelabSection = item.id;
         this.render();
@@ -1130,10 +1130,10 @@
         const cpuFill = cpuBar.createDiv({ cls: `at-vital-bar-fill ${cpuTone}` });
         cpuFill.style.width = `${Math.max(4, Math.min(100, cpuPct || 0))}%`;
 
-        // Tile 2: Memory (with SVG Ring + tabular ledger bar)
+        // Tile 2: RAM (with SVG Ring + tabular ledger bar)
         const ramBox = vGrid.createDiv({ cls: "at-vital-tile at-vital-ring-tile" });
         const ramMeta = ramBox.createDiv({ cls: "at-vital-ring-meta" });
-        ramMeta.createSpan({ cls: "at-panel-meta", text: "MEMORY" });
+        ramMeta.createSpan({ cls: "at-panel-meta", text: "RAM" });
         const ramPct = vitals.ram_pct !== null && vitals.ram_pct !== undefined ? Math.round(Number(vitals.ram_pct)) : null;
         const ramTone = ramPct === null ? "" : ramPct < 70 ? "tone-fast" : ramPct <= 85 ? "tone-mid" : "tone-err";
         const ramSub =
@@ -1545,7 +1545,7 @@
         }
       }
 
-      const dedupedPlan = data.openTasks.filter((t) => t.isPlanify);
+      const dedupedPlan = data.openTasks.filter((t) => t.isTaskFeed);
       const nativeTasks = data.openTasks.filter((t) => t.isNativeTask && !t.isEmail);
       const nativeLists =
         Array.isArray(data.nativeTaskLists) && data.nativeTaskLists.length > 0
@@ -1562,7 +1562,7 @@
       let list = null;
       const providerRows = [
         ["vitals", "Server Vitals (Netdata · Scrutiny · Speedtest)"],
-        ["planify", tasksCalendarLabel],
+        ["taskfeed", tasksCalendarLabel],
         ["homeassistant", "Home Assistant"],
         ["audiobooks", "Audiobookshelf"],
         ["store", "Native Store"],
@@ -1573,10 +1573,10 @@
 
       for (const [k, lbl] of providerRows) {
         const st =
-          k === "planify"
+          k === "taskfeed"
             ? isEventsOnly
-              ? providers.calendar || providers.planify
-              : providers.planify || providers.calendar
+              ? providers.calendar || providers.taskfeed
+              : providers.taskfeed || providers.calendar
             : providers[k];
         if (
           !st &&
@@ -1616,7 +1616,7 @@
           li.createSpan({ cls: "at-focus-tag", text: haBits.join(" · ") || "Live" });
         } else if (k === "audiobooks" && inProgAudio.length > 0) {
           li.createSpan({ cls: "at-focus-tag", text: `${inProgAudio.length} in progress` });
-        } else if (k === "planify") {
+        } else if (k === "taskfeed") {
           const uniqueLists = new Set(dedupedPlan.map((t) => t.listName).filter(Boolean)).size;
           let summaryTxt = "";
           if (dedupedPlan.length > 0) {

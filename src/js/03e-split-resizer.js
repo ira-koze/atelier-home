@@ -1,7 +1,7 @@
 /* ==========================================================================
    ALWAYS-AVAILABLE HOVER-DRAGGABLE SPLIT-PANE RESIZERS (2.0)
    Automatically enhances multi-pane Studio split layouts across Tasks,
-   Calendar, Memos, Books, Bookmarks, and Homelab without modifying those
+   Calendar, Jots, Books, Bookmarks, and Homelab without modifying those
    views' DOM structure or breaking 2-column CSS Grid child flow.
    - Injects a position:absolute .at-split-handle anchored on the exact seam.
    - Tactile 3-dot grip capsule (.at-split-handle-grip) + global drag cursor
@@ -16,8 +16,8 @@
 
 const ATELIER_SPLIT_TARGETS = [
   {
-    selector: ".at-planify-layout:not(.at-homelab-layout)",
-    id: "planify",
+    selector: ".at-taskfeed-layout:not(.at-homelab-layout)",
+    id: "taskfeed",
     pane: "first",
     defaultPx: 230,
     minPrimary: 175,
@@ -28,7 +28,7 @@ const ATELIER_SPLIT_TARGETS = [
     collapsible: true,
   },
   {
-    selector: ".at-planify-layout.at-homelab-layout",
+    selector: ".at-taskfeed-layout.at-homelab-layout",
     id: "homelab",
     pane: "first",
     defaultPx: 230,
@@ -64,8 +64,8 @@ const ATELIER_SPLIT_TARGETS = [
     collapsible: false,
   },
   {
-    selector: ".at-memos-grid",
-    id: "memos",
+    selector: ".at-jots-grid",
+    id: "jots",
     pane: "first",
     defaultPx: 274,
     minPrimary: 210,

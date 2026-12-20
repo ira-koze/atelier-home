@@ -687,10 +687,10 @@
   margin: 16px 0 10px;
   padding-bottom: 8px;
 }
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) > .at-panel > .at-panel-top {
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) > .at-panel > .at-panel-top {
   gap: 8px;
 }
-.atelier-studio-root .at-planify-layout:not(.at-homelab-layout) .at-panel-head.at-tasks-stage-head {
+.atelier-studio-root .at-taskfeed-layout:not(.at-homelab-layout) .at-panel-head.at-tasks-stage-head {
   margin: 0;
   padding: 0 0 8px;
   row-gap: 6px;

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   TASKS WAVE 11 PURE CORE — 100% Obsidian-Native Planify Features
+   TASKS WAVE 11 PURE CORE — 100% Obsidian-Native TaskFeed Features
    Natural-Language Quick Add, Recurrence Engine, Native Markdown Serialization,
-   Safe Planify -> Native Migration Planner, Saved Filters & Section Ops
+   Safe TaskFeed -> Native Migration Planner, Saved Filters & Section Ops
    ========================================================================== */
 
 (function extendCoreWithNativeTasks() {
@@ -333,7 +333,7 @@
       }
 
       if (!hasTags) return res;
-      const hadPlanify = /(?:^|\s)#planify(?=\s|$)/i.test(String(rawLine || ""));
+      const hadTaskFeed = /(?:^|\s)#taskfeed(?=\s|$)/i.test(String(rawLine || ""));
       const comments = res.match(/%%[\s\S]*?%%/g) || [];
       const withoutCommentsAndTags = res
         .replace(/%%[\s\S]*?%%/g, " ")
@@ -344,9 +344,9 @@
         .replace(/\s{2,}/g, " ")
         .trimEnd();
       const nextTags = CORE.normalizeObsidianTags(updates.tags || [])
-        .filter((t) => t.toLowerCase() !== "planify")
+        .filter((t) => t.toLowerCase() !== "taskfeed")
         .map((t) => `#${t}`);
-      if (hadPlanify) nextTags.push("#planify");
+      if (hadTaskFeed) nextTags.push("#taskfeed");
       const parts = [withoutCommentsAndTags, ...nextTags, ...comments].filter(Boolean);
       return parts.join(" ").replace(/\s{2,}/g, " ").trimEnd();
     },
@@ -379,7 +379,7 @@
       for (const m of matches) {
         const candidate = m.trim().slice(1);
         if (!candidate || /^[0-9/]+$/.test(candidate)) continue;
-        if (candidate.toLowerCase() === "planify") continue;
+        if (candidate.toLowerCase() === "taskfeed") continue;
         const clean = CORE.sanitizeObsidianTag(candidate);
         if (clean) rawTags.push(clean);
       }
@@ -458,7 +458,7 @@
           }
         }
         if (!matchedKnownList) {
-          // Also check Planify #ProjectName shorthand against known lists before falling back to @SingleToken
+          // Also check TaskFeed #ProjectName shorthand against known lists before falling back to @SingleToken
           for (const kl of safeKnown) {
             const hashRe = new RegExp(`(?:^|\\s)#(${escapeRegex(kl)})(?:\\/([^\\s@#]+))?(?=\\s|$)`, "i");
             const hm = text.match(hashRe);
@@ -499,7 +499,7 @@
         });
       }
 
-      // 1b. Planify shorthand: any additional @label tokens once list is already resolved become labels (#tags)
+      // 1b. TaskFeed shorthand: any additional @label tokens once list is already resolved become labels (#tags)
       if (list) {
         text = text.replace(/(^|\s)@([^\s/@#.,;:!?()[\]{}"']+)(?=\s|$)/g, (full, lead, rawAtTag) => {
           if (!rawAtTag || /^[0-9]+$/.test(rawAtTag)) return full;
@@ -518,7 +518,7 @@
       // 2. #label tags (validated via CORE.sanitizeObsidianTag, skipping URL fragments & pure digits)
       text = text.replace(/(^|\s)#([^\s#.,;:!?()[\]{}"']+)/g, (full, lead, rawTag) => {
         if (!rawTag || /^[0-9/]+$/.test(rawTag)) return full;
-        if (rawTag.toLowerCase() === "planify") return lead;
+        if (rawTag.toLowerCase() === "taskfeed") return lead;
         const clean = CORE.sanitizeObsidianTag(rawTag);
         if (!clean) return full;
         const lk = clean.toLowerCase();
@@ -814,7 +814,7 @@
         .replace(/^\s*[-*]\s*\[.\]\s*/, "")
         .replace(/%%[\s\S]*?%%/g, "")
         .replace(/\[[^\]]+::[^\]]*\]/g, "")
-        .replace(/(?:^|\s)#planify\b/gi, " ")
+        .replace(/(?:^|\s)#taskfeed\b/gi, " ")
         .replace(/\s+/g, " ")
         .trim();
       if (!cleanText) return "";
@@ -851,7 +851,7 @@
       const created = isValidIsoDate(obj.created) ? String(obj.created).trim() : "";
       const updated = isValidIsoDate(obj.updated) ? String(obj.updated).trim() : "";
       const completion = done && isValidIsoDate(obj.completion) ? String(obj.completion).trim() : "";
-      const cleanTags = CORE.normalizeObsidianTags(obj.tags || []).filter((t) => t.toLowerCase() !== "planify");
+      const cleanTags = CORE.normalizeObsidianTags(obj.tags || []).filter((t) => t.toLowerCase() !== "taskfeed");
 
       const parts = [`- [${done ? "x" : " "}] ${cleanText}`];
       if (listName) parts.push(`[list::${listName}]`);
@@ -872,8 +872,8 @@
       return parts.join(" ");
     },
 
-    parsePlanifyMigrationPreview(planifyMarkdown = "", existingTasks = []) {
-      const rawLines = String(planifyMarkdown || "").replace(/\r\n/g, "\n").split("\n");
+    parseTaskFeedMigrationPreview(taskfeedMarkdown = "", existingTasks = []) {
+      const rawLines = String(taskfeedMarkdown || "").replace(/\r\n/g, "\n").split("\n");
       const rawEntries = [];
       let currentHeadingList = "";
       let activeParent = null;
@@ -897,7 +897,7 @@
           const cleanSub = CORE.unescapeIcsText(tm[3])
             .replace(/%%[\s\S]*?%%/g, "")
             .replace(/\[[^\]]+::[^\]]+\]/g, "")
-            .replace(/(?:^|\s)#planify\b/gi, " ")
+            .replace(/(?:^|\s)#taskfeed\b/gi, " ")
             .replace(/\s+/g, " ")
             .trim();
           if (cleanSub) {
@@ -912,7 +912,7 @@
         }
         const parsed = CORE.parseTaskLine(
           line,
-          { path: "3-resources/Integrations/Synced/Planify-Tasks.md", line: i, basename: "Planify-Tasks" },
+          { path: "3-resources/Integrations/Synced/Imported-Tasks.md", line: i, basename: "Imported-Tasks" },
           ""
         );
         if (!parsed) {
@@ -933,7 +933,7 @@
           priority: parsed.priority || "",
           tags,
           subtasks: [],
-          isPlanify: true,
+          isTaskFeed: true,
         };
         rawEntries.push(entry);
         activeParent = entry;
@@ -1012,7 +1012,7 @@
       // Skip tasks already migrated into native Markdown task files
       const existingKeySet = new Set();
       for (const ex of Array.isArray(existingTasks) ? existingTasks : []) {
-        if (!ex || ex.isPlanify) continue;
+        if (!ex || ex.isTaskFeed) continue;
         const nt = normTitle(ex.text);
         if (!nt) continue;
         const ln = String(ex.listName || ex.list || "").toLowerCase().trim();
@@ -1044,7 +1044,7 @@
           "  - atelier-note",
           "type: task-list",
           `list: ${JSON.stringify(listName)}`,
-          "migrated_from: planify",
+          "migrated_from: taskfeed",
           "---",
           "",
           `# ${listName}`,
@@ -1781,8 +1781,8 @@
       return { label: `${diffDays}d left`, daysDelta: diffDays, urgency: "calm" };
     },
 
-    deletePlanifyListSection(planifyMd = "", listName = "") {
-      const src = String(planifyMd || "").replace(/\r\n/g, "\n");
+    deleteTaskFeedListSection(taskfeedMd = "", listName = "") {
+      const src = String(taskfeedMd || "").replace(/\r\n/g, "\n");
       const target = String(listName || "").trim();
       if (!src || !target) return { markdown: src, removedCount: 0, removedSection: false };
       const targetLower = target.toLowerCase();
@@ -1837,8 +1837,8 @@
       return { markdown: nextMd, removedCount, removedSection };
     },
 
-    renamePlanifyListSection(planifyMd = "", oldName = "", newName = "") {
-      const src = String(planifyMd || "").replace(/\r\n/g, "\n");
+    renameTaskFeedListSection(taskfeedMd = "", oldName = "", newName = "") {
+      const src = String(taskfeedMd || "").replace(/\r\n/g, "\n");
       const oldClean = String(oldName || "").trim();
       const newClean = String(newName || "").replace(/[\[\]]/g, "").trim();
       if (!src || !oldClean || !newClean || oldClean === newClean) {
@@ -2075,7 +2075,7 @@
         mergedAtts.push(tgt);
       }
 
-      const cleanTags = CORE.normalizeObsidianTags(t.tags || []).filter((x) => x.toLowerCase() !== "planify");
+      const cleanTags = CORE.normalizeObsidianTags(t.tags || []).filter((x) => x.toLowerCase() !== "taskfeed");
       const fmLines = [
         "---",
         "cssclasses:",

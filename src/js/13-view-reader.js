@@ -1368,7 +1368,7 @@ class AtelierReaderView extends BaseFileView {
       const localCard = el.createDiv({ cls: "at-vc-mobile-card is-featured" });
       localCard.createEl("h3", { text: "On this phone · Beta" });
       localCard.createEl("p", {
-        text: "Four English voices with no computer. Download about 110 MB from Hugging Face and jsDelivr, including the speech runtime. Keep this screen open. Older phones may run slowly or run out of memory.",
+        text: "Four English voices with no computer. Download about 110 MB from Hugging Face and jsDelivr, including the speech runtime. Keep this screen open. Older phones may run slowly or run out of RAM.",
       });
       const progress = localCard.createEl("p", { cls: "at-vc-card-status", attr: { role: "status" } });
       const download = localCard.createEl("button", {
@@ -3435,7 +3435,7 @@ class AtelierReaderView extends BaseFileView {
       const actHead = actBox.createDiv({ cls: "at-reader-section-head" });
       const actHeadLeft = actHead.createDiv({ cls: "at-reader-section-title-wrap" });
       actHeadLeft.createSpan({ cls: "at-reader-pop-label", text: "ACTION ITEMS" });
-      const actCountPill = actHeadLeft.createSpan({ cls: "at-planify-count", text: "0" });
+      const actCountPill = actHeadLeft.createSpan({ cls: "at-taskfeed-count", text: "0" });
       const addActToggle = actHead.createEl("button", {
         cls: "at-sec-link at-reader-inline-add-btn",
         text: "+ Add Action",
@@ -3635,7 +3635,7 @@ class AtelierReaderView extends BaseFileView {
       const hlSecHead = list.createDiv({ cls: "at-reader-section-head is-hl-head" });
       const hlSecLeft = hlSecHead.createDiv({ cls: "at-reader-section-title-wrap" });
       hlSecLeft.createSpan({ cls: "at-reader-pop-label", text: "HIGHLIGHTS & QUOTES" });
-      hlSecLeft.createSpan({ cls: "at-planify-count", text: String(this.highlights.length) });
+      hlSecLeft.createSpan({ cls: "at-taskfeed-count", text: String(this.highlights.length) });
       const addQuoteToggle = hlSecHead.createEl("button", {
         cls: "at-sec-link at-reader-inline-add-btn",
         text: "+ Add Quote",

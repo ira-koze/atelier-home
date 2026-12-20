@@ -7,7 +7,7 @@
 
    Elevates 5 Spaces with calm, genuinely distinct editorial styles:
      0. Shared Quiet Segmented Style Toggle (.at-style-seg / .at-style-seg-btn)
-     1. Jots:     Stream | Cards | Journal         (data-at-memos-layout)
+     1. Jots:     Stream | Cards | Journal         (data-at-jots-layout)
      2. Gallery:  Masonry | Grid | Cinema          (data-at-gallery-layout)
      3. Habits:   Matrix | Rings | Checklist       (data-at-habits-style)
      4. Profile:  Editorial | Compact | Focus      (data-at-profile-style)
@@ -82,51 +82,51 @@
 /* ---------- 1. JOTS MULTI-STYLE SURFACE (Stream | Cards | Journal) ---------- */
 
 /* 1A. CARDS — 2-3 Column Responsive Editorial Card Grid (CSS Grid, zero opacity animation trap) */
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 14px;
   align-items: stretch;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"].is-compact {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"].is-compact {
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 10px;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-card {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-card {
   height: 100%;
   animation: none;
   opacity: 1;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-card.is-editing,
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-empty,
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-load-more-wrap {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-card.is-editing,
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-empty,
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-load-more-wrap {
   grid-column: 1 / -1;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-body {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-body {
   flex: 1 1 auto;
   font-size: 13.5px;
   line-height: 1.56;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-foot {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-foot {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px solid rgba(244, 238, 228, 0.065);
 }
 
 /* 1B. JOURNAL — Elevated Editorial Cards with Quiet Left Date/Time Rail & Calm Prose */
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding-top: 2px;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card {
   display: grid;
   grid-template-columns: 108px minmax(0, 1fr);
   column-gap: 20px;
@@ -138,18 +138,18 @@
   animation: none;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"].is-compact .at-memo-card {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"].is-compact .at-jot-card {
   padding: 13px 16px 12px 12px;
   column-gap: 16px;
   row-gap: 6px;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card > :not(.at-memo-journal-rail) {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card > :not(.at-jot-journal-rail) {
   grid-column: 2;
   min-width: 0;
 }
 
-.atelier-studio-root .at-memo-journal-rail {
+.atelier-studio-root .at-jot-journal-rail {
   grid-column: 1;
   grid-row: 1 / 8;
   position: relative;
@@ -165,7 +165,7 @@
   user-select: none;
 }
 
-.atelier-studio-root .at-memo-journal-rail::after {
+.atelier-studio-root .at-jot-journal-rail::after {
   content: "";
   position: absolute;
   top: 16px;
@@ -176,12 +176,12 @@
   pointer-events: none;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card:last-child .at-memo-journal-rail::after {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card:last-child .at-jot-journal-rail::after {
   bottom: 4px;
   background: linear-gradient(180deg, rgba(244, 238, 228, 0.1) 0%, transparent 100%);
 }
 
-.atelier-studio-root .at-memo-journal-node {
+.atelier-studio-root .at-jot-journal-node {
   position: relative;
   z-index: 1;
   width: 7px;
@@ -195,12 +195,12 @@
   margin-right: -12px;
 }
 
-.atelier-studio-root .at-memo-card.is-pinned .at-memo-journal-node {
+.atelier-studio-root .at-jot-card.is-pinned .at-jot-journal-node {
   background: var(--at-accent, #d9844e);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
 }
 
-.atelier-studio-root .at-memo-journal-stamp {
+.atelier-studio-root .at-jot-journal-stamp {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -209,7 +209,7 @@
   min-width: 0;
 }
 
-.atelier-studio-root .at-memo-journal-date {
+.atelier-studio-root .at-jot-journal-date {
   font-family: var(--at-serif, Georgia, Cambria, serif);
   font-size: 12.5px;
   font-weight: 500;
@@ -219,7 +219,7 @@
   white-space: nowrap;
 }
 
-.atelier-studio-root .at-memo-journal-time {
+.atelier-studio-root .at-jot-journal-time {
   font-size: 10.6px;
   color: var(--at-muted, rgba(244, 238, 228, 0.48));
   font-variant-numeric: tabular-nums;
@@ -227,23 +227,23 @@
   white-space: nowrap;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-body {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-body {
   font-size: 14.8px;
   line-height: 1.72;
   max-width: 68ch;
   color: var(--at-ink, #f3efe7);
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-head {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-head {
   min-height: 22px;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-ts {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-ts {
   opacity: 0.56;
   font-size: 11px;
 }
 
-.atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-ts:hover {
+.atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-ts:hover {
   opacity: 1;
 }
 
@@ -1091,29 +1091,29 @@
 }
 
 /* Light: Jots Cards & Journal */
-.theme-light .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"] .at-memo-foot {
+.theme-light .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"] .at-jot-foot {
   border-top-color: rgba(45, 36, 28, 0.08);
 }
 
-.theme-light .atelier-studio-root .at-memo-journal-rail::after {
+.theme-light .atelier-studio-root .at-jot-journal-rail::after {
   background: rgba(45, 36, 28, 0.14);
 }
 
-.theme-light .atelier-studio-root .at-memo-journal-node {
+.theme-light .atelier-studio-root .at-jot-journal-node {
   background: rgba(45, 36, 28, 0.34);
   border-color: #faf6ef;
   box-shadow: 0 0 0 1px rgba(45, 36, 28, 0.16);
 }
 
-.theme-light .atelier-studio-root .at-memo-journal-date {
+.theme-light .atelier-studio-root .at-jot-journal-date {
   color: #241d16;
 }
 
-.theme-light .atelier-studio-root .at-memo-journal-time {
+.theme-light .atelier-studio-root .at-jot-journal-time {
   color: rgba(45, 36, 28, 0.54);
 }
 
-.theme-light .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-body {
+.theme-light .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-body {
   color: #241d16;
 }
 
@@ -1269,23 +1269,23 @@
 
 /* ---------- MOBILE (390x844) & COARSE POINTER ---------- */
 @media (max-width: 640px) {
-  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"],
-  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="cards"].is-compact {
+  .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"],
+  .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="cards"].is-compact {
     grid-template-columns: minmax(0, 1fr);
     gap: 11px;
   }
 
-  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card {
+  .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
     padding: 15px 4px 17px;
   }
 
-  .atelier-studio-root .at-memos-app .at-memo-feed[data-at-memos-layout="journal"] .at-memo-card > :not(.at-memo-journal-rail) {
+  .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card > :not(.at-jot-journal-rail) {
     grid-column: 1;
   }
 
-  .atelier-studio-root .at-memo-journal-rail {
+  .atelier-studio-root .at-jot-journal-rail {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
@@ -1295,15 +1295,15 @@
     gap: 8px;
   }
 
-  .atelier-studio-root .at-memo-journal-rail::after {
+  .atelier-studio-root .at-jot-journal-rail::after {
     display: none;
   }
 
-  .atelier-studio-root .at-memo-journal-node {
+  .atelier-studio-root .at-jot-journal-node {
     margin: 0;
   }
 
-  .atelier-studio-root .at-memo-journal-stamp {
+  .atelier-studio-root .at-jot-journal-stamp {
     flex-direction: row;
     align-items: baseline;
     gap: 7px;

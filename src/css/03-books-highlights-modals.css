@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* Contrast shields against external Obsidian theme button overrides */
-.atelier-studio-root .at-planify-nav {
+.atelier-studio-root .at-taskfeed-nav {
   background: transparent;
   color: var(--at-muted) !important;
   border: 1px solid transparent !important;
@@ -11,12 +11,12 @@
   height: auto;
 }
 
-.atelier-studio-root .at-planify-nav:hover {
+.atelier-studio-root .at-taskfeed-nav:hover {
   background: rgba(244, 240, 232, 0.06);
   color: var(--at-ink) !important;
 }
 
-.atelier-studio-root .at-planify-nav.active {
+.atelier-studio-root .at-taskfeed-nav.active {
   background: rgba(217, 132, 78, 0.16);
   border-color: rgba(217, 132, 78, 0.36) !important;
   color: #f4f0e8 !important;
@@ -74,7 +74,7 @@
   overflow-y: auto;
 }
 
-.at-books-sidebar .at-planify-nav {
+.at-books-sidebar .at-taskfeed-nav {
   gap: 10px;
 }
 
@@ -190,7 +190,7 @@
   box-sizing: border-box;
 }
 
-.at-planify-nav.drag-over,
+.at-taskfeed-nav.drag-over,
 .at-shelf-nav.drag-over {
   background: rgba(217, 132, 78, 0.26) !important;
   border: 1.5px dashed var(--at-accent) !important;
@@ -541,7 +541,7 @@
   .at-books-sidebar .at-side-head-row {
     display: none;
   }
-  .at-books-sidebar .at-planify-nav {
+  .at-books-sidebar .at-taskfeed-nav {
     flex: 0 0 auto;
     width: auto;
     white-space: nowrap;

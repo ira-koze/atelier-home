@@ -341,7 +341,7 @@
 }
 
 /* ---------- 5. RESPONSIVE SIDEBAR SHELLS (VERTICAL DESKTOP <-> HORIZONTAL MOBILE) ---------- */
-.atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+.atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell,
 .atelier-studio-root .at-books-sidebar.at-sidebar-shell,
 .atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
   overflow: hidden;
@@ -385,7 +385,7 @@
   gap: 3px;
 }
 
-.atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+.atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
   position: relative;
   bottom: auto;
   margin-top: 6px;
@@ -658,7 +658,7 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
 }
 
 @media (max-width: 900px) {
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell,
   .atelier-studio-root .at-books-sidebar.at-sidebar-shell,
   .atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
     flex-direction: row;
@@ -693,7 +693,7 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     display: none;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-nav {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
     width: auto !important;
     min-width: 0;
     flex: 0 0 auto;
@@ -702,14 +702,14 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     padding: 6px 11px;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-section,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-head-row,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-homelab-side-kicker,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-sep {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
     display: none !important;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
     position: static;
     margin-top: 0;
     padding: 0 0 0 6px;
@@ -721,14 +721,14 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     flex-shrink: 0;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer-new-list {
     width: auto;
     white-space: nowrap;
   }
 }
 
 @container at-studio (max-width: 900px) {
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell,
   .atelier-studio-root .at-books-sidebar.at-sidebar-shell,
   .atelier-studio-root .at-bm-sidebar.at-sidebar-shell {
     flex-direction: row;
@@ -763,7 +763,7 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     display: none;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-nav {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
     width: auto !important;
     min-width: 0;
     flex: 0 0 auto;
@@ -772,14 +772,14 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     padding: 6px 11px;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-section,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-head-row,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-homelab-side-kicker,
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-planify-sep {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
     display: none !important;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
     position: static;
     margin-top: 0;
     padding: 0 0 0 6px;
@@ -791,7 +791,7 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     flex-shrink: 0;
   }
 
-  .atelier-studio-root .at-planify-sidebar.at-sidebar-shell .at-side-footer-new-list {
+  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer-new-list {
     width: auto;
     white-space: nowrap;
   }

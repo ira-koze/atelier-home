@@ -1,8 +1,8 @@
 /* ==========================================================================
    THE ATELIER — Wave 14 Unified User Profile & Cross-Studio Analytics Dashboard
-   (12c-view-studio-profile.js — auto-globbed after 12b-view-studio-memos.js)
+   (12c-view-studio-profile.js — auto-globbed after 12b-view-studio-jots.js)
    Full Grimoire Profile & Stats parity elevated across Bookmarks, Tasks,
-   Reading, Memos, Content Studio & Gallery.
+   Reading, Jots, Content Studio & Gallery.
    ========================================================================== */
 
 (function registerStudioProfileMethods() {
@@ -130,8 +130,8 @@
           return s.showContentTab !== false;
         case "library":
           return s.showLibraryTab !== false;
-        case "memos":
-          return s.showMemosTab !== false;
+        case "jots":
+          return s.showJotsTab !== false;
         case "gallery":
           return Boolean(s.showGalleryTab);
         case "bookmarks":
@@ -156,16 +156,16 @@
         if (this._profSpaceOn("calendar")) scopeIds.push("tasks");
         if (s.showHabits !== false && (s.showHabits === true || hasHabits)) scopeIds.push("habits");
         if (this._profSpaceOn("library")) scopeIds.push("reading");
-        if (this._profSpaceOn("studio") || this._profSpaceOn("memos") || this._profSpaceOn("gallery")) scopeIds.push("creative");
+        if (this._profSpaceOn("studio") || this._profSpaceOn("jots") || this._profSpaceOn("gallery")) scopeIds.push("creative");
         if (this._profSpaceOn("bookmarks")) scopeIds.push("bookmarks");
         if (scopeIds.length <= 2) scopeIds.splice(1, 0, "notes");
       }
       const allow = new Set(scopeIds);
       const studioOn = this._profSpaceOn("studio");
-      const memosOn = this._profSpaceOn("memos");
+      const jotSpaceEnabled = this._profSpaceOn("jots");
       const galleryOn = this._profSpaceOn("gallery");
-      const creativeKinds = (studioOn ? 1 : 0) + (memosOn ? 1 : 0) + (galleryOn ? 1 : 0);
-      const creativeLbl = creativeKinds > 1 ? "Studio" : studioOn ? "Content" : galleryOn ? "Gallery" : memosOn ? "Jots" : "Studio";
+      const creativeKinds = (studioOn ? 1 : 0) + (jotSpaceEnabled ? 1 : 0) + (galleryOn ? 1 : 0);
+      const creativeLbl = creativeKinds > 1 ? "Studio" : studioOn ? "Content" : galleryOn ? "Gallery" : jotSpaceEnabled ? "Jots" : "Studio";
       const out = VALID_SCOPES.filter(([id]) => allow.has(id)).map(([id, lbl]) => [id, id === "creative" ? creativeLbl : lbl]);
       return out.length > 0 ? out : [["overview", "Overview"]];
     }
@@ -241,7 +241,7 @@
       });
     }
 
-    _jumpToStudioFromProfile(tabId = "memos") {
+    _jumpToStudioFromProfile(tabId = "jots") {
       this._profNavigate(tabId, {
         beforeRender: () => {
           this.plugin.playSound?.("tab");
@@ -777,7 +777,7 @@
       const sec = root.createDiv({ cls: "at-prof-section at-prof-overview-section" });
       const enabledScopeSet = new Set(this._profEnabledScopes(data).map(([id]) => id));
       const studioOn = this._profSpaceOn("studio");
-      const memosOn = this._profSpaceOn("memos");
+      const jotSpaceEnabled = this._profSpaceOn("jots");
       const galleryOn = this._profSpaceOn("gallery");
 
       // Day-1 Welcome Portrait (warm editorial state instead of cold wall of 0s)
@@ -808,8 +808,8 @@
         if (this._profSpaceOn("library")) {
           addAction("Open Books", "book", () => this._jumpToLibraryFromProfile("reading"));
         }
-        if (memosOn) {
-          addAction("Write a Jot", "edit", () => this._jumpToStudioFromProfile("memos"));
+        if (jotSpaceEnabled) {
+          addAction("Write a Jot", "edit", () => this._jumpToStudioFromProfile("jots"));
         }
         addAction("Open Today’s Note", "note", () => this.openPath?.(`${dailyDir}/${meta.todayIso}.md`, true), wActs.childElementCount === 0);
       }
@@ -820,19 +820,19 @@
       const hasReadingMinutes = reading.totalMinutes > 0;
       const totalScripts = creative.scriptsActive + creative.scriptsPublished;
       const hasScripts = studioOn && totalScripts > 0;
-      const creativeJumpTab = hasScripts ? "studio" : memosOn ? "memos" : galleryOn ? "gallery" : "studio";
+      const creativeJumpTab = hasScripts ? "studio" : jotSpaceEnabled ? "jots" : galleryOn ? "gallery" : "studio";
       const creativeVal = hasScripts
         ? String(totalScripts)
-        : galleryOn && !memosOn
+        : galleryOn && !jotSpaceEnabled
         ? String(creative.galleryTotal)
-        : memosOn && !galleryOn
-        ? String(creative.memosTotal)
-        : String((memosOn ? creative.memosTotal : 0) + (galleryOn ? creative.galleryTotal : 0));
+        : jotSpaceEnabled && !galleryOn
+        ? String(creative.jotsTotal)
+        : String((jotSpaceEnabled ? creative.jotsTotal : 0) + (galleryOn ? creative.galleryTotal : 0));
       const creativeSub = hasScripts
         ? `${creative.canvasesTotal} ${plural(creative.canvasesTotal, "board")}`
-        : galleryOn && !memosOn
+        : galleryOn && !jotSpaceEnabled
         ? `${creative.galleryBoards} ${plural(creative.galleryBoards, "board")}`
-        : `${creative.memosTotal} ${plural(creative.memosTotal, "jot")}`;
+        : `${creative.jotsTotal} ${plural(creative.jotsTotal, "jot")}`;
 
       const allKpis = [
         {
@@ -865,7 +865,7 @@
           label: creative.label || (hasScripts ? "Studio" : "Creative"),
           value: creativeVal,
           sub: creativeSub,
-          icon: hasScripts ? "script" : galleryOn && !memosOn ? "image" : "memo",
+          icon: hasScripts ? "script" : galleryOn && !jotSpaceEnabled ? "image" : "jot",
           accent: false,
           onClick: () => this._jumpToStudioFromProfile(creativeJumpTab),
         },
@@ -1268,8 +1268,8 @@
       const bmPool = Array.isArray(data?.bookmarks) ? data.bookmarks : [];
       const galleryOn = this._profSpaceOn("gallery");
       const studioOn = this._profSpaceOn("studio");
-      const memosOn = this._profSpaceOn("memos");
-      const showCreativeCard = galleryOn || studioOn || memosOn;
+      const jotSpaceEnabled = this._profSpaceOn("jots");
+      const showCreativeCard = galleryOn || studioOn || jotSpaceEnabled;
       const showTasksCard = this._profSpaceOn("calendar");
       const showBookmarksCard = this._profSpaceOn("bookmarks");
       const cardCount = (showCreativeCard ? 1 : 0) + (showTasksCard ? 1 : 0) + (showBookmarksCard ? 1 : 0);
@@ -1290,9 +1290,9 @@
       const ccHead = creCard.createDiv({ cls: "at-prof-card-head" });
       ccHead.createEl("h3", {
         cls: "at-prof-card-title",
-        text: galleryOn && (studioOn || memosOn) ? "Gallery & Studio" : galleryOn ? "Gallery" : studioOn ? "Studio" : "Jots",
+        text: galleryOn && (studioOn || jotSpaceEnabled) ? "Gallery & Studio" : galleryOn ? "Gallery" : studioOn ? "Studio" : "Jots",
       });
-      const primaryCreTab = galleryOn ? "gallery" : studioOn ? "studio" : "memos";
+      const primaryCreTab = galleryOn ? "gallery" : studioOn ? "studio" : "jots";
       const primaryCreLbl = galleryOn ? "Gallery" : studioOn ? "Studio" : "Jots";
       const ccJump = ccHead.createEl("button", { cls: "at-sec-link", attr: { type: "button" } });
       setAtButtonContent(ccJump, "arrow-right", primaryCreLbl, { iconPos: "right", size: 11.5 });
@@ -1317,7 +1317,7 @@
         }
       }
 
-      if (studioOn || memosOn) {
+      if (studioOn || jotSpaceEnabled) {
         const creFoot = creCard.createDiv({ cls: "at-prof-quiet-links" });
         const addQuietLink = (icon, label, val, tabId) => {
           const row = creFoot.createEl("button", {
@@ -1331,7 +1331,7 @@
           row.addEventListener("click", () => this._jumpToStudioFromProfile(tabId));
         };
         if (studioOn) addQuietLink("script", "Scripts", `${creative.scriptsActive} active`, "studio");
-        if (memosOn) addQuietLink("edit", "Jots", String(creative.memosTotal), "memos");
+        if (jotSpaceEnabled) addQuietLink("edit", "Jots", String(creative.jotsTotal), "jots");
       }
       }
 
@@ -1742,12 +1742,12 @@
     _renderProfileCreativeScope(root, stats) {
       const { creative } = stats;
       const sec = root.createDiv({ cls: "at-prof-section" });
-      const memosOn = this._profSpaceOn("memos");
+      const jotSpaceEnabled = this._profSpaceOn("jots");
       const studioOn = this._profSpaceOn("studio");
       const galleryOn = this._profSpaceOn("gallery");
       const restMode = Boolean(stats.overview?.restMode);
       const items = [
-        { id: "creative-memos", label: "Jots Written", value: String(creative.memosTotal), sub: creative.memosStreak >= 3 && !restMode ? `${creative.memosStreak}d rhythm · ${creative.activeDays} active days` : `${creative.activeDays} active days`, icon: "edit", accent: true, tab: "memos" },
+        { id: "creative-jots", label: "Jots Written", value: String(creative.jotsTotal), sub: creative.jotsStreak >= 3 && !restMode ? `${creative.jotsStreak}d rhythm · ${creative.activeDays} active days` : `${creative.activeDays} active days`, icon: "edit", accent: true, tab: "jots" },
         { id: "creative-scripts", label: "Active Scripts", value: String(creative.scriptsActive), sub: `${creative.scriptsPublished} published`, icon: "script", tab: "studio" },
         { id: "creative-canvases", label: "Storyboards", value: String(creative.canvasesTotal), sub: "Visual planning boards", icon: "canvas", tab: "studio" },
         { id: "creative-gallery", label: "Gallery Media", value: String(creative.galleryTotal), sub: `${creative.galleryBoards} curated boards`, icon: "image", tab: "gallery" },
@@ -1769,13 +1769,13 @@
         card.addEventListener("click", () => this._jumpToStudioFromProfile(k.tab));
       }
 
-      if (memosOn) {
+      if (jotSpaceEnabled) {
         const tlCard = sec.createDiv({ cls: "at-prof-card" });
         const tlHead = tlCard.createDiv({ cls: "at-prof-card-head" });
         tlHead.createEl("h4", { cls: "at-prof-card-title", text: "Jot Writing Cadence" });
         tlHead.createSpan({
           cls: "at-prof-card-meta",
-          text: creative.memosStreak >= 3 && !restMode ? `${creative.memosThisWeek} this week · ${creative.memosStreak}d rhythm` : `${creative.memosThisWeek} this week`,
+          text: creative.jotsStreak >= 3 && !restMode ? `${creative.jotsThisWeek} this week · ${creative.jotsStreak}d rhythm` : `${creative.jotsThisWeek} this week`,
         });
         const tlWrap = tlCard.createDiv({ cls: "at-prof-chart-wrap" });
         mountSvgMarkup(
@@ -1788,9 +1788,9 @@
             accent: "var(--at-accent, #d9844e)",
           })
         );
-        if (Array.isArray(creative.topMemoTags) && creative.topMemoTags.length > 0) {
+        if (Array.isArray(creative.topJotTags) && creative.topJotTags.length > 0) {
           const tagRow = tlCard.createDiv({ cls: "at-prof-kind-strip" });
-          for (const mt of creative.topMemoTags) {
+          for (const mt of creative.topJotTags) {
             tagRow.createSpan({ cls: "at-prof-kind-pill", text: `#${mt.tag} · ${mt.count}` });
           }
         }

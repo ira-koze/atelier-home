@@ -43,7 +43,7 @@
           return Boolean(CORE.isSpaceEnabled(s, tabId));
         } catch (_) {}
       }
-      if (tabId === "memos") return s.showMemosTab !== false;
+      if (tabId === "jots") return s.showJotsTab !== false;
       if (tabId === "calendar") return s.showAgendaTab !== false;
       if (tabId === "studio") return s.showContentTab !== false;
       if (tabId === "library") return s.showLibraryTab !== false;

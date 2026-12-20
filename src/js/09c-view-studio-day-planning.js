@@ -18,13 +18,13 @@
  *        confirmMorgenDayPlan, openCalendarFramesDrawer
  *   2. Inline Task Accordion Inspector & Task Composer Card
  *      - _loadTaskNoteFresh, saveInlineTaskEdits, renderInlineTaskAccordion,
- *        renderPlanifyComposerCard
+ *        renderTaskFeedComposerCard
  *   3. Native Task Storage, Scheduling, Project Lifecycle & Filter/Migration Dialogs
  *      - _getNativeTasksDir, ensureNativeTaskListFile, createNativeTaskList,
  *        addNativeQuickTask, moveTaskToSection, setTaskSomeday, unscheduleTask,
- *        renderProjectContextPopover, _syncPlanifyMetaListChange,
+ *        renderProjectContextPopover, _syncTaskFeedMetaListChange,
  *        renameTaskProjectList, archiveTaskProjectList, deleteTaskProjectList,
- *        openSaveTaskFilterDialog, openPlanifyMigrationDialog
+ *        openSaveTaskFilterDialog, openTaskFeedMigrationDialog
  *   4. Task Power Actions (Pin, Attachments, Copy, Duplicate & Atomic Move)
  *      - togglePinTask, _resolveTaskAttachment, attachPathToTask,
  *        attachMediaFilesToTask, removeTaskAttachment, copyTaskToClipboard,
@@ -2227,12 +2227,12 @@
     addMenuRow("arrow-up-right", "Convert to Note", "convert-task-to-note", async () => {
       await this.convertTaskToVaultNote(task, state);
     });
-    if (typeof this._atSpaceOn !== "function" || this._atSpaceOn("memos")) {
-      addMenuRow("memo", "Demote to Jot", "demote-task-to-memo", async () => {
+    if (typeof this._atSpaceOn !== "function" || this._atSpaceOn("jots")) {
+      addMenuRow("jot", "Demote to Jot", "demote-task-to-jot", async () => {
         closing = true;
         this._expandedTaskKey = "";
         this._inlineTaskDrafts?.delete(subKey);
-        await this.demoteTaskToMemo(task, state, { graceMs: 5000 });
+        await this.demoteTaskToJot(task, state, { graceMs: 5000 });
       });
     }
     if (task.due || task.startTime || state.due || state.startTime) {
@@ -2379,7 +2379,7 @@
     });
   }
 
-  renderPlanifyComposerCard(parentEl, ctx) {
+  renderTaskFeedComposerCard(parentEl, ctx) {
     const { todayStr, tomorrowStr, nextWeekStr, project, saveTask, planLists, nativeListSections } = ctx;
     const draft = ctx.draft;
     const st = draft.details;
@@ -2753,7 +2753,7 @@
 
   async addNativeQuickTask(rawText, opts = {}) {
     const today = window.moment().format("YYYY-MM-DD");
-    const knownLists = Array.isArray(this._cachedData?.planifyLists) ? this._cachedData.planifyLists : [];
+    const knownLists = Array.isArray(this._cachedData?.taskfeedLists) ? this._cachedData.taskfeedLists : [];
     const parsed =
       opts.parsed ||
       (typeof CORE.parseQuickAddTask === "function"
@@ -2842,7 +2842,7 @@
     const cleanRaw = String(rawText || "").trim();
     if (!cleanRaw) return;
     const today = window.moment().format("YYYY-MM-DD");
-    const knownLists = Array.isArray(this._cachedData?.planifyLists) ? this._cachedData.planifyLists : [];
+    const knownLists = Array.isArray(this._cachedData?.taskfeedLists) ? this._cachedData.taskfeedLists : [];
     const parsed =
       typeof CORE.parseQuickAddTask === "function"
         ? CORE.parseQuickAddTask(cleanRaw, today, knownLists)
@@ -3098,7 +3098,7 @@
     chipsBar.style.display = "none";
 
     const todayStr = ctx.todayStr || window.moment().format("YYYY-MM-DD");
-    const planLists = Array.isArray(ctx.planLists) ? ctx.planLists : Array.isArray(this._cachedData?.planifyLists) ? this._cachedData.planifyLists : [];
+    const planLists = Array.isArray(ctx.planLists) ? ctx.planLists : Array.isArray(this._cachedData?.taskfeedLists) ? this._cachedData.taskfeedLists : [];
 
     const syncNlp = () => {
       const raw = inp.value;
@@ -3225,7 +3225,7 @@
       return;
     }
 
-    // Legacy Planify / non-native task moved to a section -> migrate that task cleanly into the native list file under targetSection
+    // Legacy TaskFeed / non-native task moved to a section -> migrate that task cleanly into the native list file under targetSection
     const targetList = task.listName || "Inbox";
     const { file: dstFile, path: dstPath } = await this.ensureNativeTaskListFile(targetList);
     const srcPrev = await this.app.vault.read(srcFile);
@@ -3585,7 +3585,7 @@
     });
   }
 
-  async _syncPlanifyMetaListChange(action, oldName, newName = "") {
+  async _syncTaskFeedMetaListChange(action, oldName, newName = "") {
     const syncStatePath = typeof SYNC_STATE_PATH === "string" ? SYNC_STATE_PATH : "3-resources/Integrations/Synced/sync-state.json";
     const cleanOld = String(oldName || "").trim();
     const cleanNew = String(newName || "").trim();
@@ -3594,7 +3594,7 @@
       if (!(await this.app.vault.adapter.exists(syncStatePath))) return null;
       const prevRaw = await this.app.vault.adapter.read(syncStatePath);
       const parsed = JSON.parse(prevRaw);
-      const lists = parsed?.providers?.planify?.meta?.lists;
+      const lists = parsed?.providers?.taskfeed?.meta?.lists;
       if (!Array.isArray(lists)) return null;
       const oldLow = cleanOld.toLowerCase();
       let changed = false;
@@ -3617,7 +3617,7 @@
         }
       }
       if (!changed) return null;
-      parsed.providers.planify.meta.lists = nextLists;
+      parsed.providers.taskfeed.meta.lists = nextLists;
       this.plugin.recordSelfWrite(syncStatePath);
       this._dirtyPaths.add(syncStatePath);
       await this.app.vault.adapter.write(syncStatePath, JSON.stringify(parsed, null, 2) + "\n");
@@ -3641,7 +3641,7 @@
     const cleanNew = String(newName || "").replace(/[\[\]]/g, "").trim();
     if (!cleanOld || !cleanNew || cleanOld === cleanNew) return;
     const nativePath = data?.nativeListPaths?.[cleanOld] || "";
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
     const touched = [];
     const undoOps = [];
 
@@ -3690,11 +3690,11 @@
       }
     }
 
-    // 2. Rename legacy Planify-Tasks.md section if present
+    // 2. Rename legacy Imported-Tasks.md section if present
     const planFile = this.app.vault.getAbstractFileByPath(planPath);
-    if (planFile && typeof CORE.renamePlanifyListSection === "function") {
+    if (planFile && typeof CORE.renameTaskFeedListSection === "function") {
       const prevPlanMd = await this.app.vault.read(planFile);
-      const res = CORE.renamePlanifyListSection(prevPlanMd, cleanOld, cleanNew);
+      const res = CORE.renameTaskFeedListSection(prevPlanMd, cleanOld, cleanNew);
       if (res.renamedSection || res.renamedCount > 0) {
         this.plugin.recordSelfWrite(planPath);
         this._dirtyPaths.add(planPath);
@@ -3710,8 +3710,8 @@
       }
     }
 
-    // 3. Update sync-state.json providers.planify.meta.lists so old name never resurrects as 0-task ghost
-    const syncRen = await this._syncPlanifyMetaListChange("rename", cleanOld, cleanNew);
+    // 3. Update sync-state.json providers.taskfeed.meta.lists so old name never resurrects as 0-task ghost
+    const syncRen = await this._syncTaskFeedMetaListChange("rename", cleanOld, cleanNew);
     if (syncRen) {
       touched.push(syncRen.path);
       undoOps.push(syncRen.undo);
@@ -3752,7 +3752,7 @@
     await this.app.vault.adapter.mkdir(archiveDir).catch(() => {});
 
     const nativePath = data?.nativeListPaths?.[clean] || "";
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
     const touched = [];
     const undoOps = [];
 
@@ -3789,13 +3789,13 @@
     }
 
     const planFile = this.app.vault.getAbstractFileByPath(planPath);
-    if (planFile && typeof CORE.deletePlanifyListSection === "function") {
+    if (planFile && typeof CORE.deleteTaskFeedListSection === "function") {
       const prevPlanMd = await this.app.vault.read(planFile);
-      const delRes = CORE.deletePlanifyListSection(prevPlanMd, clean);
+      const delRes = CORE.deleteTaskFeedListSection(prevPlanMd, clean);
       if (delRes.removedSection || delRes.removedCount > 0) {
-        // Save archived snapshot of the legacy Planify list tasks
-        const archPath = `${archiveDir}/${safeName}-planify-${todayStr}.md`;
-        const secTasks = (data?.openTasks || []).filter((t) => t.isPlanify && String(t.listName || "").toLowerCase() === clean.toLowerCase());
+        // Save archived snapshot of the legacy TaskFeed list tasks
+        const archPath = `${archiveDir}/${safeName}-taskfeed-${todayStr}.md`;
+        const secTasks = (data?.openTasks || []).filter((t) => t.isTaskFeed && String(t.listName || "").toLowerCase() === clean.toLowerCase());
         const archBody = [
           "---",
           "cssclasses:",
@@ -3830,7 +3830,7 @@
       }
     }
 
-    const syncArch = await this._syncPlanifyMetaListChange("delete", clean);
+    const syncArch = await this._syncTaskFeedMetaListChange("delete", clean);
     if (syncArch) {
       touched.push(syncArch.path);
       undoOps.push(syncArch.undo);
@@ -3852,7 +3852,7 @@
     const clean = String(listName || "").trim();
     if (!clean) return;
     const nativePath = data?.nativeListPaths?.[clean] || "";
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
     const touched = [];
     const undoOps = [];
 
@@ -3881,11 +3881,11 @@
       }
     }
 
-    // 2. Delete legacy Planify-Tasks.md section via CORE.deletePlanifyListSection (with Undo restore!)
+    // 2. Delete legacy Imported-Tasks.md section via CORE.deleteTaskFeedListSection (with Undo restore!)
     const planFile = this.app.vault.getAbstractFileByPath(planPath);
-    if (planFile && typeof CORE.deletePlanifyListSection === "function") {
+    if (planFile && typeof CORE.deleteTaskFeedListSection === "function") {
       const prevPlanMd = await this.app.vault.read(planFile);
-      const res = CORE.deletePlanifyListSection(prevPlanMd, clean);
+      const res = CORE.deleteTaskFeedListSection(prevPlanMd, clean);
       if (res.removedSection || res.removedCount > 0) {
         this.plugin.recordSelfWrite(planPath);
         this._dirtyPaths.add(planPath);
@@ -3901,7 +3901,7 @@
       }
     }
 
-    const syncDel = await this._syncPlanifyMetaListChange("delete", clean);
+    const syncDel = await this._syncTaskFeedMetaListChange("delete", clean);
     if (syncDel) {
       touched.push(syncDel.path);
       undoOps.push(syncDel.undo);
@@ -3929,7 +3929,7 @@
 
     const todayStr = window.moment().format("YYYY-MM-DD");
     const allTasks = (data?.openTasks || []).filter((t) => !t.isEmail);
-    const lists = Array.isArray(data?.planifyLists) ? data.planifyLists : [];
+    const lists = Array.isArray(data?.taskfeedLists) ? data.taskfeedLists : [];
 
     const head = dlg.createDiv({ cls: "at-dlg-head" });
     const titles = head.createDiv({ cls: "at-dlg-titles" });
@@ -4059,15 +4059,15 @@
     setTimeout(() => nameInp.focus(), 30);
   }
 
-  async openPlanifyMigrationDialog(data) {
-    const planPath = "3-resources/Integrations/Synced/Planify-Tasks.md";
+  async openTaskFeedMigrationDialog(data) {
+    const planPath = "3-resources/Integrations/Synced/Imported-Tasks.md";
     const planFile = this.app.vault.getAbstractFileByPath(planPath);
     if (!planFile) {
-      new Notice("Planify-Tasks.md not found in vault.");
+      new Notice("Imported-Tasks.md not found in vault.");
       return;
     }
     const rawMd = await this.app.vault.read(planFile);
-    const preview = CORE.parsePlanifyMigrationPreview(rawMd, data?.openTasks || []);
+    const preview = CORE.parseTaskFeedMigrationPreview(rawMd, data?.openTasks || []);
     const listEntries = Object.entries(preview.lists || {});
     const nativeDir = this._getNativeTasksDir();
     const todayStr = window.moment().format("YYYY-MM-DD");
@@ -4082,7 +4082,7 @@
     const head = dlg.createDiv({ cls: "at-dlg-head" });
     const titles = head.createDiv({ cls: "at-dlg-titles" });
     titles.createDiv({ cls: "at-modal-eyebrow", text: "SAFE DRY-RUN PREVIEW" });
-    titles.createEl("h3", { cls: "at-dlg-title", text: "Migrate Planify → Native Markdown" });
+    titles.createEl("h3", { cls: "at-dlg-title", text: "Migrate imported tasks to Markdown" });
     const closeX = head.createEl("button", { cls: "at-mini-btn ghost", attr: { type: "button", "aria-label": "Close" } });
     mountAtIcon(closeX, "close", { size: 13 });
     closeX.addEventListener("click", () => dlg.close());
@@ -4110,7 +4110,7 @@
       dot.style.background = CORE.projectColor(listName);
       leftH.createSpan({ cls: "at-mig-list-name", text: listName });
       leftH.createSpan({ cls: "at-mig-list-path", text: `${nativeDir}/${info.fileName}` });
-      rHead.createSpan({ cls: "at-planify-count", text: String(info.tasks.length) });
+      rHead.createSpan({ cls: "at-taskfeed-count", text: String(info.tasks.length) });
       const sample = info.tasks.slice(0, 3).map((t) => t.text).join(" · ");
       if (sample) row.createDiv({ cls: "at-mig-list-sample", text: sample });
     }
@@ -4118,7 +4118,7 @@
     const safetyNote = body.createDiv({ cls: "at-mig-safety-note" });
     mountAtIcon(safetyNote, "shield", { size: 13.5, accent: true });
     safetyNote.createSpan({
-      text: `Backup saved to 4-archives/Planify-Tasks-migrated-${todayStr}.md · Zero files deleted · Nextcloud Calendar stays active for events & phone alerts.`,
+      text: `Backup saved to 4-archives/Imported-Tasks-migrated-${todayStr}.md · Zero files deleted · Nextcloud Calendar stays active for events & phone alerts.`,
     });
 
     const foot = dlg.createDiv({ cls: "at-dlg-foot" });
@@ -4127,7 +4127,7 @@
     const applyB = foot.createEl("button", {
       cls: "mod-cta",
       text: "Migrate to Native Markdown",
-      attr: { type: "button", "data-action": "confirm-migrate-planify" },
+      attr: { type: "button", "data-action": "confirm-migrate-taskfeed" },
     });
     if (preview.uniqueMigrated === 0 && listEntries.length === 0) {
       applyB.disabled = true;
@@ -4167,16 +4167,16 @@
           touched.push(targetPath);
         }
 
-        // Archive original Planify-Tasks.md safely (non-clobbering)
-        let backupPath = `4-archives/Planify-Tasks-migrated-${todayStr}.md`;
+        // Archive original Imported-Tasks.md safely (non-clobbering)
+        let backupPath = `4-archives/Imported-Tasks-migrated-${todayStr}.md`;
         if (this.app.vault.getAbstractFileByPath(backupPath)) {
           const ts = window.moment ? window.moment().format("HHmmss") : String(Date.now()).slice(-6);
-          backupPath = `4-archives/Planify-Tasks-migrated-${todayStr}-${ts}.md`;
+          backupPath = `4-archives/Imported-Tasks-migrated-${todayStr}-${ts}.md`;
         }
         this.plugin.recordSelfWrite(backupPath);
         await this.app.vault.create(backupPath, rawMd);
 
-        // Replace Planify-Tasks.md with archived stub so migrated tasks don't double-render
+        // Replace Imported-Tasks.md with archived stub so migrated tasks don't double-render
         this.plugin.recordSelfWrite(planPath);
         this._dirtyPaths.add(planPath);
         const archivedStub = [
@@ -4195,7 +4195,7 @@
         await this.app.vault.modify(planFile, archivedStub);
         touched.push(planPath);
 
-        delete this.plugin.settings.enablePlanify;
+        delete this.plugin.settings.enableTaskFeed;
         this.plugin.settings.enableNextcloudCalendar = true;
         await this.plugin.saveSettings();
         this.invalidateCache(true, "", true);
@@ -4656,7 +4656,7 @@
       const targetList = spec.slice(5).trim();
       if (!targetList) return false;
       const sameList =
-        (task.isNativeTask || task.isPlanify) &&
+        (task.isNativeTask || task.isTaskFeed) &&
         String(task.listName || "").toLowerCase() === targetList.toLowerCase();
       if (sameList) {
         if (cleanSec.toLowerCase() !== String(task.section || "").trim().toLowerCase()) {

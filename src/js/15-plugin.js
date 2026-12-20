@@ -750,14 +750,14 @@ class AtelierHomePlugin extends Plugin {
   /** Cheap passive vault file counts for Settings → Spaces cards (zero file content reads). */
   getSpaceVaultCounts(force = false) {
     const files = this.app?.vault?.getFiles?.() || [];
-    const key = `${files.length}|${this.settings.nativeBookmarksPath || ""}|${this.settings.nativeBooksPath || ""}|${this.settings.nativeMemosPath || ""}|${this.settings.nativeTasksPath || ""}`;
+    const key = `${files.length}|${this.settings.nativeBookmarksPath || ""}|${this.settings.nativeBooksPath || ""}|${this.settings.nativeJotsPath || ""}|${this.settings.nativeTasksPath || ""}`;
     if (!force && this._spaceCountsCache && this._spaceCountsCache.key === key && Date.now() - this._spaceCountsCache.at < 10000) {
       return this._spaceCountsCache.counts;
     }
     const counts =
       typeof CORE.countSpaceVaultSignals === "function"
         ? CORE.countSpaceVaultSignals(files.map((f) => f.path), this.settings)
-        : { bookmarks: 0, books: 0, memos: 0, gallery: 0, scripts: 0, tasks: 0, homelab: 0, notes: 0 };
+        : { bookmarks: 0, books: 0, jots: 0, gallery: 0, scripts: 0, tasks: 0, homelab: 0, notes: 0 };
     this._spaceCountsCache = { key, at: Date.now(), counts };
     return counts;
   }
@@ -777,7 +777,7 @@ class AtelierHomePlugin extends Plugin {
     this.statusBarEl.appendChild(sp);
   }
 
-  updateStatusBar(snapshots, conflictCount, syncState, dedupedPlanifyCount = null) {
+  updateStatusBar(snapshots, conflictCount, syncState, dedupedTaskFeedCount = null) {
     if (!this.statusBarEl) return;
     if (conflictCount > 0) {
       this.setStatusBarContent("warning", `Sync: ${conflictCount} conflict(s)`, { accent: true });
@@ -789,8 +789,8 @@ class AtelierHomePlugin extends Plugin {
       this.setStatusBarContent("warning", `Sync: ${errs[0][0]} error`, { accent: true });
       return;
     }
-    const last = syncState?.updated_at || snapshots?.["Planify-Tasks"]?.fm?.synced_at || "";
-    const planCount = dedupedPlanifyCount !== null ? dedupedPlanifyCount : providers?.planify?.count;
+    const last = syncState?.updated_at || snapshots?.["Imported-Tasks"]?.fm?.synced_at || "";
+    const planCount = dedupedTaskFeedCount !== null ? dedupedTaskFeedCount : providers?.taskfeed?.count;
     const tag = planCount ? `${planCount} tasks` : "Synced";
     const timePart = last ? CORE.formatTimestampDisplay(last, this.settings.timeFormat || "12h", { timeOnly: true }) : "";
     this.setStatusBarContent("sync", timePart ? `Sync: ${tag} (${timePart})` : "Sync: Ready");
@@ -1179,7 +1179,7 @@ class AtelierHomePlugin extends Plugin {
 
     this.addRibbonIcon("sticky-note", "Toggle Sticky Jot Overlay", () => {
       if (typeof this.toggleStickyJotOverlay === "function") this.toggleStickyJotOverlay();
-      else this.activateStudioView("memos", true);
+      else this.activateStudioView("jots", true);
     });
 
     this.addCommand({
@@ -1187,7 +1187,7 @@ class AtelierHomePlugin extends Plugin {
       name: "Toggle Sticky Jot Overlay",
       callback: () => {
         if (typeof this.toggleStickyJotOverlay === "function") this.toggleStickyJotOverlay();
-        else this.activateStudioView("memos", true);
+        else this.activateStudioView("jots", true);
       },
     });
 
@@ -1366,7 +1366,7 @@ class AtelierHomePlugin extends Plugin {
             });
           },
           {
-            planifyLists: firstView?._cachedData?.planifyLists || [],
+            taskfeedLists: firstView?._cachedData?.taskfeedLists || [],
             recordSelfWrite: (p) => this.recordSelfWrite(p),
             accentPreset: this.settings.accentPreset || "copper",
           }
@@ -3103,7 +3103,7 @@ class AtelierHomePlugin extends Plugin {
       "script",
       "book",
       "concept",
-      "memos",
+      "jots",
     ]);
     const hasAtelierType = atelierTypes.has(fmType);
     const pLower = String(file.path || "").toLowerCase();

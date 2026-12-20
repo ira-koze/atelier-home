@@ -1637,7 +1637,7 @@ dialog.at-bm-peek-dialog::backdrop {
 /* ==========================================================================
    HOMELAB — SERVER VITALS, HOME PULSE, AUDIOBOOKSHELF & CURATED APPS
    ========================================================================== */
-.atelier-studio-root .at-homelab-layout .at-planify-nav-left {
+.atelier-studio-root .at-homelab-layout .at-taskfeed-nav-left {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2171,7 +2171,7 @@ dialog.at-bm-peek-dialog::backdrop {
     right: 50%;
     transform: translate(50%, -50%);
   }
-  .at-planify-layout,
+  .at-taskfeed-layout,
   .at-books-layout {
     grid-template-columns: 196px minmax(0, 1fr);
     gap: 14px;
@@ -2221,13 +2221,13 @@ dialog.at-bm-peek-dialog::backdrop {
 }
 
 @container at-studio (max-width: 760px) {
-  .at-planify-layout,
+  .at-taskfeed-layout,
   .at-books-layout,
   .at-bm-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  .at-planify-sidebar,
+  .at-taskfeed-sidebar,
   .at-books-sidebar,
   .at-bm-sidebar {
     position: static;
@@ -2242,20 +2242,20 @@ dialog.at-bm-peek-dialog::backdrop {
     border-radius: 13px;
     scrollbar-width: none;
   }
-  .at-planify-sidebar::-webkit-scrollbar,
+  .at-taskfeed-sidebar::-webkit-scrollbar,
   .at-books-sidebar::-webkit-scrollbar,
   .at-bm-sidebar::-webkit-scrollbar {
     display: none;
   }
-  .at-planify-sidebar .at-side-section,
+  .at-taskfeed-sidebar .at-side-section,
   .at-books-sidebar .at-side-section,
   .at-books-sidebar .at-side-head-row,
   .at-bm-sidebar .at-shelf-section-hdr,
   .at-bm-sidebar .at-bm-grimoire-foot {
     display: none;
   }
-  .at-planify-sidebar .at-planify-nav,
-  .at-books-sidebar .at-planify-nav,
+  .at-taskfeed-sidebar .at-taskfeed-nav,
+  .at-books-sidebar .at-taskfeed-nav,
   .at-bm-sidebar .at-shelf-nav {
     flex: 0 0 auto;
     width: auto;
@@ -2301,7 +2301,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .at-cmd-list,
 .at-reader-stage,
 .at-reader-drawer-list,
-.at-planify-sidebar,
+.at-taskfeed-sidebar,
 .at-books-sidebar,
 .at-bm-sidebar,
 .at-bm-peek-body,
@@ -2329,7 +2329,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .at-cmd-list::-webkit-scrollbar,
 .at-reader-stage::-webkit-scrollbar,
 .at-reader-drawer-list::-webkit-scrollbar,
-.at-planify-sidebar::-webkit-scrollbar,
+.at-taskfeed-sidebar::-webkit-scrollbar,
 .at-books-sidebar::-webkit-scrollbar,
 .at-bm-sidebar::-webkit-scrollbar,
 .at-bm-peek-body::-webkit-scrollbar,
@@ -2357,7 +2357,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .at-cmd-list::-webkit-scrollbar-track,
 .at-reader-stage::-webkit-scrollbar-track,
 .at-reader-drawer-list::-webkit-scrollbar-track,
-.at-planify-sidebar::-webkit-scrollbar-track,
+.at-taskfeed-sidebar::-webkit-scrollbar-track,
 .at-books-sidebar::-webkit-scrollbar-track,
 .at-bm-sidebar::-webkit-scrollbar-track,
 .at-bm-peek-body::-webkit-scrollbar-track,
@@ -2384,7 +2384,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .at-cmd-list::-webkit-scrollbar-thumb,
 .at-reader-stage::-webkit-scrollbar-thumb,
 .at-reader-drawer-list::-webkit-scrollbar-thumb,
-.at-planify-sidebar::-webkit-scrollbar-thumb,
+.at-taskfeed-sidebar::-webkit-scrollbar-thumb,
 .at-books-sidebar::-webkit-scrollbar-thumb,
 .at-bm-sidebar::-webkit-scrollbar-thumb,
 .at-bm-peek-body::-webkit-scrollbar-thumb,
@@ -2414,7 +2414,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .at-cmd-list::-webkit-scrollbar-thumb:hover,
 .at-reader-stage::-webkit-scrollbar-thumb:hover,
 .at-reader-drawer-list::-webkit-scrollbar-thumb:hover,
-.at-planify-sidebar::-webkit-scrollbar-thumb:hover,
+.at-taskfeed-sidebar::-webkit-scrollbar-thumb:hover,
 .at-books-sidebar::-webkit-scrollbar-thumb:hover,
 .at-bm-sidebar::-webkit-scrollbar-thumb:hover,
 .at-bm-peek-body::-webkit-scrollbar-thumb:hover,
@@ -2438,7 +2438,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .at-timegrid-scroll,
 .theme-light .at-week-tg-scroll,
 .theme-light .at-cmd-list,
-.theme-light .at-planify-sidebar,
+.theme-light .at-taskfeed-sidebar,
 .theme-light .at-books-sidebar,
 .theme-light .at-bm-sidebar,
 .theme-light .at-bm-peek-body,
@@ -2465,7 +2465,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .at-timegrid-scroll::-webkit-scrollbar-thumb,
 .theme-light .at-week-tg-scroll::-webkit-scrollbar-thumb,
 .theme-light .at-cmd-list::-webkit-scrollbar-thumb,
-.theme-light .at-planify-sidebar::-webkit-scrollbar-thumb,
+.theme-light .at-taskfeed-sidebar::-webkit-scrollbar-thumb,
 .theme-light .at-books-sidebar::-webkit-scrollbar-thumb,
 .theme-light .at-bm-sidebar::-webkit-scrollbar-thumb,
 .theme-light .at-bm-peek-body::-webkit-scrollbar-thumb,
@@ -2492,7 +2492,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .at-timegrid-scroll::-webkit-scrollbar-thumb:hover,
 .theme-light .at-week-tg-scroll::-webkit-scrollbar-thumb:hover,
 .theme-light .at-cmd-list::-webkit-scrollbar-thumb:hover,
-.theme-light .at-planify-sidebar::-webkit-scrollbar-thumb:hover,
+.theme-light .at-taskfeed-sidebar::-webkit-scrollbar-thumb:hover,
 .theme-light .at-books-sidebar::-webkit-scrollbar-thumb:hover,
 .theme-light .at-bm-sidebar::-webkit-scrollbar-thumb:hover,
 .theme-light .at-bm-peek-body::-webkit-scrollbar-thumb:hover,
@@ -2655,7 +2655,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .atelier-studio-root .at-scratchpad,
 .theme-light .atelier-studio-root .at-subtask-inp,
 .theme-light .atelier-studio-root .at-proj-inline-inp,
-.theme-light .atelier-studio-root .at-memo-ta {
+.theme-light .atelier-studio-root .at-jot-ta {
   background-color: #ffffff !important;
   border-color: rgba(34, 28, 22, 0.17) !important;
   color: #1c1917 !important;
@@ -2788,7 +2788,7 @@ dialog.at-bm-peek-dialog::backdrop {
 
 /* Light Mode: Panels, Sidebars, Briefs, Projects, Cards & Secondary Buttons */
 .theme-light .atelier-studio-root .at-panel,
-.theme-light .atelier-studio-root .at-planify-sidebar,
+.theme-light .atelier-studio-root .at-taskfeed-sidebar,
 .theme-light .atelier-studio-root .at-books-sidebar,
 .theme-light .atelier-studio-root .at-books-stage,
 .theme-light .atelier-studio-root .at-bm-sidebar,
@@ -2874,8 +2874,8 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .atelier-studio-root .at-week-item,
 .theme-light .atelier-studio-root .at-triage-thumb,
 .theme-light .atelier-studio-root .at-tip-whisper,
-.theme-light .atelier-studio-root .at-memo-composer,
-.theme-light .atelier-studio-root .at-memo-card {
+.theme-light .atelier-studio-root .at-jot-composer,
+.theme-light .atelier-studio-root .at-jot-card {
   background: #f6f3ee;
   border-color: rgba(34, 28, 22, 0.11);
   color: #1c1917;
@@ -2889,7 +2889,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .atelier-studio-root .at-bm-domain,
 .theme-light .atelier-studio-root .at-bm-cat-lbl,
 .theme-light .atelier-studio-root .at-bm-note,
-.theme-light .atelier-studio-root .at-memo-ts,
+.theme-light .atelier-studio-root .at-jot-ts,
 .theme-light .atelier-studio-root .at-vital-sub {
   color: #5f574f !important;
 }
@@ -2933,18 +2933,18 @@ dialog.at-bm-peek-dialog::backdrop {
 }
 
 /* Light Mode: Sidebar Navs, Segmented Controls, Pills & Buttons */
-.theme-light .atelier-studio-root .at-planify-nav,
+.theme-light .atelier-studio-root .at-taskfeed-nav,
 .theme-light .atelier-studio-root .at-bm-sidebar .at-shelf-nav {
   color: #5f574f !important;
 }
 
-.theme-light .atelier-studio-root .at-planify-nav:hover,
+.theme-light .atelier-studio-root .at-taskfeed-nav:hover,
 .theme-light .atelier-studio-root .at-bm-sidebar .at-shelf-nav:hover {
   background: #efeae2 !important;
   color: #1c1917 !important;
 }
 
-.theme-light .atelier-studio-root .at-planify-nav.active,
+.theme-light .atelier-studio-root .at-taskfeed-nav.active,
 .theme-light .atelier-studio-root .at-bm-sidebar .at-shelf-nav.active {
   background: rgba(184, 98, 44, 0.13) !important;
   border-color: rgba(184, 98, 44, 0.36) !important;
@@ -3107,7 +3107,7 @@ dialog.at-bm-peek-dialog::backdrop {
 .theme-light .atelier-studio-root .at-format-badge,
 .theme-light .atelier-studio-root .at-adaptive-pill,
 .theme-light .atelier-studio-root .at-speak-badge,
-.theme-light .atelier-studio-root .at-memo-src {
+.theme-light .atelier-studio-root .at-jot-src {
   background: #efeae2;
   border-color: rgba(34, 28, 22, 0.12);
   color: #575049;
@@ -3882,45 +3882,45 @@ dialog.at-bm-peek-dialog::backdrop {
 
 /* Split-Pane Tasks Header: prevent title wrap & filter collision at <= 1080px */
 @media (max-width: 1080px) {
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head {
     flex-wrap: wrap;
     align-items: center;
     row-gap: 8px;
     column-gap: 12px;
   }
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-title {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-title {
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
     margin-left: auto;
   }
-  .atelier-studio-root .at-planify-layout input.at-task-filter-inp {
+  .atelier-studio-root .at-taskfeed-layout input.at-task-filter-inp {
     width: 122px;
   }
-  .atelier-studio-root .at-planify-layout input.at-task-filter-inp:focus {
+  .atelier-studio-root .at-taskfeed-layout input.at-task-filter-inp:focus {
     width: 164px;
   }
 }
 
 @container at-studio (max-width: 1080px) {
-  .at-planify-layout .at-panel .at-panel-head {
+  .at-taskfeed-layout .at-panel .at-panel-head {
     flex-wrap: wrap;
     align-items: center;
     row-gap: 8px;
     column-gap: 12px;
   }
-  .at-planify-layout .at-panel .at-panel-title {
+  .at-taskfeed-layout .at-panel .at-panel-title {
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+  .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
     margin-left: auto;
   }
-  .at-planify-layout input.at-task-filter-inp {
+  .at-taskfeed-layout input.at-task-filter-inp {
     width: 122px;
   }
-  .at-planify-layout input.at-task-filter-inp:focus {
+  .at-taskfeed-layout input.at-task-filter-inp:focus {
     width: 164px;
   }
 }

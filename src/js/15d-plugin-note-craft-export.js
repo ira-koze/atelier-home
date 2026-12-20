@@ -484,8 +484,8 @@ Object.assign(AtelierHomePlugin.prototype, {
     }
 
     const kind = String(cls.kind || "").toLowerCase();
-    if (kind === "memos") {
-      const v = await this.activateStudioView("memos", true);
+    if (kind === "jots") {
+      const v = await this.activateStudioView("jots", true);
       if (v) v.render?.({ preserveScroll: false });
       return v;
     }
@@ -592,8 +592,8 @@ Object.assign(AtelierHomePlugin.prototype, {
       const tab = String(v?.activeTab || "overview");
       const todayMonth = window.moment ? window.moment().format("YYYY-MM") : new Date().toISOString().slice(0, 7);
       let candidatePath = "";
-      if (tab === "memos") {
-        const dir = String(this.settings?.nativeMemosPath || "0-planning/Memos").replace(/^\/+|\/+$/g, "");
+      if (tab === "jots") {
+        const dir = String(this.settings?.nativeJotsPath || "0-planning/Jots").replace(/^\/+|\/+$/g, "");
         candidatePath = `${dir}/${todayMonth}.md`;
       } else if (tab === "calendar" && v?.calMode === "habits") {
         candidatePath = String(this.settings?.nativeHabitsPath || "0-planning/Habits.md").replace(/^\/+/, "");
@@ -2448,7 +2448,7 @@ Object.assign(AtelierHomePlugin.prototype, {
           p.startsWith("assets/") ||
           p.startsWith("0-planning/1-daily/") ||
           p.startsWith("0-planning/Tasks/") ||
-          p.startsWith("0-planning/Memos/") ||
+          p.startsWith("0-planning/Jots/") ||
           p === "0-planning/Habits.md" ||
           p.startsWith("3-resources/Integrations/")
         ) {
@@ -2531,12 +2531,12 @@ Object.assign(AtelierHomePlugin.prototype, {
     const vp = CORE.getVaultPaths(this.app, this.settings);
     const nativeTasksDir = String(this.settings?.nativeTasksPath || "0-planning/Tasks").replace(/^\/+|\/+$/g, "");
     const habitsPath = String(this.settings?.nativeHabitsPath || "0-planning/Habits.md").replace(/^\/+/, "") || "0-planning/Habits.md";
-    const memosDir = String(this.settings?.nativeMemosPath || "0-planning/Memos").replace(/^\/+|\/+$/g, "");
+    const jotsDir = String(this.settings?.nativeJotsPath || "0-planning/Jots").replace(/^\/+|\/+$/g, "");
 
     const vaultTasks = [];
     const events = [];
     let habits = [];
-    let memos = [];
+    let jots = [];
     const dailyDates = new Set();
 
     try {
@@ -2619,13 +2619,13 @@ Object.assign(AtelierHomePlugin.prototype, {
         }
       }
 
-      // 4. Native Memos for `YYYY-MM`
+      // 4. Native Jots for `YYYY-MM`
       const monthKey = cleanDate.slice(0, 7);
-      const memoPath = `${memosDir}/${monthKey}.md`;
-      const mf = this.app.vault.getAbstractFileByPath(memoPath);
-      if (mf && typeof CORE.parseNativeMemosMarkdown === "function") {
+      const jotPath = `${jotsDir}/${monthKey}.md`;
+      const mf = this.app.vault.getAbstractFileByPath(jotPath);
+      if (mf && typeof CORE.parseNativeJotsMarkdown === "function") {
         const mRaw = await this.app.vault.cachedRead(mf).catch(() => "");
-        memos = CORE.parseNativeMemosMarkdown(mRaw, memoPath);
+        jots = CORE.parseNativeJotsMarkdown(mRaw, jotPath);
       }
     } catch (_) {}
 
@@ -2640,13 +2640,13 @@ Object.assign(AtelierHomePlugin.prototype, {
       nowMin,
       vp,
       habitsPath,
-      memosDir,
+      jotsDir,
       notePath: file?.path || "",
       noteRaw,
       vaultTasks,
       events,
       habits,
-      memos,
+      jots,
       touchedNotes,
       dailyDates,
       intention: fmIntention || settingsIntention,
@@ -3199,14 +3199,14 @@ Object.assign(AtelierHomePlugin.prototype, {
             const row = list.createEl("button", { cls: "at-db-row is-clickable", attr: { type: "button" } });
             row.createSpan({ cls: "at-db-row-time at-db-num", text: j.time ? formatTimeShort(j.time) : "—" });
             row.createSpan({ cls: "at-db-row-title", text: j.preview });
-            row.addEventListener("click", () => this.activateStudioView("memos", true));
+            row.addEventListener("click", () => this.activateStudioView("jots", true));
           }
         }
         const addLine = body.createDiv({ cls: "at-db-inline-add" });
         const jotInp = addLine.createEl("input", {
           cls: "at-db-bare-inp",
           type: "text",
-          placeholder: "+ Drop a quick jot to Memos and press Enter…",
+          placeholder: "+ Drop a quick jot to Jots and press Enter…",
         });
         jotInp.addEventListener("keydown", async (e) => {
           if (e.key !== "Enter") return;
@@ -3215,17 +3215,17 @@ Object.assign(AtelierHomePlugin.prototype, {
           if (!val) return;
           jotInp.value = "";
           const monthKey = sources.dateStr.slice(0, 7);
-          const memoPath = `${sources.memosDir}/${monthKey}.md`;
+          const jotPath = `${sources.jotsDir}/${monthKey}.md`;
           const nowTime = window.moment ? window.moment().format("HH:mm") : new Date().toTimeString().slice(0, 5);
-          const memoId = `m_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-          const entry = `## ${sources.dateStr} ${nowTime} <!-- memo:${memoId} pinned:false archived:false -->\n${val}\n`;
-          this.recordSelfWrite(memoPath);
-          let mf = this.app.vault.getAbstractFileByPath(memoPath);
+          const jotId = `m_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+          const entry = `## ${sources.dateStr} ${nowTime} <!-- jot:${jotId} pinned:false archived:false -->\n${val}\n`;
+          this.recordSelfWrite(jotPath);
+          let mf = this.app.vault.getAbstractFileByPath(jotPath);
           if (!mf) {
-            await this.app.vault.adapter.mkdir(sources.memosDir).catch(() => {});
+            await this.app.vault.adapter.mkdir(sources.jotsDir).catch(() => {});
             mf = await this.app.vault.create(
-              memoPath,
-              `---\ncssclasses:\n  - atelier-note\ntype: memos\nmonth: "${monthKey}"\n---\n\n# Memos · ${monthKey}\n\n${entry}`
+              jotPath,
+              `---\ncssclasses:\n  - atelier-note\ntype: jots\nmonth: "${monthKey}"\n---\n\n# Jots · ${monthKey}\n\n${entry}`
             );
           } else {
             await this.app.vault.process(mf, (d) => {
@@ -3238,7 +3238,7 @@ Object.assign(AtelierHomePlugin.prototype, {
             });
           }
           this.playSound?.("create");
-          await this.dispatchMutation({ paths: [memoPath] });
+          await this.dispatchMutation({ paths: [jotPath] });
           new Notice("Jot saved ✓");
           rerenderSelf();
         });
@@ -3639,17 +3639,17 @@ Object.assign(AtelierHomePlugin.prototype, {
         "data-action": "open-time-studio",
       },
     });
-    const openMicroTimeModal = (ev) => {
+    const openCompactClockDialog = (ev) => {
       ev?.stopPropagation?.();
       if (typeof AtelierTimeStudioModal === "function") {
         new AtelierTimeStudioModal(this.app, { plugin: this }).open();
       }
     };
-    timeEl.addEventListener("click", openMicroTimeModal);
+    timeEl.addEventListener("click", openCompactClockDialog);
     timeEl.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
-        openMicroTimeModal(ev);
+        openCompactClockDialog(ev);
       }
     });
     const dateEl = line.createSpan({ cls: "at-micro-clock-date" });

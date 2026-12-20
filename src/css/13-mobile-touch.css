@@ -750,7 +750,7 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .atelier-studio-root .at-kpi-grid,
   .atelier-studio-root .at-homelab-pulse-row,
   .atelier-studio-root .at-ha-sensor-grid,
-  .atelier-studio-root .at-planify-layout,
+  .atelier-studio-root .at-taskfeed-layout,
   .atelier-studio-root .at-books-layout,
   .atelier-studio-root .at-bm-layout,
   .atelier-studio-root .at-homelab-layout {
@@ -879,8 +879,8 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     align-items: flex-start;
   }
 
-  /* Tasks, Planify & Calendar */
-  .atelier-studio-root .at-planify-sidebar,
+  /* Tasks, TaskFeed & Calendar */
+  .atelier-studio-root .at-taskfeed-sidebar,
   .atelier-studio-root .at-books-sidebar,
   .atelier-studio-root .at-bm-sidebar {
     max-width: 100%;
@@ -888,14 +888,14 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     -webkit-overflow-scrolling: touch;
   }
 
-  .atelier-studio-root .at-planify-layout .at-panel .at-panel-head .at-top-actions {
+  .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head .at-top-actions {
     margin-left: 0;
     width: 100%;
     flex-wrap: wrap;
   }
 
-  .atelier-studio-root .at-planify-layout input.at-task-filter-inp,
-  .atelier-studio-root .at-planify-layout input.at-task-filter-inp:focus {
+  .atelier-studio-root .at-taskfeed-layout input.at-task-filter-inp,
+  .atelier-studio-root .at-taskfeed-layout input.at-task-filter-inp:focus {
     flex: 1 1 140px;
     width: auto;
     min-inline-size: 0;
@@ -1219,18 +1219,18 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     padding-bottom: max(14px, env(safe-area-inset-bottom));
   }
 
-  /* Homelab & Memos */
+  /* Homelab & Jots */
   .atelier-studio-root .at-sync-banner,
-  .atelier-studio-root .at-memo-composer,
-  .atelier-studio-root .at-memo-card {
+  .atelier-studio-root .at-jot-composer,
+  .atelier-studio-root .at-jot-card {
     padding: 12px;
     max-width: 100%;
     box-sizing: border-box;
   }
 
-  .atelier-studio-root .at-memo-composer-foot,
-  .atelier-studio-root .at-memo-head,
-  .atelier-studio-root .at-memo-foot {
+  .atelier-studio-root .at-jot-composer-foot,
+  .atelier-studio-root .at-jot-head,
+  .atelier-studio-root .at-jot-foot {
     flex-wrap: wrap;
     gap: 8px;
   }
@@ -1566,7 +1566,7 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .at-kpi-grid,
   .at-homelab-pulse-row,
   .at-ha-sensor-grid,
-  .at-planify-layout,
+  .at-taskfeed-layout,
   .at-books-layout,
   .at-bm-layout,
   .at-homelab-layout {

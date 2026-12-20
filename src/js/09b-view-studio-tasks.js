@@ -15,7 +15,7 @@
  *      - _getTaskColorPrefs, _syncTaskColorAttrs, _getTaskProjectGroups,
  *        _taskMatchesProjectGroup
  *   2. Native Tasks Space Renderer (Sidebar, Pager, Popovers & List View)
- *      - renderPlanifyTasksView
+ *      - renderTaskFeedTasksView
  *   3. Kanban Board Renderer
  *      - renderTaskBoardView
  *   4. Native Section Organization (Create, Rename, Reorder & Color)
@@ -56,7 +56,7 @@
     };
     if (rootEl) apply(rootEl);
     const scope = this.contentEl || document;
-    scope.querySelectorAll?.(".at-cal-wrap, .at-tasks-view, .at-planify-layout, .at-day-layout").forEach(apply);
+    scope.querySelectorAll?.(".at-cal-wrap, .at-tasks-view, .at-taskfeed-layout, .at-day-layout").forEach(apply);
     return { priority, section, project };
   }
 
@@ -77,7 +77,7 @@
   /* --------------------------------------------------------------------------
      SECTION 2 — NATIVE TASKS SPACE (SIDEBAR, PAGER, DISPLAY/FILTER POPOVERS & LIST VIEW)
      -------------------------------------------------------------------------- */
-  renderPlanifyTasksView(shell, data, todayStr) {
+  renderTaskFeedTasksView(shell, data, todayStr) {
     const s = this.plugin.settings;
     const allTasks = data.openTasks.filter((t) => !t.isEmail);
     const somedayTasks = allTasks.filter((t) => t.isSomeday || t.when === "someday");
@@ -86,27 +86,27 @@
     const overdueTasks = activeTasks.filter((t) => t.due && t.due < todayStr);
     const upcomingTasks = activeTasks.filter((t) => t.due && t.due > todayStr);
 
-    // Group individual project lists (native Markdown files + active Planify headings/tasks; never stale 0-task sync-state.json ghosts)
+    // Group individual project lists (native Markdown files + active TaskFeed headings/tasks; never stale 0-task sync-state.json ghosts)
     const nativeListLower = new Set(
       Object.keys(data.nativeListPaths || {}).map((k) => String(k || "").trim().toLowerCase()).filter(Boolean)
     );
-    const planifyHeadingLower = new Set();
-    const planSnapBody = String(data.snapshots?.["Planify-Tasks"]?.body || "");
-    if (planSnapBody && (data.hasActivePlanifyTasks || 0) > 0) {
+    const taskfeedHeadingLower = new Set();
+    const planSnapBody = String(data.snapshots?.["Imported-Tasks"]?.body || "");
+    if (planSnapBody && (data.hasActiveTaskFeedTasks || 0) > 0) {
       for (const ln of planSnapBody.split(/\r?\n/)) {
         const hm = ln.match(/^##\s+(.+?)(?:\s*\(\d+\))?\s*$/);
-        if (hm && hm[1].trim()) planifyHeadingLower.add(hm[1].trim().toLowerCase());
+        if (hm && hm[1].trim()) taskfeedHeadingLower.add(hm[1].trim().toLowerCase());
       }
     }
     const listCounts = new Map();
     for (const t of allTasks) {
       if (t.listName) listCounts.set(t.listName, (listCounts.get(t.listName) || 0) + 1);
     }
-    for (const ln of data.planifyLists || []) {
+    for (const ln of data.taskfeedLists || []) {
       const cleanLn = String(ln || "").trim();
       if (!cleanLn || listCounts.has(cleanLn)) continue;
       const low = cleanLn.toLowerCase();
-      if (nativeListLower.has(low) || planifyHeadingLower.has(low)) {
+      if (nativeListLower.has(low) || taskfeedHeadingLower.has(low)) {
         listCounts.set(cleanLn, 0);
       }
     }
@@ -139,11 +139,11 @@
         return (b.mtime || 0) - (a.mtime || 0);
       });
 
-    const layout = shell.createDiv({ cls: "at-planify-layout at-tasks-view" });
+    const layout = shell.createDiv({ cls: "at-taskfeed-layout at-tasks-view" });
     this._syncTaskColorAttrs(layout);
 
-    // Left Sidebar (Things 3 × Planify: Smart Views + Individual Planify Projects + Vault Projects)
-    const sideOuter = layout.createDiv({ cls: "at-planify-sidebar at-sidebar-shell" });
+    // Left Sidebar (Things 3 × TaskFeed: Smart Views + Individual TaskFeed Projects + Vault Projects)
+    const sideOuter = layout.createDiv({ cls: "at-taskfeed-sidebar at-sidebar-shell" });
     const { track: side } = createAtelierRail(sideOuter, {
       axis: "auto",
       size: "sidebar",
@@ -152,17 +152,17 @@
     });
     const addSideItem = (id, label, count, opts = {}) => {
       const btn = side.createEl("button", {
-        cls: `at-planify-nav${this.taskListFilter === id ? " active" : ""}`,
+        cls: `at-taskfeed-nav${this.taskListFilter === id ? " active" : ""}`,
       });
-      const lblWrap = btn.createSpan({ cls: "at-planify-nav-left" });
+      const lblWrap = btn.createSpan({ cls: "at-taskfeed-nav-left" });
       if (opts.pie) {
         this.makePieRing(lblWrap, opts.pie.done, opts.pie.total, opts.color || "var(--at-accent)");
       } else if (opts.color) {
         const dot = lblWrap.createSpan({ cls: "at-proj-dot" });
         dot.style.background = opts.color;
       }
-      lblWrap.createSpan({ cls: "at-planify-nav-label", text: label });
-      btn.createSpan({ cls: "at-planify-count", text: String(count) });
+      lblWrap.createSpan({ cls: "at-taskfeed-nav-label", text: label });
+      btn.createSpan({ cls: "at-taskfeed-count", text: String(count) });
       btn.addEventListener("click", () => {
         this.taskListFilter = id;
         this.taskListLimit = 50;
@@ -248,13 +248,13 @@
             : 0;
         const fWrap = side.createDiv({ cls: "at-saved-filter-row" });
         const fBtn = fWrap.createEl("button", {
-          cls: `at-planify-nav at-saved-filter-nav${this.taskListFilter === `filter:${sf.id}` ? " active" : ""}`,
+          cls: `at-taskfeed-nav at-saved-filter-nav${this.taskListFilter === `filter:${sf.id}` ? " active" : ""}`,
           attr: { type: "button", "data-saved-filter-id": sf.id },
         });
-        const fLeft = fBtn.createSpan({ cls: "at-planify-nav-left" });
+        const fLeft = fBtn.createSpan({ cls: "at-taskfeed-nav-left" });
         mountAtIcon(fLeft, "triage", { size: 12, accent: this.taskListFilter === `filter:${sf.id}` });
-        fLeft.createSpan({ cls: "at-planify-nav-label", text: sf.name });
-        fBtn.createSpan({ cls: "at-planify-count", text: String(fCount) });
+        fLeft.createSpan({ cls: "at-taskfeed-nav-label", text: sf.name });
+        fBtn.createSpan({ cls: "at-taskfeed-count", text: String(fCount) });
         fBtn.addEventListener("click", () => {
           this.taskListFilter = `filter:${sf.id}`;
           this.taskActiveSavedFilterId = sf.id;
@@ -305,14 +305,14 @@
       const rowWrap = side.createDiv({ cls: "at-side-proj-row", attr: { "data-proj-row": l } });
       const rowMain = rowWrap.createDiv({ cls: "at-side-proj-row-main" });
       const btn = rowMain.createEl("button", {
-        cls: `at-planify-nav${this.taskListFilter === `list:${l}` ? " active" : ""}`,
+        cls: `at-taskfeed-nav${this.taskListFilter === `list:${l}` ? " active" : ""}`,
         attr: { type: "button", "data-task-drop": `list:${l}` },
       });
-      const lblWrap = btn.createSpan({ cls: "at-planify-nav-left" });
+      const lblWrap = btn.createSpan({ cls: "at-taskfeed-nav-left" });
       const pieEl = this.makePieRing(lblWrap, prog.done, prog.total, projColor, 15);
       pieEl.style.setProperty("--proj-ring-color", projColor);
       pieEl.addClass("at-proj-pie-ring");
-      lblWrap.createSpan({ cls: "at-planify-nav-label", text: l });
+      lblWrap.createSpan({ cls: "at-taskfeed-nav-label", text: l });
       if (projDlBadge) {
         btn.createSpan({
           cls: `at-proj-deadline-pill is-compact is-${projDlBadge.urgency}`,
@@ -323,7 +323,7 @@
           },
         });
       }
-      btn.createSpan({ cls: "at-planify-count", text: String(listCounts.get(l) || 0) });
+      btn.createSpan({ cls: "at-taskfeed-count", text: String(listCounts.get(l) || 0) });
       btn.addEventListener("click", () => {
         this.taskListFilter = `list:${l}`;
         this.taskListLimit = 50;
@@ -847,7 +847,7 @@
         mountAtIcon(gLeft, "layers", { size: 15, accent: true });
         gLeft.createSpan({ cls: "at-proj-card-title", text: grp.name });
         const gRight = gHead.createDiv({ cls: "at-top-actions", attr: { style: "gap:5px;" } });
-        gRight.createSpan({ cls: "at-planify-count", text: String(gItems.length) });
+        gRight.createSpan({ cls: "at-taskfeed-count", text: String(gItems.length) });
         const delGrpBtn = gRight.createEl("button", {
           cls: "at-proj-edit-btn",
           attr: { type: "button", title: `Delete group "${grp.name}"`, "aria-label": `Delete group ${grp.name}` },
@@ -909,7 +909,7 @@
             attr: { "data-proj-deadline": cardDl, title: `Deadline: ${cardDl}` },
           });
         }
-        ch.createSpan({ cls: "at-planify-count", text: String(items.length) });
+        ch.createSpan({ cls: "at-taskfeed-count", text: String(items.length) });
         const ul = card.createEl("ul", { cls: "at-proj-card-list" });
         for (const t of items.slice(0, 3)) {
           const li = ul.createEl("li", { text: t.text });
@@ -984,7 +984,7 @@
         this.makePieRing(chL, pr.done, pr.total, col, 20);
         chL.createSpan({ cls: "at-proj-card-title", text: pr.name });
         const chR = ch.createDiv({ cls: "at-top-actions", attr: { style: "gap:6px;" } });
-        chR.createSpan({ cls: "at-planify-count", text: pr.total > 0 ? `${pr.done}/${pr.total} · ${pct}%` : String(pr.openTasks.length) });
+        chR.createSpan({ cls: "at-taskfeed-count", text: pr.total > 0 ? `${pr.done}/${pr.total} · ${pct}%` : String(pr.openTasks.length) });
         const edB = chR.createEl("button", {
           cls: "at-proj-edit-btn",
           attr: { type: "button", title: `Edit ${pr.name}`, "aria-label": `Edit ${pr.name}` },
@@ -1871,7 +1871,7 @@
     const showSortCtrl = filteredVisible.length > 1;
     const showDensityCtrl = viewPlan.canDensity;
     const showCompletedTasks = Boolean(s.tasksShowCompleted);
-    const jotsOn = typeof this._atSpaceOn === "function" ? this._atSpaceOn("memos") : this.plugin.settings.showMemosTab !== false;
+    const jotsOn = typeof this._atSpaceOn === "function" ? this._atSpaceOn("jots") : this.plugin.settings.showJotsTab !== false;
     const showTasksQuickJot = s.showTasksQuickJot !== false;
     const taskColorPrefs = this._getTaskColorPrefs();
     const hasCustomColorPrefs =
@@ -2813,7 +2813,7 @@
       }
     };
     if (draft.details) {
-      this.renderPlanifyComposerCard(top, {
+      this.renderTaskFeedComposerCard(top, {
         todayStr, tomorrowStr, nextWeekStr, project, saveTask,
         planLists, nativeListSections: data.nativeListSections || {}, draft,
       });
@@ -3451,16 +3451,16 @@
             cls: "at-task-demote-banner",
             attr: { role: "status", "aria-live": "polite" },
           });
-          const dLeft = dWrap.createDiv({ cls: "at-memo-promo-left" });
-          mountAtIcon(dLeft, "memo", { size: 13, accent: true });
+          const dLeft = dWrap.createDiv({ cls: "at-jot-promo-left" });
+          mountAtIcon(dLeft, "jot", { size: 13, accent: true });
           const dLbl = dLeft.createSpan({
-            cls: "at-memo-promo-cd",
+            cls: "at-jot-promo-cd",
             attr: { "data-task-demote-countdown": "true" },
             text: `Moving "${t.text.slice(0, 32)}" to Jots in ${Math.max(1, Math.ceil(remMs / 1000))}s…`,
           });
-          const dRight = dWrap.createDiv({ cls: "at-memo-promo-acts" });
+          const dRight = dWrap.createDiv({ cls: "at-jot-promo-acts" });
           const nowB = dRight.createEl("button", {
-            cls: "at-sec-link at-memo-promo-now",
+            cls: "at-sec-link at-jot-promo-now",
             text: "Move now",
             attr: { type: "button", "data-action": "commit-task-demote" },
           });
@@ -3470,7 +3470,7 @@
             pendingDemote.commitNow?.();
           });
           const cancelB = dRight.createEl("button", {
-            cls: "at-mini-btn active at-memo-promo-cancel",
+            cls: "at-mini-btn active at-jot-promo-cancel",
             text: "Cancel",
             attr: { type: "button", "data-action": "cancel-task-demote" },
           });
@@ -3479,7 +3479,7 @@
             pendingDemote.toastHandle?.close?.();
             pendingDemote.cancel?.();
           });
-          const dBar = li.createDiv({ cls: "at-memo-promo-bar" });
+          const dBar = li.createDiv({ cls: "at-jot-promo-bar" });
           dBar.style.setProperty("--at-promo-ms", `${remMs}ms`);
           const tickId = setInterval(() => {
             if (!dLbl.isConnected || pendingDemote.cancelled || pendingDemote.finalized) {
@@ -4735,7 +4735,7 @@
       }
     }
 
-    // Closeable & Adaptive Quick-Jot strip connected two-way to Native Memos (0-planning/Memos/YYYY-MM.md)
+    // Closeable & Adaptive Quick-Jot strip connected two-way to Native Jots (0-planning/Jots/YYYY-MM.md)
     if (jotsOn && showTasksQuickJot) {
       const userCollapsed = Boolean(s.tasksQuickJotCollapsed);
       const isDenseTasks = shownTasks.length >= 10 || curTaskDens === "compact" || isBoardMode;
@@ -4778,7 +4778,7 @@
       const tasksJotOpen = jotBody.createEl("button", {
         cls: "at-sec-link at-tasks-quickjot-link",
         text: "Jots →",
-        attr: { type: "button", "data-action": "open-in-memos" },
+        attr: { type: "button", "data-action": "open-in-jots" },
       });
       const collapseJotBtn = jotBody.createEl("button", {
         cls: "at-tasks-quickjot-ctrl is-collapse",
@@ -4852,7 +4852,7 @@
         const v = tasksJotInp.value.trim();
         if (!v) return;
         tasksJotInp.value = "";
-        await this.quickJotToNativeMemos(v, todayStr);
+        await this.quickJotToNativeJots(v, todayStr);
       };
       tasksJotSend.addEventListener("click", commitTasksJot);
       tasksJotInp.addEventListener("keydown", (e) => {
@@ -4867,8 +4867,8 @@
         }
       });
       tasksJotOpen.addEventListener("click", () => {
-        this._atGoSpace("memos", () => {
-          this.memoDate = "";
+        this._atGoSpace("jots", () => {
+          this.jotDate = "";
         });
       });
 

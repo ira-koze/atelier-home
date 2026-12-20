@@ -1,0 +1,10 @@
+{
+  "name": "atelier-home",
+  "version": "1.0.1",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test community.test.cjs"
+  }
+}

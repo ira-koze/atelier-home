@@ -9,7 +9,7 @@
       between pills. CSS fallback where the API is missing.
    2. Sticky glass chrome — the top bar stays reachable on long pages and
       tucks away on narrow panes while scrolling down.
-   3. Per-tab scroll memory — returning to a tab from the tab bar restores
+   3. Per-tab scroll RAM — returning to a tab from the tab bar restores
       where you were.
    4. g-chord navigation — `g` then a letter jumps anywhere, with a keycap HUD.
    5. Ambient sync light — the brand mark carries sync health (breathing while
@@ -173,7 +173,7 @@ const EXPERIENCE_CORE = (() => {
   };
 
   const PROVIDER_LABELS = {
-    planify: "Tasks · Planify",
+    taskfeed: "Tasks · Imported",
     calendar: "Calendar",
     nextcloud: "Calendar · Nextcloud",
     books: "Books · Library",
@@ -189,7 +189,7 @@ const EXPERIENCE_CORE = (() => {
     pihole: "Pi-hole",
     grimoire: "Grimoire",
     bookmarks: "Bookmarks",
-    memos: "Memos",
+    jots: "Jots",
   };
   // Popover order: what the day runs on first, infrastructure last.
   const PROVIDER_ORDER = Object.keys(PROVIDER_LABELS);
@@ -216,7 +216,7 @@ const EXPERIENCE_CORE = (() => {
     const m = /^([A-Za-z][\w ]{0,20}):\s+(.+)$/.exec(s);
     const out = m && String(label || "").toLowerCase().includes(m[1].trim().toLowerCase()) ? m[2] : s;
     // Sync scripts count naively ("1 events"); singularize the common nouns.
-    return out.replace(/\b1 (event|task|app|book|item|note|memo|bookmark|shelf)s\b/g, "1 $1").replace(/\b1 shelves\b/g, "1 shelf");
+    return out.replace(/\b1 (event|task|app|book|item|note|jot|bookmark|shelf)s\b/g, "1 $1").replace(/\b1 shelves\b/g, "1 shelf");
   };
 
   const prettyProvider = (key) => {
@@ -273,7 +273,7 @@ const EXPERIENCE_CORE = (() => {
     b: "library",
     g: "gallery",
     m: "bookmarks",
-    j: "memos",
+    j: "jots",
     l: "ecosystem",
     v: "media",
     p: "profile",
@@ -281,7 +281,7 @@ const EXPERIENCE_CORE = (() => {
     s: "@settings",
   };
 
-  // Silent aliases (muscle memory from the "Tasks & Calendar" name): not shown in the HUD.
+  // Silent aliases (muscle RAM from the "Tasks & Calendar" name): not shown in the HUD.
   const CHORD_ALIASES = { t: "calendar" };
 
   /** key → target for the visible targets, aliases included. */
@@ -349,7 +349,7 @@ const EXPERIENCE_CORE = (() => {
   const VOICE_CMDS = {}, NAV_GO = {};
   "newline=new line,newline|clear=clear input,clear all|undo=undo,undo that|submit=submit,press enter,send|stop=stop dictation,stop listening|punct~.=period,full stop|punct~,=comma|punct~?=question mark|punct~!=exclamation mark,exclamation point|punct~:=colon|punct~;=semicolon|delete_word=delete word,scratch that|select_all=select all|scroll~down~step=scroll down|scroll~up~step=scroll up|scroll~down~page=page down|scroll~up~page=page up|scroll~top=top,scroll to top,go to top|scroll~bottom=bottom,scroll to bottom,go to bottom|click=click,activate|tab~next=next tab|tab~prev=previous tab,prev tab|close=close,close modal|palette=command palette,open command palette|sticky_jot=sticky jot,open sticky jot|teleprompter~start=start teleprompter|teleprompter~pause=pause teleprompter"
     .split("|").forEach((r) => { const [v, ks] = r.split("="); ks.split(",").forEach((k) => { VOICE_CMDS[k] = v; }); });
-  "overview=home|calendar=agenda,tasks,calendar|memos=jots|library=books|bookmarks=bookmarks|studio=studio,content|profile=profile|ecosystem=homelab|@settings=settings"
+  "overview=home|calendar=agenda,tasks,calendar|jots=jots|library=books|bookmarks=bookmarks|studio=studio,content|profile=profile|ecosystem=homelab|@settings=settings"
     .split("|").forEach((r) => { const [v, ks] = r.split("="); ks.split(",").forEach((k) => { NAV_GO[k] = v; }); });
 
   function voiceDestination(value, settings) {
@@ -515,7 +515,7 @@ if (typeof AtelierHomePlugin !== "undefined") {
   };
 
   // ---------------------------------------------------------------------------
-  // 1–3. Spatial transitions + scroll memory, wrapped around the Studio render
+  // 1–3. Spatial transitions + scroll RAM, wrapped around the Studio render
   // ---------------------------------------------------------------------------
   P.render = async function experienceRender(opts = {}) {
     const root = this.contentEl;
@@ -1199,7 +1199,7 @@ if (typeof AtelierHomePlugin !== "undefined") {
     const plugin = this.plugin;
     return EXPERIENCE_CORE.syncHealth(data.syncState, Date.now(), {
       inFlight: (plugin?._atSyncInFlight || 0) > 0,
-      fallbackUpdatedAt: data.snapshots?.["Planify-Tasks"]?.fm?.synced_at || "",
+      fallbackUpdatedAt: data.snapshots?.["Imported-Tasks"]?.fm?.synced_at || "",
     });
   };
 

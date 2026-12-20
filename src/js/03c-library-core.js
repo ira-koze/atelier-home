@@ -2094,7 +2094,7 @@ Object.assign(CORE, {
         const rawTitle = String(p.title || "").trim();
         if (!rawTitle || /disambiguation/i.test(rawTitle)) continue;
         const cleanTitle = rawTitle
-          .replace(/\s*\((?:novel|book|novella|memoir|non-fiction book|essay|poem|play|treatise)\)\s*$/i, "")
+          .replace(/\s*\((?:novel|book|novella|jotir|non-fiction book|essay|poem|play|treatise)\)\s*$/i, "")
           .trim();
         if (!cleanTitle) continue;
         const extract = CORE.cleanBookSummaryText(p.extract || "", 1200);
@@ -2125,7 +2125,7 @@ Object.assign(CORE, {
       const rawTitle = String(s?.title || "").trim();
       if (!rawTitle || /disambiguation/i.test(rawTitle)) continue;
       const cleanTitle = rawTitle
-        .replace(/\s*\((?:novel|book|novella|memoir|non-fiction book|essay|poem|play|treatise)\)\s*$/i, "")
+        .replace(/\s*\((?:novel|book|novella|jotir|non-fiction book|essay|poem|play|treatise)\)\s*$/i, "")
         .trim();
       if (!cleanTitle) continue;
       const description = CORE.cleanBookSummaryText(s.snippet || "", 1200);

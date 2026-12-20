@@ -146,7 +146,7 @@
         w("law-tasks", "tasks", "Deadlines & Filings", "#deadline", 7, 2, { scope: "today", maxItems: 6, showInlineAdd: true }),
         w("law-focus", "focus-timer", "MBE / MEE Timed Drill", "18m / 30m", 4, 2, { presetMinutes: 30 }),
         w("law-bookmarks", "bookmarks", "Statutes & Case Law", "Authorities", 8, 2, { maxItems: 6 }),
-        w("law-jot", "quick-jot", "Call & Witness Notes", "Memo Pad", 5, 2, { style: "notebook", showComposer: true }),
+        w("law-jot", "quick-jot", "Call & Witness Notes", "Jot Pad", 5, 2, { style: "notebook", showComposer: true }),
       ],
       starterTemplates: [
         mkTmpl("craft-law-irac", "scale", "Case Brief (IRAC)", "Citation, issue, rule & holding", "assets/templates/Craft-Law", "Case Brief IRAC Template.md", "case-brief",

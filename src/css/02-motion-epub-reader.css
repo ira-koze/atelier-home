@@ -2,7 +2,7 @@
    FLOW, MOTION & TACTILE CRAFT (studio Motion Principles × Things 3 × Apple)
    ========================================================================== */
 .at-timer-pill,
-.at-planify-count,
+.at-taskfeed-count,
 .at-kpi-box strong {
   font-variant-numeric: tabular-nums;
 }
@@ -13,7 +13,7 @@
 .at-tab-btn:active,
 .at-seg-btn:active,
 .at-check-btn:active,
-.at-planify-nav:active,
+.at-taskfeed-nav:active,
 .at-reader-icon-btn:active {
   transform: scale(0.97);
 }
@@ -125,16 +125,16 @@
   color: var(--at-ink);
 }
 
-/* Planify & Vault Projects Sidebar + Things 3 Pie Rings + Overview Grid */
+/* TaskFeed & Vault Projects Sidebar + Things 3 Pie Rings + Overview Grid */
   .at-proj-left,
-  .at-planify-nav-left {
+  .at-taskfeed-nav-left {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
   }
 
-  .at-planify-nav-label {
+  .at-taskfeed-nav-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
