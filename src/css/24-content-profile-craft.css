@@ -76,37 +76,40 @@
 }
 
 .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn {
-  height: 32px !important;
-  min-height: 32px !important;
-  border-radius: 999px !important;
-  padding: 0 13px !important;
-  font-size: 12px !important;
-  background: rgba(244, 238, 228, 0.042) !important;
-  border: 1px solid rgba(244, 238, 228, 0.11) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn:hover {
-  background: rgba(244, 238, 228, 0.088) !important;
-  border-color: rgba(244, 238, 228, 0.22) !important;
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 999px;
+  padding: 0 13px;
+  font-size: 12px;
+  background: rgba(244, 238, 228, 0.042);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
-.atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn:hover {
+  background: rgba(244, 238, 228, 0.088);
+  border-color: rgba(244, 238, 228, 0.22);
+}
+
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--at-accent, #d9844e) 26%, rgba(28, 22, 19, 0.94)) 0%,
     color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(20, 17, 16, 0.96)) 100%
-  ) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent) !important;
-  color: #fbe0c4 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 230, 206, 0.18), 0 6px 18px -8px color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent) !important;
+  );
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent);
+  color: #fbe0c4;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 206, 0.18), 0 6px 18px -8px color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent);
 }
 
-.atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 30%, rgba(24, 20, 18, 0.94)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 76%, transparent) !important;
-  color: #ffffff !important;
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 30%, rgba(24, 20, 18, 0.94));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 76%, transparent);
+  color: #ffffff;
 }
 
 /* ---------- 1.2 UNIFIED PILL TOOLBAR, CHANNEL CAPSULES & STAGE FILTERS ---------- */
@@ -134,30 +137,36 @@
 }
 
 .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn {
-  height: 26px !important;
   min-height: 26px;
   padding: 0 13px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(244, 238, 228, 0.62) !important;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn:hover {
-  color: #f6f2ea !important;
-  background: rgba(244, 238, 228, 0.06) !important;
+:root .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn {
+  height: 26px;
+  color: rgba(244, 238, 228, 0.62);
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn:hover {
+  color: #f6f2ea;
+  background: rgba(244, 238, 228, 0.06);
 }
 
 .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn.active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, #1a1716) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
-  color: #fbe0c4 !important;
   font-weight: 500;
-  box-shadow: inset 0 1px 0 rgba(255, 232, 208, 0.14) !important;
+}
+
+:root .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, #1a1716);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  color: #fbe0c4;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 208, 0.14);
 }
 
 /* Search Input Pill + Clear Button */
@@ -306,22 +315,28 @@
   min-height: 32px;
   border-radius: 999px;
   font-size: 12px;
-  background-color: rgba(244, 238, 228, 0.042) !important;
-  border: 1px solid rgba(244, 238, 228, 0.11) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   box-sizing: border-box;
+}
+
+:root .atelier-studio-root .at-content-stage select.at-series-select,
+:root .atelier-studio-root .at-content-stage button.at-studio-fmt-morph,
+:root .atelier-studio-root .at-content-stage button.at-canvas-filter-morph,
+:root .atelier-studio-root .at-content-stage button.at-milanote-strip-toggle {
+  background-color: rgba(244, 238, 228, 0.042);
+  border: 1px solid rgba(244, 238, 228, 0.11);
 }
 
 .atelier-studio-root .at-content-stage select.at-series-select {
   padding: 0 28px 0 12px;
 }
 
-.atelier-studio-root .at-content-stage button.at-studio-fmt-morph.is-active,
-.atelier-studio-root .at-content-stage button.at-canvas-filter-morph.is-active,
-.atelier-studio-root .at-content-stage select.at-series-select.active {
-  background-color: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #1a1716) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent) !important;
-  color: #fbe0c4 !important;
+:root .atelier-studio-root .at-content-stage button.at-studio-fmt-morph.is-active,
+:root .atelier-studio-root .at-content-stage button.at-canvas-filter-morph.is-active,
+:root .atelier-studio-root .at-content-stage select.at-series-select.active {
+  background-color: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #1a1716);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent);
+  color: #fbe0c4;
 }
 
 /* Quiet Editorial Stage Filter Strip */
@@ -339,26 +354,32 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 500;
-  color: rgba(244, 238, 228, 0.6) !important;
-  background: rgba(244, 238, 228, 0.028) !important;
-  border: 1px solid rgba(244, 238, 228, 0.085) !important;
   box-shadow: none;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage button.at-stage-chip:hover {
-  color: #f6f2ea !important;
-  background: rgba(244, 238, 228, 0.065) !important;
-  border-color: rgba(244, 238, 228, 0.18) !important;
+:root .atelier-studio-root .at-content-stage button.at-stage-chip {
+  color: rgba(244, 238, 228, 0.6);
+  background: rgba(244, 238, 228, 0.028);
+  border: 1px solid rgba(244, 238, 228, 0.085);
+}
+
+:root .atelier-studio-root .at-content-stage button.at-stage-chip:hover {
+  color: #f6f2ea;
+  background: rgba(244, 238, 228, 0.065);
+  border-color: rgba(244, 238, 228, 0.18);
 }
 
 .atelier-studio-root .at-content-stage button.at-stage-chip.active {
-  color: #fce2c7 !important;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(24, 20, 19, 0.9)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 52%, transparent) !important;
   font-weight: 600;
+}
+
+:root .atelier-studio-root .at-content-stage button.at-stage-chip.active {
+  color: #fce2c7;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(24, 20, 19, 0.9));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 52%, transparent);
 }
 
 /* ---------- 1.3 CINEMATIC 16:9 SCRIPT & STORYBOARD CARDS ---------- */
@@ -379,8 +400,6 @@
   contain: layout style;
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
-  background: linear-gradient(168deg, rgba(27, 26, 33, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%) !important;
-  border: 1px solid rgba(244, 238, 228, 0.09) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.065),
     0 12px 28px -12px rgba(0, 0, 0, 0.56);
@@ -389,6 +408,11 @@
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms ease,
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card {
+  background: linear-gradient(168deg, rgba(27, 26, 33, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.09);
 }
 
 /* Subtle Warm Copper Ambient Aura on Card Hover/Focus */
@@ -408,11 +432,15 @@
 .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:hover,
 .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:focus-within {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, rgba(244, 238, 228, 0.18)) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 22px 42px -14px rgba(0, 0, 0, 0.68),
     0 0 0 1px color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
+}
+
+:root .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:hover,
+:root .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:focus-within {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, rgba(244, 238, 228, 0.18));
 }
 
 .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:hover::before,
@@ -499,16 +527,20 @@
 .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
 .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn {
   width: 28px;
-  height: 28px !important;
   min-height: 28px;
   border-radius: 999px;
   background: rgba(12, 12, 17, 0.74);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.17);
-  color: #ede6dc !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.34);
   transition: opacity 160ms ease, transform 170ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-cover-btn,
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn {
+  height: 28px;
+  color: #ede6dc;
 }
 
 .atelier-studio-root .at-content-stage .at-story-thumb .at-card-cover-btn {
@@ -534,8 +566,13 @@
 .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn:hover {
   background: rgba(24, 22, 29, 0.94);
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 66%, transparent);
-  color: #ffffff !important;
   transform: scale(1.05);
+}
+
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-cover-btn:hover,
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn:hover,
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn:hover {
+  color: #ffffff;
 }
 
 /* Script Inspector Live Cover Preview Banner */
@@ -604,7 +641,10 @@ dialog.at-content-inspector-drawer .at-ci-cover-btn.is-danger:hover {
 .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn.pinned {
   background: color-mix(in srgb, var(--at-accent, #d9844e) 30%, rgba(18, 15, 14, 0.86));
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 72%, transparent);
-  color: #ffd8b4 !important;
+}
+
+:root .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn.pinned {
+  color: #ffd8b4;
 }
 
 /* Card Body, Readiness Pill, Duration & Editorial Serif Title */
@@ -779,16 +819,19 @@ dialog.at-content-inspector-drawer .at-speak-badge.warn {
   padding: 0;
   box-sizing: border-box;
   border-radius: 999px;
-  background: rgba(244, 238, 228, 0.045) !important;
-  border: 1px solid rgba(244, 238, 228, 0.11) !important;
-  color: rgba(244, 238, 228, 0.68) !important;
   transition: opacity 150ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent) !important;
-  color: #fce0c2 !important;
+:root .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn {
+  background: rgba(244, 238, 228, 0.045);
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  color: rgba(244, 238, 228, 0.68);
+}
+
+:root .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent);
+  color: #fce0c2;
 }
 
 .atelier-studio-root .at-content-stage .at-story-foot .at-mini-btn {
@@ -924,19 +967,25 @@ dialog.at-content-inspector-drawer .at-speak-badge.warn {
   padding: 12px 13px;
   border-radius: 13px;
   background: linear-gradient(168deg, rgba(30, 29, 37, 0.88) 0%, rgba(19, 19, 25, 0.96) 100%);
-  border: 1px solid rgba(244, 238, 228, 0.085) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.055),
     0 6px 16px -8px rgba(0, 0, 0, 0.48);
   transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 170ms ease;
 }
 
+:root .atelier-studio-root .at-content-stage .at-board-item {
+  border: 1px solid rgba(244, 238, 228, 0.085);
+}
+
 .atelier-studio-root .at-content-stage .at-board-item:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.16)) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 12px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+:root .atelier-studio-root .at-content-stage .at-board-item:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.16));
 }
 
 .atelier-studio-root .at-content-stage .at-board-item-title {
@@ -1004,21 +1053,27 @@ dialog.at-content-inspector-drawer .at-speak-badge.warn {
 
 .atelier-studio-root .at-content-stage .at-triage-row {
   border-radius: 0;
-  border: none !important;
-  border-bottom: 1px solid rgba(244, 238, 228, 0.06) !important;
-  background: transparent !important;
   box-shadow: none;
   padding: 12px 16px;
   transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage .at-triage-row:last-child {
-  border-bottom: none !important;
+:root .atelier-studio-root .at-content-stage .at-triage-row {
+  border: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.06);
+  background: transparent;
+}
+
+:root .atelier-studio-root .at-content-stage .at-triage-row:last-child {
+  border-bottom: none;
 }
 
 .atelier-studio-root .at-content-stage .at-triage-row:hover {
-  background: rgba(244, 238, 228, 0.036) !important;
   box-shadow: inset 3px 0 0 var(--at-accent, #d9844e);
+}
+
+:root .atelier-studio-root .at-content-stage .at-triage-row:hover {
+  background: rgba(244, 238, 228, 0.036);
 }
 
 .atelier-studio-root .at-content-stage .at-triage-title {
@@ -1059,10 +1114,14 @@ dialog.at-content-inspector-drawer button.at-milanote-tpl-card {
   overflow: hidden;
   border-radius: 14px;
   padding: 12px 13px;
-  background: linear-gradient(168deg, rgba(28, 27, 35, 0.88) 0%, rgba(17, 17, 23, 0.96) 100%) !important;
-  border: 1px solid rgba(244, 238, 228, 0.095) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 180ms ease;
+}
+
+:root .atelier-studio-root button.at-milanote-tpl-card,
+:root dialog.at-content-inspector-drawer button.at-milanote-tpl-card {
+  background: linear-gradient(168deg, rgba(28, 27, 35, 0.88) 0%, rgba(17, 17, 23, 0.96) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.095);
 }
 
 .atelier-studio-root button.at-milanote-tpl-card::before,
@@ -1078,10 +1137,14 @@ dialog.at-content-inspector-drawer button.at-milanote-tpl-card::before {
 
 .atelier-studio-root button.at-milanote-tpl-card:hover,
 dialog.at-content-inspector-drawer button.at-milanote-tpl-card:hover {
-  background: rgba(244, 238, 228, 0.055) !important;
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, rgba(244, 238, 228, 0.2)) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 14px 28px -10px rgba(0, 0, 0, 0.56);
+}
+
+:root .atelier-studio-root button.at-milanote-tpl-card:hover,
+:root dialog.at-content-inspector-drawer button.at-milanote-tpl-card:hover {
+  background: rgba(244, 238, 228, 0.055);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, rgba(244, 238, 228, 0.2));
 }
 
 .atelier-studio-root button.at-milanote-tpl-card:hover::before,
@@ -1091,17 +1154,17 @@ dialog.at-content-inspector-drawer button.at-milanote-tpl-card.active::before {
   opacity: 1;
 }
 
-.atelier-studio-root button.at-milanote-tpl-card.active,
-dialog.at-content-inspector-drawer button.at-milanote-tpl-card.active {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 68%, transparent) !important;
+:root .atelier-studio-root button.at-milanote-tpl-card.active,
+:root dialog.at-content-inspector-drawer button.at-milanote-tpl-card.active {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 68%, transparent);
   background: linear-gradient(
     165deg,
     color-mix(in srgb, var(--at-accent, #d9844e) 18%, rgba(28, 24, 24, 0.94)) 0%,
     rgba(17, 16, 22, 0.97) 100%
-  ) !important;
+  );
   box-shadow:
     inset 0 1px 0 rgba(255, 232, 208, 0.16),
-    0 12px 26px -10px color-mix(in srgb, var(--at-accent, #d9844e) 34%, transparent) !important;
+    0 12px 26px -10px color-mix(in srgb, var(--at-accent, #d9844e) 34%, transparent);
 }
 
 .atelier-studio-root .at-milanote-tpl-thumb,
@@ -1344,28 +1407,40 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 .atelier-studio-root .at-profile-view .at-prof-scope-shell .at-prof-scope-bar {
   gap: 3px;
   background: transparent;
-  border: none !important;
   padding: 0;
   box-shadow: none;
+}
+
+:root .atelier-studio-root .at-profile-view .at-prof-scope-shell .at-prof-scope-bar {
+  border: none;
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-scope-pill {
   padding: 6px 14px;
   font-size: 12px;
-  color: rgba(244, 238, 228, 0.64) !important;
   transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
+:root .atelier-studio-root .at-profile-view button.at-prof-scope-pill {
+  color: rgba(244, 238, 228, 0.64);
+}
+
 .atelier-studio-root .at-profile-view button.at-prof-scope-pill:hover {
-  color: #ffffff !important;
   background: rgba(244, 238, 228, 0.075);
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-scope-pill:hover {
+  color: #ffffff;
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-scope-pill.active {
   background: #f6f2ea;
-  color: #131110 !important;
   font-weight: 600;
   box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-scope-pill.active {
+  color: #131110;
 }
 
 /* ---------- 2.2 MUSEUM-GRADE KPI TILES & ANALYTICS CHART PANELS ---------- */
@@ -1381,8 +1456,6 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   overflow: hidden;
   padding: 16px 18px;
   border-radius: 16px;
-  background: linear-gradient(168deg, rgba(27, 26, 33, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%) !important;
-  border: 1px solid rgba(244, 238, 228, 0.09) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 10px 24px -12px rgba(0, 0, 0, 0.52);
@@ -1390,6 +1463,11 @@ dialog.at-content-inspector-drawer .at-ci-foot {
     transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms ease,
     box-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-kpi-card {
+  background: linear-gradient(168deg, rgba(27, 26, 33, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.09);
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-kpi-card::before {
@@ -1408,23 +1486,27 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   z-index: 1;
 }
 
-.atelier-studio-root .at-profile-view button.at-prof-kpi-card.is-accent {
+:root .atelier-studio-root .at-profile-view button.at-prof-kpi-card.is-accent {
   background:
     radial-gradient(ellipse 78% 85% at 8% 0%, color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent), transparent 72%),
-    linear-gradient(168deg, rgba(29, 26, 33, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, rgba(244, 238, 228, 0.1)) !important;
+    linear-gradient(168deg, rgba(29, 26, 33, 0.92) 0%, rgba(16, 16, 21, 0.97) 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, rgba(244, 238, 228, 0.1));
   box-shadow:
     inset 0 1px 0 rgba(255, 232, 208, 0.12),
-    0 12px 28px -12px rgba(0, 0, 0, 0.56) !important;
+    0 12px 28px -12px rgba(0, 0, 0, 0.56);
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-kpi-card:hover,
 .atelier-studio-root .at-profile-view button.at-prof-kpi-card:focus-visible {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, rgba(244, 238, 228, 0.18)) !important;
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-kpi-card:hover,
+:root .atelier-studio-root .at-profile-view button.at-prof-kpi-card:focus-visible {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, rgba(244, 238, 228, 0.18));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 18px 34px -12px rgba(0, 0, 0, 0.64) !important;
+    0 18px 34px -12px rgba(0, 0, 0, 0.64);
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-kpi-card:hover::before,
@@ -1628,19 +1710,22 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .atelier-studio-root .at-profile-view button.at-prof-pulse-cell {
   border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
-.atelier-studio-root .at-profile-view button.at-prof-pulse-cell.lvl-3 {
+:root .atelier-studio-root .at-profile-view button.at-prof-pulse-cell {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-pulse-cell.lvl-3 {
   box-shadow:
     inset 0 1px 0 rgba(255, 235, 214, 0.3),
-    0 4px 12px -4px color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent) !important;
+    0 4px 12px -4px color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
 }
 
-.atelier-studio-root .at-profile-view button.at-prof-pulse-cell.is-today {
+:root .atelier-studio-root .at-profile-view button.at-prof-pulse-cell.is-today {
   box-shadow:
     inset 0 1px 0 rgba(255, 235, 214, 0.32),
-    0 0 0 1.5px var(--at-ink, #f6f2ea) !important;
+    0 0 0 1.5px var(--at-ink, #f6f2ea);
 }
 
 .atelier-studio-root .at-profile-view .at-prof-bar-track {
@@ -1657,40 +1742,48 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 .atelier-studio-root .at-profile-view button.at-prof-proj-row,
 .atelier-studio-root .at-profile-view .at-prof-bm-row,
 .atelier-studio-root .at-profile-view button.at-prof-goal-row {
-  background: rgba(244, 238, 228, 0.028) !important;
-  border: 1px solid rgba(244, 238, 228, 0.05) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
   transition: background-color 140ms ease, border-color 140ms ease, transform 150ms ease;
 }
+:root .atelier-studio-root .at-profile-view button.at-prof-domain-row,
+:root .atelier-studio-root .at-profile-view button.at-prof-proj-row,
+:root .atelier-studio-root .at-profile-view .at-prof-bm-row,
+:root .atelier-studio-root .at-profile-view button.at-prof-goal-row {
+  background: rgba(244, 238, 228, 0.028);
+  border: 1px solid rgba(244, 238, 228, 0.05);
+}
 
-.atelier-studio-root .at-profile-view button.at-prof-domain-row:hover,
-.atelier-studio-root .at-profile-view button.at-prof-proj-row:hover,
-.atelier-studio-root .at-profile-view .at-prof-bm-row:hover,
-.atelier-studio-root .at-profile-view button.at-prof-goal-row:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(28, 26, 33, 0.72)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent) !important;
+:root .atelier-studio-root .at-profile-view button.at-prof-domain-row:hover,
+:root .atelier-studio-root .at-profile-view button.at-prof-proj-row:hover,
+:root .atelier-studio-root .at-profile-view .at-prof-bm-row:hover,
+:root .atelier-studio-root .at-profile-view button.at-prof-goal-row:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(28, 26, 33, 0.72));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 36%, transparent);
 }
 
 .atelier-studio-root .at-profile-view button.at-prof-quote-echo {
   padding: 10px 14px;
+  border-inline-start: 2.5px solid color-mix(in srgb, var(--at-accent, #d9844e) 70%, transparent);
+}
+
+:root .atelier-studio-root .at-profile-view button.at-prof-quote-echo {
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--at-accent, #d9844e) 10%, rgba(24, 21, 24, 0.7)) 0%,
     rgba(244, 238, 228, 0.025) 100%
-  ) !important;
-  border-inline-start: 2.5px solid color-mix(in srgb, var(--at-accent, #d9844e) 70%, transparent);
+  );
 }
 
-.atelier-studio-root .at-profile-view button.at-prof-mosaic-tile,
-.atelier-studio-root .at-profile-view .at-prof-bm-poster-frame {
-  border-color: rgba(244, 238, 228, 0.11) !important;
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+:root .atelier-studio-root .at-profile-view button.at-prof-mosaic-tile,
+:root .atelier-studio-root .at-profile-view .at-prof-bm-poster-frame {
+  border-color: rgba(244, 238, 228, 0.11);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.atelier-studio-root .at-profile-view button.at-prof-mosaic-tile:hover,
-.atelier-studio-root .at-profile-view button.at-prof-bm-poster:hover .at-prof-bm-poster-frame {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent) !important;
-  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.66) !important;
+:root .atelier-studio-root .at-profile-view button.at-prof-mosaic-tile:hover,
+:root .atelier-studio-root .at-profile-view button.at-prof-bm-poster:hover .at-prof-bm-poster-frame {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent);
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.66);
 }
 
 /* ==========================================================================
@@ -1731,24 +1824,24 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   color: #1c1917;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.14) !important;
-  color: #292524 !important;
-  box-shadow: 0 2px 6px -2px rgba(34, 28, 22, 0.06) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #292524;
+  box-shadow: 0 2px 6px -2px rgba(34, 28, 22, 0.06);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn:hover {
-  background: #f5f0e8 !important;
-  border-color: rgba(34, 28, 22, 0.24) !important;
-  color: #1c1917 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn:hover {
+  background: #f5f0e8;
+  border-color: rgba(34, 28, 22, 0.24);
+  color: #1c1917;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--at-accent, #b8622c) 16%, transparent) 0%, color-mix(in srgb, var(--at-accent, #b8622c) 11%, transparent) 100%) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 45%, transparent) !important;
-  color: #873f15 !important;
-  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--at-accent, #b8622c) 20%, transparent) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--at-accent, #b8622c) 16%, transparent) 0%, color-mix(in srgb, var(--at-accent, #b8622c) 11%, transparent) 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 45%, transparent);
+  color: #873f15;
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--at-accent, #b8622c) 20%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-content-stage .at-seg-group {
@@ -1757,20 +1850,20 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   box-shadow: inset 0 1px 2px rgba(34, 28, 22, 0.05);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn {
-  color: #5f574f !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn {
+  color: #5f574f;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn:hover {
-  color: #1c1917 !important;
-  background: rgba(34, 28, 22, 0.05) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn:hover {
+  color: #1c1917;
+  background: rgba(34, 28, 22, 0.05);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn.active {
-  background: #ffffff !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 38%, transparent) !important;
-  color: #8f461a !important;
-  box-shadow: 0 2px 8px -2px rgba(34, 28, 22, 0.1) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn.active {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 38%, transparent);
+  color: #8f461a;
+  box-shadow: 0 2px 8px -2px rgba(34, 28, 22, 0.1);
 }
 
 .theme-light .atelier-studio-root .at-content-stage input.at-studio-search,
@@ -1778,18 +1871,25 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 .theme-light .atelier-studio-root .at-content-stage button.at-studio-fmt-morph,
 .theme-light .atelier-studio-root .at-content-stage button.at-canvas-filter-morph,
 .theme-light .atelier-studio-root .at-content-stage button.at-milanote-strip-toggle {
-  background-color: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.15) !important;
-  color: #1c1917 !important;
   box-shadow: 0 1px 4px rgba(34, 28, 22, 0.04);
 }
 
-.theme-light .atelier-studio-root .at-content-stage button.at-studio-fmt-morph.is-active,
-.theme-light .atelier-studio-root .at-content-stage button.at-canvas-filter-morph.is-active,
-.theme-light .atelier-studio-root .at-content-stage select.at-series-select.active {
-  background-color: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 44%, transparent) !important;
-  color: #8a4217 !important;
+:root .theme-light .atelier-studio-root .at-content-stage input.at-studio-search,
+:root .theme-light .atelier-studio-root .at-content-stage select.at-series-select,
+:root .theme-light .atelier-studio-root .at-content-stage button.at-studio-fmt-morph,
+:root .theme-light .atelier-studio-root .at-content-stage button.at-canvas-filter-morph,
+:root .theme-light .atelier-studio-root .at-content-stage button.at-milanote-strip-toggle {
+  background-color: #ffffff;
+  border-color: rgba(34, 28, 22, 0.15);
+  color: #1c1917;
+}
+
+:root .theme-light .atelier-studio-root .at-content-stage button.at-studio-fmt-morph.is-active,
+:root .theme-light .atelier-studio-root .at-content-stage button.at-canvas-filter-morph.is-active,
+:root .theme-light .atelier-studio-root .at-content-stage select.at-series-select.active {
+  background-color: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 44%, transparent);
+  color: #8a4217;
 }
 
 .theme-light .atelier-studio-root .at-content-stage button.at-content-search-clear {
@@ -1826,33 +1926,39 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   color: #873f15;
 }
 
-.theme-light .atelier-studio-root .at-content-stage button.at-stage-chip {
-  background: rgba(255, 255, 255, 0.8) !important;
-  border-color: rgba(34, 28, 22, 0.12) !important;
-  color: #5f574f !important;
+:root .theme-light .atelier-studio-root .at-content-stage button.at-stage-chip {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(34, 28, 22, 0.12);
+  color: #5f574f;
 }
 
-.theme-light .atelier-studio-root .at-content-stage button.at-stage-chip.active {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 46%, transparent) !important;
-  color: #873f15 !important;
+:root .theme-light .atelier-studio-root .at-content-stage button.at-stage-chip.active {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 46%, transparent);
+  color: #873f15;
 }
 
 /* Light Mode: Cinema Cards */
 .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card {
-  background: linear-gradient(168deg, #ffffff 0%, #fbf8f2 100%) !important;
-  border-color: rgba(34, 28, 22, 0.12) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 6px 18px -8px rgba(34, 28, 22, 0.1);
 }
+:root .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card {
+  background: linear-gradient(168deg, #ffffff 0%, #fbf8f2 100%);
+  border-color: rgba(34, 28, 22, 0.12);
+}
 
 .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:hover,
 .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:focus-within {
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 46%, transparent) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 16px 32px -12px rgba(34, 28, 22, 0.16);
+}
+
+:root .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:hover,
+:root .theme-light .atelier-studio-root .at-content-stage .at-visual-grid .at-story-card:focus-within {
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 46%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-content-stage .at-story-thumb {
@@ -1911,16 +2017,16 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   color: #8a4217;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.14) !important;
-  color: #5f574f !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #5f574f;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn:hover {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 44%, transparent) !important;
-  color: #8a4217 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 44%, transparent);
+  color: #8a4217;
 }
 
 /* Light Mode: Pipeline, Triage, Milanote Strip & Inspector Drawer */
@@ -1941,13 +2047,19 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .theme-light .atelier-studio-root .at-content-stage .at-board-item {
   background: linear-gradient(168deg, #ffffff 0%, #fcfaf5 100%);
-  border-color: rgba(34, 28, 22, 0.11) !important;
   box-shadow: 0 3px 10px -4px rgba(34, 28, 22, 0.07);
 }
 
+:root .theme-light .atelier-studio-root .at-content-stage .at-board-item {
+  border-color: rgba(34, 28, 22, 0.11);
+}
+
 .theme-light .atelier-studio-root .at-content-stage .at-board-item:hover {
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 42%, transparent) !important;
   box-shadow: 0 8px 20px -8px rgba(34, 28, 22, 0.12);
+}
+
+:root .theme-light .atelier-studio-root .at-content-stage .at-board-item:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 42%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-content-stage .at-board-card-foot {
@@ -1960,12 +2072,12 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   box-shadow: 0 4px 16px -6px rgba(34, 28, 22, 0.06);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-triage-row {
-  border-bottom-color: rgba(34, 28, 22, 0.08) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-triage-row {
+  border-bottom-color: rgba(34, 28, 22, 0.08);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-triage-row:hover {
-  background: #faf6ef !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-triage-row:hover {
+  background: #faf6ef;
 }
 
 .theme-light .atelier-studio-root .at-content-stage .at-milanote-creator-strip {
@@ -1979,16 +2091,20 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 .theme-light .atelier-studio-root button.at-milanote-tpl-card,
 .theme-light dialog.at-content-inspector-drawer button.at-milanote-tpl-card {
   color: #1c1917;
-  background: linear-gradient(168deg, #ffffff 0%, #fbf8f3 100%) !important;
-  border-color: rgba(34, 28, 22, 0.12) !important;
-  box-shadow: 0 3px 10px -4px rgba(34, 28, 22, 0.06) !important;
 }
 
-.theme-light .atelier-studio-root button.at-milanote-tpl-card.active,
-.theme-light dialog.at-content-inspector-drawer button.at-milanote-tpl-card.active {
-  background: linear-gradient(165deg, color-mix(in srgb, var(--at-accent, #b8622c) 13%, transparent) 0%, #fffbf6 100%) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 50%, transparent) !important;
-  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--at-accent, #b8622c) 20%, transparent) !important;
+:root .theme-light .atelier-studio-root button.at-milanote-tpl-card,
+:root .theme-light dialog.at-content-inspector-drawer button.at-milanote-tpl-card {
+  background: linear-gradient(168deg, #ffffff 0%, #fbf8f3 100%);
+  border-color: rgba(34, 28, 22, 0.12);
+  box-shadow: 0 3px 10px -4px rgba(34, 28, 22, 0.06);
+}
+
+:root .theme-light .atelier-studio-root button.at-milanote-tpl-card.active,
+:root .theme-light dialog.at-content-inspector-drawer button.at-milanote-tpl-card.active {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--at-accent, #b8622c) 13%, transparent) 0%, #fffbf6 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 50%, transparent);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--at-accent, #b8622c) 20%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-milanote-tpl-thumb,
@@ -2087,45 +2203,54 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .theme-light .atelier-studio-root .at-profile-view .at-prof-scope-shell .at-prof-scope-bar {
   background: transparent;
-  border: none !important;
   box-shadow: none;
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill {
-  color: #5c534a !important;
+:root .theme-light .atelier-studio-root .at-profile-view .at-prof-scope-shell .at-prof-scope-bar {
+  border: none;
+}
+
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill {
+  color: #5c534a;
 }
 
 .theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill:hover {
-  color: #1c1917 !important;
   background: rgba(34, 28, 22, 0.055);
+}
+
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill:hover {
+  color: #1c1917;
 }
 
 .theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill.active {
   background: #1c1917;
-  color: #faf7f2 !important;
   box-shadow: 0 4px 12px -4px rgba(28, 25, 23, 0.32);
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card {
-  background: linear-gradient(168deg, #ffffff 0%, #fbf8f3 100%) !important;
-  border-color: rgba(34, 28, 22, 0.11) !important;
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-scope-pill.active {
+  color: #faf7f2;
+}
+
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card {
+  background: linear-gradient(168deg, #ffffff 0%, #fbf8f3 100%);
+  border-color: rgba(34, 28, 22, 0.11);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 5px 16px -6px rgba(34, 28, 22, 0.08) !important;
+    0 5px 16px -6px rgba(34, 28, 22, 0.08);
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card.is-accent {
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card.is-accent {
   background:
     radial-gradient(ellipse 78% 85% at 8% 0%, color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent), transparent 72%),
-    linear-gradient(168deg, #ffffff 0%, #faf5ed 100%) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent) !important;
+    linear-gradient(168deg, #ffffff 0%, #faf5ed 100%);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent);
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card:hover {
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 50%, transparent) !important;
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-kpi-card:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 50%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 12px 24px -8px rgba(34, 28, 22, 0.13) !important;
+    0 12px 24px -8px rgba(34, 28, 22, 0.13);
 }
 
 .theme-light .atelier-studio-root .at-profile-view .at-prof-kpi-val {
@@ -2168,28 +2293,37 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 .theme-light .atelier-studio-root .at-profile-view button.at-prof-proj-row,
 .theme-light .atelier-studio-root .at-profile-view .at-prof-bm-row,
 .theme-light .atelier-studio-root .at-profile-view button.at-prof-goal-row {
-  background: #f8f5ef !important;
-  border-color: rgba(34, 28, 22, 0.08) !important;
   box-shadow: none;
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-domain-row:hover,
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-proj-row:hover,
-.theme-light .atelier-studio-root .at-profile-view .at-prof-bm-row:hover,
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-goal-row:hover {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent) !important;
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-domain-row,
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-proj-row,
+:root .theme-light .atelier-studio-root .at-profile-view .at-prof-bm-row,
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-goal-row {
+  background: #f8f5ef;
+  border-color: rgba(34, 28, 22, 0.08);
+}
+
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-domain-row:hover,
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-proj-row:hover,
+:root .theme-light .atelier-studio-root .at-profile-view .at-prof-bm-row:hover,
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-goal-row:hover {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-profile-view button.at-prof-quote-echo {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent) 0%, color-mix(in srgb, var(--at-accent, #b8622c) 3%, transparent) 100%) !important;
   border-inline-start-color: color-mix(in srgb, var(--at-accent, #b8622c) 65%, transparent);
 }
 
-.theme-light .atelier-studio-root .at-profile-view button.at-prof-mosaic-tile,
-.theme-light .atelier-studio-root .at-profile-view .at-prof-bm-poster-frame {
-  border-color: rgba(34, 28, 22, 0.12) !important;
-  box-shadow: 0 4px 12px -6px rgba(34, 28, 22, 0.12) !important;
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-quote-echo {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent) 0%, color-mix(in srgb, var(--at-accent, #b8622c) 3%, transparent) 100%);
+}
+
+:root .theme-light .atelier-studio-root .at-profile-view button.at-prof-mosaic-tile,
+:root .theme-light .atelier-studio-root .at-profile-view .at-prof-bm-poster-frame {
+  border-color: rgba(34, 28, 22, 0.12);
+  box-shadow: 0 4px 12px -6px rgba(34, 28, 22, 0.12);
 }
 
 /* ==========================================================================
@@ -2312,8 +2446,12 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
   .atelier-studio-root .at-content-stage .at-visual-grid,
   .atelier-studio-root .at-content-stage .at-board-cols {
-    grid-template-columns: minmax(0, 1fr) !important;
     gap: 13px;
+  }
+
+  :root .atelier-studio-root .at-content-stage .at-visual-grid,
+  :root .atelier-studio-root .at-content-stage .at-board-cols {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .atelier-studio-root .at-content-stage .at-story-card {
@@ -2353,31 +2491,31 @@ dialog.at-content-inspector-drawer .at-ci-foot {
    PART 6: COARSE POINTER 44px TOUCH TARGETS & HOVER-FREE ACCESS
    ========================================================================== */
 @media (hover: none), (pointer: coarse) {
-  .atelier-studio-root .at-content-stage .at-story-card .at-card-edit-btn,
-  .atelier-studio-root .at-content-stage .at-story-card .at-pin-thumb-btn,
-  .atelier-studio-root .at-content-stage .at-story-card .at-card-tp-btn,
-  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot-link,
-  .atelier-studio-root .at-content-stage .at-board-item .at-board-head-acts,
-  .atelier-studio-root .at-content-stage .at-board-item .at-board-tp-foot {
-    opacity: 1 !important;
-    transform: none !important;
+  :root .atelier-studio-root .at-content-stage .at-story-card .at-card-edit-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-card .at-pin-thumb-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-card .at-card-tp-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot-link,
+  :root .atelier-studio-root .at-content-stage .at-board-item .at-board-head-acts,
+  :root .atelier-studio-root .at-content-stage .at-board-item .at-board-tp-foot {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (pointer: coarse) {
-  .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn,
-  .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn,
-  .atelier-studio-root .at-content-stage input.at-studio-search,
-  .atelier-studio-root .at-content-stage .at-channel-chip,
-  .atelier-studio-root .at-content-stage select.at-series-select,
-  .atelier-studio-root .at-content-stage button.at-studio-fmt-morph,
-  .atelier-studio-root .at-content-stage button.at-canvas-filter-morph,
-  .atelier-studio-root .at-content-stage button.at-milanote-strip-toggle,
-  .atelier-studio-root .at-content-stage button.at-stage-chip,
-  .atelier-studio-root .at-content-stage .at-story-foot .at-mini-btn,
-  .atelier-studio-root .at-content-stage .at-story-foot .at-canvas-pair-btn {
-    min-block-size: 44px !important;
-    height: auto !important;
+  :root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn,
+  :root .atelier-studio-root .at-content-stage .at-seg-group .at-seg-btn,
+  :root .atelier-studio-root .at-content-stage input.at-studio-search,
+  :root .atelier-studio-root .at-content-stage .at-channel-chip,
+  :root .atelier-studio-root .at-content-stage select.at-series-select,
+  :root .atelier-studio-root .at-content-stage button.at-studio-fmt-morph,
+  :root .atelier-studio-root .at-content-stage button.at-canvas-filter-morph,
+  :root .atelier-studio-root .at-content-stage button.at-milanote-strip-toggle,
+  :root .atelier-studio-root .at-content-stage button.at-stage-chip,
+  :root .atelier-studio-root .at-content-stage .at-story-foot .at-mini-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-foot .at-canvas-pair-btn {
+    min-block-size: 44px;
+    height: auto;
   }
 
   .atelier-studio-root .at-content-stage .at-seg-group {
@@ -2389,10 +2527,16 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
   .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn,
   .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn {
-    width: 44px !important;
     min-width: 44px;
-    height: 44px !important;
     min-height: 44px;
+  }
+
+  :root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-cover-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .atelier-studio-root .at-content-stage .at-story-thumb .at-card-cover-btn {
@@ -2445,16 +2589,19 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 28px !important;
   min-height: 28px;
   padding: 0 9px;
   border-radius: 6px;
   font-size: 12.25px;
   font-weight: 500;
-  color: rgba(244, 238, 228, 0.54) !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+}
+
+:root .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn {
+  height: 28px;
+  color: rgba(244, 238, 228, 0.54);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn .at-mode-count {
@@ -2464,17 +2611,20 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   opacity: 0.52;
 }
 
-.atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn:hover {
-  color: rgba(244, 238, 228, 0.9) !important;
-  background: rgba(244, 238, 228, 0.055) !important;
+:root .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn:hover {
+  color: rgba(244, 238, 228, 0.9);
+  background: rgba(244, 238, 228, 0.055);
 }
 
 .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn.active {
-  color: #faf5ed !important;
-  background: rgba(244, 238, 228, 0.09) !important;
-  border: none !important;
-  box-shadow: none !important;
   font-weight: 600;
+}
+
+:root .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn.active {
+  color: #faf5ed;
+  background: rgba(244, 238, 228, 0.09);
+  border: none;
+  box-shadow: none;
 }
 
 /* One primary action (+ New Script) + quiet '...' overflow button */
@@ -2484,22 +2634,25 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
-  height: 29px !important;
-  min-height: 29px !important;
-  padding: 0 12px !important;
-  border-radius: 7px !important;
-  font-size: 12px !important;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(28, 22, 19, 0.9)) !important;
-  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) !important;
-  color: #fbe0c4 !important;
-  box-shadow: none !important;
   white-space: nowrap;
 }
 
-.atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, rgba(28, 22, 19, 0.94)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 66%, transparent) !important;
-  color: #ffffff !important;
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
+  height: 29px;
+  min-height: 29px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(28, 22, 19, 0.9));
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent);
+  color: #fbe0c4;
+  box-shadow: none;
+}
+
+:root .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, rgba(28, 22, 19, 0.94));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 66%, transparent);
+  color: #ffffff;
 }
 
 .atelier-studio-root .at-content-stage button.at-content-more-btn {
@@ -2654,14 +2807,7 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   gap: 5px;
   height: auto;
   min-height: 30px;
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 2px solid transparent !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 4px 8px 8px !important;
   margin-bottom: -3px;
-  color: rgba(244, 238, 228, 0.58) !important;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -2670,8 +2816,18 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   transition: color 140ms ease, border-color 140ms ease, opacity 140ms ease;
 }
 
-.atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.is-empty {
-  color: rgba(244, 238, 228, 0.36) !important;
+:root .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 8px 8px;
+  color: rgba(244, 238, 228, 0.58);
+}
+
+:root .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.is-empty {
+  color: rgba(244, 238, 228, 0.36);
 }
 
 .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip .at-stage-cnt {
@@ -2680,17 +2836,20 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   opacity: 0.48;
 }
 
-.atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip:hover {
-  background: transparent !important;
-  color: var(--at-ink, #f4eee4) !important;
+:root .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip:hover {
+  background: transparent;
+  color: var(--at-ink, #f4eee4);
 }
 
 .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.active {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 2px solid var(--at-accent, #d9844e) !important;
-  color: var(--at-ink, #faf5ed) !important;
   font-weight: 500;
+}
+
+:root .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.active {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--at-accent, #d9844e);
+  color: var(--at-ink, #faf5ed);
 }
 
 .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.active .at-stage-cnt {
@@ -2997,10 +3156,13 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   padding: 0 28px 0 10px;
   border-radius: 7px;
   font-size: 12.25px;
-  background-color: rgba(244, 238, 228, 0.045) !important;
-  border: 1px solid rgba(244, 238, 228, 0.12) !important;
-  color: #f4eee4 !important;
-  box-shadow: none !important;
+}
+
+:root .at-content-popover select.at-cpop-select {
+  background-color: rgba(244, 238, 228, 0.045);
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  color: #f4eee4;
+  box-shadow: none;
 }
 
 .at-content-popover .at-cpop-foot {
@@ -3038,30 +3200,30 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   box-shadow: none;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn {
-  color: rgba(34, 28, 22, 0.56) !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn {
+  color: rgba(34, 28, 22, 0.56);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn:hover {
-  color: #1c1611 !important;
-  background: rgba(34, 28, 22, 0.05) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn:hover {
+  color: #1c1611;
+  background: rgba(34, 28, 22, 0.05);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn.active {
-  color: #1c1611 !important;
-  background: rgba(34, 28, 22, 0.08) !important;
-  border: none !important;
-  box-shadow: none !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-seg-group.at-content-mode-seg .at-seg-btn.active {
+  color: #1c1611;
+  background: rgba(34, 28, 22, 0.08);
+  border: none;
+  box-shadow: none;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent) !important;
-  color: #873f15 !important;
-  box-shadow: none !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-content-stage-head .at-action-btn.accent {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent);
+  color: #873f15;
+  box-shadow: none;
 }
 
 .theme-light .atelier-studio-root .at-content-stage button.at-content-more-btn,
@@ -3107,30 +3269,30 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   color: #1c1611;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip {
-  background: transparent !important;
-  color: rgba(34, 28, 22, 0.58) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip {
+  background: transparent;
+  color: rgba(34, 28, 22, 0.58);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.is-empty {
-  color: rgba(34, 28, 22, 0.36) !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.is-empty {
+  color: rgba(34, 28, 22, 0.36);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip:hover {
-  background: transparent !important;
-  color: #1c1611 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip:hover {
+  background: transparent;
+  color: #1c1611;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.active {
-  background: transparent !important;
-  border-bottom-color: var(--at-accent, #b8622c) !important;
-  color: #1c1611 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-stage-strip button.at-stage-chip.active {
+  background: transparent;
+  border-bottom-color: var(--at-accent, #b8622c);
+  color: #1c1611;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-content-search-wrap.is-expanded input.at-studio-search {
-  background-color: rgba(34, 28, 22, 0.04) !important;
-  border-color: rgba(34, 28, 22, 0.14) !important;
-  color: #1c1611 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-content-search-wrap.is-expanded input.at-studio-search {
+  background-color: rgba(34, 28, 22, 0.04);
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #1c1611;
 }
 
 .theme-light .at-content-popover {
@@ -3172,10 +3334,10 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   box-shadow: 0 1px 4px rgba(34, 28, 22, 0.1);
 }
 
-.theme-light .at-content-popover select.at-cpop-select {
-  background-color: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.15) !important;
-  color: #1c1611 !important;
+:root .theme-light .at-content-popover select.at-cpop-select {
+  background-color: #ffffff;
+  border-color: rgba(34, 28, 22, 0.15);
+  color: #1c1611;
 }
 
 .theme-light .at-content-popover .at-cpop-foot {
@@ -3227,8 +3389,8 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-content-popover {
-    animation: none !important;
+  :root .at-content-popover {
+    animation: none;
   }
 }
 
@@ -3248,29 +3410,32 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell {
-  width: min(544px, 92vw) !important;
-  max-width: 92vw !important;
-  max-height: min(86dvh, 700px) !important;
-  padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-  border-radius: 17px !important;
-  background-color: #131318 !important;
-  background-image: linear-gradient(180deg, rgba(25, 25, 32, 0.98) 0%, rgba(15, 15, 20, 0.99) 100%) !important;
-  border: 1px solid rgba(244, 238, 228, 0.13) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.065),
-    0 28px 72px -12px rgba(0, 0, 0, 0.72) !important;
   box-sizing: border-box;
 }
 
-.modal.atelier-modal.at-qc-modal-shell [hidden] {
-  display: none !important;
+:root .modal.atelier-modal.at-qc-modal-shell {
+  width: min(544px, 92vw);
+  max-width: 92vw;
+  max-height: min(86dvh, 700px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 17px;
+  background-color: #131318;
+  background-image: linear-gradient(180deg, rgba(25, 25, 32, 0.98) 0%, rgba(15, 15, 20, 0.99) 100%);
+  border: 1px solid rgba(244, 238, 228, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 28px 72px -12px rgba(0, 0, 0, 0.72);
 }
 
-.modal.atelier-modal.at-qc-modal-shell > .modal-title:empty {
-  display: none !important;
+:root .modal.atelier-modal.at-qc-modal-shell [hidden] {
+  display: none;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell > .modal-title:empty {
+  display: none;
 }
 
 .modal.atelier-modal.at-qc-modal-shell > .modal-close-button {
@@ -3294,17 +3459,20 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell > .modal-content.at-qc-modal {
-  width: 100% !important;
-  max-width: 100% !important;
   flex: 1 1 auto;
   min-height: 0;
   max-height: 100%;
-  margin: 0 !important;
-  padding: 0 !important;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell > .modal-content.at-qc-modal {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 /* Compact Pinned Header with Flush Underline Tabs (zero boxed segmented bar) */
@@ -3322,15 +3490,18 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-capture-seg {
-  display: inline-flex !important;
   align-items: stretch;
   gap: 18px;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
   min-width: 0;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-capture-seg {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn {
@@ -3338,14 +3509,6 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  height: 44px !important;
-  min-height: 44px !important;
-  padding: 0 2px !important;
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
   color: rgba(244, 238, 228, 0.52);
   font-size: 12.5px;
   font-weight: 500;
@@ -3355,16 +3518,33 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   transition: color 140ms ease;
 }
 
+:root .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn:hover {
   color: rgba(244, 238, 228, 0.88);
-  background: transparent !important;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn:hover {
+  background: transparent;
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn.active {
   color: #f6f2ea;
   font-weight: 580;
-  background: transparent !important;
-  border: none !important;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn.active {
+  background: transparent;
+  border: none;
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn.active::after {
@@ -3393,10 +3573,12 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
   overflow: hidden;
+}
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-form {
+  gap: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-body {
@@ -3423,22 +3605,25 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp {
   width: 100%;
-  height: auto !important;
-  min-height: 34px !important;
-  padding: 2px 0 10px !important;
-  margin: 0 !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(244, 238, 228, 0.09) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  font-family: var(--at-sans) !important;
-  font-size: 18px !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.018em !important;
-  line-height: 1.32 !important;
-  color: #f6f2ea !important;
   transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp {
+  height: auto;
+  min-height: 34px;
+  padding: 2px 0 10px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.09);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--at-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.32;
+  color: #f6f2ea;
 }
 
 .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp::placeholder {
@@ -3446,15 +3631,15 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   font-weight: 500;
 }
 
-.modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:hover {
-  border-bottom-color: rgba(244, 238, 228, 0.18) !important;
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:hover {
+  border-bottom-color: rgba(244, 238, 228, 0.18);
 }
 
-.modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus,
-.modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus-visible {
-  border-bottom-color: var(--at-accent, #d9844e) !important;
-  box-shadow: inset 0 -1px 0 var(--at-accent, #d9844e) !important;
-  outline: none !important;
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus,
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus-visible {
+  border-bottom-color: var(--at-accent, #d9844e);
+  box-shadow: inset 0 -1px 0 var(--at-accent, #d9844e);
+  outline: none;
 }
 
 /* Calm Single-Row Property & Progressive-Disclosure Strip */
@@ -3466,34 +3651,37 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel {
-  width: auto !important;
   max-width: 180px;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 24px 0 11px !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(244, 238, 228, 0.12) !important;
-  background-color: rgba(244, 238, 228, 0.036) !important;
-  background-position: right 8px center !important;
-  background-size: 11px 11px !important;
-  color: rgba(244, 238, 228, 0.88) !important;
-  font-size: 12px !important;
   font-weight: 520;
-  line-height: 1 !important;
-  box-shadow: none !important;
   transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
 }
 
-.modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:hover {
-  background-color: rgba(244, 238, 228, 0.07) !important;
-  border-color: rgba(244, 238, 228, 0.22) !important;
-  color: #ffffff !important;
+:root .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel {
+  width: auto;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 24px 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background-color: rgba(244, 238, 228, 0.036);
+  background-position: right 8px center;
+  background-size: 11px 11px;
+  color: rgba(244, 238, 228, 0.88);
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: none;
 }
 
-.modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:focus {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent) !important;
-  background-color: rgba(244, 238, 228, 0.07) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
+:root .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:hover {
+  background-color: rgba(244, 238, 228, 0.07);
+  border-color: rgba(244, 238, 228, 0.22);
+  color: #ffffff;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:focus {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent);
+  background-color: rgba(244, 238, 228, 0.07);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-prop-sep {
@@ -3505,45 +3693,48 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill {
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 10px !important;
-  gap: 4.5px !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(244, 238, 228, 0.085) !important;
-  background: transparent !important;
-  color: rgba(244, 238, 228, 0.54) !important;
-  font-size: 11.5px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  box-shadow: none !important;
   cursor: pointer;
   transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill:hover {
-  background: rgba(244, 238, 228, 0.06) !important;
-  border-color: rgba(244, 238, 228, 0.18) !important;
-  color: #f4eee4 !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  gap: 4.5px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 228, 0.085);
+  background: transparent;
+  color: rgba(244, 238, 228, 0.54);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open {
-  background: rgba(244, 238, 228, 0.075) !important;
-  border-color: rgba(244, 238, 228, 0.22) !important;
-  color: #f6f2ea !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill:hover {
+  background: rgba(244, 238, 228, 0.06);
+  border-color: rgba(244, 238, 228, 0.18);
+  color: #f4eee4;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.has-val {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 20, 18, 0.9)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, transparent) !important;
-  color: #fad3ad !important;
-  font-weight: 560 !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open {
+  background: rgba(244, 238, 228, 0.075);
+  border-color: rgba(244, 238, 228, 0.22);
+  color: #f6f2ea;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open.has-val {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(28, 21, 18, 0.95)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent) !important;
-  color: #ffffff !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.has-val {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 20, 18, 0.9));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 40%, transparent);
+  color: #fad3ad;
+  font-weight: 560;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open.has-val {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, rgba(28, 21, 18, 0.95));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent);
+  color: #ffffff;
 }
 
 /* Flat Editorial Key-Value Sheet (zero card border, zero boxed inputs) */
@@ -3598,46 +3789,56 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
-  font-family: var(--at-sans) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  line-height: 1.4 !important;
-  color: rgba(244, 238, 228, 0.45) !important;
-  margin: 0 !important;
   cursor: pointer;
   user-select: none;
   transition: color 140ms ease;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-row:focus-within .at-qc-row-lbl {
-  color: var(--at-accent, #d9844e) !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
+  font-family: var(--at-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: rgba(244, 238, 228, 0.45);
+  margin: 0;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-row:focus-within .at-qc-row-lbl {
+  color: var(--at-accent, #d9844e);
 }
 
 .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
 .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
   width: 100%;
-  height: auto !important;
-  min-height: 24px !important;
-  padding: 2px 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-  font-family: var(--at-sans) !important;
-  font-size: 13.5px !important;
   font-weight: 430;
-  line-height: 1.48 !important;
-  color: #f4eee4 !important;
   box-sizing: border-box;
 }
 
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
+:root .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
+  height: auto;
+  min-height: 24px;
+  padding: 2px 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font-family: var(--at-sans);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #f4eee4;
+}
+
 .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
-  min-height: 64px !important;
   resize: vertical;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
+  min-height: 64px;
 }
 
 .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp::placeholder,
@@ -3645,13 +3846,13 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   color: rgba(244, 238, 228, 0.34);
 }
 
-.modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp:focus,
-.modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp:focus-visible,
-.modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta:focus,
-.modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta:focus-visible {
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp:focus,
+:root .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp:focus-visible,
+:root .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta:focus,
+:root .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta:focus-visible {
+  border: none;
+  box-shadow: none;
+  outline: none;
 }
 
 
@@ -3661,16 +3862,13 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   min-width: 0;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-tags-host .at-tag-input-wrap {
-  gap: 6px !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-tags-host .at-tag-input-wrap {
+  gap: 6px;
 }
 
 /* Compact Pinned Footer */
 .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
   flex-shrink: 0;
-  margin-top: 0 !important;
-  padding: 11px 20px !important;
-  border-top: 1px solid rgba(244, 238, 228, 0.075) !important;
   background: rgba(244, 238, 228, 0.014);
   display: flex;
   align-items: center;
@@ -3678,26 +3876,34 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   gap: 10px;
   box-sizing: border-box;
 }
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
+  margin-top: 0;
+  padding: 11px 20px;
+  border-top: 1px solid rgba(244, 238, 228, 0.075);
+}
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--at-sans) !important;
-  font-size: 12px !important;
-  font-weight: 480 !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  color: rgba(244, 238, 228, 0.58) !important;
-  margin: 0 !important;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
   transition: color 130ms ease;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle:hover {
-  color: rgba(244, 238, 228, 0.9) !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle {
+  font-family: var(--at-sans);
+  font-size: 12px;
+  font-weight: 480;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(244, 238, 228, 0.58);
+  margin: 0;
+}
+
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle:hover {
+  color: rgba(244, 238, 228, 0.9);
 }
 
 .modal.atelier-modal.at-qc-modal-shell .at-qc-foot-right {
@@ -3707,32 +3913,32 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   gap: 8px;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn {
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 13px !important;
-  border-radius: 999px !important;
-  font-size: 12px !important;
-  font-weight: 520 !important;
-  background: rgba(244, 238, 228, 0.04) !important;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  color: rgba(244, 238, 228, 0.78) !important;
-  box-shadow: none !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn {
+  height: 31px;
+  min-height: 31px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 520;
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  color: rgba(244, 238, 228, 0.78);
+  box-shadow: none;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn:hover {
-  background: rgba(244, 238, 228, 0.08) !important;
-  border-color: rgba(244, 238, 228, 0.2) !important;
-  color: #ffffff !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn:hover {
+  background: rgba(244, 238, 228, 0.08);
+  border-color: rgba(244, 238, 228, 0.2);
+  color: #ffffff;
 }
 
-.modal.atelier-modal.at-qc-modal-shell .at-qc-save-btn {
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 15px !important;
-  border-radius: 999px !important;
-  font-size: 12.2px !important;
-  font-weight: 600 !important;
+:root .modal.atelier-modal.at-qc-modal-shell .at-qc-save-btn {
+  height: 31px;
+  min-height: 31px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 12.2px;
+  font-weight: 600;
 }
 
 .modal.atelier-modal.at-qc-modal-shell :is(
@@ -3747,13 +3953,13 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 }
 
 /* Warm Parchment (.theme-light) Parity */
-.theme-light .modal.atelier-modal.at-qc-modal-shell {
-  background-color: #faf8f4 !important;
-  background-image: linear-gradient(180deg, #ffffff 0%, #faf7f1 100%) !important;
-  border: 1px solid rgba(34, 28, 22, 0.15) !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell {
+  background-color: #faf8f4;
+  background-image: linear-gradient(180deg, #ffffff 0%, #faf7f1 100%);
+  border: 1px solid rgba(34, 28, 22, 0.15);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 24px 64px -10px rgba(34, 28, 22, 0.2) !important;
+    0 24px 64px -10px rgba(34, 28, 22, 0.2);
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell > .modal-close-button {
@@ -3767,19 +3973,26 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-head,
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
-  border-color: rgba(34, 28, 22, 0.09) !important;
   background: rgba(34, 28, 22, 0.02);
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg {
-  background: transparent !important;
-  border: none !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-head,
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
+  border-color: rgba(34, 28, 22, 0.09);
+}
+
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg {
+  background: transparent;
+  border: none;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn {
   color: #6b6258;
-  background: transparent !important;
-  border: none !important;
+}
+
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn {
+  background: transparent;
+  border: none;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn:hover {
@@ -3788,73 +4001,76 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn.active {
   color: #1c1917;
-  background: transparent !important;
-  border: none !important;
+}
+
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn.active {
+  background: transparent;
+  border: none;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-stage-badge {
   color: #9f4f1f;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp {
-  background-color: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(34, 28, 22, 0.11) !important;
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(34, 28, 22, 0.11);
+  color: #1c1917;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp::placeholder {
   color: #9b9186;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus {
-  border-bottom-color: var(--at-accent, #b8622c) !important;
-  box-shadow: inset 0 -1px 0 var(--at-accent, #b8622c) !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp:focus {
+  border-bottom-color: var(--at-accent, #b8622c);
+  box-shadow: inset 0 -1px 0 var(--at-accent, #b8622c);
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel {
-  background-color: rgba(34, 28, 22, 0.03) !important;
-  border-color: rgba(34, 28, 22, 0.14) !important;
-  color: #26211c !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel {
+  background-color: rgba(34, 28, 22, 0.03);
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #26211c;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:hover {
-  background-color: rgba(34, 28, 22, 0.065) !important;
-  border-color: rgba(34, 28, 22, 0.24) !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel:hover {
+  background-color: rgba(34, 28, 22, 0.065);
+  border-color: rgba(34, 28, 22, 0.24);
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-prop-sep {
   background: rgba(34, 28, 22, 0.13);
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill {
-  border-color: rgba(34, 28, 22, 0.12) !important;
-  background: transparent !important;
-  color: #5b524a !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill {
+  border-color: rgba(34, 28, 22, 0.12);
+  background: transparent;
+  color: #5b524a;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill:hover {
-  background: rgba(34, 28, 22, 0.06) !important;
-  border-color: rgba(34, 28, 22, 0.22) !important;
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill:hover {
+  background: rgba(34, 28, 22, 0.06);
+  border-color: rgba(34, 28, 22, 0.22);
+  color: #1c1917;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open {
-  background: rgba(34, 28, 22, 0.07) !important;
-  border-color: rgba(34, 28, 22, 0.24) !important;
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open {
+  background: rgba(34, 28, 22, 0.07);
+  border-color: rgba(34, 28, 22, 0.24);
+  color: #1c1917;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.has-val {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 40%, transparent) !important;
-  color: #8f461a !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.has-val {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 40%, transparent);
+  color: #8f461a;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open.has-val {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 19%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 62%, transparent) !important;
-  color: #6b2f0e !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill.is-open.has-val {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 19%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 62%, transparent);
+  color: #6b2f0e;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-sheet {
@@ -3873,19 +4089,19 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   border-bottom-color: color-mix(in srgb, var(--at-accent, #b8622c) 65%, transparent);
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
-  color: #6b6258 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
+  color: #6b6258;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-row:focus-within .at-qc-row-lbl {
-  color: var(--at-accent, #b8622c) !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-row:focus-within .at-qc-row-lbl {
+  color: var(--at-accent, #b8622c);
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
-.theme-light .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
-  background-color: transparent !important;
-  border: none !important;
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
+  background-color: transparent;
+  border: none;
+  color: #1c1917;
 }
 
 .theme-light .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp::placeholder,
@@ -3895,43 +4111,43 @@ dialog.at-content-inspector-drawer .at-ci-foot {
 
 
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-tag-preview-pill {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent) !important;
-  color: #7c3c16 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-tag-preview-pill {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent);
+  color: #7c3c16;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-tag-preview-hint {
-  color: #9f4f1f !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-tag-preview-hint {
+  color: #9f4f1f;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle {
-  color: #5b524a !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle {
+  color: #5b524a;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle:hover {
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-open-toggle:hover {
+  color: #1c1917;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.14) !important;
-  color: #26211c !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.14);
+  color: #26211c;
 }
 
-.theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn:hover {
-  background: #f3ede4 !important;
-  border-color: rgba(34, 28, 22, 0.24) !important;
-  color: #1c1917 !important;
+:root .theme-light .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn:hover {
+  background: #f3ede4;
+  border-color: rgba(34, 28, 22, 0.24);
+  color: #1c1917;
 }
 
 /* Mobile 390x844 & Coarse-Pointer Ergonomics */
 @media (max-width: 640px) {
-  .modal.atelier-modal.at-qc-modal-shell {
-    width: min(544px, 95vw) !important;
-    max-width: 95vw !important;
-    max-height: 88dvh !important;
-    border-radius: 15px !important;
+  :root .modal.atelier-modal.at-qc-modal-shell {
+    width: min(544px, 95vw);
+    max-width: 95vw;
+    max-height: 88dvh;
+    border-radius: 15px;
   }
 
   .modal.atelier-modal.at-qc-modal-shell .at-qc-head {
@@ -3948,9 +4164,12 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   }
 
   .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
-    padding: 10px 15px max(12px, env(safe-area-inset-bottom)) !important;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-foot {
+    padding: 10px 15px max(12px, env(safe-area-inset-bottom));
   }
 }
 
@@ -3972,8 +4191,11 @@ dialog.at-content-inspector-drawer .at-ci-foot {
   .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
     grid-column: 1;
     grid-row: 1;
-    font-size: 11px !important;
-    padding-top: 0 !important;
+  }
+
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
+    font-size: 11px;
+    padding-top: 0;
   }
 
 
@@ -3989,32 +4211,32 @@ dialog.at-content-inspector-drawer .at-ci-foot {
     padding-right: 54px;
   }
 
-  .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp,
-  .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
-  .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
-    font-size: max(16px, 1em) !important;
+  :root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp,
+  :root .modal.atelier-modal.at-qc-modal-shell input.at-qc-row-inp,
+  :root .modal.atelier-modal.at-qc-modal-shell textarea.at-qc-row-ta {
+    font-size: max(16px, 1em);
   }
 
-  .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-save-btn {
-    min-block-size: 38px !important;
-    height: auto !important;
+  :root .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-cancel-btn,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-save-btn {
+    min-block-size: 38px;
+    height: auto;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-sheet:not([hidden]) .at-qc-brief-row,
-  .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn,
-  .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp,
-  .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-row,
-  .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
-    animation: none !important;
-    transition: none !important;
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-sheet:not([hidden]) .at-qc-brief-row,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-capture-seg-btn,
+  :root .modal.atelier-modal.at-qc-modal-shell input.at-qc-title-inp,
+  :root .modal.atelier-modal.at-qc-modal-shell select.at-qc-chip-sel,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-add-pill,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-row,
+  :root .modal.atelier-modal.at-qc-modal-shell .at-qc-row-lbl {
+    animation: none;
+    transition: none;
   }
 }
 
@@ -4107,25 +4329,25 @@ dialog.at-content-inspector-drawer .at-ci-foot {
     transition: none;
     transform: none;
   }
-  .atelier-studio-root .at-content-stage .at-story-card,
-  .atelier-studio-root .at-content-stage .at-story-card::before,
-  .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
-  .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn,
-  .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn,
-  .atelier-studio-root .at-content-stage .at-board-col,
-  .atelier-studio-root .at-content-stage .at-board-item,
-  .atelier-studio-root .at-content-stage .at-triage-row,
-  .atelier-studio-root button.at-milanote-tpl-card,
-  .atelier-studio-root button.at-milanote-tpl-card::before,
-  dialog.at-content-inspector-drawer button.at-milanote-tpl-card,
-  dialog.at-content-inspector-drawer button.at-milanote-tpl-card::before,
-  .atelier-studio-root .at-profile-view button.at-prof-kpi-card,
-  .atelier-studio-root .at-profile-view button.at-prof-kpi-card::before,
-  .atelier-studio-root .at-profile-view .at-prof-card,
-  .atelier-studio-root .at-profile-view .at-prof-book-frame,
-  .atelier-studio-root .at-profile-view .at-prof-chart-svg .at-prof-svg-bar-grp {
-    transition: none !important;
-    transform: none !important;
-    animation: none !important;
+  :root .atelier-studio-root .at-content-stage .at-story-card,
+  :root .atelier-studio-root .at-content-stage .at-story-card::before,
+  :root .atelier-studio-root .at-content-stage .at-story-thumb .at-card-edit-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-thumb .at-pin-thumb-btn,
+  :root .atelier-studio-root .at-content-stage .at-story-foot .at-card-tp-btn,
+  :root .atelier-studio-root .at-content-stage .at-board-col,
+  :root .atelier-studio-root .at-content-stage .at-board-item,
+  :root .atelier-studio-root .at-content-stage .at-triage-row,
+  :root .atelier-studio-root button.at-milanote-tpl-card,
+  :root .atelier-studio-root button.at-milanote-tpl-card::before,
+  :root dialog.at-content-inspector-drawer button.at-milanote-tpl-card,
+  :root dialog.at-content-inspector-drawer button.at-milanote-tpl-card::before,
+  :root .atelier-studio-root .at-profile-view button.at-prof-kpi-card,
+  :root .atelier-studio-root .at-profile-view button.at-prof-kpi-card::before,
+  :root .atelier-studio-root .at-profile-view .at-prof-card,
+  :root .atelier-studio-root .at-profile-view .at-prof-book-frame,
+  :root .atelier-studio-root .at-profile-view .at-prof-chart-svg .at-prof-svg-bar-grp {
+    transition: none;
+    transform: none;
+    animation: none;
   }
 }

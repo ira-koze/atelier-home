@@ -4,7 +4,7 @@ dialog.at-lib-dialog .at-add-book-tabs .at-seg-btn { min-width:0; padding-inline
   dialog.at-lib-dialog .at-add-book-tabs .at-seg-btn svg { display:none; }
   dialog.at-lib-dialog .at-add-book-tabs .at-seg-btn { font-size:12px; gap:0; }
 }
-.al-add [hidden] { display:none !important; }
+:root .al-add [hidden] { display:none; }
 .al-add .al-review { display:grid; gap:14px; min-width:0; }
 .al-add .al-review ol { max-height:28vh; overflow:auto; margin:0; padding-left:28px; overflow-wrap:anywhere; }
 .al-add .al-review li { padding:4px; }
@@ -21,7 +21,7 @@ button.al-shelf-strip:not([hidden]) {
   background:var(--background-secondary); color:var(--text-normal); box-shadow:none;
   cursor:pointer; white-space:normal;
 }
-button.al-shelf-strip[hidden], .at-listen [hidden] { display:none !important; }
+:root button.al-shelf-strip[hidden], :root .at-listen [hidden] { display:none; }
 button.al-shelf-strip:not([hidden]):hover {
   background:var(--background-modifier-hover); border-color:var(--interactive-accent);
 }
@@ -133,7 +133,7 @@ dialog.at-listen::backdrop { background: #14111666; backdrop-filter: blur(5px); 
   backdrop-filter: blur(14px);
   font-family: var(--font-interface, Inter, system-ui, sans-serif);
 }
-.at-reader-audio-pill[hidden] { display: none !important; }
+:root .at-reader-audio-pill[hidden] { display: none; }
 .at-reader-audio-pill.is-stacked { bottom: 98px; }
 .at-rap-wave {
   display: inline-flex;

@@ -2,7 +2,7 @@
    APERTURE-INSPIRED OPTICAL COVER STUDIO (29l-optical-covers.css)
    Film Halation warm bloom · Specular hairline rim · 4 Aspect Frames.
    Optical Loupe magnifier lives natively in the standalone Aperture plugin.
-   Unlayered · ZERO :has() · ZERO !important.
+   Unlayered · ZERO :has() · no priority flags.
    ========================================================================== */
 
 /* ---------- 1. BASE OPTICAL FRAME & PROCEDURAL SVG FALLBACK ---------- */

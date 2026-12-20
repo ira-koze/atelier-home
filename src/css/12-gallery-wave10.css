@@ -102,13 +102,16 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  box-shadow: none !important;
   color: var(--at-muted);
   font-size: 12.5px;
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+:root .at-gal-board-note-btn {
+  box-shadow: none;
 }
 
 .at-gal-board-note-btn:hover,
@@ -161,7 +164,6 @@
   display: inline-block;
   width: 100%;
   margin: 0 0 14px;
-  break-inside: avoid;
   border-radius: 14px;
   overflow: hidden;
   background: var(--at-surface);
@@ -220,7 +222,6 @@
   background: rgba(11, 11, 15, 0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: none !important;
   color: transparent;
   cursor: pointer;
   opacity: 0;
@@ -231,6 +232,9 @@
     background 140ms ease,
     border-color 140ms ease,
     color 140ms ease;
+}
+:root .at-gal-select-check {
+  box-shadow: none;
 }
 
 .at-masonry-card:hover .at-gal-select-check,
@@ -250,7 +254,10 @@
   background: var(--at-accent);
   border-color: var(--at-accent);
   color: #14110e;
-  box-shadow: 0 3px 10px rgba(217, 132, 78, 0.42) !important;
+}
+
+:root .at-gal-select-check.is-selected {
+  box-shadow: 0 3px 10px rgba(217, 132, 78, 0.42);
 }
 
 /* Shift motion badge cleanly right when top-left checkbox is shown so they never overlap */
@@ -275,12 +282,14 @@
 button.at-gal-card-tag {
   appearance: none;
   border: none;
-  box-shadow: none !important;
   height: auto;
   box-sizing: border-box;
   cursor: pointer;
   line-height: 1.35;
   transition: background 140ms ease, color 140ms ease;
+}
+:root button.at-gal-card-tag {
+  box-shadow: none;
 }
 
 button.at-gal-card-tag:hover {
@@ -310,7 +319,6 @@ button.at-gal-card-tag:hover {
   background: rgba(12, 12, 16, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
   color: #f4eee4;
   cursor: pointer;
   opacity: 0;
@@ -320,6 +328,9 @@ button.at-gal-card-tag:hover {
     transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 140ms ease,
     background 140ms ease;
+}
+:root .at-gal-vid-play-btn {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
 }
 
 .at-gal-vid-play-btn.is-playing {
@@ -441,13 +452,16 @@ button.at-gal-card-tag:hover {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--at-accent) 36%, transparent);
   background: color-mix(in srgb, var(--at-accent) 14%, transparent);
-  box-shadow: none !important;
   color: #f6cfa9;
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+:root .at-gal-batch-tag-rm {
+  box-shadow: none;
 }
 
 .at-gal-batch-tag-rm:hover {
@@ -631,8 +645,8 @@ button.at-gal-card-tag:hover {
   .at-masonry-grid.cols-3,
   .at-masonry-grid.cols-4,
   .at-masonry-grid.cols-5 {
-    column-count: 2;
-    column-gap: 10px;
+    --at-gallery-columns: 2;
+    gap: 0 10px;
   }
 
   .at-masonry-card {
@@ -684,7 +698,7 @@ button.at-gal-card-tag:hover {
   .at-masonry-grid.cols-3,
   .at-masonry-grid.cols-4,
   .at-masonry-grid.cols-5 {
-    column-count: 1;
+    --at-gallery-columns: 1;
   }
 }
 
@@ -719,14 +733,14 @@ button.at-gal-card-tag:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-gal-batch-bar,
-  .at-gal-select-check,
-  .at-gal-vid-play-btn,
-  .at-gal-board-note-btn,
-  .at-gal-board-note-ico,
-  .at-gal-batch-tag-rm,
-  .at-masonry-card:not(.kind-audio) .at-masonry-badge {
-    animation: none !important;
-    transition: none !important;
+  :root .at-gal-batch-bar,
+  :root .at-gal-select-check,
+  :root .at-gal-vid-play-btn,
+  :root .at-gal-board-note-btn,
+  :root .at-gal-board-note-ico,
+  :root .at-gal-batch-tag-rm,
+  :root .at-masonry-card:not(.kind-audio) .at-masonry-badge {
+    animation: none;
+    transition: none;
   }
 }

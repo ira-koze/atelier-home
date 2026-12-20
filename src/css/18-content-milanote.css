@@ -282,43 +282,51 @@ dialog.at-content-inspector-drawer .at-milanote-script-sel {
   font-size: 11px;
   font-weight: 560;
   line-height: 1.1;
-  background: rgba(217, 132, 78, 0.1) !important;
-  border: 1px solid rgba(217, 132, 78, 0.32) !important;
-  color: #f3c499 !important;
   transition: opacity 150ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
+:root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
+  background: rgba(217, 132, 78, 0.1);
+  border: 1px solid rgba(217, 132, 78, 0.32);
+  color: #f3c499;
+}
 
-.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
-  background: rgba(217, 132, 78, 0.2) !important;
-  border-color: rgba(217, 132, 78, 0.6) !important;
-  color: #ffe8d1 !important;
+:root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
+  background: rgba(217, 132, 78, 0.2);
+  border-color: rgba(217, 132, 78, 0.6);
+  color: #ffe8d1;
 }
 
 .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
-  background: rgba(244, 238, 228, 0.085) !important;
-  border: 1px solid rgba(244, 238, 228, 0.22) !important;
-  color: rgba(244, 238, 228, 0.88) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, rgba(28, 24, 24, 0.92)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent) !important;
-  color: #ffe4c6 !important;
+:root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
+  background: rgba(244, 238, 228, 0.085);
+  border: 1px solid rgba(244, 238, 228, 0.22);
+  color: rgba(244, 238, 228, 0.88);
+}
+
+:root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, rgba(28, 24, 24, 0.92));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 62%, transparent);
+  color: #ffe4c6;
 }
 
 .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
   height: auto;
   box-sizing: border-box;
-  background: rgba(244, 238, 228, 0.075) !important;
-  border: 1px solid rgba(244, 238, 228, 0.18) !important;
-  color: rgba(244, 238, 228, 0.84) !important;
 }
 
-.atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent) !important;
-  color: #ffe4c6 !important;
+:root .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
+  background: rgba(244, 238, 228, 0.075);
+  border: 1px solid rgba(244, 238, 228, 0.18);
+  color: rgba(244, 238, 228, 0.84);
+}
+
+:root .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
+  color: #ffe4c6;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -597,8 +605,6 @@ dialog.at-content-inspector-drawer button.at-ci-stage-pill {
   padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid rgba(244, 238, 228, 0.14);
-  background: rgba(244, 238, 228, 0.035) !important;
-  box-shadow: none !important;
   color: #c2bbb1;
   font-size: 11.5px;
   font-weight: 500;
@@ -608,22 +614,33 @@ dialog.at-content-inspector-drawer button.at-ci-stage-pill {
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
+:root dialog.at-content-inspector-drawer button.at-ci-stage-pill {
+  background: rgba(244, 238, 228, 0.035);
+  box-shadow: none;
+}
+
 dialog.at-content-inspector-drawer button.at-ci-stage-pill:hover {
   color: #ffffff;
   border-color: rgba(244, 238, 228, 0.28);
 }
 
 dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
   color: #fad3ad;
   font-weight: 600;
 }
 
+:root dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+}
+
 dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
-  background: rgba(111, 168, 132, 0.22) !important;
   border-color: rgba(111, 168, 132, 0.56);
   color: #b7e5c7;
+}
+
+:root dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
+  background: rgba(111, 168, 132, 0.22);
 }
 
 /* Date Control Container inside Drawer */
@@ -701,17 +718,19 @@ dialog.at-content-inspector-drawer .at-ci-shot-text {
 
 /* Strictly bounded 16x16 checkboxes (Pass 1 chkMetrics invariant: w <= 26px) */
 dialog.at-content-inspector-drawer input[type="checkbox"] {
-  width: 16px !important;
-  height: 16px !important;
   min-width: 16px;
   max-width: 16px;
   min-height: 16px;
   max-height: 16px;
-  margin: 1px 0 0 0 !important;
-  padding: 0 !important;
   accent-color: var(--at-accent, #d9844e);
   flex-shrink: 0;
   cursor: pointer;
+}
+:root dialog.at-content-inspector-drawer input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0 0;
+  padding: 0;
 }
 
 dialog.at-content-inspector-drawer .at-ci-shot-add-row {
@@ -873,15 +892,19 @@ dialog.at-content-inspector-drawer .at-sec-link {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: rgba(244, 238, 228, 0.06) !important;
-  border: 1px solid rgba(244, 238, 228, 0.14) !important;
-  color: #e8e2d8 !important;
   border-radius: 9px;
   box-shadow: none;
   box-sizing: border-box;
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
+}
+:root dialog.at-content-inspector-drawer .at-action-btn,
+:root dialog.at-content-inspector-drawer .at-mini-btn,
+:root dialog.at-content-inspector-drawer .at-sec-link {
+  background: rgba(244, 238, 228, 0.06);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  color: #e8e2d8;
 }
 
 dialog.at-content-inspector-drawer .at-action-btn {
@@ -901,30 +924,30 @@ dialog.at-content-inspector-drawer .at-mini-btn {
 }
 
 dialog.at-content-inspector-drawer .at-sec-link {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #c9c2b8 !important;
   height: auto;
   padding: 3px 6px;
   font-size: 11.5px;
 }
 
-dialog.at-content-inspector-drawer .at-action-btn:hover,
-dialog.at-content-inspector-drawer .at-mini-btn:hover {
-  background: rgba(244, 238, 228, 0.11) !important;
-  border-color: rgba(244, 238, 228, 0.24) !important;
-  color: #ffffff !important;
+:root dialog.at-content-inspector-drawer .at-sec-link {
+  background: transparent;
+  border-color: transparent;
+  color: #c9c2b8;
 }
 
-dialog.at-content-inspector-drawer .at-sec-link:hover {
-  color: #ffffff !important;
+:root dialog.at-content-inspector-drawer .at-action-btn:hover,
+:root dialog.at-content-inspector-drawer .at-mini-btn:hover {
+  background: rgba(244, 238, 228, 0.11);
+  border-color: rgba(244, 238, 228, 0.24);
+  color: #ffffff;
+}
+
+:root dialog.at-content-inspector-drawer .at-sec-link:hover {
+  color: #ffffff;
 }
 
 dialog.at-content-inspector-drawer .at-action-btn.accent,
 dialog.at-content-inspector-drawer button.mod-cta {
-  background: var(--at-accent, #d9844e) !important;
-  border: 1px solid var(--at-accent, #d9844e) !important;
-  color: #14110e !important;
   font-weight: 600;
   height: auto;
   min-height: 31px;
@@ -934,15 +957,22 @@ dialog.at-content-inspector-drawer button.mod-cta {
   cursor: pointer;
 }
 
-dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
-  background: rgba(214, 90, 90, 0.12) !important;
-  border-color: rgba(214, 90, 90, 0.36) !important;
-  color: #f0a4a4 !important;
+:root dialog.at-content-inspector-drawer .at-action-btn.accent,
+:root dialog.at-content-inspector-drawer button.mod-cta {
+  background: var(--at-accent, #d9844e);
+  border: 1px solid var(--at-accent, #d9844e);
+  color: #14110e;
 }
 
-dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger:hover {
-  background: rgba(214, 90, 90, 0.22) !important;
-  color: #ffffff !important;
+:root dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
+  background: rgba(214, 90, 90, 0.12);
+  border-color: rgba(214, 90, 90, 0.36);
+  color: #f0a4a4;
+}
+
+:root dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger:hover {
+  background: rgba(214, 90, 90, 0.22);
+  color: #ffffff;
 }
 
 dialog.at-content-inspector-drawer .at-ci-foot {
@@ -1093,22 +1123,22 @@ dialog.at-content-inspector-drawer :is(button, input, select, textarea, summary)
   color: #463e37;
 }
 
-.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.16) !important;
-  color: #463e37 !important;
+:root .theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.16);
+  color: #463e37;
 }
 
-.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.45) !important;
-  color: #8f461a !important;
+:root .theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.active {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.45);
+  color: #8f461a;
 }
 
-.theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
-  background: rgba(66, 133, 91, 0.14) !important;
-  border-color: rgba(66, 133, 91, 0.42) !important;
-  color: #245e39 !important;
+:root .theme-light dialog.at-content-inspector-drawer button.at-ci-stage-pill.stage-published.active {
+  background: rgba(66, 133, 91, 0.14);
+  border-color: rgba(66, 133, 91, 0.42);
+  color: #245e39;
 }
 
 .theme-light dialog.at-content-inspector-drawer .at-ci-shot-count {
@@ -1157,65 +1187,68 @@ dialog.at-content-inspector-drawer :is(button, input, select, textarea, summary)
   border-bottom-color: rgba(34, 28, 22, 0.1);
 }
 
-.theme-light dialog.at-content-inspector-drawer .at-action-btn,
-.theme-light dialog.at-content-inspector-drawer .at-mini-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.16) !important;
-  color: #292524 !important;
+:root .theme-light dialog.at-content-inspector-drawer .at-action-btn,
+:root .theme-light dialog.at-content-inspector-drawer .at-mini-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.16);
+  color: #292524;
 }
 
-.theme-light dialog.at-content-inspector-drawer .at-action-btn:hover,
-.theme-light dialog.at-content-inspector-drawer .at-mini-btn:hover {
-  background: #f5f1ea !important;
-  border-color: rgba(34, 28, 22, 0.26) !important;
-  color: #1c1917 !important;
+:root .theme-light dialog.at-content-inspector-drawer .at-action-btn:hover,
+:root .theme-light dialog.at-content-inspector-drawer .at-mini-btn:hover {
+  background: #f5f1ea;
+  border-color: rgba(34, 28, 22, 0.26);
+  color: #1c1917;
 }
 
-.theme-light dialog.at-content-inspector-drawer .at-sec-link {
-  color: #5f574f !important;
+:root .theme-light dialog.at-content-inspector-drawer .at-sec-link {
+  color: #5f574f;
 }
 
-.theme-light dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
-  background: rgba(186, 56, 56, 0.09) !important;
-  border-color: rgba(186, 56, 56, 0.32) !important;
-  color: #8f2424 !important;
+:root .theme-light dialog.at-content-inspector-drawer .at-action-btn.at-btn-danger {
+  background: rgba(186, 56, 56, 0.09);
+  border-color: rgba(186, 56, 56, 0.32);
+  color: #8f2424;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
-  background: rgba(184, 98, 44, 0.09) !important;
-  border-color: rgba(184, 98, 44, 0.34) !important;
-  color: #8c4318 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link {
+  background: rgba(184, 98, 44, 0.09);
+  border-color: rgba(184, 98, 44, 0.34);
+  color: #8c4318;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
-  background: rgba(184, 98, 44, 0.17) !important;
-  border-color: rgba(184, 98, 44, 0.56) !important;
-  color: #6b310e !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link:hover {
+  background: rgba(184, 98, 44, 0.17);
+  border-color: rgba(184, 98, 44, 0.56);
+  color: #6b310e;
 }
 
 .theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
-  background: #f9f5ee !important;
-  border-color: rgba(34, 28, 22, 0.22) !important;
-  color: #362f29 !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.5) !important;
-  color: #873f15 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn {
+  background: #f9f5ee;
+  border-color: rgba(34, 28, 22, 0.22);
+  color: #362f29;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
-  background: #f9f5ee !important;
-  border-color: rgba(34, 28, 22, 0.2) !important;
-  color: #3d352e !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-card-tp-btn:hover {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.5);
+  color: #873f15;
 }
 
-.theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.48) !important;
-  color: #873f15 !important;
+:root .theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot {
+  background: #f9f5ee;
+  border-color: rgba(34, 28, 22, 0.2);
+  color: #3d352e;
+}
+
+:root .theme-light .atelier-studio-root .at-content-stage .at-board-item .at-board-card-foot button.at-board-tp-foot:hover {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.48);
+  color: #873f15;
 }
 
 /* ---------- 6. SPLIT-PANE 960x840 & MOBILE 390x844 ZERO-OVERFLOW PARITY ---------- */
@@ -1329,21 +1362,21 @@ dialog.at-content-inspector-drawer :is(button, input, select, textarea, summary)
 
 /* ---------- 8. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-milanote-creator-strip,
-  .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link,
-  dialog.at-content-inspector-drawer,
-  dialog.at-content-inspector-drawer.modal,
-  dialog.at-content-inspector-drawer.modal.atelier-modal {
-    animation: none !important;
+  :root .atelier-studio-root .at-milanote-creator-strip,
+  :root .atelier-studio-root .at-content-stage .at-story-card .at-story-foot button.at-story-foot-link,
+  :root dialog.at-content-inspector-drawer,
+  :root dialog.at-content-inspector-drawer.modal,
+  :root dialog.at-content-inspector-drawer.modal.atelier-modal {
+    animation: none;
   }
 
-  .atelier-studio-root button.at-milanote-tpl-card,
-  dialog.at-content-inspector-drawer button.at-milanote-tpl-card,
-  dialog.at-content-inspector-drawer button.at-ci-stage-pill,
-  dialog.at-content-inspector-drawer .at-ci-details-caret,
-  .at-card-shot-fill,
-  dialog.at-content-inspector-drawer .at-ci-shot-fill {
-    transition: none !important;
+  :root .atelier-studio-root button.at-milanote-tpl-card,
+  :root dialog.at-content-inspector-drawer button.at-milanote-tpl-card,
+  :root dialog.at-content-inspector-drawer button.at-ci-stage-pill,
+  :root dialog.at-content-inspector-drawer .at-ci-details-caret,
+  :root .at-card-shot-fill,
+  :root dialog.at-content-inspector-drawer .at-ci-shot-fill {
+    transition: none;
   }
 }
 
@@ -1648,10 +1681,10 @@ dialog.at-content-inspector-drawer :is(button, input, select, textarea, summary)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-content-ledger .at-ledger-row,
-  .atelier-studio-root button.at-ledger-board-btn,
-  .atelier-studio-root .at-ledger-acts,
-  .atelier-studio-root button.at-ledger-act {
-    transition: none !important;
+  :root .atelier-studio-root .at-content-ledger .at-ledger-row,
+  :root .atelier-studio-root button.at-ledger-board-btn,
+  :root .atelier-studio-root .at-ledger-acts,
+  :root .atelier-studio-root button.at-ledger-act {
+    transition: none;
   }
 }

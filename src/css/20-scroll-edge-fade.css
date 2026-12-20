@@ -155,9 +155,9 @@
 }
 
 /* Tracks inside a stationary mask never carry a mask themselves (prevents Blink eviction) */
-.at-rail-shell [data-at-rail-track] {
-  mask-image: none !important;
-  -webkit-mask-image: none !important;
+:root .at-rail-shell [data-at-rail-track] {
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
 /* Keep keyboard-focused items clear of feathered edges */
@@ -269,12 +269,12 @@
 }
 
 /* Zero phantom fade when content fits or when a fixed popover is open inside */
-.at-rail-shell[data-fade-overflow="false"] > .at-rail-mask,
-.at-rail-shell[data-fade-paused="true"] > .at-rail-mask,
-[data-at-fade-direct="true"][data-fade-overflow="false"],
-[data-at-fade-direct="true"][data-fade-paused="true"] {
-  mask-image: none !important;
-  -webkit-mask-image: none !important;
+:root .at-rail-shell[data-fade-overflow="false"] > .at-rail-mask,
+:root .at-rail-shell[data-fade-paused="true"] > .at-rail-mask,
+:root [data-at-fade-direct="true"][data-fade-overflow="false"],
+:root [data-at-fade-direct="true"][data-fade-paused="true"] {
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
 /* ---------- 4. TOPBAR NAV CAPSULE SHELL (.at-tabs-shell) ---------- */
@@ -572,8 +572,10 @@
 
 /* Native Obsidian Markdown Note Pages (.view-content.at-note-leaf) top/bottom dissolves */
 .view-content.at-note-leaf {
-  background-color: #0e0e12 !important;
   position: relative;
+}
+:root .view-content.at-note-leaf {
+  background-color: #0e0e12;
 }
 
 .view-content.at-note-leaf > .at-note-scroll-blur {
@@ -694,7 +696,6 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
   }
 
   .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
-    width: auto !important;
     min-width: 0;
     flex: 0 0 auto;
     white-space: nowrap;
@@ -702,11 +703,15 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     padding: 6px 11px;
   }
 
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
-    display: none !important;
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
+    width: auto;
+  }
+
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
+    display: none;
   }
 
   .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
@@ -764,7 +769,6 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
   }
 
   .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
-    width: auto !important;
     min-width: 0;
     flex: 0 0 auto;
     white-space: nowrap;
@@ -772,11 +776,15 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
     padding: 6px 11px;
   }
 
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
-  .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
-    display: none !important;
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-nav {
+    width: auto;
+  }
+
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-section,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-head-row,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-homelab-side-kicker,
+  :root .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-taskfeed-sep {
+    display: none;
   }
 
   .atelier-studio-root .at-taskfeed-sidebar.at-sidebar-shell .at-side-footer {
@@ -841,11 +849,11 @@ body.theme-light .view-content.at-note-leaf > .at-note-scroll-blur.is-bottom {
 
 /* ---------- 9. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .at-rail-shell > .at-rail-mask,
-  [data-at-fade-direct="true"],
-  .atelier-studio-root .at-top-scroll-blur,
-  .atelier-studio-root .at-bottom-scroll-blur,
-  .view-content.at-note-leaf > .at-note-scroll-blur {
-    transition-duration: 0ms !important;
+  :root .at-rail-shell > .at-rail-mask,
+  :root [data-at-fade-direct="true"],
+  :root .atelier-studio-root .at-top-scroll-blur,
+  :root .atelier-studio-root .at-bottom-scroll-blur,
+  :root .view-content.at-note-leaf > .at-note-scroll-blur {
+    transition-duration: 0ms;
   }
 }

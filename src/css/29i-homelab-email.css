@@ -220,7 +220,7 @@
 .atelier-studio-root .at-hl-latency-chip,
 .atelier-modal.at-hl-conn-modal .at-hl-latency-chip {
   font-size: 10.6px;
-  font-family: var(--at-mono, ui-monospace, monospace);
+  font-family: var(--at-mono, monospace);
   font-variant-numeric: tabular-nums;
   color: var(--at-muted, rgba(244, 238, 228, 0.56));
   padding: 2px 6px;
@@ -431,12 +431,7 @@
 
 .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
   appearance: none;
-  box-shadow: none !important;
-  height: auto !important;
-  padding: 9px 11px !important;
   border-radius: 11px;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
   color: var(--at-ink, #f4f0e8);
   display: flex;
   align-items: center;
@@ -446,9 +441,17 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card:hover {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, rgba(244, 238, 228, 0.04)) !important;
+:root .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
+  box-shadow: none;
+  height: auto;
+  padding: 9px 11px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.035);
+}
+
+:root .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 12%, rgba(244, 238, 228, 0.04));
 }
 
 .atelier-modal.at-hl-conn-modal .at-hl-conn-pick-copy {
@@ -467,7 +470,7 @@
 
 .atelier-modal.at-hl-conn-modal .at-hl-conn-pick-port {
   font-size: 10.4px;
-  font-family: var(--at-mono, ui-monospace, monospace);
+  font-family: var(--at-mono, monospace);
   color: var(--at-muted, rgba(244, 238, 228, 0.48));
 }
 
@@ -518,16 +521,19 @@
 .atelier-modal.at-hl-conn-modal button.at-hl-conn-reveal {
   position: absolute;
   right: 5px;
-  width: 26px !important;
-  height: 26px !important;
-  min-height: 26px !important;
-  padding: 0 !important;
   border-radius: 7px;
-  border: none !important;
-  background: transparent !important;
   color: var(--at-muted, rgba(244, 238, 228, 0.56));
   cursor: pointer;
-  box-shadow: none !important;
+}
+
+:root .atelier-modal.at-hl-conn-modal button.at-hl-conn-reveal {
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-modal.at-hl-conn-modal .at-hl-conn-toggles {
@@ -662,13 +668,16 @@
   max-width: 100%;
   height: 31px;
   min-height: 31px;
-  padding: 0 11px 0 30px !important;
   border-radius: 999px;
   border: 1px solid rgba(244, 238, 228, 0.11);
   background: rgba(244, 238, 228, 0.04);
   color: var(--at-ink, #f4f0e8);
   font-size: 12.2px;
   box-sizing: border-box;
+}
+
+:root .atelier-studio-root input.at-email-search {
+  padding: 0 11px 0 30px;
 }
 
 .atelier-studio-root .at-email-filters {
@@ -680,14 +689,7 @@
 
 .atelier-studio-root button.at-email-filter-pill {
   appearance: none;
-  box-shadow: none !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 11px !important;
   border-radius: 999px;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.03) !important;
-  color: rgba(244, 238, 228, 0.66) !important;
   font-size: 12px;
   font-weight: 520;
   display: inline-flex;
@@ -697,15 +699,25 @@
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.atelier-studio-root button.at-email-filter-pill:hover {
-  color: var(--at-ink, #f4f0e8) !important;
-  border-color: rgba(244, 238, 228, 0.2) !important;
+:root .atelier-studio-root button.at-email-filter-pill {
+  box-shadow: none;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.03);
+  color: rgba(244, 238, 228, 0.66);
 }
 
-.atelier-studio-root button.at-email-filter-pill.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
-  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec) !important;
+:root .atelier-studio-root button.at-email-filter-pill:hover {
+  color: var(--at-ink, #f4f0e8);
+  border-color: rgba(244, 238, 228, 0.2);
+}
+
+:root .atelier-studio-root button.at-email-filter-pill.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec);
 }
 
 .atelier-studio-root .at-email-filter-cnt {
@@ -753,23 +765,29 @@
 
 .atelier-studio-root button.at-email-guide-tab {
   appearance: none;
-  box-shadow: none !important;
-  height: 27px !important;
-  min-height: 27px !important;
-  padding: 0 11px !important;
   border-radius: 999px;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.03) !important;
-  color: rgba(244, 238, 228, 0.66) !important;
   font-size: 11.6px;
   cursor: pointer;
 }
 
+:root .atelier-studio-root button.at-email-guide-tab {
+  box-shadow: none;
+  height: 27px;
+  min-height: 27px;
+  padding: 0 11px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.03);
+  color: rgba(244, 238, 228, 0.66);
+}
+
 .atelier-studio-root button.at-email-guide-tab.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
-  color: color-mix(in srgb, var(--at-accent, #d9844e) 30%, #fff6ec) !important;
   font-weight: 600;
+}
+
+:root .atelier-studio-root button.at-email-guide-tab.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #181615);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 30%, #fff6ec);
 }
 
 .atelier-studio-root .at-email-guide-body {
@@ -999,21 +1017,24 @@
 
 .atelier-studio-root button.at-email-snooze-opt {
   appearance: none;
-  box-shadow: none !important;
-  border: none !important;
-  background: transparent !important;
-  color: var(--at-ink, #f4f0e8) !important;
   font-size: 11.8px;
   text-align: left;
-  padding: 6px 9px !important;
-  height: auto !important;
-  min-height: 28px !important;
   border-radius: 7px;
   cursor: pointer;
 }
 
-.atelier-studio-root button.at-email-snooze-opt:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
+:root .atelier-studio-root button.at-email-snooze-opt {
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  color: var(--at-ink, #f4f0e8);
+  padding: 6px 9px;
+  height: auto;
+  min-height: 28px;
+}
+
+:root .atelier-studio-root button.at-email-snooze-opt:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
 }
 
 .atelier-studio-root .at-email-preview-drawer {
@@ -1065,24 +1086,27 @@
 
 .atelier-studio-root button.at-w-vitals-incident-badge {
   appearance: none;
-  box-shadow: none !important;
-  height: 21px !important;
-  min-height: 21px !important;
-  padding: 0 8px !important;
   border-radius: 999px;
-  border: 1px solid rgba(226, 162, 86, 0.42) !important;
-  background: rgba(226, 162, 86, 0.16) !important;
-  color: #f4c88c !important;
   font-size: 10.6px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-.atelier-studio-root button.at-w-vitals-incident-badge.is-critical {
-  border-color: rgba(230, 111, 102, 0.46) !important;
-  background: rgba(230, 111, 102, 0.18) !important;
-  color: #ffc2bc !important;
+:root .atelier-studio-root button.at-w-vitals-incident-badge {
+  box-shadow: none;
+  height: 21px;
+  min-height: 21px;
+  padding: 0 8px;
+  border: 1px solid rgba(226, 162, 86, 0.42);
+  background: rgba(226, 162, 86, 0.16);
+  color: #f4c88c;
+}
+
+:root .atelier-studio-root button.at-w-vitals-incident-badge.is-critical {
+  border-color: rgba(230, 111, 102, 0.46);
+  background: rgba(230, 111, 102, 0.18);
+  color: #ffc2bc;
 }
 
 .atelier-studio-root .at-w-vitals-connectors {
@@ -1094,14 +1118,7 @@
 
 .atelier-studio-root button.at-w-vital-conn-chip {
   appearance: none;
-  box-shadow: none !important;
-  height: auto !important;
-  min-height: 26px !important;
-  padding: 4px 9px !important;
   border-radius: 999px;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
-  color: var(--at-ink, #f4f0e8) !important;
   font-size: 11.4px;
   display: inline-flex;
   align-items: center;
@@ -1109,8 +1126,18 @@
   cursor: pointer;
 }
 
-.atelier-studio-root button.at-w-vital-conn-chip:hover {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
+:root .atelier-studio-root button.at-w-vital-conn-chip {
+  box-shadow: none;
+  height: auto;
+  min-height: 26px;
+  padding: 4px 9px;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.035);
+  color: var(--at-ink, #f4f0e8);
+}
+
+:root .atelier-studio-root button.at-w-vital-conn-chip:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
 }
 
 .atelier-studio-root .at-w-vital-conn-stat {
@@ -1257,18 +1284,18 @@
   color: #1f1a15;
 }
 
-.theme-light .atelier-studio-root button.at-email-filter-pill,
-.theme-light .atelier-studio-root button.at-email-guide-tab {
-  background: rgba(45, 36, 28, 0.04) !important;
-  border-color: rgba(45, 36, 28, 0.12) !important;
-  color: rgba(45, 36, 28, 0.7) !important;
+:root .theme-light .atelier-studio-root button.at-email-filter-pill,
+:root .theme-light .atelier-studio-root button.at-email-guide-tab {
+  background: rgba(45, 36, 28, 0.04);
+  border-color: rgba(45, 36, 28, 0.12);
+  color: rgba(45, 36, 28, 0.7);
 }
 
-.theme-light .atelier-studio-root button.at-email-filter-pill.is-active,
-.theme-light .atelier-studio-root button.at-email-guide-tab.is-active {
-  background: color-mix(in srgb, var(--at-accent, #c46a34) 15%, #fbf7f0) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent) !important;
-  color: #7a3b14 !important;
+:root .theme-light .atelier-studio-root button.at-email-filter-pill.is-active,
+:root .theme-light .atelier-studio-root button.at-email-guide-tab.is-active {
+  background: color-mix(in srgb, var(--at-accent, #c46a34) 15%, #fbf7f0);
+  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent);
+  color: #7a3b14;
 }
 
 .theme-light .atelier-studio-root .at-email-sender {
@@ -1304,8 +1331,8 @@
   box-shadow: 0 12px 28px rgba(45, 34, 22, 0.16);
 }
 
-.theme-light .atelier-studio-root button.at-email-snooze-opt {
-  color: #1f1a15 !important;
+:root .theme-light .atelier-studio-root button.at-email-snooze-opt {
+  color: #1f1a15;
 }
 
 .theme-light .atelier-studio-root .at-email-unread-dot {
@@ -1317,9 +1344,12 @@
 }
 
 .theme-light .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
-  background: #faf5ec !important;
-  border-color: rgba(45, 36, 28, 0.12) !important;
   color: #1f1a15;
+}
+
+:root .theme-light .atelier-modal.at-hl-conn-modal button.at-hl-conn-pick-card {
+  background: #faf5ec;
+  border-color: rgba(45, 36, 28, 0.12);
 }
 
 /* ---------- 7. MOBILE (390x844), COARSE POINTER & REDUCED MOTION ---------- */

@@ -687,19 +687,19 @@ button.at-week-allday-more.at-cal-inline-more {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-pulse-copper {
-    animation: none !important;
+  :root .at-pulse-copper {
+    animation: none;
   }
-  .at-action-btn:active,
-  .at-mini-btn:active,
-  .at-seg-btn:active,
-  .at-btn:active,
-  .at-check-btn:active {
-    transform: none !important;
+  :root .at-action-btn:active,
+  :root .at-mini-btn:active,
+  :root .at-seg-btn:active,
+  :root .at-btn:active,
+  :root .at-check-btn:active {
+    transform: none;
   }
-  .at-event-chip.at-time-block,
-  .at-block-resize-handle::after {
-    transition: none !important;
+  :root .at-event-chip.at-time-block,
+  :root .at-block-resize-handle::after {
+    transition: none;
   }
 }
 
@@ -774,17 +774,24 @@ button.at-week-allday-more.at-cal-inline-more {
   border-radius: 999px;
   background: var(--at-surface);
   color: var(--at-muted);
-  border: 1px solid var(--at-border) !important;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
 }
 
+:root .atelier-studio-root .at-stage-chip {
+  border: 1px solid var(--at-border);
+}
+
 .atelier-studio-root .at-stage-chip:hover,
 .atelier-studio-root .at-stage-chip.active {
   color: var(--at-ink);
-  border-color: rgba(217, 132, 78, 0.55) !important;
   background: rgba(217, 132, 78, 0.14);
+}
+
+:root .atelier-studio-root .at-stage-chip:hover,
+:root .atelier-studio-root .at-stage-chip.active {
+  border-color: rgba(217, 132, 78, 0.55);
 }
 
 .at-format-badge {
@@ -893,9 +900,7 @@ button.at-week-allday-more.at-cal-inline-more {
 }
 
 .atelier-studio-root .at-board-edit-btn {
-  background: transparent !important;
   border: none;
-  box-shadow: none !important;
   padding: 0 4px;
   height: auto;
   min-height: 0;
@@ -905,10 +910,13 @@ button.at-week-allday-more.at-cal-inline-more {
   transition: opacity 140ms ease, color 140ms ease;
 }
 
+:root .atelier-studio-root .at-board-edit-btn {
+  background: transparent;
+  box-shadow: none;
+}
+
 .atelier-studio-root .at-board-sb-dot {
-  background: transparent !important;
   border: none;
-  box-shadow: none !important;
   padding: 0 4px;
   height: auto;
   min-height: 0;
@@ -916,6 +924,11 @@ button.at-week-allday-more.at-cal-inline-more {
   color: var(--at-accent);
   cursor: pointer;
   transition: opacity 140ms ease, color 140ms ease;
+}
+
+:root .atelier-studio-root .at-board-sb-dot {
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-board-edit-btn:hover {
@@ -1013,7 +1026,7 @@ button.at-week-allday-more.at-cal-inline-more {
 .at-triage-path {
   font-size: 11px;
   color: var(--at-muted);
-  font-family: var(--at-mono, var(--font-monospace, ui-monospace, "Cascadia Mono", "Consolas", monospace));
+  font-family: var(--at-mono, var(--font-monospace, "Cascadia Mono", "Consolas", monospace));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1160,7 +1173,7 @@ button.at-week-allday-more.at-cal-inline-more {
   .at-reorg-row-detail {
     font-size: 11px;
     color: var(--at-muted);
-    font-family: var(--at-mono, var(--font-monospace, ui-monospace, "Cascadia Mono", "Consolas", monospace));
+    font-family: var(--at-mono, var(--font-monospace, "Cascadia Mono", "Consolas", monospace));
     word-break: normal;
     overflow-wrap: anywhere;
     line-height: 1.4;
@@ -1203,8 +1216,21 @@ button.at-week-allday-more.at-cal-inline-more {
   .at-week-tg-slot,
   .at-morgen-plan-drawer,
   .at-workday-setup-card {
-    transition: none !important;
     animation: none;
+  }
+  :root .at-story-card,
+  :root .at-card-edit-btn,
+  :root .at-board-edit-btn,
+  :root .at-triage-row,
+  :root .at-stage-chip,
+  :root .at-canvas-pair-btn,
+  :root .at-cap-fill,
+  :root .at-settings-chev,
+  :root .at-cmd-item,
+  :root .at-week-tg-slot,
+  :root .at-morgen-plan-drawer,
+  :root .at-workday-setup-card {
+    transition: none;
   }
 }
 

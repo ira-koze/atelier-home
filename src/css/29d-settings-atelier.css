@@ -156,13 +156,17 @@
 
 .atelier-settings-root .checkbox-container.is-enabled,
 body.theme-light .atelier-settings-root .checkbox-container.is-enabled {
-  background-color: var(--at-set-accent) !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-.atelier-settings-root .checkbox-container.is-enabled:hover,
-body.theme-light .atelier-settings-root .checkbox-container.is-enabled:hover {
-  background-color: var(--at-set-accent-hover) !important;
+:root .atelier-settings-root .checkbox-container.is-enabled,
+:root body.theme-light .atelier-settings-root .checkbox-container.is-enabled {
+  background-color: var(--at-set-accent);
+}
+
+:root .atelier-settings-root .checkbox-container.is-enabled:hover,
+:root body.theme-light .atelier-settings-root .checkbox-container.is-enabled:hover {
+  background-color: var(--at-set-accent-hover);
 }
 
 .atelier-settings-root .checkbox-container.is-enabled::after {
@@ -811,7 +815,7 @@ body.theme-light .atelier-settings-root .checkbox-container.is-enabled:hover {
 }
 
 .atelier-settings-root .at-set-space-kbd {
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   color: var(--at-set-faint);
   letter-spacing: 0.03em;
@@ -994,7 +998,7 @@ body.theme-light .atelier-settings-root .checkbox-container.is-enabled:hover {
    ========================================================================== */
 
 .atelier-settings-root .at-set-hex-badge {
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   letter-spacing: 0.02em;
 }
 
@@ -1360,7 +1364,7 @@ body.theme-light .atelier-settings-root .checkbox-container.is-enabled:hover {
   height: 26px;
   padding: 0 8px;
   border-radius: 7px;
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -1993,7 +1997,7 @@ body.theme-light .atelier-settings-root .at-set-style-undo:hover {
 }
 
 .atelier-settings-root input.at-set-cal-url-inp {
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11.5px;
 }
 
@@ -2858,7 +2862,7 @@ body.theme-light .atelier-settings-root .at-set-craft-card.is-active {
 .atelier-settings-root .setting-item.at-set-hero-img-row input[type="text"] {
   width: 196px;
   max-width: 100%;
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11.5px;
 }
 
@@ -3255,7 +3259,7 @@ body.theme-light .atelier-settings-root .at-set-identity-preview.has-photo[data-
 }
 
 /* Wave 30: Adaptive Hero Cover Mode, Pool Multi-Select & Time/Weather Slot Cards
-   100% scoped inside .atelier-settings-root · Unlayered · Zero !important · Zero :has() */
+   100% scoped inside .atelier-settings-root · Unlayered · no priority flags · Zero :has() */
 .atelier-settings-root .setting-item.at-set-hero-mode-row .at-set-seg {
   flex-wrap: wrap;
 }
@@ -3609,7 +3613,7 @@ body.theme-light .atelier-settings-root .setting-item-control button.at-set-loup
 
 .atelier-settings-root .at-set-path-grid .at-set-path-row input[type="text"] {
   width: 100%;
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11.5px;
 }
 
@@ -4099,7 +4103,7 @@ body.theme-light .atelier-settings-root .at-ai-copy-btn {
 
 /* ==========================================================================
    WAVE 31 — PROGRESSIVE DISCLOSURE GROUPS (.at-set-disclosure)
-   100% scoped inside .atelier-settings-root · Unlayered · Zero !important · Zero :has()
+   100% scoped inside .atelier-settings-root · Unlayered · no priority flags · Zero :has()
    ========================================================================== */
 .atelier-settings-root .at-set-disclosure {
   margin: 8px 0 4px;

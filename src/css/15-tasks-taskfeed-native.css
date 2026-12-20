@@ -23,8 +23,7 @@
 .atelier-studio-root .at-taskfeed-layout .at-panel .at-panel-head {
   flex-wrap: wrap;
   align-items: center;
-  row-gap: 8px;
-  column-gap: 10px;
+  gap: 8px 10px;
   min-width: 0;
   max-width: 100%;
 }
@@ -707,18 +706,21 @@ dialog.at-native-task-dialog button.mod-cta {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--at-accent, #d9844e) !important;
-  border: 1px solid var(--at-accent, #d9844e) !important;
-  color: #14110e !important;
   font-weight: 600;
   font-size: 12.5px;
   padding: 7px 16px;
   height: auto;
   min-height: 32px;
   border-radius: 999px;
-  box-shadow: none !important;
   cursor: pointer;
   transition: filter 150ms ease, opacity 150ms ease;
+}
+
+:root dialog.at-native-task-dialog button.mod-cta {
+  background: var(--at-accent, #d9844e);
+  border: 1px solid var(--at-accent, #d9844e);
+  color: #14110e;
+  box-shadow: none;
 }
 
 dialog.at-native-task-dialog button.mod-cta:hover {
@@ -824,7 +826,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   }
 
   .at-mig-list-path {
-    font-family: ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+    font-family: "SF Mono", "Cascadia Mono", monospace;
     font-size: 10.5px;
     color: #756e66;
     overflow: hidden;
@@ -989,10 +991,10 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   box-shadow: 0 20px 54px rgba(34, 30, 26, 0.22);
 }
 
-.theme-light dialog.at-native-task-dialog button.mod-cta {
-  background: #b8622c !important;
-  border-color: #b8622c !important;
-  color: #ffffff !important;
+:root .theme-light dialog.at-native-task-dialog button.mod-cta {
+  background: #b8622c;
+  border-color: #b8622c;
+  color: #ffffff;
 }
 
 .theme-light dialog.at-native-task-dialog .at-action-btn {
@@ -1151,10 +1153,6 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 
 .atelier-studio-root button.at-vp-reset-btn {
   appearance: none;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  height: auto !important;
   min-height: 20px;
   padding: 2px 6px;
   border-radius: 6px;
@@ -1166,9 +1164,19 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
 
+:root .atelier-studio-root button.at-vp-reset-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  height: auto;
+}
+
 .atelier-studio-root button.at-vp-reset-btn:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent) !important;
   color: #fbe0c4;
+}
+
+:root .atelier-studio-root button.at-vp-reset-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
 }
 
 .atelier-studio-root button.at-vp-reset-btn:active {
@@ -1214,13 +1222,9 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: auto !important;
   min-height: 26px;
   padding: 4px 8px;
   border-radius: 7px;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
   color: rgba(244, 238, 228, 0.66);
   font-family: var(--at-sans);
   font-size: 11.4px;
@@ -1231,9 +1235,19 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
 }
 
+:root .atelier-studio-root button.at-vp-seg-btn {
+  height: auto;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 .atelier-studio-root button.at-vp-seg-btn:hover {
-  background: rgba(244, 238, 228, 0.065) !important;
   color: var(--at-ink, #f4f0e8);
+}
+
+:root .atelier-studio-root button.at-vp-seg-btn:hover {
+  background: rgba(244, 238, 228, 0.065);
 }
 
 .atelier-studio-root button.at-vp-seg-btn:active {
@@ -1241,10 +1255,13 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 }
 
 .atelier-studio-root button.at-vp-seg-btn.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, #1d1815) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
   color: #fbe0c4;
   font-weight: 600;
+}
+
+:root .atelier-studio-root button.at-vp-seg-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, #1d1815);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
 }
 
 .atelier-studio-root button.at-vp-seg-btn:focus-visible {
@@ -1264,11 +1281,7 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 .atelier-studio-root .at-vp-row {
   appearance: none;
   width: 100%;
-  height: auto !important;
   min-height: 32px;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
   color: var(--at-ink, #f4f0e8);
   display: flex;
   align-items: center;
@@ -1284,10 +1297,18 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
 }
 
-.atelier-studio-root button.at-vp-row:hover,
-.atelier-studio-root .at-vp-row:hover {
-  background: rgba(244, 238, 228, 0.07) !important;
-  box-shadow: none !important;
+:root .atelier-studio-root button.at-vp-row,
+:root .atelier-studio-root .at-vp-row {
+  height: auto;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root .atelier-studio-root button.at-vp-row:hover,
+:root .atelier-studio-root .at-vp-row:hover {
+  background: rgba(244, 238, 228, 0.07);
+  box-shadow: none;
 }
 
 .atelier-studio-root button.at-vp-row:active,
@@ -1297,9 +1318,13 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 
 .atelier-studio-root button.at-vp-row.is-active,
 .atelier-studio-root .at-vp-row.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent) !important;
   color: #f6cfa9;
+}
+
+:root .atelier-studio-root button.at-vp-row.is-active,
+:root .atelier-studio-root .at-vp-row.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
 }
 
 .atelier-studio-root button.at-vp-row:focus-visible,
@@ -1574,7 +1599,6 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: var(--at-accent, #d9844e) !important;
   border: 1px solid var(--at-accent, #d9844e);
   color: #14110e;
   font-weight: 600;
@@ -1583,9 +1607,14 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   height: auto;
   min-height: 28px;
   border-radius: 999px;
-  box-shadow: none !important;
   cursor: pointer;
   transition: filter 120ms ease;
+}
+
+:root .atelier-studio-root .at-inline-ed-save,
+:root .atelier-studio-root .at-composer-submit {
+  background: var(--at-accent, #d9844e);
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-inline-ed-save:hover,
@@ -1614,15 +1643,20 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 
 /* Tactile Drag-and-Drop Copper Ring Feedback (Sidebar & Subtask Nesting) */
 .atelier-studio-root .at-taskfeed-nav.drag-over {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
   box-shadow: inset 0 0 0 1.5px var(--at-accent, #d9844e);
   color: var(--at-ink, #f4f0e8);
 }
+:root .atelier-studio-root .at-taskfeed-nav.drag-over {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+}
 
 .atelier-studio-root .at-focus-item.is-subtask-drop {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent) !important;
   box-shadow: inset 0 0 0 1.5px var(--at-accent, #d9844e);
   border-radius: 10px;
+}
+
+:root .atelier-studio-root .at-focus-item.is-subtask-drop {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 14%, transparent);
 }
 
 /* Two-Way Calendar <-> Native Jots & Tasks Quick-Jot + Month Grid & Agenda Ergonomics */
@@ -1798,14 +1832,18 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 
 .atelier-studio-root .at-cal-quickjot-row > .at-mini-btn,
 .atelier-studio-root .at-tasks-quickjot-bar > .at-mini-btn {
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 12px !important;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+:root .atelier-studio-root .at-cal-quickjot-row > .at-mini-btn,
+:root .atelier-studio-root .at-tasks-quickjot-bar > .at-mini-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
 }
 
 .atelier-studio-root .at-tasks-quickjot-link {
@@ -1885,14 +1923,20 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 }
 
 .theme-light .atelier-studio-root button.at-vp-seg-btn:hover {
-  background: rgba(34, 30, 26, 0.06) !important;
   color: #1f1b17;
 }
 
+:root .theme-light .atelier-studio-root button.at-vp-seg-btn:hover {
+  background: rgba(34, 30, 26, 0.06);
+}
+
 .theme-light .atelier-studio-root button.at-vp-seg-btn.is-active {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.42) !important;
   color: #8f461a;
+}
+
+:root .theme-light .atelier-studio-root button.at-vp-seg-btn.is-active {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.42);
 }
 
 .theme-light .atelier-studio-root button.at-vp-reset-btn {
@@ -1900,8 +1944,11 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 }
 
 .theme-light .atelier-studio-root button.at-vp-reset-btn:hover {
-  background: rgba(184, 98, 44, 0.12) !important;
   color: #7d3c14;
+}
+
+:root .theme-light .atelier-studio-root button.at-vp-reset-btn:hover {
+  background: rgba(184, 98, 44, 0.12);
 }
 
 .theme-light .atelier-studio-root hr.at-vp-divider,
@@ -1914,16 +1961,20 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
   color: #221e1a;
 }
 
-.theme-light .atelier-studio-root button.at-vp-row:hover,
-.theme-light .atelier-studio-root .at-vp-row:hover {
-  background: rgba(34, 30, 26, 0.055) !important;
+:root .theme-light .atelier-studio-root button.at-vp-row:hover,
+:root .theme-light .atelier-studio-root .at-vp-row:hover {
+  background: rgba(34, 30, 26, 0.055);
 }
 
 .theme-light .atelier-studio-root button.at-vp-row.is-active,
 .theme-light .atelier-studio-root .at-vp-row.is-active {
-  background: rgba(184, 98, 44, 0.12) !important;
-  border-color: rgba(184, 98, 44, 0.3) !important;
   color: #8f461a;
+}
+
+:root .theme-light .atelier-studio-root button.at-vp-row.is-active,
+:root .theme-light .atelier-studio-root .at-vp-row.is-active {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.3);
 }
 
 .theme-light .atelier-studio-root .at-vp-val {
@@ -1965,9 +2016,13 @@ dialog.at-native-task-dialog :is(button, input, select, textarea):focus-visible 
 
 .theme-light .atelier-studio-root .at-inline-ed-save,
 .theme-light .atelier-studio-root .at-composer-submit {
-  background: #b8622c !important;
   border-color: #b8622c;
   color: #ffffff;
+}
+
+:root .theme-light .atelier-studio-root .at-inline-ed-save,
+:root .theme-light .atelier-studio-root .at-composer-submit {
+  background: #b8622c;
 }
 
 .theme-light .atelier-studio-root .at-cal-jot-card,
@@ -2234,10 +2289,13 @@ dialog.at-frames-drawer .at-proj-color-swatch.is-active {
   width: 28px;
   min-width: 28px;
   height: 28px;
-  padding: 0 !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+:root .atelier-studio-root .at-frames-edit-btn {
+  padding: 0;
 }
 
 /* Morgen.so Dashed Frame Overlays on Day & Week Grids */
@@ -2425,29 +2483,37 @@ dialog.at-frames-drawer .at-proj-color-swatch.is-active {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 18px !important;
-  min-width: 18px !important;
-  height: 16px !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
   border-radius: 4px;
-  background: transparent !important;
-  box-shadow: none !important;
   color: #f4f0e8;
   font-size: 13px;
-  line-height: 1 !important;
   box-sizing: border-box;
   cursor: pointer;
   opacity: 0.74;
   transition: opacity 120ms ease, background-color 120ms ease;
 }
 
+:root .atelier-studio-root .at-plan-preview-block button.at-plan-prev-x,
+:root .atelier-studio-root .at-plan-prev-x {
+  width: 18px;
+  min-width: 18px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+}
+
 .atelier-studio-root .at-plan-preview-block button.at-plan-prev-x:hover,
 .atelier-studio-root .at-plan-prev-x:hover {
   opacity: 1;
-  background: rgba(244, 238, 228, 0.14) !important;
+}
+
+:root .atelier-studio-root .at-plan-preview-block button.at-plan-prev-x:hover,
+:root .atelier-studio-root .at-plan-prev-x:hover {
+  background: rgba(244, 238, 228, 0.14);
 }
 
 .atelier-studio-root .at-plan-prev-title {
@@ -2573,8 +2639,11 @@ dialog.at-frames-drawer .at-frame-ed-top input[type="checkbox"] {
 dialog.at-frames-drawer .at-frame-ed-name {
   flex: 1 1 auto;
   min-width: 0;
-  height: 30px !important;
   font-weight: 600;
+}
+
+:root dialog.at-frames-drawer .at-frame-ed-name {
+  height: 30px;
 }
 
 dialog.at-frames-drawer .at-frame-ed-mid {
@@ -2631,9 +2700,9 @@ dialog.at-frames-drawer .at-frame-day-pill.active {
   color: #f6cfa9;
 }
 
-dialog.at-frames-drawer .at-frame-ed-aff {
-  height: 30px !important;
-  font-size: 11.5px !important;
+:root dialog.at-frames-drawer .at-frame-ed-aff {
+  height: 30px;
+  font-size: 11.5px;
 }
 
 dialog.at-frames-drawer .at-frame-ed-add-row {
@@ -2752,9 +2821,9 @@ dialog.at-frames-drawer .at-frame-ed-add-row {
   color: #221e1a;
 }
 
-.theme-light .atelier-studio-root .at-plan-preview-block button.at-plan-prev-x:hover,
-.theme-light .atelier-studio-root .at-plan-prev-x:hover {
-  background: rgba(34, 28, 22, 0.08) !important;
+:root .theme-light .atelier-studio-root .at-plan-preview-block button.at-plan-prev-x:hover,
+:root .theme-light .atelier-studio-root .at-plan-prev-x:hover {
+  background: rgba(34, 28, 22, 0.08);
 }
 
 .theme-light .atelier-studio-root .at-frames-toggle-btn.active,
@@ -3082,8 +3151,11 @@ dialog.at-frames-drawer .at-frame-ed-add-row {
   background: var(--at-surface);
   overflow: hidden;
   cursor: pointer;
-  box-shadow: none !important;
   transition: border-color 140ms ease;
+}
+
+:root .atelier-studio-root .at-task-att-thumb {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-task-att-thumb:hover {
@@ -3155,8 +3227,11 @@ dialog.at-frames-drawer .at-frame-ed-add-row {
   justify-content: center;
   cursor: pointer;
   opacity: 0.72;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
   transition: opacity 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root .atelier-studio-root .at-task-att-rm {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
 .atelier-studio-root .at-task-att-item:hover .at-task-att-rm,
@@ -3545,26 +3620,26 @@ body.theme-light .at-task-color-swatch.is-active {
 
 /* ---------- 9. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-filter-pill,
-  .atelier-studio-root .at-task-tag-pill,
-  .atelier-studio-root .at-side-new-list-btn,
-  .atelier-studio-root .at-side-footer-new-list,
-  .atelier-studio-root .at-migrate-taskfeed-btn,
-  .atelier-studio-root .at-board-col,
-  .atelier-studio-root .at-board-card,
-  .atelier-studio-root .at-vp-row,
-  .atelier-studio-root .at-inline-ed-pill,
-  .atelier-studio-root .at-inline-ed-act-btn,
-  .atelier-studio-root .at-inline-ed-save,
-  .atelier-studio-root .at-composer-submit,
-  .atelier-studio-root .at-proj-more-btn,
-  .atelier-studio-root .at-proj-color-swatch,
-  .atelier-studio-root .at-pinned-board-chip,
-  .atelier-studio-root .at-task-att-thumb,
-  .atelier-studio-root .at-task-att-chip,
-  .atelier-studio-root .at-task-att-rm,
-  .atelier-studio-root .at-task-note-link-chip {
-    transition: none !important;
-    animation: none !important;
+  :root .atelier-studio-root .at-filter-pill,
+  :root .atelier-studio-root .at-task-tag-pill,
+  :root .atelier-studio-root .at-side-new-list-btn,
+  :root .atelier-studio-root .at-side-footer-new-list,
+  :root .atelier-studio-root .at-migrate-taskfeed-btn,
+  :root .atelier-studio-root .at-board-col,
+  :root .atelier-studio-root .at-board-card,
+  :root .atelier-studio-root .at-vp-row,
+  :root .atelier-studio-root .at-inline-ed-pill,
+  :root .atelier-studio-root .at-inline-ed-act-btn,
+  :root .atelier-studio-root .at-inline-ed-save,
+  :root .atelier-studio-root .at-composer-submit,
+  :root .atelier-studio-root .at-proj-more-btn,
+  :root .atelier-studio-root .at-proj-color-swatch,
+  :root .atelier-studio-root .at-pinned-board-chip,
+  :root .atelier-studio-root .at-task-att-thumb,
+  :root .atelier-studio-root .at-task-att-chip,
+  :root .atelier-studio-root .at-task-att-rm,
+  :root .atelier-studio-root .at-task-note-link-chip {
+    transition: none;
+    animation: none;
   }
 }

@@ -19,22 +19,26 @@
 
 .atelier-studio-root .at-display-btn,
 .atelier-studio-root .at-display-btn.at-bm-tools-btn {
-  width: auto !important;
-  min-width: 0 !important;
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 12px !important;
   border-radius: 999px;
-  gap: 6px !important;
-  color: var(--at-ink, #f4f0e8) !important;
-  box-sizing: border-box !important;
 }
 
-.atelier-studio-root .at-display-wrap.is-open .at-display-btn,
-.atelier-studio-root .at-display-btn.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #161412) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent) !important;
-  color: #f7d2b0 !important;
+:root .atelier-studio-root .at-display-btn,
+:root .atelier-studio-root .at-display-btn.at-bm-tools-btn {
+  width: auto;
+  min-width: 0;
+  height: 31px;
+  min-height: 31px;
+  padding: 0 12px;
+  gap: 6px;
+  color: var(--at-ink, #f4f0e8);
+  box-sizing: border-box;
+}
+
+:root .atelier-studio-root .at-display-wrap.is-open .at-display-btn,
+:root .atelier-studio-root .at-display-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, #161412);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent);
+  color: #f7d2b0;
 }
 
 .atelier-studio-root .at-bm-sort-sel,
@@ -183,7 +187,10 @@
   color: var(--at-ink, #f4f0e8);
   font-family: var(--at-sans);
   font-size: 13px;
-  outline: none !important;
+}
+
+:root .atelier-studio-root .at-bm-quicksave-inp {
+  outline: none;
 }
 
 .atelier-studio-root .at-bm-quicksave-inp::placeholder {
@@ -191,14 +198,17 @@
 }
 
 .atelier-studio-root .at-bm-quicksave-btn {
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 13px !important;
   box-sizing: border-box;
   border-radius: 999px;
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
   flex-shrink: 0;
+}
+
+:root .atelier-studio-root .at-bm-quicksave-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 13px;
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .atelier-studio-root .at-bm-top-row .at-bm-search-group {
@@ -212,12 +222,15 @@
 
 .atelier-studio-root .at-bm-top-row .at-bm-search-group input.at-lib-search {
   flex: 1 1 0;
-  width: auto !important;
   min-width: 0;
-  height: 40px !important;
-  min-height: 40px !important;
   font-size: 13px;
   box-sizing: border-box;
+}
+
+:root .atelier-studio-root .at-bm-top-row .at-bm-search-group input.at-lib-search {
+  width: auto;
+  height: 40px;
+  min-height: 40px;
 }
 
 /* Optional Dismissible Active Filter Strip (ONLY mounted when a filter is active) */
@@ -310,7 +323,10 @@
   min-height: 27px;
   padding: 0 8px;
   border-radius: 8px;
-  font-size: 11.5px !important;
+}
+
+:root .atelier-studio-root .at-bm-col-new-inp {
+  font-size: 11.5px;
 }
 
 .atelier-studio-root .at-bm-side-empty-hint,
@@ -403,7 +419,10 @@
   min-height: 26px;
   padding: 0 8px;
   border-radius: 7px;
-  font-size: 11.5px !important;
+}
+
+:root .atelier-studio-root .at-bm-col-rename-inp {
+  font-size: 11.5px;
 }
 
 .atelier-studio-root .at-bm-col-swatches {
@@ -447,25 +466,28 @@
 .atelier-studio-root .at-bm-col-del-btn {
   width: 100%;
   justify-content: center;
-  color: rgba(244, 152, 140, 0.86) !important;
-  border-color: rgba(229, 108, 96, 0.22) !important;
+}
+
+:root .atelier-studio-root .at-bm-col-del-btn {
+  color: rgba(244, 152, 140, 0.86);
+  border-color: rgba(229, 108, 96, 0.22);
 }
 
 .atelier-studio-root .at-bm-flow-pop-acts .at-bm-col-del-btn {
   width: auto;
 }
 
-.atelier-studio-root .at-bm-col-del-btn:hover {
-  background: rgba(229, 108, 96, 0.14) !important;
-  border-color: rgba(229, 108, 96, 0.45) !important;
-  color: #ffc2ba !important;
+:root .atelier-studio-root .at-bm-col-del-btn:hover {
+  background: rgba(229, 108, 96, 0.14);
+  border-color: rgba(229, 108, 96, 0.45);
+  color: #ffc2ba;
 }
 
-.atelier-studio-root .at-bm-col-del-btn.is-confirming {
-  background: rgba(224, 88, 76, 0.26) !important;
-  border-color: rgba(235, 106, 94, 0.72) !important;
-  color: #ffe2de !important;
-  font-weight: 600 !important;
+:root .atelier-studio-root .at-bm-col-del-btn.is-confirming {
+  background: rgba(224, 88, 76, 0.26);
+  border-color: rgba(235, 106, 94, 0.72);
+  color: #ffe2de;
+  font-weight: 600;
 }
 
 .atelier-studio-root .at-bm-sidebar .at-shelf-nav.is-drop {
@@ -737,7 +759,7 @@ dialog.at-bm-inspector-drawer .at-bm-visual-stage.is-drawer .at-bm-poster {
   }
 
   .at-bm-poster-domain {
-    font-family: var(--at-mono, var(--font-monospace, ui-monospace, "Cascadia Mono", Consolas, monospace));
+    font-family: var(--at-mono, var(--font-monospace, "Cascadia Mono", Consolas, monospace));
     font-size: 10.5px;
     letter-spacing: 0.02em;
     color: rgba(244, 238, 228, 0.48);
@@ -806,9 +828,11 @@ dialog.at-bm-inspector-drawer .at-bm-cover-img.is-loaded {
 
 /* Labeled Open URL action inside Hover Dock */
 .atelier-studio-root .at-bm-dock-btn.is-labeled {
-  width: auto !important;
-  padding: 0 9px !important;
   gap: 4px;
+}
+:root .atelier-studio-root .at-bm-dock-btn.is-labeled {
+  width: auto;
+  padding: 0 9px;
 }
 
 .atelier-studio-root .at-bm-dock-lbl {
@@ -877,7 +901,6 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-title-wrap {
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp {
   width: calc(100% + 18px);
-  height: auto !important;
   min-height: 38px;
   box-sizing: border-box;
   padding: 6px 9px;
@@ -894,14 +917,21 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp {
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp {
+  height: auto;
+}
+
 dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp:hover {
   background: rgba(244, 238, 228, 0.035);
 }
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp:focus {
-  outline: none !important;
   background: rgba(244, 238, 228, 0.055);
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 55%, transparent);
+}
+
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-title-inp:focus {
+  outline: none;
 }
 
 /* Collections Pills in Drawer */
@@ -941,7 +971,6 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-col-empty {
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill {
   appearance: none;
-  box-shadow: none !important;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -957,6 +986,10 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill {
   font-weight: 520;
   cursor: pointer;
   transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill {
+  box-shadow: none;
 }
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill:hover {
@@ -983,15 +1016,19 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-tag-inp {
   flex: 1 1 0;
   width: 100%;
   min-width: 0;
-  height: 32px !important;
   min-height: 32px;
   padding: 0 11px;
   border-radius: 9px;
-  border: 1px solid rgba(244, 238, 228, 0.12) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
-  color: var(--at-ink, #f4f0e8) !important;
   font-size: 12.5px;
   box-sizing: border-box;
+}
+
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-ch-inp,
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-tag-inp {
+  height: 32px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.035);
+  color: var(--at-ink, #f4f0e8);
 }
 
 /* Rich Personal Notes Textarea */
@@ -1042,9 +1079,12 @@ dialog.at-bm-inspector-drawer .at-bm-drawer-tag-chip {
 }
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-tag-chip .at-bm-tag {
-  border: none !important;
-  background: transparent !important;
   padding-right: 4px;
+}
+
+:root dialog.at-bm-inspector-drawer .at-bm-drawer-tag-chip .at-bm-tag {
+  border: none;
+  background: transparent;
 }
 
 dialog.at-bm-inspector-drawer .at-bm-drawer-tag-rm {
@@ -1120,17 +1160,17 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
 }
 
 /* ---------- 5. WARM PARCHMENT .theme-light PARITY ---------- */
-.theme-light .atelier-studio-root .at-display-btn {
-  color: #2c241d !important;
-  background: #f5efe7 !important;
-  border-color: rgba(42, 34, 26, 0.14) !important;
+:root .theme-light .atelier-studio-root .at-display-btn {
+  color: #2c241d;
+  background: #f5efe7;
+  border-color: rgba(42, 34, 26, 0.14);
 }
 
-.theme-light .atelier-studio-root .at-display-wrap.is-open .at-display-btn,
-.theme-light .atelier-studio-root .at-display-btn.is-active {
-  background: color-mix(in srgb, var(--at-accent, #c26a34) 16%, #fbf7f1) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #c26a34) 54%, transparent) !important;
-  color: #8c4519 !important;
+:root .theme-light .atelier-studio-root .at-display-wrap.is-open .at-display-btn,
+:root .theme-light .atelier-studio-root .at-display-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #c26a34) 16%, #fbf7f1);
+  border-color: color-mix(in srgb, var(--at-accent, #c26a34) 54%, transparent);
+  color: #8c4519;
 }
 
 .theme-light .atelier-studio-root .at-display-menu {
@@ -1240,20 +1280,20 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
   border-color: #241e19;
 }
 
-.theme-light .atelier-studio-root .at-bm-col-del-btn {
-  color: #a8372c !important;
-  border-color: rgba(180, 62, 50, 0.24) !important;
+:root .theme-light .atelier-studio-root .at-bm-col-del-btn {
+  color: #a8372c;
+  border-color: rgba(180, 62, 50, 0.24);
 }
 
-.theme-light .atelier-studio-root .at-bm-col-del-btn:hover {
-  background: rgba(180, 62, 50, 0.1) !important;
-  color: #8c261c !important;
+:root .theme-light .atelier-studio-root .at-bm-col-del-btn:hover {
+  background: rgba(180, 62, 50, 0.1);
+  color: #8c261c;
 }
 
-.theme-light .atelier-studio-root .at-bm-col-del-btn.is-confirming {
-  background: rgba(180, 62, 50, 0.18) !important;
-  border-color: rgba(180, 62, 50, 0.62) !important;
-  color: #7a1c13 !important;
+:root .theme-light .atelier-studio-root .at-bm-col-del-btn.is-confirming {
+  background: rgba(180, 62, 50, 0.18);
+  border-color: rgba(180, 62, 50, 0.62);
+  color: #7a1c13;
 }
 
 .theme-light .atelier-studio-root .at-bm-sidebar .at-shelf-nav.is-drop {
@@ -1340,8 +1380,10 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
 .theme-light dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
   background: #faf6f0;
   color: #241e19;
-  border-left-color: rgba(42, 34, 26, 0.14) !important;
   box-shadow: -18px 0 54px rgba(42, 34, 26, 0.16);
+}
+:root .theme-light dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
+  border-left-color: rgba(42, 34, 26, 0.14);
 }
 
 .theme-light dialog.at-bm-inspector-drawer .at-bm-peek-head,
@@ -1387,14 +1429,14 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
   color: #8c4519;
 }
 
-.theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-ch-inp,
-.theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-tag-inp,
-.theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-note-ta,
-.theme-light dialog.at-bm-inspector-drawer .at-bm-peek-cat-sel,
-.theme-light dialog.at-bm-flow-drawer .at-bm-flow-sel {
-  background: #ffffff !important;
-  border-color: rgba(42, 34, 26, 0.15) !important;
-  color: #241e19 !important;
+:root .theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-ch-inp,
+:root .theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-tag-inp,
+:root .theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-note-ta,
+:root .theme-light dialog.at-bm-inspector-drawer .at-bm-peek-cat-sel,
+:root .theme-light dialog.at-bm-flow-drawer .at-bm-flow-sel {
+  background: #ffffff;
+  border-color: rgba(42, 34, 26, 0.15);
+  color: #241e19;
 }
 
 .theme-light dialog.at-bm-inspector-drawer .at-bm-drawer-col-empty {
@@ -1541,7 +1583,9 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
   dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
     width: 100vw;
     border-radius: 0;
-    border-left: none !important;
+  }
+  :root dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
+    border-left: none;
   }
   dialog.at-bm-inspector-drawer .at-bm-peek-foot {
     padding-bottom: max(14px, env(safe-area-inset-bottom));
@@ -1557,15 +1601,15 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
 
 /* Coarse-pointer 44px touch targets */
 @media (pointer: coarse) {
-  .atelier-studio-root .at-bm-kind-chip,
-  .atelier-studio-root .at-bm-side-tag-pill,
-  .atelier-studio-root .at-bm-active-chip,
-  .atelier-studio-root .at-bm-quicksave-btn,
-  .atelier-studio-root .at-display-seg-btn,
-  .atelier-studio-root .at-bm-col-more-btn,
-  dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill,
-  dialog.at-bm-inspector-drawer .at-bm-drawer-tag-rm {
-    min-height: 44px !important;
+  :root .atelier-studio-root .at-bm-kind-chip,
+  :root .atelier-studio-root .at-bm-side-tag-pill,
+  :root .atelier-studio-root .at-bm-active-chip,
+  :root .atelier-studio-root .at-bm-quicksave-btn,
+  :root .atelier-studio-root .at-display-seg-btn,
+  :root .atelier-studio-root .at-bm-col-more-btn,
+  :root dialog.at-bm-inspector-drawer .at-bm-drawer-ch-pill,
+  :root dialog.at-bm-inspector-drawer .at-bm-drawer-tag-rm {
+    min-height: 44px;
   }
   .atelier-studio-root .at-bm-col-more-btn {
     min-width: 36px;
@@ -1586,14 +1630,14 @@ dialog.at-bm-flow-drawer .at-bm-flow-chk-row input[type="checkbox"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-bm-kind-chip,
-  .atelier-studio-root .at-bm-side-tag-pill,
-  .atelier-studio-root .at-bm-active-chip,
-  .atelier-studio-root .at-bm-quicksave-bar,
-  .atelier-studio-root .at-bm-col-popover,
-  dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
-    transition: none !important;
-    animation: none !important;
+  :root .atelier-studio-root .at-bm-kind-chip,
+  :root .atelier-studio-root .at-bm-side-tag-pill,
+  :root .atelier-studio-root .at-bm-active-chip,
+  :root .atelier-studio-root .at-bm-quicksave-bar,
+  :root .atelier-studio-root .at-bm-col-popover,
+  :root dialog.at-bm-peek-dialog.at-bm-inspector-drawer {
+    transition: none;
+    animation: none;
   }
 }
 
@@ -2413,7 +2457,7 @@ dialog.at-bm-inspector-drawer .at-bm-foot-primary.is-calm-primary:hover {
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(244, 238, 228, 0.08);
-  font-family: var(--at-mono, ui-monospace, monospace);
+  font-family: var(--at-mono, monospace);
   font-size: 10.5px;
   line-height: 1.45;
   color: rgba(244, 238, 228, 0.78);
@@ -2441,7 +2485,7 @@ dialog.at-bm-inspector-drawer .at-bm-foot-primary.is-calm-primary:hover {
   word-break: break-all;
   overflow-wrap: anywhere;
   line-height: 1.42;
-  font-family: var(--at-mono, ui-monospace, monospace);
+  font-family: var(--at-mono, monospace);
   font-size: 11px;
   color: rgba(244, 238, 228, 0.88);
 }
@@ -2479,7 +2523,7 @@ dialog.at-bm-inspector-drawer .at-bm-foot-primary.is-calm-primary:hover {
   align-items: center;
   padding: 2px 7px;
   border-radius: 6px;
-  font-family: var(--at-mono, ui-monospace, monospace);
+  font-family: var(--at-mono, monospace);
   font-size: 11px;
   font-weight: 600;
   color: var(--at-ink, #f4f0e8);

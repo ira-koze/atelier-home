@@ -4,7 +4,7 @@
    2. Streamlined Highlights Topbar & Filter/Export Popover
    3. Full 12-Color + Underline Quote Highlight System (Dark Noir & Warm Parchment)
    4. Calm Tonal + Add Book CTA Differentiation
-   Unlayered · 0 :has() · 0 .mod-settings/.vertical-tab-* · 0 !important
+   Unlayered · 0 :has() · 0 .mod-settings/.vertical-tab-* · no priority flags
    ========================================================================== */
 
 /* ==========================================================================
@@ -214,7 +214,7 @@
   padding: 0.18em 0.52em;
   margin: 0 0.16em;
   border-radius: 6px;
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 0.44em;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -412,7 +412,7 @@
 }
 
 .at-tp-hint-item kbd {
-  font-family: var(--font-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   padding: 1px 5px;
   border-radius: 4px;
@@ -1013,7 +1013,7 @@ button.at-hl-pop-act-btn.is-subtle {
 }
 
 /* Signature Left Color Rail + Subtle Translucent Color Wash in BOTH Dark Noir & Warm Parchment
-   Uses ::before (rail) + ::after (wash) so Light Mode cards show full color parity with 0 !important! */
+   Uses ::before (rail) + ::after (wash) so Light Mode cards show full color parity with no priority flags! */
 .atelier-studio-root .at-books-stage .at-hl-stream-card[data-hl-color],
 .atelier-studio-root .at-review-card[data-hl-color] {
   position: relative;

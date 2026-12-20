@@ -63,3 +63,10 @@ test('publish only the three installation files with community naming', () => {
     assert.doesNotMatch(fs.readFileSync(file,'utf8'),/planify|memo/i,file);
   }
 });
+
+test('compiled styles avoid priority flags, global resets and unsupported font aliases', () => {
+  const css = require('node:fs').readFileSync('dist/styles.css','utf8');
+  assert.doesNotMatch(css, /!\s*important\b|(?:^|[;{])\s*all\s*:|\bui-monospace\b|flex-wrap:\s*balance\b/i);
+  assert.match(css, /@supports\s*\(column-count:\s*2\)\s*and\s*\(column-fill:\s*auto\)/);
+  assert.match(css, /@supports\s+not\s*\(column-count:\s*2\)/);
+});

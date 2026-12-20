@@ -30,14 +30,7 @@
 
 .atelier-studio-root button.at-style-seg-btn {
   appearance: none;
-  box-shadow: none !important;
-  height: 24px !important;
-  min-height: 24px !important;
-  padding: 0 10px !important;
   border-radius: 999px;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  color: rgba(244, 238, 228, 0.6) !important;
   font-family: var(--at-sans);
   font-size: 11.2px;
   font-weight: 520;
@@ -51,16 +44,29 @@
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.atelier-studio-root button.at-style-seg-btn:hover {
-  color: var(--at-ink, #f4f0e8) !important;
-  background: rgba(244, 238, 228, 0.065) !important;
+:root .atelier-studio-root button.at-style-seg-btn {
+  box-shadow: none;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(244, 238, 228, 0.6);
+}
+
+:root .atelier-studio-root button.at-style-seg-btn:hover {
+  color: var(--at-ink, #f4f0e8);
+  background: rgba(244, 238, 228, 0.065);
 }
 
 .atelier-studio-root button.at-style-seg-btn.is-active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, #191614) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
-  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec) !important;
   font-weight: 600;
+}
+
+:root .atelier-studio-root button.at-style-seg-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, #191614);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 32%, #fff6ec);
 }
 
 .atelier-studio-root button.at-style-seg-btn:focus-visible {
@@ -73,10 +79,13 @@
 }
 
 .atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
-  height: 21px !important;
-  min-height: 21px !important;
-  padding: 0 8px !important;
   font-size: 10.6px;
+}
+
+:root .atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
+  height: 21px;
+  min-height: 21px;
+  padding: 0 8px;
 }
 
 /* ---------- 1. JOTS MULTI-STYLE SURFACE (Stream | Cards | Journal) ---------- */
@@ -129,8 +138,7 @@
 .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card {
   display: grid;
   grid-template-columns: 108px minmax(0, 1fr);
-  column-gap: 20px;
-  row-gap: 9px;
+  gap: 9px 20px;
   align-items: start;
   padding: 18px 22px 17px 14px;
   border-radius: var(--at-radius-lg, 18px);
@@ -140,8 +148,7 @@
 
 .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"].is-compact .at-jot-card {
   padding: 13px 16px 12px 12px;
-  column-gap: 16px;
-  row-gap: 6px;
+  gap: 6px 16px;
 }
 
 .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card > :not(.at-jot-journal-rail) {
@@ -251,8 +258,6 @@
 
 /* 2A. GRID — Uniform 4 / 3 Crisp Editorial Contact-Sheet Tiles (CSS Grid, zero staggered opacity animation) */
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"] {
-  column-count: initial;
-  column-gap: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
@@ -260,22 +265,18 @@
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-3 {
-  column-count: initial;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-4 {
-  column-count: initial;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].cols-5 {
-  column-count: initial;
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="grid"].is-edge {
-  column-gap: 0;
   gap: 7px;
 }
 
@@ -284,7 +285,6 @@
   min-width: 0;
   box-sizing: border-box;
   margin: 0;
-  break-inside: auto;
   aspect-ratio: 4 / 3;
   display: flex;
   flex-direction: column;
@@ -320,8 +320,6 @@
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-3,
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-4,
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"].cols-5 {
-  column-count: initial;
-  column-gap: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
@@ -337,7 +335,6 @@
   min-width: 0;
   box-sizing: border-box;
   margin: 0;
-  break-inside: auto;
   aspect-ratio: 16 / 9;
   display: flex;
   flex-direction: column;
@@ -496,14 +493,9 @@
 
 .atelier-studio-root button.at-habit-ring-card {
   appearance: none;
-  box-shadow: none !important;
-  height: auto !important;
   min-height: 0;
   width: 100%;
-  padding: 12px 13px !important;
   border-radius: var(--at-radius-md, 14px);
-  border: 1px solid rgba(244, 238, 228, 0.09) !important;
-  background: linear-gradient(168deg, rgba(26, 25, 32, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%) !important;
   color: var(--at-ink, #f4f0e8);
   text-align: left;
   display: flex;
@@ -515,16 +507,27 @@
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root .atelier-studio-root button.at-habit-ring-card {
+  box-shadow: none;
+  height: auto;
+  padding: 12px 13px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  background: linear-gradient(168deg, rgba(26, 25, 32, 0.9) 0%, rgba(16, 16, 21, 0.97) 100%);
+}
+
 .atelier-studio-root button.at-habit-ring-card:hover {
-  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 44%, rgba(244, 238, 228, 0.14)) !important;
   transform: translateY(-1px);
 }
 
-.atelier-studio-root button.at-habit-ring-card.is-done {
-  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 46%, transparent) !important;
+:root .atelier-studio-root button.at-habit-ring-card:hover {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 44%, rgba(244, 238, 228, 0.14));
+}
+
+:root .atelier-studio-root button.at-habit-ring-card.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 46%, transparent);
   background:
     radial-gradient(ellipse 85% 80% at 15% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #d9844e)) 15%, transparent), transparent 72%),
-    linear-gradient(168deg, rgba(26, 24, 30, 0.92) 0%, rgba(16, 16, 21, 0.98) 100%) !important;
+    linear-gradient(168deg, rgba(26, 24, 30, 0.92) 0%, rgba(16, 16, 21, 0.98) 100%);
 }
 
 .atelier-studio-root .at-habit-ring-top {
@@ -655,17 +658,20 @@
 
 .atelier-studio-root button.at-habit-ring-tap {
   appearance: none;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
   margin: 0;
-  height: auto !important;
-  min-height: 0 !important;
   border-radius: 999px;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root .atelier-studio-root button.at-habit-ring-tap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  height: auto;
+  min-height: 0;
 }
 
 .atelier-studio-root button.at-habit-ring-tap:hover {
@@ -732,7 +738,6 @@
 
 .atelier-studio-root .at-habit-row.is-checklist.is-done .at-habit-row-title {
   text-decoration: line-through;
-  text-decoration-color: rgba(244, 238, 228, 0.3);
 }
 
 .atelier-studio-root .at-habits-checklist-studio {
@@ -790,7 +795,6 @@
 .atelier-studio-root .at-habit-check-row.is-done .at-habits-name-txt {
   color: var(--at-muted, rgba(244, 238, 228, 0.54));
   text-decoration: line-through;
-  text-decoration-color: rgba(244, 238, 228, 0.28);
 }
 
 .atelier-studio-root .at-habit-check-right {
@@ -1024,7 +1028,12 @@
 }
 
 .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-ring-tile .at-vital-ring-meta {
-  display: contents;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-items: center;
+  min-width: 0;
 }
 
 .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-ring-tile svg.at-svg-ring {
@@ -1075,19 +1084,19 @@
   border-color: rgba(45, 36, 28, 0.12);
 }
 
-.theme-light .atelier-studio-root button.at-style-seg-btn {
-  color: rgba(45, 36, 28, 0.64) !important;
+:root .theme-light .atelier-studio-root button.at-style-seg-btn {
+  color: rgba(45, 36, 28, 0.64);
 }
 
-.theme-light .atelier-studio-root button.at-style-seg-btn:hover {
-  color: #1f1a15 !important;
-  background: rgba(45, 36, 28, 0.06) !important;
+:root .theme-light .atelier-studio-root button.at-style-seg-btn:hover {
+  color: #1f1a15;
+  background: rgba(45, 36, 28, 0.06);
 }
 
-.theme-light .atelier-studio-root button.at-style-seg-btn.is-active {
-  background: color-mix(in srgb, var(--at-accent, #c46a34) 16%, #fbf7f0) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent) !important;
-  color: color-mix(in srgb, var(--at-accent, #c46a34) 70%, #241911) !important;
+:root .theme-light .atelier-studio-root button.at-style-seg-btn.is-active {
+  background: color-mix(in srgb, var(--at-accent, #c46a34) 16%, #fbf7f0);
+  border-color: color-mix(in srgb, var(--at-accent, #c46a34) 46%, transparent);
+  color: color-mix(in srgb, var(--at-accent, #c46a34) 70%, #241911);
 }
 
 /* Light: Jots Cards & Journal */
@@ -1131,16 +1140,19 @@
 }
 
 .theme-light .atelier-studio-root button.at-habit-ring-card {
-  background: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%) !important;
-  border-color: rgba(45, 36, 28, 0.12) !important;
   color: #1f1b17;
 }
 
-.theme-light .atelier-studio-root button.at-habit-ring-card.is-done {
-  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 44%, transparent) !important;
+:root .theme-light .atelier-studio-root button.at-habit-ring-card {
+  background: linear-gradient(168deg, #ffffff 0%, #fcf9f4 100%);
+  border-color: rgba(45, 36, 28, 0.12);
+}
+
+:root .theme-light .atelier-studio-root button.at-habit-ring-card.is-done {
+  border-color: color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 44%, transparent);
   background:
     radial-gradient(ellipse 80% 80% at 15% 0%, color-mix(in srgb, var(--hab-color, var(--at-accent, #c46a34)) 12%, transparent), transparent 72%),
-    linear-gradient(168deg, #ffffff 0%, #f8f2e8 100%) !important;
+    linear-gradient(168deg, #ffffff 0%, #f8f2e8 100%);
 }
 
 .theme-light .atelier-studio-root .at-habit-ring-card.is-studio {
@@ -1222,7 +1234,6 @@
 .theme-light .atelier-studio-root .at-habit-row.is-checklist.is-done .at-habit-row-title,
 .theme-light .atelier-studio-root .at-habit-check-row.is-done .at-habits-name-txt {
   color: rgba(45, 36, 28, 0.5);
-  text-decoration-color: rgba(45, 36, 28, 0.28);
 }
 
 .theme-light .atelier-studio-root .at-habits-studio[data-at-card-style="hairline"] .at-habits-matrix-wrap,
@@ -1277,7 +1288,7 @@
 
   .atelier-studio-root .at-jots-app .at-jot-feed[data-at-jots-layout="journal"] .at-jot-card {
     grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
+    gap: 9px 0;
     padding: 15px 4px 17px;
   }
 
@@ -1341,8 +1352,7 @@
 
   .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 6px;
-    column-gap: 10px;
+    gap: 6px 10px;
     padding: 10px 12px;
   }
 
@@ -1370,16 +1380,16 @@
 }
 
 @media (pointer: coarse) {
-  .atelier-studio-root button.at-style-seg-btn {
-    height: 32px !important;
-    min-height: 44px !important;
-    padding: 0 11px !important;
+  :root .atelier-studio-root button.at-style-seg-btn {
+    height: 32px;
+    min-height: 44px;
+    padding: 0 11px;
   }
 
-  .atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
-    height: 29px !important;
-    min-height: 29px !important;
-    padding: 0 9px !important;
+  :root .atelier-studio-root .at-style-seg.is-compact button.at-style-seg-btn {
+    height: 29px;
+    min-height: 29px;
+    padding: 0 9px;
   }
 
   .atelier-studio-root .at-habit-ring-card.is-studio .at-habits-row-acts,
@@ -1390,17 +1400,17 @@
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root button.at-style-seg-btn,
-  .atelier-studio-root button.at-habits-style-btn,
-  .atelier-studio-root button.at-habit-ring-card,
-  .atelier-studio-root .at-habit-ring-card.is-studio,
-  .atelier-studio-root button.at-habit-ring-tap,
-  .atelier-studio-root .at-habit-ring-today-dot,
-  .atelier-studio-root .at-habit-ring-svg-wrap svg.at-svg-ring circle,
-  .atelier-studio-root .at-habit-check-row,
-  .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-ov-acts,
-  .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
-    transition: none !important;
+  :root .atelier-studio-root button.at-style-seg-btn,
+  :root .atelier-studio-root button.at-habits-style-btn,
+  :root .atelier-studio-root button.at-habit-ring-card,
+  :root .atelier-studio-root .at-habit-ring-card.is-studio,
+  :root .atelier-studio-root button.at-habit-ring-tap,
+  :root .atelier-studio-root .at-habit-ring-today-dot,
+  :root .atelier-studio-root .at-habit-ring-svg-wrap svg.at-svg-ring circle,
+  :root .atelier-studio-root .at-habit-check-row,
+  :root .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cinema"] .at-masonry-ov-acts,
+  :root .atelier-studio-root .at-homelab-stage .at-vitals-strip[data-at-homelab-style="ledger"] .at-vital-tile {
+    transition: none;
   }
 
   .atelier-studio-root .at-habit-ring-today-dot.is-just-completed,

@@ -4,7 +4,7 @@
 
    Architectural Invariants (#120 §3E):
      1. ZERO relational pseudo-selectors.
-     2. ZERO !important declarations (yields cleanly to Hider, Border, & user snippets).
+     2. no priority flags declarations (yields cleanly to Hider, Border, & user snippets).
      3. NEVER mutates `position: fixed` on `.status-bar` (Aperture veil invariant).
      4. ZERO click-stealing `::before` hit halo.
      5. Retires legacy `body.at-autohide-statusbar`; scoped strictly to
@@ -30,7 +30,7 @@
 }
 
 /* ---------- 2. INTENTIONAL UNLAYERED FLOATING PILL GEOMETRY & STATE MACHINE ----------
-   Kept intentionally unlayered (ZERO !important) so normal declarations cleanly outrank
+   Kept intentionally unlayered (no priority flags) so normal declarations cleanly outrank
    Obsidian's unlayered app.css & theme `.status-bar` defaults while still yielding to
    Hider (`body.hider-status`), Border (`body.status-bar-autohide`), and user snippets.
    ---------------------------------------------------------------------------------- */

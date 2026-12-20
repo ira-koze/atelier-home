@@ -48,10 +48,13 @@
 .at-focus-item.is-subtask-drop {
   box-shadow: inset 3px 0 0 var(--at-accent);
   transform: translateX(3px);
-  background: rgba(217, 132, 78, 0.13) !important;
   border-radius: 10px;
   outline: 1.5px dashed rgba(217, 132, 78, 0.7);
   outline-offset: -1px;
+}
+
+:root .at-focus-item.is-subtask-drop {
+  background: rgba(217, 132, 78, 0.13);
 }
 
 .at-focus-item.is-subtask-drop::after {
@@ -93,12 +96,12 @@
 }
 
 
-.at-subtask-edit-inp {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  padding: 3px 8px !important;
-  font-size: 12.5px !important;
-  height: 26px !important;
+:root .at-subtask-edit-inp {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 3px 8px;
+  font-size: 12.5px;
+  height: 26px;
 }
 
 .atelier-studio-root .at-sub-del-btn:hover {
@@ -360,17 +363,27 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) {
   --pill-border-color: rgba(217, 132, 78, 0.24);
   --pill-radius: 999px;
   --text-selection: rgba(217, 132, 78, 0.24);
-  background-color: var(--at-note-bg) !important;
-  color: var(--at-note-ink) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+:root .markdown-preview-view.atelier-note,
+:root .markdown-source-view.mod-cm6.atelier-note,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home),
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) {
+  background-color: var(--at-note-bg);
+  color: var(--at-note-ink);
+}
+
 .markdown-source-view.mod-cm6.atelier-note .cm-scroller,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-scroller {
-  background-color: var(--at-note-bg) !important;
-  color: var(--at-note-ink) !important;
   line-height: 1.68;
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note .cm-scroller,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-scroller {
+  background-color: var(--at-note-bg);
+  color: var(--at-note-ink);
 }
 
 .markdown-preview-view.atelier-note p,
@@ -386,24 +399,35 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-con
 .markdown-source-view.mod-cm6.atelier-note .metadata-container,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container {
-  background: linear-gradient(180deg, rgba(244, 238, 228, 0.03), rgba(244, 238, 228, 0.015)) !important;
-  border: 1px solid rgba(244, 238, 228, 0.08) !important;
-  border-radius: 13px !important;
-  padding: 10px 14px !important;
-  margin-bottom: 20px !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+:root .markdown-preview-view.atelier-note .metadata-container,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-container,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container {
+  background: linear-gradient(180deg, rgba(244, 238, 228, 0.03), rgba(244, 238, 228, 0.015));
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  border-radius: 13px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
 }
 
 .markdown-preview-view.atelier-note .metadata-properties-title,
 .markdown-source-view.mod-cm6.atelier-note .metadata-properties-title,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-properties-title,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-properties-title {
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.12em !important;
-  text-transform: uppercase !important;
-  color: rgba(244, 238, 228, 0.44) !important;
   margin-bottom: 6px;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-properties-title,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-properties-title,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-properties-title,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-properties-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 228, 0.44);
 }
 
 .markdown-preview-view.atelier-note .metadata-property,
@@ -443,34 +467,52 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metada
   gap: 6px;
   flex: 0 0 116px;
   min-width: 92px;
-  color: var(--at-note-muted, #9b9389) !important;
-  font-size: 12px !important;
   font-weight: 520;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-property-key,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-property-key,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-key,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-key {
+  color: var(--at-note-muted, #9b9389);
+  font-size: 12px;
 }
 
 .markdown-preview-view.atelier-note .metadata-property-key-input,
 .markdown-source-view.mod-cm6.atelier-note .metadata-property-key-input,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-key-input,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-key-input {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
   width: 100%;
-  color: var(--at-note-muted, #9b9389) !important;
-  font-family: inherit !important;
-  font-size: 12px !important;
-  font-weight: 520 !important;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-property-key-input,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-property-key-input,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-key-input,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-key-input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  color: var(--at-note-muted, #9b9389);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 520;
 }
 
 .markdown-preview-view.atelier-note .metadata-property-icon,
 .markdown-source-view.mod-cm6.atelier-note .metadata-property-icon,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-icon,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-icon {
-  color: rgba(217, 132, 78, 0.68) !important;
   flex-shrink: 0;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-property-icon,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-property-icon,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-icon,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-icon {
+  color: rgba(217, 132, 78, 0.68);
 }
 
 .markdown-preview-view.atelier-note .metadata-property-value,
@@ -483,21 +525,27 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metada
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  color: #efeae1 !important;
-  font-size: 12.5px !important;
   font-variant-numeric: tabular-nums;
 }
 
-.markdown-preview-view.atelier-note .metadata-property-value input:not([type="checkbox"]),
-.markdown-source-view.mod-cm6.atelier-note .metadata-property-value input:not([type="checkbox"]),
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]),
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]) {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #efeae1 !important;
-  font-family: inherit !important;
-  font-size: 12.5px !important;
+:root .markdown-preview-view.atelier-note .metadata-property-value,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-property-value,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value {
+  color: #efeae1;
+  font-size: 12.5px;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-property-value input:not([type="checkbox"]),
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input:not([type="checkbox"]),
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]),
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #efeae1;
+  font-family: inherit;
+  font-size: 12.5px;
 }
 
 .markdown-preview-view.atelier-note .metadata-container .multi-select-pill,
@@ -508,30 +556,42 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metada
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  background: rgba(217, 132, 78, 0.12) !important;
-  border: 1px solid rgba(217, 132, 78, 0.26) !important;
-  color: #f1c49d !important;
-  border-radius: 999px !important;
-  font-size: 11.5px !important;
   line-height: 1.45;
-  padding: 1px 10px !important;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-container .multi-select-pill,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-container .multi-select-pill,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container .multi-select-pill,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container .multi-select-pill {
+  background: rgba(217, 132, 78, 0.12);
+  border: 1px solid rgba(217, 132, 78, 0.26);
+  color: #f1c49d;
+  border-radius: 999px;
+  font-size: 11.5px;
+  padding: 1px 10px;
 }
 
 .markdown-preview-view.atelier-note .metadata-add-button,
 .markdown-source-view.mod-cm6.atelier-note .metadata-add-button,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button {
-  color: rgba(244, 238, 228, 0.42) !important;
-  font-size: 11.5px !important;
   border-radius: 8px;
 }
 
-.markdown-preview-view.atelier-note .metadata-add-button:hover,
-.markdown-source-view.mod-cm6.atelier-note .metadata-add-button:hover,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button:hover,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button:hover {
-  color: var(--at-accent, #d9844e) !important;
-  background: rgba(217, 132, 78, 0.1) !important;
+:root .markdown-preview-view.atelier-note .metadata-add-button,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-add-button,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button {
+  color: rgba(244, 238, 228, 0.42);
+  font-size: 11.5px;
+}
+
+:root .markdown-preview-view.atelier-note .metadata-add-button:hover,
+:root .markdown-source-view.mod-cm6.atelier-note .metadata-add-button:hover,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button:hover,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button:hover {
+  color: var(--at-accent, #d9844e);
+  background: rgba(217, 132, 78, 0.1);
 }
 
 /* ---------- 2. EDITORIAL TYPOGRAPHY LADDER (H1 / H2 / H3 / H4) ---------- */
@@ -543,101 +603,110 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .inline
 .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-1.cm-line,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h1,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-1.cm-line {
-  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif !important;
-  font-size: clamp(1.85rem, 2.7vw, 2.28rem) !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.18 !important;
-  color: #f6f1e8 !important;
-  border-bottom: none !important;
   margin-bottom: 0.4em;
+}
+:root .markdown-preview-view.atelier-note .inline-title,
+:root .markdown-source-view.mod-cm6.atelier-note .inline-title,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .inline-title,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .inline-title,
+:root .markdown-preview-view.atelier-note h1,
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-1.cm-line,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h1,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-1.cm-line {
+  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif;
+  font-size: clamp(1.85rem, 2.7vw, 2.28rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #f6f1e8;
+  border-bottom: none;
 }
 
 /* H2: Flagship Serif Section Header with 28px Copper Lead-In + Hairline Rule */
-.markdown-preview-view.atelier-note h2,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h2 {
-  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif !important;
-  font-size: 1.24rem !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1.3 !important;
-  color: #f4efe6 !important;
-  margin-top: 28px !important;
-  margin-bottom: 12px !important;
-  padding: 0 0 8px 0 !important;
-  border: none !important;
-  border-left: none !important;
-  border-bottom: none !important;
+:root .markdown-preview-view.atelier-note h2,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h2 {
+  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: #f4efe6;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  padding: 0 0 8px 0;
+  border: none;
+  border-left: none;
+  border-bottom: none;
   background-image: linear-gradient(
     90deg,
     rgba(217, 132, 78, 0.72) 0%,
     rgba(217, 132, 78, 0.72) 28px,
     rgba(244, 238, 228, 0.085) 28px,
     rgba(244, 238, 228, 0.085) 100%
-  ) !important;
-  background-size: 100% 1px !important;
-  background-position: bottom left !important;
-  background-repeat: no-repeat !important;
+  );
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-2.cm-line,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-2.cm-line {
-  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif !important;
-  font-size: 1.24rem !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1.35 !important;
-  color: #f4efe6 !important;
-  padding-top: 18px !important;
-  padding-bottom: 8px !important;
-  padding-left: 0 !important;
-  margin-bottom: 8px !important;
-  border: none !important;
-  border-left: none !important;
-  border-bottom: none !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-2.cm-line,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-2.cm-line {
+  font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: #f4efe6;
+  padding-top: 18px;
+  padding-bottom: 8px;
+  padding-left: 0;
+  margin-bottom: 8px;
+  border: none;
+  border-left: none;
+  border-bottom: none;
   background-image: linear-gradient(
     90deg,
     rgba(217, 132, 78, 0.72) 0%,
     rgba(217, 132, 78, 0.72) 28px,
     rgba(244, 238, 228, 0.085) 28px,
     rgba(244, 238, 228, 0.085) 100%
-  ) !important;
-  background-size: 100% 1px !important;
-  background-position: bottom left !important;
-  background-repeat: no-repeat !important;
+  );
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
 }
 
 /* H3: Tracked Architectural Copper Eyebrow (defeats Things theme bright blue H3) */
-.markdown-preview-view.atelier-note h3,
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-3.cm-line,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h3,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-3.cm-line {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif !important;
-  font-size: 0.78rem !important;
-  font-weight: 680 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
-  color: var(--at-accent, #d9844e) !important;
-  padding-top: 12px !important;
-  padding-bottom: 4px !important;
-  border-bottom: none !important;
+:root .markdown-preview-view.atelier-note h3,
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-3.cm-line,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h3,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-3.cm-line {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 680;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
+  padding-top: 12px;
+  padding-bottom: 4px;
+  border-bottom: none;
 }
 
-.markdown-preview-view.atelier-note h4,
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-4.cm-line,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h4,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-4.cm-line {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif !important;
-  font-size: 0.96rem !important;
-  font-weight: 620 !important;
-  color: #e6dfd3 !important;
-  border-bottom: none !important;
+:root .markdown-preview-view.atelier-note h4,
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-4.cm-line,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) h4,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-4.cm-line {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 620;
+  color: #e6dfd3;
+  border-bottom: none;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .cm-formatting-header,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-header {
-  color: rgba(217, 132, 78, 0.36) !important;
-  font-weight: 400 !important;
+:root .markdown-source-view.mod-cm6.atelier-note .cm-formatting-header,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-header {
+  color: rgba(217, 132, 78, 0.36);
+  font-weight: 400;
 }
 
 /* ---------- 3. UNIFIED EDITORIAL CALLOUTS (LIVE PREVIEW + READING VIEW) ---------- */
@@ -646,27 +715,38 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-for
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout {
   --callout-color: 217, 132, 78;
-  background: linear-gradient(135deg, rgba(217, 132, 78, 0.08), rgba(20, 19, 25, 0.78)) !important;
-  border: 1px solid rgba(244, 238, 228, 0.09) !important;
-  border-left: 2.5px solid var(--at-accent, #d9844e) !important;
-  border-radius: 12px !important;
-  padding: 12px 16px !important;
-  margin: 14px 0 18px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+}
+:root .markdown-preview-view.atelier-note .callout,
+:root .markdown-source-view.mod-cm6.atelier-note .callout,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout {
+  background: linear-gradient(135deg, rgba(217, 132, 78, 0.08), rgba(20, 19, 25, 0.78));
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  border-left: 2.5px solid var(--at-accent, #d9844e);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 .markdown-preview-view.atelier-note .callout-title,
 .markdown-source-view.mod-cm6.atelier-note .callout-title,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-title,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-title {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif !important;
-  font-size: 10.5px !important;
-  font-weight: 720 !important;
-  letter-spacing: 0.11em !important;
-  text-transform: uppercase !important;
-  color: var(--at-accent, #d9844e) !important;
   align-items: center;
   gap: 7px;
+}
+
+:root .markdown-preview-view.atelier-note .callout-title,
+:root .markdown-source-view.mod-cm6.atelier-note .callout-title,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-title,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--at-accent, #d9844e);
 }
 
 .markdown-preview-view.atelier-note .callout-icon svg,
@@ -702,18 +782,26 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callou
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"],
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] {
   --callout-color: 111, 168, 132;
-  background: linear-gradient(135deg, rgba(111, 168, 132, 0.095), rgba(20, 20, 26, 0.78)) !important;
-  border-color: rgba(111, 168, 132, 0.24) !important;
-  border-left-color: #6fa884 !important;
 }
 
-.markdown-preview-view.atelier-note .callout[data-callout="win"] .callout-title,
-.markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"] .callout-title,
-.markdown-preview-view.atelier-note .callout[data-callout="success"] .callout-title,
-.markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"] .callout-title,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"] .callout-title,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] .callout-title {
-  color: #82c39a !important;
+:root .markdown-preview-view.atelier-note .callout[data-callout="win"],
+:root .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"],
+:root .markdown-preview-view.atelier-note .callout[data-callout="success"],
+:root .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"],
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"],
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] {
+  background: linear-gradient(135deg, rgba(111, 168, 132, 0.095), rgba(20, 20, 26, 0.78));
+  border-color: rgba(111, 168, 132, 0.24);
+  border-left-color: #6fa884;
+}
+
+:root .markdown-preview-view.atelier-note .callout[data-callout="win"] .callout-title,
+:root .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"] .callout-title,
+:root .markdown-preview-view.atelier-note .callout[data-callout="success"] .callout-title,
+:root .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"] .callout-title,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"] .callout-title,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] .callout-title {
+  color: #82c39a;
 }
 
 .markdown-preview-view.atelier-note .callout[data-callout="quote"] .callout-content,
@@ -727,10 +815,10 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callou
 }
 
 /* ---------- 4. NEXT ACTIONS INTERACTIVE TASK CARDS (LIVE PREVIEW + READING) ---------- */
-.markdown-preview-view.atelier-note ul.contains-task-list,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) ul.contains-task-list {
-  padding-left: 0 !important;
-  margin: 8px 0 14px !important;
+:root .markdown-preview-view.atelier-note ul.contains-task-list,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) ul.contains-task-list {
+  padding-left: 0;
+  margin: 8px 0 14px;
 }
 
 /* Defeat legacy tasks-plugin.css snippet that hides task spans after nth-child(8) */
@@ -742,19 +830,23 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperM
 
 .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line {
-  background: rgba(244, 238, 228, 0.03) !important;
-  border: 1px solid rgba(244, 238, 228, 0.08) !important;
-  border-radius: 10px !important;
-  padding: 7px 13px !important;
-  margin: 4px 0 !important;
-  line-height: 1.56 !important;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line:hover,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line:hover {
-  background: rgba(244, 238, 228, 0.052) !important;
-  border-color: rgba(217, 132, 78, 0.32) !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line {
+  background: rgba(244, 238, 228, 0.03);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+  border-radius: 10px;
+  padding: 7px 13px;
+  margin: 4px 0;
+  line-height: 1.56;
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line:hover,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line:hover {
+  background: rgba(244, 238, 228, 0.052);
+  border-color: rgba(217, 132, 78, 0.32);
 }
 
 .markdown-preview-view.atelier-note li.task-list-item,
@@ -776,21 +868,20 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-i
 }
 
 /* Completed Tasks: Calm Recessed Slate */
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="x"],
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="X"],
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="x"],
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="X"],
-.markdown-preview-view.atelier-note li.task-list-item.is-checked,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item.is-checked {
-  background: rgba(244, 238, 228, 0.014) !important;
-  border-color: rgba(244, 238, 228, 0.045) !important;
-  color: rgba(244, 238, 228, 0.48) !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="x"],
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="X"],
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="x"],
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="X"],
+:root .markdown-preview-view.atelier-note li.task-list-item.is-checked,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item.is-checked {
+  background: rgba(244, 238, 228, 0.014);
+  border-color: rgba(244, 238, 228, 0.045);
+  color: rgba(244, 238, 228, 0.48);
 }
 
 .markdown-preview-view.atelier-note li.task-list-item.is-checked,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item.is-checked {
   text-decoration: line-through;
-  text-decoration-color: rgba(244, 238, 228, 0.24);
 }
 
 /* Explicit Circular Copper Task Checkboxes (defeats native OS squares & Things/Minimal themes) */
@@ -798,52 +889,63 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-i
 .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox {
-  -webkit-appearance: none !important;
-  appearance: none !important;
   position: relative;
-  display: inline-block !important;
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  margin: 0 10px 0 0 !important;
-  margin-inline-start: 0 !important;
-  padding: 0 !important;
-  vertical-align: -3px !important;
   cursor: pointer;
-  border-radius: 50% !important;
-  border: 1.5px solid rgba(244, 238, 228, 0.36) !important;
-  background-color: transparent !important;
-  background-image: none !important;
   box-shadow: none;
   transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+:root .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox,
+:root .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0 10px 0 0;
+  margin-inline-start: 0;
+  padding: 0;
+  vertical-align: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 238, 228, 0.36);
+  background-color: transparent;
+  background-image: none;
 }
 
 .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:hover,
 .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:hover,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:hover,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:hover {
-  border-color: var(--at-accent, #d9844e) !important;
   box-shadow: 0 0 0 3px rgba(217, 132, 78, 0.16);
 }
 
-.markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
-.markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked {
-  border-color: var(--at-accent, #d9844e) !important;
-  background-color: var(--at-accent, #d9844e) !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.4' stroke='%23141210' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-size: 10.5px 10.5px !important;
+:root .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:hover,
+:root .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:hover,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:hover,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:hover {
+  border-color: var(--at-accent, #d9844e);
 }
 
-.markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked::after,
-.markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked::after,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked::after,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked::after {
-  content: none !important;
-  display: none !important;
+:root .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
+:root .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked {
+  border-color: var(--at-accent, #d9844e);
+  background-color: var(--at-accent, #d9844e);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.4' stroke='%23141210' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 10.5px 10.5px;
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked::after,
+:root .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked::after,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked::after,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked::after {
+  content: none;
+  display: none;
 }
 
 /* Architectural Subtask Guide Rails (Reading View + Nested Live Preview) */
@@ -867,31 +969,34 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout ul {
   margin: 6px 0;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.HyperMD-list-line-2.cm-line,
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.HyperMD-list-line-3.cm-line,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.HyperMD-list-line-2.cm-line,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.HyperMD-list-line-3.cm-line {
-  background: rgba(244, 238, 228, 0.018) !important;
-  border-left: 2px solid rgba(217, 132, 78, 0.36) !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.HyperMD-list-line-2.cm-line,
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.HyperMD-list-line-3.cm-line,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.HyperMD-list-line-2.cm-line,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.HyperMD-list-line-3.cm-line {
+  background: rgba(244, 238, 228, 0.018);
+  border-left: 2px solid rgba(217, 132, 78, 0.36);
 }
 
 /* ---------- 5. DECISIONS & WORKING LOG TIMELINE TRACKS & EDITORIAL LISTS ---------- */
 .markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line) {
-  background: rgba(244, 238, 228, 0.022) !important;
-  border-left: 2px solid rgba(217, 132, 78, 0.34) !important;
-  border-radius: 0 9px 9px 0 !important;
-  padding: 6px 13px !important;
-  margin: 4px 0 !important;
   font-variant-numeric: tabular-nums;
-  line-height: 1.58 !important;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line) {
+  background: rgba(244, 238, 228, 0.022);
+  border-left: 2px solid rgba(217, 132, 78, 0.34);
+  border-radius: 0 9px 9px 0;
+  padding: 6px 13px;
+  margin: 4px 0;
+  line-height: 1.58;
+}
 
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line):hover,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line):hover {
-  background: rgba(244, 238, 228, 0.04) !important;
-  border-left-color: var(--at-accent, #d9844e) !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line):hover,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line):hover {
+  background: rgba(244, 238, 228, 0.04);
+  border-left-color: var(--at-accent, #d9844e);
 }
 
 .markdown-preview-view.atelier-note ul > li:not(.task-list-item),
@@ -935,18 +1040,24 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) ol > li {
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) ol > li::marker,
 .markdown-source-view.mod-cm6.atelier-note .cm-formatting-list-ol,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-list-ol {
-  color: var(--at-accent, #d9844e) !important;
   font-weight: 600;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .cm-formatting-list-ul,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-list-ul {
-  color: rgba(217, 132, 78, 0.68) !important;
+:root .markdown-preview-view.atelier-note ol > li::marker,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) ol > li::marker,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-formatting-list-ol,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-list-ol {
+  color: var(--at-accent, #d9844e);
 }
 
-.markdown-source-view.mod-cm6.atelier-note .list-bullet::after,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .list-bullet::after {
-  background-color: var(--at-accent, #d9844e) !important;
+:root .markdown-source-view.mod-cm6.atelier-note .cm-formatting-list-ul,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-formatting-list-ul {
+  color: rgba(217, 132, 78, 0.68);
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note .list-bullet::after,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .list-bullet::after {
+  background-color: var(--at-accent, #d9844e);
 }
 
 /* ---------- 6. INLINE PROSE, EMPHASIS, LINKS, TAGS & METADATA ---------- */
@@ -954,25 +1065,36 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .list-b
 .markdown-source-view.mod-cm6.atelier-note .cm-strong,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) strong,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-strong {
-  color: #faf6ee !important;
   font-weight: 620;
 }
+:root .markdown-preview-view.atelier-note strong,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-strong,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) strong,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-strong {
+  color: #faf6ee;
+}
 
-.markdown-preview-view.atelier-note em,
-.markdown-source-view.mod-cm6.atelier-note .cm-em,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) em,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-em {
-  color: #d8cfc2 !important;
+:root .markdown-preview-view.atelier-note em,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-em,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) em,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-em {
+  color: #d8cfc2;
 }
 
 .markdown-preview-view.atelier-note mark,
 .markdown-source-view.mod-cm6.atelier-note .cm-highlight,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) mark,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-highlight {
-  background: rgba(217, 132, 78, 0.22) !important;
-  color: #fbf7ef !important;
   border-radius: 4px;
   padding: 1px 4px;
+}
+
+:root .markdown-preview-view.atelier-note mark,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-highlight,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) mark,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-highlight {
+  background: rgba(217, 132, 78, 0.22);
+  color: #fbf7ef;
 }
 
 /* Editorial Wikilinks & External Links (warm copper, zero harsh theme blue/purple) */
@@ -981,20 +1103,32 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hig
 .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link .cm-underline,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link {
-  color: #e69a68 !important;
-  text-decoration: none !important;
   border-bottom: 1px solid rgba(217, 132, 78, 0.34);
   transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+:root .markdown-preview-view.atelier-note a.internal-link,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link .cm-underline,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link {
+  color: #e69a68;
+  text-decoration: none;
 }
 
 .markdown-preview-view.atelier-note a.internal-link:hover,
 .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link:hover,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link:hover,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link:hover {
-  color: #f7d2ae !important;
   border-bottom-color: rgba(217, 132, 78, 0.85);
   background: rgba(217, 132, 78, 0.08);
   border-radius: 4px;
+}
+
+:root .markdown-preview-view.atelier-note a.internal-link:hover,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link:hover,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link:hover,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link:hover {
+  color: #f7d2ae;
 }
 
 .markdown-preview-view.atelier-note a.internal-link.is-unresolved,
@@ -1008,79 +1142,106 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-lin
 .markdown-source-view.mod-cm6.atelier-note .cm-url,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-link {
-  color: #e5a46d !important;
-  text-decoration: none !important;
   border-bottom: 1px solid rgba(229, 164, 109, 0.32);
+}
+
+:root .markdown-preview-view.atelier-note a.external-link,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-link,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-url,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-link {
+  color: #e5a46d;
+  text-decoration: none;
 }
 
 .markdown-preview-view.atelier-note a.external-link:hover,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link:hover {
-  color: #f7d2ae !important;
   border-bottom-color: rgba(229, 164, 109, 0.8);
+}
+
+:root .markdown-preview-view.atelier-note a.external-link:hover,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link:hover {
+  color: #f7d2ae;
 }
 
 /* Warm Obsidian-Copper Tag Pills (defeats Things dark-green tags in both views) */
 .markdown-preview-view.atelier-note a.tag,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag {
-  background: rgba(217, 132, 78, 0.12) !important;
-  color: #f1c39c !important;
-  border: 1px solid rgba(217, 132, 78, 0.26) !important;
-  border-radius: 999px !important;
-  font-size: 0.82em !important;
   font-weight: 560;
-  padding: 1px 9px !important;
-  text-decoration: none !important;
+}
+:root .markdown-preview-view.atelier-note a.tag,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag {
+  background: rgba(217, 132, 78, 0.12);
+  color: #f1c39c;
+  border: 1px solid rgba(217, 132, 78, 0.26);
+  border-radius: 999px;
+  font-size: 0.82em;
+  padding: 1px 9px;
+  text-decoration: none;
 }
 
-.markdown-preview-view.atelier-note a.tag:hover,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag:hover {
-  background: rgba(217, 132, 78, 0.22) !important;
-  color: #fbf7ef !important;
+:root .markdown-preview-view.atelier-note a.tag:hover,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag:hover {
+  background: rgba(217, 132, 78, 0.22);
+  color: #fbf7ef;
 }
 
 .markdown-source-view.mod-cm6.atelier-note .cm-hashtag,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag {
-  background: rgba(217, 132, 78, 0.12) !important;
-  color: #f1c39c !important;
-  border-top: 1px solid rgba(217, 132, 78, 0.26) !important;
-  border-bottom: 1px solid rgba(217, 132, 78, 0.26) !important;
   font-size: 0.84em;
   font-weight: 550;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .cm-hashtag-begin,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag-begin {
-  border-left: 1px solid rgba(217, 132, 78, 0.26) !important;
-  border-radius: 999px 0 0 999px !important;
-  padding: 1px 0 1px 8px !important;
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hashtag,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag {
+  background: rgba(217, 132, 78, 0.12);
+  color: #f1c39c;
+  border-top: 1px solid rgba(217, 132, 78, 0.26);
+  border-bottom: 1px solid rgba(217, 132, 78, 0.26);
 }
 
-.markdown-source-view.mod-cm6.atelier-note .cm-hashtag-end,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag-end {
-  border-right: 1px solid rgba(217, 132, 78, 0.26) !important;
-  border-radius: 0 999px 999px 0 !important;
-  padding: 1px 8px 1px 0 !important;
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hashtag-begin,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag-begin {
+  border-left: 1px solid rgba(217, 132, 78, 0.26);
+  border-radius: 999px 0 0 999px;
+  padding: 1px 0 1px 8px;
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note .cm-hashtag-end,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag-end {
+  border-right: 1px solid rgba(217, 132, 78, 0.26);
+  border-radius: 0 999px 999px 0;
+  padding: 1px 8px 1px 0;
 }
 
 /* Subdue raw %%caldav:...%% comments & refine inline Dataview fields */
 .markdown-source-view.mod-cm6.atelier-note .cm-comment,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-comment {
   font-size: 0.72em;
-  opacity: 0.24 !important;
   transition: opacity 150ms ease;
 }
+:root .markdown-source-view.mod-cm6.atelier-note .cm-comment,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-comment {
+  opacity: 0.24;
+}
 
-.markdown-source-view.mod-cm6.atelier-note .cm-active .cm-comment,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-active .cm-comment {
-  opacity: 0.72 !important;
+:root .markdown-source-view.mod-cm6.atelier-note .cm-active .cm-comment,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-active .cm-comment {
+  opacity: 0.72;
 }
 
 .markdown-preview-view.atelier-note .dataview.inline-field,
 .markdown-source-view.mod-cm6.atelier-note .dataview.inline-field,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .dataview.inline-field,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .dataview.inline-field {
-  opacity: 0.72 !important;
   font-size: 0.8em;
+}
+
+:root .markdown-preview-view.atelier-note .dataview.inline-field,
+:root .markdown-source-view.mod-cm6.atelier-note .dataview.inline-field,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) .dataview.inline-field,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .dataview.inline-field {
+  opacity: 0.72;
 }
 
 .markdown-preview-view.atelier-note .dataview.inline-field-key,
@@ -1102,8 +1263,6 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .datavi
 /* ---------- 7. BLOCKQUOTES, TABLES, CODE, HR & MEDIA (BOTH VIEWS) ---------- */
 .markdown-preview-view.atelier-note blockquote,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) blockquote {
-  border-left: 2.5px solid var(--at-accent, #d9844e) !important;
-  background: rgba(244, 238, 228, 0.028) !important;
   border-radius: 0 11px 11px 0;
   padding: 11px 18px;
   margin: 14px 0;
@@ -1111,22 +1270,31 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) blockquote {
   font-style: italic;
   font-size: 1.02em;
   line-height: 1.65;
-  color: #eae3d7 !important;
+}
+:root .markdown-preview-view.atelier-note blockquote,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) blockquote {
+  border-left: 2.5px solid var(--at-accent, #d9844e);
+  background: rgba(244, 238, 228, 0.028);
+  color: #eae3d7;
 }
 
 .markdown-source-view.mod-cm6.atelier-note .HyperMD-quote.cm-line,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-quote.cm-line {
-  background: rgba(244, 238, 228, 0.028) !important;
-  border-left: 2.5px solid var(--at-accent, #d9844e) !important;
-  padding: 5px 15px !important;
   font-family: "New York", "Iowan Old Style", "Cambria", "Constantia", Georgia, serif;
   font-style: italic;
-  color: #eae3d7 !important;
 }
 
-.markdown-source-view.mod-cm6.atelier-note .cm-quote,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-quote {
-  color: #eae3d7 !important;
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-quote.cm-line,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-quote.cm-line {
+  background: rgba(244, 238, 228, 0.028);
+  border-left: 2.5px solid var(--at-accent, #d9844e);
+  padding: 5px 15px;
+  color: #eae3d7;
+}
+
+:root .markdown-source-view.mod-cm6.atelier-note .cm-quote,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-quote {
+  color: #eae3d7;
 }
 
 /* Editorial Tables in Reading View + Live Preview (.cm-table-widget) */
@@ -1134,49 +1302,66 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-quo
 .markdown-source-view.mod-cm6.atelier-note .cm-table-widget table,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) table,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget table {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
   width: 100%;
   border-radius: 11px;
   overflow: hidden;
-  border: 1px solid rgba(244, 238, 228, 0.09) !important;
   background: rgba(244, 238, 228, 0.018);
   margin: 16px 0;
+}
+:root .markdown-preview-view.atelier-note table,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-table-widget table,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) table,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(244, 238, 228, 0.09);
 }
 
 .markdown-preview-view.atelier-note th,
 .markdown-source-view.mod-cm6.atelier-note .cm-table-widget th,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) th,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget th {
-  background: rgba(244, 238, 228, 0.048) !important;
-  font-size: 0.76em !important;
-  font-weight: 680 !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(244, 238, 228, 0.62) !important;
-  padding: 9px 13px !important;
-  border-bottom: 1px solid rgba(244, 238, 228, 0.09) !important;
-  border-right: 1px solid rgba(244, 238, 228, 0.045) !important;
   text-align: left;
+}
+
+:root .markdown-preview-view.atelier-note th,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-table-widget th,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) th,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget th {
+  background: rgba(244, 238, 228, 0.048);
+  font-size: 0.76em;
+  font-weight: 680;
+  color: rgba(244, 238, 228, 0.62);
+  padding: 9px 13px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.09);
+  border-right: 1px solid rgba(244, 238, 228, 0.045);
 }
 
 .markdown-preview-view.atelier-note td,
 .markdown-source-view.mod-cm6.atelier-note .cm-table-widget td,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) td,
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget td {
-  padding: 9px 13px !important;
   font-size: 0.92em;
   color: #eae4da;
-  border-bottom: 1px solid rgba(244, 238, 228, 0.055) !important;
-  border-right: 1px solid rgba(244, 238, 228, 0.04) !important;
   font-variant-numeric: tabular-nums;
 }
 
-.markdown-preview-view.atelier-note tr:last-child td,
-.markdown-source-view.mod-cm6.atelier-note .cm-table-widget tr:last-child td,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) tr:last-child td,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget tr:last-child td {
-  border-bottom: none !important;
+:root .markdown-preview-view.atelier-note td,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-table-widget td,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) td,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget td {
+  padding: 9px 13px;
+  border-bottom: 1px solid rgba(244, 238, 228, 0.055);
+  border-right: 1px solid rgba(244, 238, 228, 0.04);
+}
+
+:root .markdown-preview-view.atelier-note tr:last-child td,
+:root .markdown-source-view.mod-cm6.atelier-note .cm-table-widget tr:last-child td,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) tr:last-child td,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget tr:last-child td {
+  border-bottom: none;
 }
 
 .markdown-preview-view.atelier-note tbody tr:hover td,
@@ -1191,19 +1376,24 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-tab
 .markdown-source-view.mod-cm6.atelier-note .cm-inline-code,
 body.at-style-all-notes .markdown-preview-view:not(.atelier-home) code:not(pre code),
 body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-inline-code {
-  background: rgba(244, 238, 228, 0.065) !important;
   border: 1px solid rgba(244, 238, 228, 0.09);
-  color: #f0c39a !important;
   border-radius: 6px;
   padding: 1px 6px;
   font-size: 0.87em;
 }
+:root .markdown-preview-view.atelier-note code:not(pre code),
+:root .markdown-source-view.mod-cm6.atelier-note .cm-inline-code,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) code:not(pre code),
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-inline-code {
+  background: rgba(244, 238, 228, 0.065);
+  color: #f0c39a;
+}
 
-.markdown-preview-view.atelier-note pre:not(.frontmatter),
-.markdown-source-view.mod-cm6.atelier-note .HyperMD-codeblock-bg,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) pre:not(.frontmatter),
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-codeblock-bg {
-  background-color: #14141a !important;
+:root .markdown-preview-view.atelier-note pre:not(.frontmatter),
+:root .markdown-source-view.mod-cm6.atelier-note .HyperMD-codeblock-bg,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) pre:not(.frontmatter),
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-codeblock-bg {
+  background-color: #14141a;
 }
 
 .markdown-preview-view.atelier-note pre:not(.frontmatter),
@@ -1213,20 +1403,20 @@ body.at-style-all-notes .markdown-preview-view:not(.atelier-home) pre:not(.front
   padding: 13px 16px;
 }
 
-.markdown-preview-view.atelier-note hr,
-.markdown-source-view.mod-cm6.atelier-note .hr > hr,
-body.at-style-all-notes .markdown-preview-view:not(.atelier-home) hr,
-body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .hr > hr {
-  border: none !important;
-  height: 1px !important;
+:root .markdown-preview-view.atelier-note hr,
+:root .markdown-source-view.mod-cm6.atelier-note .hr > hr,
+:root body.at-style-all-notes .markdown-preview-view:not(.atelier-home) hr,
+:root body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .hr > hr {
+  border: none;
+  height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
     rgba(244, 238, 228, 0.14) 18%,
     rgba(244, 238, 228, 0.14) 82%,
     transparent 100%
-  ) !important;
-  margin: 24px 0 !important;
+  );
+  margin: 24px 0;
 }
 
 .markdown-preview-view.atelier-note img,
@@ -1238,9 +1428,9 @@ body.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) img {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
 }
 
-body.active-line .markdown-source-view.mod-cm6.atelier-note .cm-active::before,
-body.active-line.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-active::before {
-  border-left-color: rgba(217, 132, 78, 0.65) !important;
+:root body.active-line .markdown-source-view.mod-cm6.atelier-note .cm-active::before,
+:root body.active-line.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-active::before {
+  border-left-color: rgba(217, 132, 78, 0.65);
 }
 
 /* ==========================================================================
@@ -1321,8 +1511,16 @@ body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-h
   --pill-border-color: rgba(184, 98, 44, 0.26);
   --text-selection: rgba(184, 98, 44, 0.22);
   color-scheme: light;
-  background-color: #f6f3ee !important;
-  color: #1c1917 !important;
+}
+:root body.theme-light .view-content.at-note-leaf,
+:root body.theme-light .markdown-preview-view.atelier-note,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-scroller,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-scroller {
+  background-color: #f6f3ee;
+  color: #1c1917;
 }
 
 /* Warm Parchment Properties Card */
@@ -1330,16 +1528,21 @@ body.theme-light .markdown-preview-view.atelier-note .metadata-container,
 body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-container,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container,
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container {
-  background: #ffffff !important;
-  border: 1px solid rgba(34, 28, 22, 0.12) !important;
   box-shadow: 0 2px 10px rgba(34, 28, 22, 0.04);
 }
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-container,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-container,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container {
+  background: #ffffff;
+  border: 1px solid rgba(34, 28, 22, 0.12);
+}
 
-body.theme-light .markdown-preview-view.atelier-note .metadata-properties-title,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-properties-title,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-properties-title,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-properties-title {
-  color: #6b635b !important;
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-properties-title,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-properties-title,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-properties-title,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-properties-title {
+  color: #6b635b;
 }
 
 body.theme-light .markdown-preview-view.atelier-note .metadata-property,
@@ -1356,143 +1559,143 @@ body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-h
   background: rgba(34, 28, 22, 0.035);
 }
 
-body.theme-light .markdown-preview-view.atelier-note .metadata-property-value,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value,
-body.theme-light .markdown-preview-view.atelier-note .metadata-property-value input:not([type="checkbox"]),
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input:not([type="checkbox"]),
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]),
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]) {
-  color: #1c1917 !important;
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-property-value,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value,
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-property-value input:not([type="checkbox"]),
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-property-value input:not([type="checkbox"]),
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-property-value input:not([type="checkbox"]) {
+  color: #1c1917;
 }
 
-body.theme-light .markdown-preview-view.atelier-note .metadata-container .multi-select-pill,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-container .multi-select-pill,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container .multi-select-pill,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container .multi-select-pill {
-  background: rgba(184, 98, 44, 0.11) !important;
-  border-color: rgba(184, 98, 44, 0.28) !important;
-  color: #8f461a !important;
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-container .multi-select-pill,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-container .multi-select-pill,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-container .multi-select-pill,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-container .multi-select-pill {
+  background: rgba(184, 98, 44, 0.11);
+  border-color: rgba(184, 98, 44, 0.28);
+  color: #8f461a;
 }
 
-body.theme-light .markdown-preview-view.atelier-note .metadata-add-button,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-add-button,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button {
-  color: #6b635b !important;
+:root body.theme-light .markdown-preview-view.atelier-note .metadata-add-button,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .metadata-add-button,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .metadata-add-button,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .metadata-add-button {
+  color: #6b635b;
 }
 
 /* Warm Parchment Headings & Emphasis */
-body.theme-light .markdown-preview-view.atelier-note .inline-title,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .inline-title,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .inline-title,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .inline-title,
-body.theme-light .markdown-preview-view.atelier-note h1,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-1.cm-line,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h1,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-1.cm-line,
-body.theme-light .markdown-preview-view.atelier-note strong,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-strong,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) strong,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-strong {
-  color: #171412 !important;
+:root body.theme-light .markdown-preview-view.atelier-note .inline-title,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .inline-title,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .inline-title,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .inline-title,
+:root body.theme-light .markdown-preview-view.atelier-note h1,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-1.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h1,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-1.cm-line,
+:root body.theme-light .markdown-preview-view.atelier-note strong,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-strong,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) strong,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-strong {
+  color: #171412;
 }
 
-body.theme-light .markdown-preview-view.atelier-note h2,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-2.cm-line,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h2,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-2.cm-line {
-  color: #1c1917 !important;
+:root body.theme-light .markdown-preview-view.atelier-note h2,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-2.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h2,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-2.cm-line {
+  color: #1c1917;
   background-image: linear-gradient(
     90deg,
     rgba(184, 98, 44, 0.78) 0%,
     rgba(184, 98, 44, 0.78) 28px,
     rgba(34, 28, 22, 0.13) 28px,
     rgba(34, 28, 22, 0.13) 100%
-  ) !important;
+  );
 }
 
-body.theme-light .markdown-preview-view.atelier-note h3,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-3.cm-line,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h3,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-3.cm-line {
-  color: #a45120 !important;
+:root body.theme-light .markdown-preview-view.atelier-note h3,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-3.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h3,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-3.cm-line {
+  color: #a45120;
 }
 
-body.theme-light .markdown-preview-view.atelier-note h4,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-4.cm-line,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h4,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-4.cm-line {
-  color: #2c2723 !important;
+:root body.theme-light .markdown-preview-view.atelier-note h4,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-header.HyperMD-header-4.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) h4,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-header.HyperMD-header-4.cm-line {
+  color: #2c2723;
 }
 
-body.theme-light .markdown-preview-view.atelier-note em,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-em,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) em,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-em {
-  color: #463e37 !important;
+:root body.theme-light .markdown-preview-view.atelier-note em,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-em,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) em,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-em {
+  color: #463e37;
 }
 
-body.theme-light .markdown-preview-view.atelier-note mark,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-highlight,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) mark,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-highlight {
-  background: rgba(184, 98, 44, 0.18) !important;
-  color: #1c1917 !important;
+:root body.theme-light .markdown-preview-view.atelier-note mark,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-highlight,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) mark,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-highlight {
+  background: rgba(184, 98, 44, 0.18);
+  color: #1c1917;
 }
 
 /* Warm Parchment Callouts */
-body.theme-light .callout[data-callout="summary"],
-body.theme-light .callout[data-callout="intention"],
-body.theme-light .callout[data-callout="outcome"],
-body.theme-light .markdown-preview-view.atelier-note .callout,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout {
-  background: linear-gradient(135deg, rgba(184, 98, 44, 0.08), #ffffff) !important;
-  border: 1px solid rgba(34, 28, 22, 0.12) !important;
-  border-left: 3px solid #b8622c !important;
-  box-shadow: 0 4px 16px rgba(34, 28, 22, 0.06) !important;
+:root body.theme-light .callout[data-callout="summary"],
+:root body.theme-light .callout[data-callout="intention"],
+:root body.theme-light .callout[data-callout="outcome"],
+:root body.theme-light .markdown-preview-view.atelier-note .callout,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout {
+  background: linear-gradient(135deg, rgba(184, 98, 44, 0.08), #ffffff);
+  border: 1px solid rgba(34, 28, 22, 0.12);
+  border-left: 3px solid #b8622c;
+  box-shadow: 0 4px 16px rgba(34, 28, 22, 0.06);
 }
 
-body.theme-light .markdown-preview-view.atelier-note .callout-title,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout-title,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-title,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-title {
-  color: #a45120 !important;
+:root body.theme-light .markdown-preview-view.atelier-note .callout-title,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout-title,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-title,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-title {
+  color: #a45120;
 }
 
-body.theme-light .markdown-preview-view.atelier-note .callout-content,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout-content,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-content,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-content,
-body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="quote"] .callout-content,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="quote"] .callout-content,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="quote"] .callout-content,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="quote"] .callout-content {
-  color: #2c2723 !important;
+:root body.theme-light .markdown-preview-view.atelier-note .callout-content,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout-content,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout-content,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout-content,
+:root body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="quote"] .callout-content,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="quote"] .callout-content,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="quote"] .callout-content,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="quote"] .callout-content {
+  color: #2c2723;
 }
 
-body.theme-light .callout[data-callout="win"],
-body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="win"],
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"],
-body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="success"],
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"],
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"],
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] {
-  background: linear-gradient(135deg, rgba(45, 122, 83, 0.09), #ffffff) !important;
-  border-color: rgba(45, 122, 83, 0.24) !important;
-  border-left-color: #2d7a53 !important;
+:root body.theme-light .callout[data-callout="win"],
+:root body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="win"],
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"],
+:root body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="success"],
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"],
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"],
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] {
+  background: linear-gradient(135deg, rgba(45, 122, 83, 0.09), #ffffff);
+  border-color: rgba(45, 122, 83, 0.24);
+  border-left-color: #2d7a53;
 }
 
-body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="win"] .callout-title,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"] .callout-title,
-body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="success"] .callout-title,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"] .callout-title,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"] .callout-title,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] .callout-title {
-  color: #246845 !important;
+:root body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="win"] .callout-title,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="win"] .callout-title,
+:root body.theme-light .markdown-preview-view.atelier-note .callout[data-callout="success"] .callout-title,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .callout[data-callout="success"] .callout-title,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout[data-callout="win"] .callout-title,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .callout[data-callout="win"] .callout-title {
+  color: #246845;
 }
 
 /* Warm Parchment Tasks, Lists, Quotes, Links, Tags, Tables, Code */
@@ -1500,60 +1703,64 @@ body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.c
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line,
 body.theme-light .markdown-preview-view.atelier-note li.task-list-item,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item {
-  background: #ffffff !important;
-  border: 1px solid rgba(34, 28, 22, 0.11) !important;
   color: #1c1917;
 }
-
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line:hover,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line:hover,
-body.theme-light .markdown-preview-view.atelier-note li.task-list-item:hover,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item:hover {
-  background: #fdfbf8 !important;
-  border-color: rgba(184, 98, 44, 0.45) !important;
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line,
+:root body.theme-light .markdown-preview-view.atelier-note li.task-list-item,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item {
+  background: #ffffff;
+  border: 1px solid rgba(34, 28, 22, 0.11);
 }
 
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="x"],
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="X"],
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="x"],
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="X"],
-body.theme-light .markdown-preview-view.atelier-note li.task-list-item.is-checked,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item.is-checked {
-  background: #efeae2 !important;
-  border-color: rgba(34, 28, 22, 0.08) !important;
-  color: #7c7369 !important;
-  text-decoration-color: rgba(34, 28, 22, 0.34);
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line:hover,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line:hover,
+:root body.theme-light .markdown-preview-view.atelier-note li.task-list-item:hover,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item:hover {
+  background: #fdfbf8;
+  border-color: rgba(184, 98, 44, 0.45);
 }
 
-body.theme-light .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox,
-body.theme-light .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox {
-  border-color: rgba(34, 28, 22, 0.34) !important;
-  background-color: #ffffff !important;
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="x"],
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-task-line.cm-line[data-task="X"],
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="x"],
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-task-line.cm-line[data-task="X"],
+:root body.theme-light .markdown-preview-view.atelier-note li.task-list-item.is-checked,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) li.task-list-item.is-checked {
+  background: #efeae2;
+  border-color: rgba(34, 28, 22, 0.08);
+  color: #7c7369;
 }
 
-body.theme-light .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
-body.theme-light .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked {
-  border-color: #b8622c !important;
-  background-color: #b8622c !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.4' stroke='%23ffffff' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox,
+:root body.theme-light .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox {
+  border-color: rgba(34, 28, 22, 0.34);
+  background-color: #ffffff;
 }
 
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
-body.theme-light .markdown-preview-view.atelier-note ul > li:not(.task-list-item),
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) ul > li:not(.task-list-item) {
-  background: rgba(255, 255, 255, 0.72) !important;
-  border-left-color: rgba(184, 98, 44, 0.45) !important;
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
+:root body.theme-light .markdown-preview-view.atelier-note input[type="checkbox"].task-list-item-checkbox:checked,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) input[type="checkbox"].task-list-item-checkbox:checked {
+  border-color: #b8622c;
+  background-color: #b8622c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.4' stroke='%23ffffff' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-body.theme-light .markdown-preview-view.atelier-note .callout ul > li:not(.task-list-item),
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout ul > li:not(.task-list-item) {
-  background: transparent !important;
-  border-left: none !important;
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-list-line.cm-line:not(.HyperMD-task-line),
+:root body.theme-light .markdown-preview-view.atelier-note ul > li:not(.task-list-item),
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) ul > li:not(.task-list-item) {
+  background: rgba(255, 255, 255, 0.72);
+  border-left-color: rgba(184, 98, 44, 0.45);
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note .callout ul > li:not(.task-list-item),
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) .callout ul > li:not(.task-list-item) {
+  background: transparent;
+  border-left: none;
 }
 
 body.theme-light .markdown-preview-view.atelier-note a.internal-link,
@@ -1566,8 +1773,20 @@ body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-link,
 body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-url,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link,
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-link {
-  color: #a45120 !important;
   border-bottom-color: rgba(184, 98, 44, 0.36);
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note a.internal-link,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link .cm-underline,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link,
+:root body.theme-light .markdown-preview-view.atelier-note a.external-link,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-link,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-url,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-link {
+  color: #a45120;
 }
 
 body.theme-light .markdown-preview-view.atelier-note a.internal-link:hover,
@@ -1576,46 +1795,60 @@ body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link:hover,
 body.theme-light .markdown-preview-view.atelier-note a.external-link:hover,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link:hover {
-  color: #7c3c16 !important;
   background: rgba(184, 98, 44, 0.1);
 }
 
-body.theme-light .markdown-preview-view.atelier-note a.tag,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-hashtag,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag {
-  background: rgba(184, 98, 44, 0.11) !important;
-  color: #8f461a !important;
-  border-color: rgba(184, 98, 44, 0.28) !important;
+:root body.theme-light .markdown-preview-view.atelier-note a.internal-link:hover,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-hmd-internal-link:hover,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.internal-link:hover,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hmd-internal-link:hover,
+:root body.theme-light .markdown-preview-view.atelier-note a.external-link:hover,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.external-link:hover {
+  color: #7c3c16;
 }
 
-body.theme-light .markdown-preview-view.atelier-note blockquote,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) blockquote,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-quote.cm-line,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-quote.cm-line,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-quote,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-quote {
-  background: #efeae2 !important;
-  border-left-color: #b8622c !important;
-  color: #36302b !important;
+:root body.theme-light .markdown-preview-view.atelier-note a.tag,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) a.tag,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-hashtag,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-hashtag {
+  background: rgba(184, 98, 44, 0.11);
+  color: #8f461a;
+  border-color: rgba(184, 98, 44, 0.28);
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note blockquote,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) blockquote,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-quote.cm-line,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-quote.cm-line,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-quote,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-quote {
+  background: #efeae2;
+  border-left-color: #b8622c;
+  color: #36302b;
 }
 
 body.theme-light .markdown-preview-view.atelier-note table,
 body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget table,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) table,
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget table {
-  border-color: rgba(34, 28, 22, 0.13) !important;
   background: #ffffff;
 }
 
-body.theme-light .markdown-preview-view.atelier-note th,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget th,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) th,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget th {
-  background: #efeae2 !important;
-  color: #575049 !important;
-  border-bottom-color: rgba(34, 28, 22, 0.13) !important;
-  border-right-color: rgba(34, 28, 22, 0.08) !important;
+:root body.theme-light .markdown-preview-view.atelier-note table,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget table,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) table,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget table {
+  border-color: rgba(34, 28, 22, 0.13);
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note th,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget th,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) th,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget th {
+  background: #efeae2;
+  color: #575049;
+  border-bottom-color: rgba(34, 28, 22, 0.13);
+  border-right-color: rgba(34, 28, 22, 0.08);
 }
 
 body.theme-light .markdown-preview-view.atelier-note td,
@@ -1623,38 +1856,56 @@ body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget td,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) td,
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget td {
   color: #1c1917;
-  border-bottom-color: rgba(34, 28, 22, 0.08) !important;
-  border-right-color: rgba(34, 28, 22, 0.06) !important;
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note td,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-table-widget td,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) td,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-table-widget td {
+  border-bottom-color: rgba(34, 28, 22, 0.08);
+  border-right-color: rgba(34, 28, 22, 0.06);
 }
 
 body.theme-light .markdown-preview-view.atelier-note code:not(pre code),
 body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-inline-code,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) code:not(pre code),
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-inline-code {
-  background: rgba(34, 28, 22, 0.065) !important;
   border-color: rgba(34, 28, 22, 0.11);
-  color: #8f461a !important;
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note code:not(pre code),
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .cm-inline-code,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) code:not(pre code),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .cm-inline-code {
+  background: rgba(34, 28, 22, 0.065);
+  color: #8f461a;
 }
 
 body.theme-light .markdown-preview-view.atelier-note pre:not(.frontmatter),
 body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-codeblock-bg,
 body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) pre:not(.frontmatter),
 body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-codeblock-bg {
-  background-color: #efeae2 !important;
   border-color: rgba(34, 28, 22, 0.12);
 }
 
-body.theme-light .markdown-preview-view.atelier-note hr,
-body.theme-light .markdown-source-view.mod-cm6.atelier-note .hr > hr,
-body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) hr,
-body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .hr > hr {
+:root body.theme-light .markdown-preview-view.atelier-note pre:not(.frontmatter),
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .HyperMD-codeblock-bg,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) pre:not(.frontmatter),
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .HyperMD-codeblock-bg {
+  background-color: #efeae2;
+}
+
+:root body.theme-light .markdown-preview-view.atelier-note hr,
+:root body.theme-light .markdown-source-view.mod-cm6.atelier-note .hr > hr,
+:root body.theme-light.at-style-all-notes .markdown-preview-view:not(.atelier-home) hr,
+:root body.theme-light.at-style-all-notes .markdown-source-view.mod-cm6:not(.atelier-home) .hr > hr {
   background: linear-gradient(
     90deg,
     transparent 0%,
     rgba(34, 28, 22, 0.16) 18%,
     rgba(34, 28, 22, 0.16) 82%,
     transparent 100%
-  ) !important;
+  );
 }
 
 body.theme-light .markdown-preview-view.atelier-note img,
@@ -1794,14 +2045,14 @@ body.theme-light .at-lb-copy {
   color: #463e37;
 }
 
-body.theme-light .at-lb-cta {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.48) !important;
-  color: #8f461a !important;
+:root body.theme-light .at-lb-cta {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.48);
+  color: #8f461a;
 }
 
-body.theme-light .at-lb-dismiss {
-  color: #6b635b !important;
+:root body.theme-light .at-lb-dismiss {
+  color: #6b635b;
 }
 
 /* ==========================================================================
@@ -1810,8 +2061,8 @@ body.theme-light .at-lb-dismiss {
    ========================================================================== */
 
 /* Native Full Calendar Focus Mode */
-.atelier-studio-root.at-cal-fullscreen .at-topbar {
-  display: none !important;
+:root .atelier-studio-root.at-cal-fullscreen .at-topbar {
+  display: none;
 }
 
 .atelier-studio-root.at-cal-fullscreen .atelier-studio-shell {
@@ -1847,9 +2098,13 @@ body.theme-light .at-lb-dismiss {
 
 
 .at-focus-item.is-selected {
-  background: rgba(217, 132, 78, 0.1) !important;
   box-shadow: inset 2px 0 0 var(--at-accent, #d9844e);
   border-radius: 8px;
+}
+
+
+:root .at-focus-item.is-selected {
+  background: rgba(217, 132, 78, 0.1);
 }
 
 .at-batch-bar {
@@ -1918,7 +2173,6 @@ body.theme-light .at-lb-dismiss {
 .at-focus-item.is-logbook .at-focus-text {
   color: rgba(244, 238, 228, 0.72);
   text-decoration: line-through;
-  text-decoration-color: rgba(244, 238, 228, 0.28);
 }
 
 .at-logbook-chk {
@@ -2124,8 +2378,12 @@ body.theme-light .at-lb-dismiss {
 .at-jot-ta {
   min-height: 58px;
   resize: vertical;
-  background: rgba(16, 15, 14, 0.55) !important;
-  border: 1px solid rgba(244, 238, 228, 0.12) !important;
+}
+
+
+:root .at-jot-ta {
+  background: rgba(16, 15, 14, 0.55);
+  border: 1px solid rgba(244, 238, 228, 0.12);
 }
 
 .at-jot-composer-foot {
@@ -2407,15 +2665,17 @@ body.theme-light .at-lb-dismiss {
 }
 
 .at-northstar-chip-wrap .at-northstar-chip {
-  border: none !important;
-  background: transparent !important;
   padding-right: 6px;
+}
+
+:root .at-northstar-chip-wrap .at-northstar-chip {
+  border: none;
+  background: transparent;
 }
 
 .at-northstar-edit {
   width: 24px;
   height: 24px;
-  padding: 0 !important;
   box-sizing: border-box;
   margin-right: 4px;
   border-radius: 999px;
@@ -2429,6 +2689,10 @@ body.theme-light .at-lb-dismiss {
   cursor: pointer;
   opacity: 0.45;
   transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+:root .at-northstar-edit {
+  padding: 0;
 }
 
 .at-northstar-chip-wrap:hover .at-northstar-edit,
@@ -2571,12 +2835,12 @@ body.theme-light .at-lb-dismiss {
   isolation: isolate;
 }
 
-.view-content.at-note-has-cover > .markdown-source-view,
-.view-content.at-note-has-cover > .markdown-source-view > .cm-editor,
-.view-content.at-note-has-cover > .markdown-source-view > .cm-editor > .cm-scroller,
-.view-content.at-note-has-cover > .markdown-reading-view,
-.view-content.at-note-has-cover > .markdown-reading-view > .markdown-preview-view {
-  background-color: transparent !important;
+:root .view-content.at-note-has-cover > .markdown-source-view,
+:root .view-content.at-note-has-cover > .markdown-source-view > .cm-editor,
+:root .view-content.at-note-has-cover > .markdown-source-view > .cm-editor > .cm-scroller,
+:root .view-content.at-note-has-cover > .markdown-reading-view,
+:root .view-content.at-note-has-cover > .markdown-reading-view > .markdown-preview-view {
+  background-color: transparent;
 }
 
 .view-content.at-note-has-cover .cm-scroller,
@@ -2590,7 +2854,10 @@ body.theme-light .at-lb-dismiss {
 .markdown-preview-sizer.at-has-cover-pad {
   position: relative;
   z-index: 2;
-  margin-top: var(--at-cover-gap, 268px) !important;
+}
+:root .cm-sizer.at-has-cover-pad,
+:root .markdown-preview-sizer.at-has-cover-pad {
+  margin-top: var(--at-cover-gap, 268px);
 }
 
 /* Full-bleed edge-to-edge backdrop host anchored inside the scroll pane */
@@ -2642,14 +2909,14 @@ body.theme-light .at-lb-dismiss {
   box-shadow: none;
   background: transparent;
   pointer-events: auto;
-  mask-image: linear-gradient(to bottom, black 28%, rgba(0, 0, 0, 0.72) 66%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 28%, rgba(0, 0, 0, 0.72) 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 28%, rgba(0, 0, 0, 0.72) 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 28%, rgba(0, 0, 0, 0.72) 66%, transparent 100%);
 }
 
 .at-note-cover-banner.is-repositioning {
   cursor: ns-resize;
-  mask-image: linear-gradient(to bottom, black 62%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 62%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.85) 88%, transparent 100%);
 }
 
 .at-note-cover-img,
@@ -3120,19 +3387,23 @@ body.theme-light .at-note-cover-scrim {
   height: 24px;
   min-height: 0;
   margin: 0;
-  background: transparent !important;
-  background-image: none !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
   border-radius: 7px;
   padding: 0 8px 0 6px;
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: rgba(244, 238, 228, 0.5) !important;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+
+:root .at-note-cover-wrap button.at-note-add-cover-btn {
+  background: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: rgba(244, 238, 228, 0.5);
 }
 
 .at-note-cover-wrap button.at-note-add-cover-btn .at-ico {
@@ -3140,12 +3411,12 @@ body.theme-light .at-note-cover-scrim {
   flex-shrink: 0;
 }
 
-.at-note-cover-wrap button.at-note-add-cover-btn:hover,
-.at-note-cover-wrap button.at-note-add-cover-btn:focus-visible {
-  background: rgba(244, 238, 228, 0.065) !important;
-  border-color: rgba(244, 238, 228, 0.1) !important;
-  color: #faf5ed !important;
-  box-shadow: none !important;
+:root .at-note-cover-wrap button.at-note-add-cover-btn:hover,
+:root .at-note-cover-wrap button.at-note-add-cover-btn:focus-visible {
+  background: rgba(244, 238, 228, 0.065);
+  border-color: rgba(244, 238, 228, 0.1);
+  color: #faf5ed;
+  box-shadow: none;
 }
 
 .at-note-cover-wrap button.at-note-add-cover-btn:hover .at-ico,
@@ -3167,16 +3438,16 @@ body.theme-light .at-note-cover-scrim {
   white-space: nowrap;
 }
 
-.at-note-widget button.at-cover-action-btn.has-cover {
-  color: var(--at-accent, #d9844e) !important;
-  background: rgba(217, 132, 78, 0.1) !important;
-  border-color: rgba(217, 132, 78, 0.24) !important;
+:root .at-note-widget button.at-cover-action-btn.has-cover {
+  color: var(--at-accent, #d9844e);
+  background: rgba(217, 132, 78, 0.1);
+  border-color: rgba(217, 132, 78, 0.24);
 }
 
-.at-note-widget button.at-cover-action-btn.has-cover:hover {
-  background: rgba(217, 132, 78, 0.18) !important;
-  border-color: rgba(217, 132, 78, 0.42) !important;
-  color: #f6cfa9 !important;
+:root .at-note-widget button.at-cover-action-btn.has-cover:hover {
+  background: rgba(217, 132, 78, 0.18);
+  border-color: rgba(217, 132, 78, 0.42);
+  color: #f6cfa9;
 }
 
 /* Warm Parchment Light Mode parity */
@@ -3262,15 +3533,15 @@ body.theme-light .at-nc-fp-foot {
   border-top-color: rgba(34, 28, 22, 0.1);
 }
 
-body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn {
-  color: rgba(34, 28, 22, 0.54) !important;
+:root body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn {
+  color: rgba(34, 28, 22, 0.54);
 }
 
-body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:hover,
-body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:focus-visible {
-  background: rgba(34, 28, 22, 0.06) !important;
-  border-color: rgba(34, 28, 22, 0.1) !important;
-  color: #1c1611 !important;
+:root body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:hover,
+:root body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:focus-visible {
+  background: rgba(34, 28, 22, 0.06);
+  border-color: rgba(34, 28, 22, 0.1);
+  color: #1c1611;
 }
 
 body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:hover .at-ico,
@@ -3278,16 +3549,16 @@ body.theme-light .at-note-cover-wrap button.at-note-add-cover-btn:focus-visible 
   color: #b8622c;
 }
 
-body.theme-light .at-note-widget button.at-cover-action-btn.has-cover {
-  color: #9f4f1f !important;
-  background: rgba(184, 98, 44, 0.1) !important;
-  border-color: rgba(184, 98, 44, 0.28) !important;
+:root body.theme-light .at-note-widget button.at-cover-action-btn.has-cover {
+  color: #9f4f1f;
+  background: rgba(184, 98, 44, 0.1);
+  border-color: rgba(184, 98, 44, 0.28);
 }
 
-body.theme-light .at-note-widget button.at-cover-action-btn.has-cover:hover {
-  background: rgba(184, 98, 44, 0.17) !important;
-  border-color: rgba(184, 98, 44, 0.44) !important;
-  color: #7c3c16 !important;
+:root body.theme-light .at-note-widget button.at-cover-action-btn.has-cover:hover {
+  background: rgba(184, 98, 44, 0.17);
+  border-color: rgba(184, 98, 44, 0.44);
+  color: #7c3c16;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -3308,15 +3579,15 @@ body.theme-light .at-note-widget button.at-cover-action-btn.has-cover:hover {
 
 
 @media (prefers-reduced-motion: reduce) {
-  .at-note-cover-add-bar,
-  .at-note-cover-wrap button.at-note-add-cover-btn,
-  .at-note-cover-controls,
-  .at-nc-tray,
-  .at-nc-tray-inner,
-  .at-nc-framing-popover,
-  .at-note-cover-backdrop button.at-note-cover-btn,
-  .at-note-cover-backdrop button.at-nc-disclosure-btn svg {
-    transition-duration: 0.01ms !important;
+  :root .at-note-cover-add-bar,
+  :root .at-note-cover-wrap button.at-note-add-cover-btn,
+  :root .at-note-cover-controls,
+  :root .at-nc-tray,
+  :root .at-nc-tray-inner,
+  :root .at-nc-framing-popover,
+  :root .at-note-cover-backdrop button.at-note-cover-btn,
+  :root .at-note-cover-backdrop button.at-nc-disclosure-btn svg {
+    transition-duration: 0.01ms;
   }
 }
 
@@ -3338,24 +3609,28 @@ body.theme-light .at-note-widget button.at-cover-action-btn.has-cover:hover {
     top: 48px;
     right: 12px;
   }
-  .cm-sizer.at-has-cover-pad,
-  .markdown-preview-sizer.at-has-cover-pad {
-    margin-top: 156px !important;
+  :root .cm-sizer.at-has-cover-pad,
+  :root .markdown-preview-sizer.at-has-cover-pad {
+    margin-top: 156px;
   }
 }
 
 /* ---------- LEAN BOOK NOTE PRESENTATION ([data-atelier-mode="book"]) ---------- */
-.markdown-preview-view.atelier-note[data-atelier-mode="book"] .metadata-container,
-.markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .metadata-container {
-  padding: 6px 12px !important;
-  margin-bottom: 14px !important;
-  border-radius: 10px !important;
+:root .markdown-preview-view.atelier-note[data-atelier-mode="book"] .metadata-container,
+:root .markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .metadata-container {
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
 }
 
 .markdown-preview-view.atelier-note[data-atelier-mode="book"] .metadata-properties-title,
 .markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .metadata-properties-title {
-  font-size: 9px !important;
   margin-bottom: 3px;
+}
+
+:root .markdown-preview-view.atelier-note[data-atelier-mode="book"] .metadata-properties-title,
+:root .markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .metadata-properties-title {
+  font-size: 9px;
 }
 
 .markdown-preview-view.atelier-note[data-atelier-mode="book"] .metadata-property,
@@ -3381,18 +3656,18 @@ body.theme-light .at-note-widget button.at-cover-action-btn.has-cover:hover {
   margin-bottom: 0.25em;
 }
 
-.markdown-preview-view.atelier-note[data-atelier-mode="book"] h2 {
-  font-size: 1.15rem !important;
-  margin-top: 20px !important;
-  margin-bottom: 8px !important;
-  padding: 0 0 6px 0 !important;
+:root .markdown-preview-view.atelier-note[data-atelier-mode="book"] h2 {
+  font-size: 1.15rem;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding: 0 0 6px 0;
 }
 
-.markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .HyperMD-header.HyperMD-header-2.cm-line {
-  font-size: 1.15rem !important;
-  padding-top: 14px !important;
-  padding-bottom: 6px !important;
-  margin-bottom: 6px !important;
+:root .markdown-source-view.mod-cm6.atelier-note[data-atelier-mode="book"] .HyperMD-header.HyperMD-header-2.cm-line {
+  font-size: 1.15rem;
+  padding-top: 14px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
 }
 
 /* ---------- REUSABLE ATELIER COVER STUDIO PICKER DIALOG ---------- */
@@ -4696,11 +4971,11 @@ body.theme-light dialog.at-link-picker-dialog button.at-cp-close-btn {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-cp-finetune-reveal,
-  .at-cp-finetune-inner,
-  .at-cp-ft-chev,
-  .at-cp-tile-check {
-    transition-duration: 0.01ms !important;
+  :root .at-cp-finetune-reveal,
+  :root .at-cp-finetune-inner,
+  :root .at-cp-ft-chev,
+  :root .at-cp-tile-check {
+    transition-duration: 0.01ms;
   }
 }
 

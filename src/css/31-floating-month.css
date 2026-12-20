@@ -77,7 +77,8 @@
 .at-floating-agenda > span { display:block; padding:20px; text-align:center; color:var(--muted); font-size:12px }
 .at-floating-month .is-list .at-month-card,.at-floating-month.is-folded .at-month-grip,
 .at-floating-month.is-folded > div:first-child button:first-of-type { display:none }
-.at-floating-month.is-folded { height:auto !important; padding:5px }
+.at-floating-month.is-folded { padding:5px }
+:root .at-floating-month.is-folded { height:auto }
 .at-floating-month button.at-month-grip { position:absolute; bottom:0; left:1px; height:20px; cursor:nesw-resize; touch-action:none; transform:scaleX(-1) }
 .at-month-editor {
   position:absolute; inset:50% 14px auto; transform:translateY(-50%); z-index:2;

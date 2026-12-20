@@ -124,35 +124,31 @@
   width: 146px;
   padding: 0 11px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
   box-shadow: none;
   font-size: 12px;
   transition: width 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease, background-color 140ms ease;
 }
 
+:root .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.035);
+}
+
 .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp:focus {
   width: 192px;
-  outline: none !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent) !important;
-  background: rgba(244, 238, 228, 0.055) !important;
   box-shadow: none;
+}
+
+:root .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 50%, transparent);
+  background: rgba(244, 238, 228, 0.055);
 }
 
 .atelier-studio-root .at-tasks-filter-toggle,
 .atelier-studio-root .at-tasks-view-menu-btn,
 .atelier-studio-root .at-new-section-hdr-btn,
 .atelier-studio-root .at-expand-all-btn {
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 11px !important;
-  border-radius: 999px !important;
-  font-size: 12px !important;
-  font-weight: 540 !important;
-  border: 1px solid rgba(244, 238, 228, 0.1) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
-  color: var(--at-muted, #a69f96) !important;
-  box-shadow: none !important;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -160,23 +156,39 @@
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.atelier-studio-root .at-tasks-filter-toggle:hover,
-.atelier-studio-root .at-tasks-view-menu-btn:hover,
-.atelier-studio-root .at-new-section-hdr-btn:hover,
-.atelier-studio-root .at-expand-all-btn:hover {
-  background: rgba(244, 238, 228, 0.075) !important;
-  border-color: rgba(244, 238, 228, 0.18) !important;
-  color: var(--at-ink, #f4f0e8) !important;
+:root .atelier-studio-root .at-tasks-filter-toggle,
+:root .atelier-studio-root .at-tasks-view-menu-btn,
+:root .atelier-studio-root .at-new-section-hdr-btn,
+:root .atelier-studio-root .at-expand-all-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 540;
+  border: 1px solid rgba(244, 238, 228, 0.1);
+  background: rgba(244, 238, 228, 0.035);
+  color: var(--at-muted, #a69f96);
+  box-shadow: none;
 }
 
-.atelier-studio-root .at-tasks-filter-toggle.active,
-.atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
-.atelier-studio-root .at-tasks-view-menu-btn.active,
-.atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
-.atelier-studio-root .at-new-section-hdr-btn.active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 15%, rgba(24, 21, 19, 0.9)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent) !important;
-  color: #f6cfa9 !important;
+:root .atelier-studio-root .at-tasks-filter-toggle:hover,
+:root .atelier-studio-root .at-tasks-view-menu-btn:hover,
+:root .atelier-studio-root .at-new-section-hdr-btn:hover,
+:root .atelier-studio-root .at-expand-all-btn:hover {
+  background: rgba(244, 238, 228, 0.075);
+  border-color: rgba(244, 238, 228, 0.18);
+  color: var(--at-ink, #f4f0e8);
+}
+
+:root .atelier-studio-root .at-tasks-filter-toggle.active,
+:root .atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
+:root .atelier-studio-root .at-tasks-view-menu-btn.active,
+:root .atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
+:root .atelier-studio-root .at-new-section-hdr-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 15%, rgba(24, 21, 19, 0.9));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 46%, transparent);
+  color: #f6cfa9;
 }
 
 .atelier-studio-root .at-tasks-view-menu-btn:focus-visible,
@@ -263,22 +275,25 @@
 .atelier-studio-root .at-qa-quiet-row .at-inline-input {
   flex: 1 1 auto;
   min-width: 0;
-  height: 30px !important;
   min-height: 30px;
-  padding: 0 2px !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
   color: var(--at-ink, #f4f0e8);
   font-size: 13px;
 }
 
-.atelier-studio-root .at-qa-quiet-row .at-inline-input:focus {
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
+:root .atelier-studio-root .at-qa-quiet-row .at-inline-input {
+  height: 30px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+:root .atelier-studio-root .at-qa-quiet-row .at-inline-input:focus {
+  border: none;
+  box-shadow: none;
+  outline: none;
 }
 
 .atelier-studio-root .at-qa-quiet-row .at-inline-input::placeholder {
@@ -452,7 +467,6 @@
 .atelier-studio-root .at-composer-title:focus,
 .atelier-studio-root .at-composer-title:focus-visible {
   border: none;
-  outline: none !important;
   box-shadow: none;
   background: transparent;
   border-radius: 0;
@@ -462,6 +476,14 @@
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+:root .atelier-studio-root .at-inline-ed-title,
+:root .atelier-studio-root .at-inline-ed-title:focus,
+:root .atelier-studio-root .at-inline-ed-title:focus-visible,
+:root .atelier-studio-root .at-composer-title,
+:root .atelier-studio-root .at-composer-title:focus,
+:root .atelier-studio-root .at-composer-title:focus-visible {
+  outline: none;
 }
 
 .atelier-studio-root .at-inline-ed-head-acts .at-inline-ed-icon-btn {
@@ -494,12 +516,15 @@
   border-radius: 6px;
   background: transparent;
   box-shadow: none;
-  outline: none !important;
   resize: none;
   font-size: 12.75px;
   line-height: 1.5;
   color: var(--at-ink, #f4f0e8);
   transition: background-color 140ms ease, padding 140ms ease;
+}
+:root .atelier-studio-root .at-inline-ed-body .at-inline-ed-note,
+:root .atelier-studio-root .at-task-composer-card .at-composer-note {
+  outline: none;
 }
 
 .atelier-studio-root .at-inline-ed-body .at-inline-ed-note::placeholder,
@@ -514,7 +539,11 @@
   background: rgba(244, 238, 228, 0.032);
   border: none;
   box-shadow: none;
-  outline: none !important;
+}
+
+:root .atelier-studio-root .at-inline-ed-body .at-inline-ed-note:focus,
+:root .atelier-studio-root .at-task-composer-card .at-composer-note:focus {
+  outline: none;
 }
 
 /* Borderless quiet Subtasks capture line (zero dashed box) */
@@ -537,10 +566,13 @@
   border-radius: 6px;
   background: transparent;
   box-shadow: none;
-  outline: none !important;
   font-size: 12.25px;
   color: var(--at-ink, #f4f0e8);
   transition: background-color 140ms ease, padding 140ms ease;
+}
+
+:root .atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp {
+  outline: none;
 }
 
 .atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp::placeholder {
@@ -553,7 +585,10 @@
   background: rgba(244, 238, 228, 0.035);
   border: none;
   box-shadow: none;
-  outline: none !important;
+}
+
+:root .atelier-studio-root .at-inline-ed-body .at-inline-ed-sub-inp:focus {
+  outline: none;
 }
 
 /* ---------- 6. CALM SINGLE-ROW SUMMARY CHIP BAR ---------- */
@@ -639,7 +674,6 @@
   border: none;
   background: transparent;
   box-shadow: none;
-  outline: none !important;
   color: var(--at-ink, #f4f0e8);
   font-family: inherit;
   font-size: 11.5px;
@@ -653,20 +687,27 @@
   max-width: 148px;
 }
 
-.atelier-studio-root .at-section-task-inp {
-  border-color: rgba(244, 238, 228, 0.065) !important;
-  background: transparent !important;
+:root .atelier-studio-root .at-inline-chip-sel {
+  outline: none;
 }
 
-.atelier-studio-root .at-section-task-inp:hover {
-  border-color: rgba(244, 238, 228, 0.14) !important;
+:root .atelier-studio-root .at-section-task-inp {
+  border-color: rgba(244, 238, 228, 0.065);
+  background: transparent;
+}
+
+:root .atelier-studio-root .at-section-task-inp:hover {
+  border-color: rgba(244, 238, 228, 0.14);
 }
 
 .atelier-studio-root .at-section-task-inp:focus {
   outline: none;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent) !important;
-  background: rgba(244, 238, 228, 0.025) !important;
+}
+
+:root .atelier-studio-root .at-section-task-inp:focus {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 48%, transparent);
+  background: rgba(244, 238, 228, 0.025);
 }
 
 .atelier-studio-root .at-inline-chip-sep {
@@ -742,8 +783,11 @@
 
 .atelier-studio-root .at-inline-tray-clear {
   height: auto;
-  font-size: 11px !important;
-  color: var(--at-muted, #a69f96) !important;
+}
+
+:root .atelier-studio-root .at-inline-tray-clear {
+  font-size: 11px;
+  color: var(--at-muted, #a69f96);
 }
 
 /* Clean time range pair: suppress Chromium duplicate clock picker indicators */
@@ -1008,32 +1052,32 @@
   color: #6b6157;
 }
 
-.theme-light .atelier-studio-root .at-tasks-filter-toggle,
-.theme-light .atelier-studio-root .at-tasks-view-menu-btn,
-.theme-light .atelier-studio-root .at-new-section-hdr-btn,
-.theme-light .atelier-studio-root .at-expand-all-btn,
-.theme-light .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
-  background: rgba(34, 30, 26, 0.035) !important;
-  border-color: rgba(34, 30, 26, 0.12) !important;
-  color: #5b524a !important;
+:root .theme-light .atelier-studio-root .at-tasks-filter-toggle,
+:root .theme-light .atelier-studio-root .at-tasks-view-menu-btn,
+:root .theme-light .atelier-studio-root .at-new-section-hdr-btn,
+:root .theme-light .atelier-studio-root .at-expand-all-btn,
+:root .theme-light .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+  background: rgba(34, 30, 26, 0.035);
+  border-color: rgba(34, 30, 26, 0.12);
+  color: #5b524a;
 }
 
-.theme-light .atelier-studio-root .at-tasks-filter-toggle:hover,
-.theme-light .atelier-studio-root .at-tasks-view-menu-btn:hover,
-.theme-light .atelier-studio-root .at-new-section-hdr-btn:hover,
-.theme-light .atelier-studio-root .at-expand-all-btn:hover {
-  background: rgba(34, 30, 26, 0.07) !important;
-  color: #211d19 !important;
+:root .theme-light .atelier-studio-root .at-tasks-filter-toggle:hover,
+:root .theme-light .atelier-studio-root .at-tasks-view-menu-btn:hover,
+:root .theme-light .atelier-studio-root .at-new-section-hdr-btn:hover,
+:root .theme-light .atelier-studio-root .at-expand-all-btn:hover {
+  background: rgba(34, 30, 26, 0.07);
+  color: #211d19;
 }
 
-.theme-light .atelier-studio-root .at-tasks-filter-toggle.active,
-.theme-light .atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
-.theme-light .atelier-studio-root .at-tasks-view-menu-btn.active,
-.theme-light .atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
-.theme-light .atelier-studio-root .at-new-section-hdr-btn.active {
-  background: rgba(184, 98, 44, 0.12) !important;
-  border-color: rgba(184, 98, 44, 0.42) !important;
-  color: #8f461a !important;
+:root .theme-light .atelier-studio-root .at-tasks-filter-toggle.active,
+:root .theme-light .atelier-studio-root .at-tasks-filter-toggle.has-active-filter,
+:root .theme-light .atelier-studio-root .at-tasks-view-menu-btn.active,
+:root .theme-light .atelier-studio-root .at-tasks-view-menu-btn.has-active-mode,
+:root .theme-light .atelier-studio-root .at-new-section-hdr-btn.active {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.42);
+  color: #8f461a;
 }
 
 .theme-light .atelier-studio-root .at-quickadd-wrap .at-qa-quiet-row {
@@ -1162,17 +1206,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-qa-quiet-row .at-qa-submit-btn,
-  .atelier-studio-root .at-inline-chip,
-  .atelier-studio-root .at-inline-chip-chev,
-  .atelier-studio-root .at-inline-color-dot,
-  .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
-    transition: none !important;
+  :root .atelier-studio-root .at-qa-quiet-row .at-qa-submit-btn,
+  :root .atelier-studio-root .at-inline-chip,
+  :root .atelier-studio-root .at-inline-chip-chev,
+  :root .atelier-studio-root .at-inline-color-dot,
+  :root .atelier-studio-root .at-tasks-stage-acts .at-task-filter-inp {
+    transition: none;
   }
 
-  .at-jot-promo-bar,
-  .at-undo-countdown-bar {
-    animation: none !important;
+  :root .at-jot-promo-bar,
+  :root .at-undo-countdown-bar {
+    animation: none;
   }
 }
 
@@ -1202,18 +1246,21 @@
   transition: opacity 160ms ease;
 }
 
-.atelier-studio-root .at-jot-card.is-promoting .at-jot-card-actions {
-  display: none !important;
+:root .atelier-studio-root .at-jot-card.is-promoting .at-jot-card-actions {
+  display: none;
 }
 
 .atelier-studio-root .at-focus-item.is-demoting {
   position: relative;
   overflow: hidden;
-  padding: 0 !important;
   border-radius: 12px;
   margin: 4px 0;
-  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.12)) !important;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 8%, rgba(20, 20, 26, 0.96)) !important;
+}
+
+:root .atelier-studio-root .at-focus-item.is-demoting {
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 44%, rgba(244, 238, 228, 0.12));
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 8%, rgba(20, 20, 26, 0.96));
 }
 
 .atelier-studio-root .at-jot-promo-banner,
@@ -1274,20 +1321,26 @@
 
 .atelier-studio-root .at-jot-promo-now {
   height: auto;
-  font-size: 11.5px !important;
-  color: var(--at-muted, #a69f96) !important;
 }
 
-.atelier-studio-root .at-jot-promo-now:hover {
-  color: var(--at-ink, #f4f0e8) !important;
+:root .atelier-studio-root .at-jot-promo-now {
+  font-size: 11.5px;
+  color: var(--at-muted, #a69f96);
+}
+
+:root .atelier-studio-root .at-jot-promo-now:hover {
+  color: var(--at-ink, #f4f0e8);
 }
 
 .atelier-studio-root .at-jot-promo-cancel {
-  height: 24px !important;
-  min-height: 24px !important;
-  padding: 0 10px !important;
   border-radius: 999px;
-  font-size: 11.5px !important;
+}
+
+:root .atelier-studio-root .at-jot-promo-cancel {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
+  font-size: 11.5px;
 }
 
 .at-jot-promo-bar,
@@ -1404,15 +1457,8 @@ dialog.at-event-edit-dialog .at-dlg-flow-acts {
 
 .atelier-modal .at-flow-pill,
 dialog.at-event-edit-dialog .at-flow-pill {
-  height: 26px !important;
   min-height: 26px;
-  padding: 0 10px !important;
   border-radius: 999px;
-  font-size: 11.5px !important;
-  font-weight: 540 !important;
-  border: 1px solid rgba(244, 238, 228, 0.11) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
-  color: var(--at-muted, #a69f96) !important;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1420,19 +1466,30 @@ dialog.at-event-edit-dialog .at-flow-pill {
   transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
 }
 
-.atelier-modal .at-flow-pill:hover,
-dialog.at-event-edit-dialog .at-flow-pill:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 22, 20, 0.9)) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) !important;
-  color: #f6cfa9 !important;
+:root .atelier-modal .at-flow-pill,
+:root dialog.at-event-edit-dialog .at-flow-pill {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 540;
+  border: 1px solid rgba(244, 238, 228, 0.11);
+  background: rgba(244, 238, 228, 0.035);
+  color: var(--at-muted, #a69f96);
+}
+
+:root .atelier-modal .at-flow-pill:hover,
+:root dialog.at-event-edit-dialog .at-flow-pill:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 13%, rgba(24, 22, 20, 0.9));
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent);
+  color: #f6cfa9;
 }
 
 /* Warm Parchment Light Mode parity for 5s countdown & Flow bar */
-.theme-light .atelier-studio-root .at-jot-card.is-promoting,
-.theme-light .atelier-studio-root .at-cal-jot-card.is-promoting,
-.theme-light .atelier-studio-root .at-focus-item.is-demoting {
-  background: rgba(184, 98, 44, 0.06) !important;
-  border-color: rgba(184, 98, 44, 0.38) !important;
+:root .theme-light .atelier-studio-root .at-jot-card.is-promoting,
+:root .theme-light .atelier-studio-root .at-cal-jot-card.is-promoting,
+:root .theme-light .atelier-studio-root .at-focus-item.is-demoting {
+  background: rgba(184, 98, 44, 0.06);
+  border-color: rgba(184, 98, 44, 0.38);
 }
 
 .theme-light .atelier-studio-root .at-jot-promo-banner {
@@ -1450,18 +1507,18 @@ dialog.at-event-edit-dialog .at-flow-pill:hover {
   border-color: rgba(34, 30, 26, 0.1);
 }
 
-.theme-light .atelier-modal .at-flow-pill,
-.theme-light dialog.at-event-edit-dialog .at-flow-pill {
-  background: rgba(34, 30, 26, 0.04) !important;
-  border-color: rgba(34, 30, 26, 0.12) !important;
-  color: #5b524a !important;
+:root .theme-light .atelier-modal .at-flow-pill,
+:root .theme-light dialog.at-event-edit-dialog .at-flow-pill {
+  background: rgba(34, 30, 26, 0.04);
+  border-color: rgba(34, 30, 26, 0.12);
+  color: #5b524a;
 }
 
-.theme-light .atelier-modal .at-flow-pill:hover,
-.theme-light dialog.at-event-edit-dialog .at-flow-pill:hover {
-  background: rgba(184, 98, 44, 0.12) !important;
-  border-color: rgba(184, 98, 44, 0.4) !important;
-  color: #8f461a !important;
+:root .theme-light .atelier-modal .at-flow-pill:hover,
+:root .theme-light dialog.at-event-edit-dialog .at-flow-pill:hover {
+  background: rgba(184, 98, 44, 0.12);
+  border-color: rgba(184, 98, 44, 0.4);
+  color: #8f461a;
 }
 
 /* Keep resize handle slim on 15m/30m compact calendar blocks so single clicks never get swallowed */

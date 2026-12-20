@@ -8,21 +8,23 @@
 /* ---------- 1. TOPBAR COMPACT MONOGRAM PROFILE BUTTON ---------- */
 .atelier-studio-root .at-topbar button.at-profile-btn {
   display: inline-flex;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 31px !important;
-  min-width: 31px !important;
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 !important;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 34%, transparent) !important;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent), rgba(25, 25, 32, 0.92)) !important;
-  color: var(--at-ink, #f4f0e8) !important;
   flex-shrink: 0;
   cursor: pointer;
-  box-shadow: none !important;
   transition: border-color 150ms ease, background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+:root .atelier-studio-root .at-topbar button.at-profile-btn {
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  min-width: 31px;
+  height: 31px;
+  min-height: 31px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 34%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent), rgba(25, 25, 32, 0.92));
+  color: var(--at-ink, #f4f0e8);
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-topbar button.at-profile-btn .at-profile-avatar-glyph {
@@ -36,16 +38,19 @@
 }
 
 .atelier-studio-root .at-topbar button.at-profile-btn:hover {
-  border-color: var(--at-accent, #d9844e) !important;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent), rgba(29, 27, 33, 0.96)) !important;
   transform: translateY(-1px);
 }
 
-.atelier-studio-root .at-topbar button.at-profile-btn.active {
-  border-color: var(--at-accent, #d9844e) !important;
-  background: var(--at-accent, #d9844e) !important;
-  color: #120e0b !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 26%, transparent) !important;
+:root .atelier-studio-root .at-topbar button.at-profile-btn:hover {
+  border-color: var(--at-accent, #d9844e);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent), rgba(29, 27, 33, 0.96));
+}
+
+:root .atelier-studio-root .at-topbar button.at-profile-btn.active {
+  border-color: var(--at-accent, #d9844e);
+  background: var(--at-accent, #d9844e);
+  color: #120e0b;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #d9844e) 26%, transparent);
 }
 
 .atelier-studio-root .at-topbar button.at-profile-btn:focus-visible {
@@ -91,7 +96,9 @@
   .atelier-studio-root .at-topbar input.at-search-input {
     width: 136px;
     max-width: 140px;
-    padding: 0 34px 0 11px !important;
+  }
+  :root .atelier-studio-root .at-topbar input.at-search-input {
+    padding: 0 34px 0 11px;
   }
   .atelier-studio-root .at-topbar input.at-search-input:focus {
     width: 178px;
@@ -104,9 +111,11 @@
     white-space: nowrap;
   }
   .atelier-studio-root .at-topbar .at-action-btn:not(.at-cfg-btn):not(.at-profile-btn) {
-    padding: 0 10px !important;
     font-size: 11.6px;
     white-space: nowrap;
+  }
+  :root .atelier-studio-root .at-topbar .at-action-btn:not(.at-cfg-btn):not(.at-profile-btn) {
+    padding: 0 10px;
   }
 }
 
@@ -120,7 +129,9 @@
   .atelier-studio-root .at-topbar input.at-search-input {
     width: 126px;
     max-width: 128px;
-    padding: 0 32px 0 10px !important;
+  }
+  :root .atelier-studio-root .at-topbar input.at-search-input {
+    padding: 0 32px 0 10px;
   }
   .atelier-studio-root .at-topbar input.at-search-input:focus {
     width: 168px;
@@ -340,30 +351,42 @@
   padding: 0;
   border-radius: 5px;
   border: 1px solid var(--at-border, rgba(244, 238, 228, 0.08));
-  background: rgba(244, 240, 232, 0.04) !important;
   color: transparent;
-  box-shadow: none !important;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
+:root .atelier-studio-root button.at-prof-pulse-cell {
+  background: rgba(244, 240, 232, 0.04);
+  box-shadow: none;
+}
+
 .atelier-studio-root button.at-prof-pulse-cell.lvl-1 {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent);
 }
 
+:root .atelier-studio-root button.at-prof-pulse-cell.lvl-1 {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+}
+
 .atelier-studio-root button.at-prof-pulse-cell.lvl-2 {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 72%, transparent);
 }
 
+:root .atelier-studio-root button.at-prof-pulse-cell.lvl-2 {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 56%, transparent);
+}
+
 .atelier-studio-root button.at-prof-pulse-cell.lvl-3 {
-  background: var(--at-accent, #d9844e) !important;
   border-color: #f0ab7d;
 }
 
-.atelier-studio-root button.at-prof-pulse-cell.is-today {
-  box-shadow: 0 0 0 1.5px var(--at-ink, #f4f0e8) !important;
+:root .atelier-studio-root button.at-prof-pulse-cell.lvl-3 {
+  background: var(--at-accent, #d9844e);
+}
+
+:root .atelier-studio-root button.at-prof-pulse-cell.is-today {
+  box-shadow: 0 0 0 1.5px var(--at-ink, #f4f0e8);
 }
 
 .atelier-studio-root button.at-prof-pulse-cell:hover {
@@ -401,15 +424,18 @@
   gap: 8px;
   width: 100%;
   min-width: 0;
-  padding: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
   border: none;
-  background: transparent !important;
   color: inherit;
   text-align: left;
-  box-shadow: none !important;
   cursor: pointer;
+}
+
+:root .atelier-studio-root .at-profile-view .at-prof-desk-card button.at-prof-book-card {
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-studio-root button.at-prof-book-card:focus-visible {
@@ -578,8 +604,11 @@
 .atelier-studio-root .at-profile-view .at-prof-desk-card button.at-prof-quote-echo {
   margin-top: 2px;
   padding: 11px 14px;
-  height: auto !important;
-  min-height: 0 !important;
+}
+
+:root .atelier-studio-root .at-profile-view .at-prof-desk-card button.at-prof-quote-echo {
+  height: auto;
+  min-height: 0;
 }
 
 .atelier-studio-root .at-profile-view .at-prof-desk-card details.at-prof-disclosure {
@@ -685,10 +714,14 @@
   height: auto;
   border-radius: 10px;
   border: 1px solid var(--at-border, rgba(244, 238, 228, 0.09));
-  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 10%, transparent), var(--at-surface-2, #191920)) !important;
   overflow: hidden;
-  box-shadow: none !important;
   cursor: pointer;
+}
+
+
+:root .atelier-studio-root button.at-prof-mosaic-tile {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #d9844e) 10%, transparent), var(--at-surface-2, #191920));
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-prof-mosaic-img {
@@ -722,11 +755,14 @@
   padding: 0;
   height: auto;
   border: none;
-  background: transparent !important;
   color: inherit;
   text-align: left;
-  box-shadow: none !important;
   cursor: pointer;
+}
+
+:root .atelier-studio-root button.at-prof-bm-poster {
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-prof-bm-poster-frame {
@@ -956,23 +992,29 @@
   height: auto;
   min-width: 0;
   border-radius: 15px;
-  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.09)) !important;
-  background: var(--at-surface, #131317) !important;
-  color: var(--at-ink, #f4f0e8) !important;
   box-shadow: none;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
 }
 
+:root .atelier-studio-root button.at-prof-kpi-card {
+  border: 1px solid var(--at-border, rgba(244, 238, 228, 0.09));
+  background: var(--at-surface, #131317);
+  color: var(--at-ink, #f4f0e8);
+}
+
 .atelier-studio-root button.at-prof-kpi-card:hover {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent) !important;
-  background: var(--at-surface-2, #191920) !important;
   transform: translateY(-1px);
 }
 
-.atelier-studio-root button.at-prof-kpi-card.is-accent {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent) !important;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #d9844e) 11%, transparent) 0%, var(--at-surface, #131317) 78%) !important;
+:root .atelier-studio-root button.at-prof-kpi-card:hover {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 44%, transparent);
+  background: var(--at-surface-2, #191920);
+}
+
+:root .atelier-studio-root button.at-prof-kpi-card.is-accent {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #d9844e) 11%, transparent) 0%, var(--at-surface, #131317) 78%);
 }
 
 .atelier-studio-root button.at-prof-kpi-card:focus-visible {
@@ -1299,11 +1341,15 @@
   padding: 3px 4px;
   height: auto;
   border: none;
-  background: transparent !important;
   color: inherit;
   text-align: left;
-  box-shadow: none !important;
   cursor: pointer;
+}
+
+
+:root .atelier-studio-root button.at-prof-bm-main {
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-studio-root button.at-prof-bm-main:focus-visible {
@@ -1707,22 +1753,22 @@
 }
 
 /* ---------- 7. WARM PARCHMENT (.theme-light) FULL PARITY ---------- */
-.theme-light .atelier-studio-root .at-topbar button.at-profile-btn {
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent) !important;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent), #ffffff) !important;
-  color: #2c221b !important;
+:root .theme-light .atelier-studio-root .at-topbar button.at-profile-btn {
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 36%, transparent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #b8622c) 14%, transparent), #ffffff);
+  color: #2c221b;
 }
 
-.theme-light .atelier-studio-root .at-topbar button.at-profile-btn:hover {
-  border-color: var(--at-accent, #b8622c) !important;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #b8622c) 22%, transparent), #faf6f0) !important;
+:root .theme-light .atelier-studio-root .at-topbar button.at-profile-btn:hover {
+  border-color: var(--at-accent, #b8622c);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--at-accent, #b8622c) 22%, transparent), #faf6f0);
 }
 
-.theme-light .atelier-studio-root .at-topbar button.at-profile-btn.active {
-  border-color: var(--at-accent, #b8622c) !important;
-  background: var(--at-accent, #b8622c) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #b8622c) 22%, transparent) !important;
+:root .theme-light .atelier-studio-root .at-topbar button.at-profile-btn.active {
+  border-color: var(--at-accent, #b8622c);
+  background: var(--at-accent, #b8622c);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--at-accent, #b8622c) 22%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-prof-header {
@@ -1791,37 +1837,37 @@
   color: #faf7f2;
 }
 
-.theme-light .atelier-studio-root button.at-prof-kpi-card,
-.theme-light .atelier-studio-root .at-prof-card {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.11) !important;
+:root .theme-light .atelier-studio-root button.at-prof-kpi-card,
+:root .theme-light .atelier-studio-root .at-prof-card {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.11);
 }
 
-.theme-light .atelier-studio-root button.at-prof-kpi-card.is-accent {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #b8622c) 10%, transparent) 0%, #ffffff 78%) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent) !important;
+:root .theme-light .atelier-studio-root button.at-prof-kpi-card.is-accent {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--at-accent, #b8622c) 10%, transparent) 0%, #ffffff 78%);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent);
 }
 
-.theme-light .atelier-studio-root button.at-prof-kpi-card:hover {
-  background: #faf7f2 !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 48%, transparent) !important;
+:root .theme-light .atelier-studio-root button.at-prof-kpi-card:hover {
+  background: #faf7f2;
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 48%, transparent);
 }
 
-.theme-light .atelier-studio-root button.at-prof-domain-row,
-.theme-light .atelier-studio-root button.at-prof-proj-row,
-.theme-light .atelier-studio-root button.at-prof-space-tile,
-.theme-light .atelier-studio-root .at-prof-mini-kpi,
-.theme-light .atelier-studio-root .at-prof-bm-row {
-  background: #f8f5ef !important;
-  border-color: rgba(34, 28, 22, 0.08) !important;
+:root .theme-light .atelier-studio-root button.at-prof-domain-row,
+:root .theme-light .atelier-studio-root button.at-prof-proj-row,
+:root .theme-light .atelier-studio-root button.at-prof-space-tile,
+:root .theme-light .atelier-studio-root .at-prof-mini-kpi,
+:root .theme-light .atelier-studio-root .at-prof-bm-row {
+  background: #f8f5ef;
+  border-color: rgba(34, 28, 22, 0.08);
 }
 
-.theme-light .atelier-studio-root button.at-prof-domain-row:hover,
-.theme-light .atelier-studio-root button.at-prof-proj-row:hover,
-.theme-light .atelier-studio-root button.at-prof-space-tile:hover,
-.theme-light .atelier-studio-root .at-prof-bm-row:hover {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 32%, transparent) !important;
+:root .theme-light .atelier-studio-root button.at-prof-domain-row:hover,
+:root .theme-light .atelier-studio-root button.at-prof-proj-row:hover,
+:root .theme-light .atelier-studio-root button.at-prof-space-tile:hover,
+:root .theme-light .atelier-studio-root .at-prof-bm-row:hover {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 9%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #b8622c) 32%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-prof-bar-track {
@@ -1895,31 +1941,43 @@
 }
 
 .theme-light .atelier-studio-root button.at-prof-pulse-cell {
-  background: #f4efe6 !important;
   border-color: rgba(34, 28, 22, 0.1);
   color: #7c7166;
 }
 
+:root .theme-light .atelier-studio-root button.at-prof-pulse-cell {
+  background: #f4efe6;
+}
+
 .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-1 {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 18%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-accent, #b8622c) 34%, transparent);
   color: #6b3515;
 }
 
+:root .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-1 {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 18%, transparent);
+}
+
 .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-2 {
-  background: color-mix(in srgb, var(--at-accent, #b8622c) 45%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-accent, #b8622c) 64%, transparent);
   color: #2f1507;
 }
 
+:root .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-2 {
+  background: color-mix(in srgb, var(--at-accent, #b8622c) 45%, transparent);
+}
+
 .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-3 {
-  background: var(--at-accent, #b8622c) !important;
   border-color: #9e4d1b;
   color: #ffffff;
 }
 
-.theme-light .atelier-studio-root button.at-prof-pulse-cell.is-today {
-  box-shadow: inset 0 0 0 1.5px #1c1917 !important;
+:root .theme-light .atelier-studio-root button.at-prof-pulse-cell.lvl-3 {
+  background: var(--at-accent, #b8622c);
+}
+
+:root .theme-light .atelier-studio-root button.at-prof-pulse-cell.is-today {
+  box-shadow: inset 0 0 0 1.5px #1c1917;
 }
 
 .theme-light .atelier-studio-root button.at-prof-goal-row {
@@ -1981,10 +2039,10 @@
   background: rgba(34, 28, 22, 0.05);
 }
 
-.theme-light .atelier-studio-root button.at-prof-mosaic-tile,
-.theme-light .atelier-studio-root .at-prof-bm-poster-frame {
-  border-color: rgba(34, 28, 22, 0.12) !important;
-  background: #f2ece3 !important;
+:root .theme-light .atelier-studio-root button.at-prof-mosaic-tile,
+:root .theme-light .atelier-studio-root .at-prof-bm-poster-frame {
+  border-color: rgba(34, 28, 22, 0.12);
+  background: #f2ece3;
 }
 
 .theme-light .atelier-studio-root .at-prof-bm-poster-fallback {
@@ -2135,15 +2193,17 @@
 @media (pointer: coarse) {
   .atelier-studio-root .at-topbar .at-top-actions button.at-action-btn.at-profile-btn[data-action="open-profile"] {
     aspect-ratio: 1 / 1;
-    width: 44px !important;
-    min-width: 44px !important;
-    min-inline-size: 44px !important;
-    height: 44px !important;
-    min-height: 44px !important;
-    min-block-size: 44px !important;
-    padding: 0 !important;
-    flex-shrink: 0 !important;
     border-radius: 999px;
+  }
+  :root .atelier-studio-root .at-topbar .at-top-actions button.at-action-btn.at-profile-btn[data-action="open-profile"] {
+    width: 44px;
+    min-width: 44px;
+    min-inline-size: 44px;
+    height: 44px;
+    min-height: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    flex-shrink: 0;
   }
   .atelier-studio-root .at-topbar .at-top-actions button.at-action-btn.at-profile-btn[data-action="open-profile"] .at-profile-avatar-glyph {
     font-size: 12.5px;
@@ -2174,23 +2234,23 @@
   .atelier-studio-root button.at-prof-scope-pill[aria-selected="true"] {
     border: 2px solid Highlight;
   }
-  .atelier-studio-root button.at-prof-pulse-cell.is-today {
-    border: 2px solid Highlight !important;
+  :root .atelier-studio-root button.at-prof-pulse-cell.is-today {
+    border: 2px solid Highlight;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-topbar button.at-profile-btn,
-  .atelier-studio-root button.at-prof-kpi-card,
-  .atelier-studio-root button.at-prof-pulse-cell,
-  .atelier-studio-root button.at-prof-goal-row,
-  .atelier-studio-root .at-prof-book-frame,
-  .atelier-studio-root .at-prof-mosaic-img,
-  .atelier-studio-root .at-prof-bm-poster-frame,
-  .atelier-studio-root .at-prof-disclosure-chev,
-  .atelier-studio-root .at-prof-bar-fill {
-    transition: none !important;
-    transform: none !important;
+  :root .atelier-studio-root .at-topbar button.at-profile-btn,
+  :root .atelier-studio-root button.at-prof-kpi-card,
+  :root .atelier-studio-root button.at-prof-pulse-cell,
+  :root .atelier-studio-root button.at-prof-goal-row,
+  :root .atelier-studio-root .at-prof-book-frame,
+  :root .atelier-studio-root .at-prof-mosaic-img,
+  :root .atelier-studio-root .at-prof-bm-poster-frame,
+  :root .atelier-studio-root .at-prof-disclosure-chev,
+  :root .atelier-studio-root .at-prof-bar-fill {
+    transition: none;
+    transform: none;
   }
 }
 
@@ -2436,7 +2496,7 @@
 
 /* ==========================================================================
    WAVE 24 — ATELIER WRAPPED (Interactive Story Modal & Multi-Ratio Studio)
-   Unlayered · Zero !important · Zero :has() · Full Dark Noir & Parchment Parity
+   Unlayered · no priority flags · Zero :has() · Full Dark Noir & Parchment Parity
    ========================================================================== */
 
 @keyframes at-wrapped-fade-in {
@@ -2659,7 +2719,7 @@
   align-items: center;
   padding: 2px 9px;
   border-radius: 999px;
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
   font-weight: 600;
   color: var(--at-accent, #d9844e);
@@ -2675,7 +2735,7 @@
   min-height: 28px;
   padding: 0 24px 0 10px;
   border-radius: 999px;
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
   font-weight: 600;
   color: var(--at-accent, #d9844e);
@@ -2773,7 +2833,7 @@
 }
 
 .at-wrapped-eyebrow {
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2909,7 +2969,7 @@
 }
 
 .at-wrapped-stat-lbl {
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -2999,7 +3059,7 @@
 }
 
 .at-wrapped-sil-lbl {
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 9.5px;
   font-weight: 600;
   color: var(--at-muted, #a69f96);
@@ -3078,7 +3138,7 @@
   gap: 7px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -3112,7 +3172,7 @@
 }
 
 .at-wrapped-counter {
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 11.5px;
   font-weight: 600;
   color: var(--at-muted, #a69f96);
@@ -3240,7 +3300,7 @@
 }
 
 .at-wrapped-ctrl-lbl {
-  font-family: var(--at-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--at-mono, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.11em;

@@ -19,8 +19,6 @@
 
 /* ---------- CARDS: 3:2 visual frame + readable card face ---------- */
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cards"] {
-  column-count: initial;
-  column-gap: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
@@ -28,17 +26,14 @@
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cards"].cols-3 {
-  column-count: initial;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cards"].cols-4 {
-  column-count: initial;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .atelier-studio-root .at-masonry-grid[data-at-gallery-layout="cards"].cols-5 {
-  column-count: initial;
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
@@ -50,7 +45,6 @@
   width: 100%;
   min-width: 0;
   margin: 0;
-  break-inside: auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;

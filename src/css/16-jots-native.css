@@ -127,13 +127,16 @@
 }
 
 .atelier-studio-root .at-jots-active-chips .at-jots-clear-all {
-  height: 26px !important;
-  min-height: 26px !important;
   box-sizing: border-box;
-  padding: 0 10px !important;
   line-height: 1;
   display: inline-flex;
   align-items: center;
+}
+
+:root .atelier-studio-root .at-jots-active-chips .at-jots-clear-all {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 10px;
 }
 
 .atelier-studio-root .at-jot-active-chip:hover {
@@ -166,17 +169,23 @@
   min-height: 76px;
   padding: 8px 6px;
   border-radius: 10px;
-  border: 1px solid transparent !important;
-  background: transparent !important;
   font-size: 14px;
   line-height: 1.6;
   color: #f6f2ea;
 }
 
+:root .atelier-studio-root .at-jots-app .at-jot-ta {
+  border: 1px solid transparent;
+  background: transparent;
+}
+
 .atelier-studio-root .at-jots-app .at-jot-ta:focus {
   outline: none;
-  border-color: transparent !important;
-  background: transparent !important;
+}
+
+:root .atelier-studio-root .at-jots-app .at-jot-ta:focus {
+  border-color: transparent;
+  background: transparent;
 }
 
   .atelier-studio-root .at-jot-composer-preview {
@@ -605,11 +614,14 @@
   border-radius: 10px;
   border: 1px solid var(--at-border, rgba(244, 238, 228, 0.1));
   background: var(--at-surface-2, #191920);
-  box-shadow: none !important;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   cursor: pointer;
   transition: border-color 140ms ease, transform 140ms ease;
+}
+
+:root .atelier-studio-root .at-jot-media-tile {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-jot-media-tile:hover {
@@ -657,13 +669,16 @@
   border-radius: 10px;
   border: 1px solid var(--at-border, rgba(244, 238, 228, 0.1));
   background: var(--at-surface-2, #191920);
-  box-shadow: none !important;
   color: var(--at-ink, #f4f0e8);
   font-size: 12px;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:root .atelier-studio-root .at-jot-media-chip {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-jot-media-chip:hover {
@@ -722,13 +737,16 @@
   box-sizing: border-box;
   border: none;
   background: transparent;
-  box-shadow: none !important;
   padding: 0;
   font-family: var(--at-mono);
   font-size: 10.5px;
   color: var(--at-faint, #756e66);
   cursor: pointer;
   transition: color 140ms ease;
+}
+
+:root .atelier-studio-root .at-jot-file-link {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-jot-file-link:hover {
@@ -813,13 +831,16 @@
   min-height: 0;
   border: none;
   background: transparent;
-  box-shadow: none !important;
   padding: 0;
   font-size: 11px;
   font-weight: 560;
   font-variant-numeric: tabular-nums;
   color: var(--at-accent, #d9844e);
   cursor: pointer;
+}
+
+:root .atelier-studio-root .at-jot-rail-clear {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-jot-rail-clear:hover {
@@ -916,7 +937,6 @@
   min-height: 0;
   border: none;
   background: transparent;
-  box-shadow: none !important;
   padding: 0;
   text-align: left;
   white-space: normal;
@@ -927,6 +947,10 @@
   display: block;
   overflow: visible;
   cursor: pointer;
+}
+
+:root .atelier-studio-root .at-jot-resurface-body {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-jot-resurface-text {
@@ -1329,13 +1353,13 @@
     padding: 4px 10px;
   }
 
-  .atelier-studio-root .at-jots-active-chips .at-jot-active-chip,
-  .atelier-studio-root .at-jots-active-chips .at-jot-date-schedule-badge,
-  .atelier-studio-root .at-jots-active-chips .at-jot-cal-jump,
-  .atelier-studio-root .at-jots-active-chips .at-jots-clear-all {
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 10px !important;
+  :root .atelier-studio-root .at-jots-active-chips .at-jot-active-chip,
+  :root .atelier-studio-root .at-jots-active-chips .at-jot-date-schedule-badge,
+  :root .atelier-studio-root .at-jots-active-chips .at-jot-cal-jump,
+  :root .atelier-studio-root .at-jots-active-chips .at-jots-clear-all {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 10px;
   }
 }
 
@@ -1425,7 +1449,6 @@
 
 .atelier-studio-root .at-home-jot-btn {
   flex-shrink: 0;
-  height: 32px !important;
   min-height: 32px;
   padding: 0 12px;
   border-radius: 9px;
@@ -1434,6 +1457,10 @@
   background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, var(--at-surface, #131317));
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 54%, transparent);
   color: #f8d4b2;
+}
+
+:root .atelier-studio-root .at-home-jot-btn {
+  height: 32px;
 }
 
 .atelier-studio-root .at-home-jot-btn:hover {
@@ -1522,13 +1549,16 @@
   padding: 0;
   border: none;
   background: transparent;
-  box-shadow: none !important;
   color: var(--at-faint, #756e66);
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+:root .atelier-studio-root .at-home-jot-ts {
+  box-shadow: none;
 }
 
 .atelier-studio-root .at-home-jot-ts:hover {
@@ -2052,16 +2082,17 @@ input.at-jots-dlg-text,
 }
 
 /* ---------- 13. LIVE VISUAL JOTS COMPOSER ---------- */
-.atelier-studio-root .at-jot-ta.is-live-backed {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  overflow: hidden !important;
+.atelier-studio-root .at-jots-app .at-jot-composer > textarea.at-jot-ta.is-live-backed {
+  position: absolute;
+  max-height: 1px;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .atelier-studio-root .at-jot-live-editor {
@@ -2189,7 +2220,6 @@ input.at-jots-dlg-text,
 .atelier-studio-root .at-jot-live-link {
   color: var(--at-accent, #d9844e);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--at-accent, #d9844e) 45%, transparent);
 }
 
 .theme-light .atelier-studio-root .at-jot-live-editor,
@@ -2202,23 +2232,23 @@ input.at-jots-dlg-text,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-jots-app,
-  .atelier-studio-root .at-jots-app *,
-  .atelier-studio-root .at-home-jot-section *,
-  .atelier-studio-root .at-nav .at-nav-pill {
-    transition: none !important;
-    animation: none !important;
+  :root .atelier-studio-root .at-jots-app,
+  :root .atelier-studio-root .at-jots-app *,
+  :root .atelier-studio-root .at-home-jot-section *,
+  :root .atelier-studio-root .at-nav .at-nav-pill {
+    transition: none;
+    animation: none;
   }
 }
 
 /* ---------- 13. UNIFIED JOTS DISPLAY POPOVER (extends 29f-display-grammar.css) ---------- */
-.atelier-studio-root .at-jots-display-btn {
-  height: 31px !important;
-  min-height: 31px !important;
-  padding: 0 12px !important;
-  border-radius: 999px !important;
-  gap: 6px !important;
-  font-size: 12px !important;
+:root .atelier-studio-root .at-jots-display-btn {
+  height: 31px;
+  min-height: 31px;
+  padding: 0 12px;
+  border-radius: 999px;
+  gap: 6px;
+  font-size: 12px;
 }
 
 .atelier-studio-root .at-jots-display-btn.has-auto {

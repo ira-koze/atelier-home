@@ -726,11 +726,11 @@
   min-height: calc(2 * var(--at-row-unit, 152px) + var(--at-grid-gap, 18px));
 }
 
-.atelier-studio-root .at-bento-widget.is-collapsed {
-  grid-row: span 1 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
+:root .atelier-studio-root .at-bento-widget.is-collapsed {
+  grid-row: span 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }
 
 /* Framed Bento Card Surface — Directional Top-Lit Obsidian Materiality */
@@ -2573,7 +2573,7 @@
   --at-muted: #a69f96;
   --at-serif: "New York", "Iowan Old Style", "Playfair Display", "Cambria", "Constantia", Georgia, serif;
   --at-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
-  --at-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  --at-mono: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   position: fixed;
   top: 0;
   right: 0;
@@ -2905,7 +2905,7 @@ input.at-widget-drawer-search,
   --at-accent: #d9844e;
   --at-serif: "New York", "Iowan Old Style", "Playfair Display", "Cambria", "Constantia", Georgia, serif;
   --at-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
-  --at-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  --at-mono: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   color: var(--at-ink, #f4f0e8);
   font-family: var(--at-sans);
 }
@@ -3106,10 +3106,10 @@ input.at-widget-drawer-search,
 }
 
 
-body.at-split-dragging {
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  cursor: col-resize !important;
+:root body.at-split-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: col-resize;
 }
 
 .at-split-host.is-resizing-split {
@@ -3269,12 +3269,16 @@ body.at-split-dragging {
 
   .atelier-studio-root .at-bento-widget,
   .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) {
-    grid-column: 1 / -1 !important;
-    grid-row: span 1 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
     max-width: 100%;
+  }
+
+  :root .atelier-studio-root .at-bento-widget,
+  :root .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) {
+    grid-column: 1 / -1;
+    grid-row: span 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
 
   .atelier-studio-root .at-bento-widget:not(.is-frameless):not(.is-collapsed) > .at-widget-body,
@@ -4088,10 +4092,10 @@ body.at-split-dragging {
 }
 
 /* 13.2 Whole-Header Grab, Magnetic FLIP Drag Ghost, Drop Slot, Selection & Inline Title */
-body.at-widget-dragging {
-  cursor: grabbing !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
+:root body.at-widget-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .atelier-studio-root .at-bento-widget.is-selected {
@@ -4646,7 +4650,7 @@ body.at-widget-dragging {
   --at-accent-soft: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
   --at-serif: "New York", "Iowan Old Style", "Playfair Display", "Cambria", "Constantia", Georgia, serif;
   --at-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", sans-serif;
-  --at-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  --at-mono: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   position: fixed;
   top: 0;
   right: 0;
@@ -5130,7 +5134,7 @@ body.at-widget-dragging {
 }
 
 .at-split-host.is-pane-collapsed {
-  column-gap: 0;
+  gap: 0;
   padding-left: 32px;
   box-sizing: border-box;
 }
@@ -5152,10 +5156,15 @@ body.at-widget-dragging {
 
 .at-split-host.is-pane-collapsed .at-split-handle,
 .at-split-handle.is-collapsed {
-  left: 0 !important;
-  margin-left: 0 !important;
   width: 24px;
   cursor: pointer;
+}
+
+
+:root .at-split-host.is-pane-collapsed .at-split-handle,
+:root .at-split-handle.is-collapsed {
+  left: 0;
+  margin-left: 0;
 }
 
 .at-split-host.is-pane-collapsed .at-split-handle .at-split-handle-line,
@@ -5454,8 +5463,8 @@ body.at-widget-dragging {
 
 /* Mobile 390x844 Parity for UX Polish 2.0 */
 @media (max-width: 720px) {
-  .atelier-studio-root .at-widget-drop-slot {
-    grid-column: 1 / -1 !important;
+  :root .atelier-studio-root .at-widget-drop-slot {
+    grid-column: 1 / -1;
   }
 
   .atelier-studio-root .at-bento-grid .at-bento-ruler,
@@ -5494,50 +5503,53 @@ body.at-widget-dragging {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-canvas-toolbar,
-  .atelier-studio-root .at-canvas-status-pill::before,
-  .at-widget-drawer,
-  .at-widget-inspector-drawer,
-  .at-widget-size-popover,
-  .at-canvas-preset-popover,
-  .at-canvas-ctx-menu {
-    animation: none !important;
+  :root .atelier-studio-root .at-canvas-toolbar,
+  :root .atelier-studio-root .at-canvas-status-pill::before,
+  :root .at-widget-drawer,
+  :root .at-widget-inspector-drawer,
+  :root .at-widget-size-popover,
+  :root .at-canvas-preset-popover,
+  :root .at-canvas-ctx-menu {
+    animation: none;
   }
 
   .atelier-studio-root .at-bento-widget.is-just-added {
-    animation: none !important;
     box-shadow: 0 0 0 2px var(--at-accent, #d9844e);
   }
 
-  .atelier-studio-root .atelier-studio-shell,
-  .atelier-studio-root .at-bento-widget,
-  .atelier-studio-root .at-widget-drop-slot,
-  .atelier-studio-root .at-bento-ruler,
-  .atelier-studio-root .at-bento-ruler-col,
-  .atelier-studio-root .at-bento-add-tile,
-  .atelier-studio-root button.at-bento-gap-cue,
-  .atelier-studio-root .at-topbar button.at-customize-btn,
-  .atelier-studio-root .at-topbar button.at-nav-add-tab-btn,
-  .atelier-studio-root .at-canvas-toolbar button,
-  .atelier-studio-root .at-widget-badge,
-  .atelier-studio-root button.at-widget-qw-pill,
-  .atelier-studio-root .at-widget-resize-e::after,
-  .atelier-studio-root .at-widget-resize-s::after,
-  .atelier-studio-root .at-widget-resize-se::after,
-  .atelier-studio-root .at-widget-resize-hud,
-  .atelier-studio-root .at-w-focus-fill,
-  .atelier-studio-root .at-w-focus-progress,
-  .atelier-studio-root .at-w-gallery-tile img,
-  .atelier-studio-root .at-w-gallery-tile video,
-  .atelier-studio-root .at-w-gallery-cap,
-  .at-widget-catalog-card,
-  .at-widget-drawer,
-  .at-split-handle-line,
-  .at-split-handle-line::after,
-  .at-split-handle-grip,
-  .at-split-collapse-btn,
-  .at-split-readout {
-    transition: none !important;
+  :root .atelier-studio-root .at-bento-widget.is-just-added {
+    animation: none;
+  }
+
+  :root .atelier-studio-root .atelier-studio-shell,
+  :root .atelier-studio-root .at-bento-widget,
+  :root .atelier-studio-root .at-widget-drop-slot,
+  :root .atelier-studio-root .at-bento-ruler,
+  :root .atelier-studio-root .at-bento-ruler-col,
+  :root .atelier-studio-root .at-bento-add-tile,
+  :root .atelier-studio-root button.at-bento-gap-cue,
+  :root .atelier-studio-root .at-topbar button.at-customize-btn,
+  :root .atelier-studio-root .at-topbar button.at-nav-add-tab-btn,
+  :root .atelier-studio-root .at-canvas-toolbar button,
+  :root .atelier-studio-root .at-widget-badge,
+  :root .atelier-studio-root button.at-widget-qw-pill,
+  :root .atelier-studio-root .at-widget-resize-e::after,
+  :root .atelier-studio-root .at-widget-resize-s::after,
+  :root .atelier-studio-root .at-widget-resize-se::after,
+  :root .atelier-studio-root .at-widget-resize-hud,
+  :root .atelier-studio-root .at-w-focus-fill,
+  :root .atelier-studio-root .at-w-focus-progress,
+  :root .atelier-studio-root .at-w-gallery-tile img,
+  :root .atelier-studio-root .at-w-gallery-tile video,
+  :root .atelier-studio-root .at-w-gallery-cap,
+  :root .at-widget-catalog-card,
+  :root .at-widget-drawer,
+  :root .at-split-handle-line,
+  :root .at-split-handle-line::after,
+  :root .at-split-handle-grip,
+  :root .at-split-collapse-btn,
+  :root .at-split-readout {
+    transition: none;
   }
 }
 
@@ -5901,8 +5913,7 @@ body.at-widget-dragging {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--at-bg, #0b0b0d) 84%, transparent);
-  clip-path: inset(0 -100vmax);
+  border-image: linear-gradient(color-mix(in srgb, var(--at-bg, #0b0b0d) 84%, transparent), color-mix(in srgb, var(--at-bg, #0b0b0d) 84%, transparent)) fill 0 / / 0 100vmax;
 }
 
 /* Full-bleed 1px bottom hairline border extending seamlessly edge-to-edge */
@@ -5915,8 +5926,7 @@ body.at-widget-dragging {
   height: 1px;
   pointer-events: none;
   background: var(--at-border-strong, rgba(244, 238, 228, 0.14));
-  box-shadow: 0 0 0 100vmax var(--at-border-strong, rgba(244, 238, 228, 0.14));
-  clip-path: inset(0 -100vmax);
+  border-image: linear-gradient(var(--at-border-strong, rgba(244, 238, 228, 0.14)), var(--at-border-strong, rgba(244, 238, 228, 0.14))) fill 0 / / 0 100vmax;
 }
 
 /* Docked Catalog & Inspector right panels run flush to the view top edge (zero dead band) */
@@ -9335,7 +9345,7 @@ body.theme-light.at-widget-dragging .atelier-studio-root .at-canvas-tab-strip bu
   padding: 8px;
   min-width: 0;
 }
-.at-wx-header-panel[hidden], .at-wx-header-settings[hidden] { display: none !important; }
+:root .at-wx-header-panel[hidden], :root .at-wx-header-settings[hidden] { display: none; }
 .modal.atelier-modal.at-wx-studio-modal .at-wx-header-panel .at-wx-studio-cities-wrap {
   padding: 0;
 }

@@ -460,7 +460,7 @@ class AtelierCommandModal extends Modal {
         group: "Actions",
         icon: "upgrade",
         title: "What's New & Check for Updates",
-        sub: `Release notes · v${v.plugin?.manifest?.version || "1.0.2"}`,
+        sub: `Release notes · v${v.plugin?.manifest?.version || "1.0.3"}`,
         run: () => v.plugin.openUpdatesModal?.(),
       },
       {
@@ -3065,7 +3065,7 @@ class AtelierUpdatesModal extends Modal {
 
   onOpen() {
     this._render();
-    const curVer = String(this.plugin?.manifest?.version || "1.0.2");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.3");
     if (this.plugin?.settings && this.plugin.settings.lastSeenChangelogVersion !== curVer) {
       this.plugin.settings.lastSeenChangelogVersion = curVer;
       this.plugin.saveSettings?.().catch?.(() => {});
@@ -3078,7 +3078,7 @@ class AtelierUpdatesModal extends Modal {
     styleAtelierModal(this, this.plugin?.settings?.accentPreset || "copper");
     if (modalEl) modalEl.addClass("at-updates-modal");
 
-    const curVer = String(this.plugin?.manifest?.version || "1.0.2");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.3");
 
     const head = contentEl.createDiv({ cls: "at-panel-head at-modal-head" });
     head.createEl("h2", { text: "Atelier Updates & What's New" });

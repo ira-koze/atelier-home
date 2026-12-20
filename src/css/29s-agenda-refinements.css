@@ -78,7 +78,6 @@
 }
 .atelier-studio-root .at-sro-title:hover {
   text-decoration: underline;
-  text-decoration-color: rgba(244, 238, 228, 0.3);
   text-underline-offset: 3px;
 }
 .atelier-studio-root .at-smart-rollover-bar.is-refined .at-sro-acts {
@@ -92,7 +91,7 @@
   .atelier-studio-root .at-sro-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 14px;
+    gap: 0 14px;
   }
   .atelier-studio-root .at-smart-rollover-bar.is-refined .at-sro-acts {
     grid-column: 2;
@@ -170,7 +169,7 @@
   color: #1f1a14;
 }
 .theme-light .atelier-studio-root .at-sro-kicker {
-  color: color-mix(in srgb, var(--at-accent, #b8662f) 85%, black);
+  color: color-mix(in srgb, var(--at-accent, #b8662f) 85%, #000);
 }
 .theme-light .atelier-studio-root .at-smart-rollover-bar.is-refined .at-sro-btn,
 .theme-light .atelier-studio-root .at-sro-step {
@@ -202,9 +201,6 @@
 .theme-light .atelier-studio-root .at-smart-rollover-bar.is-refined .at-sro-dismiss:hover {
   background: rgba(40, 30, 20, 0.08);
   color: #1f1a14;
-}
-.theme-light .atelier-studio-root .at-sro-title:hover {
-  text-decoration-color: rgba(42, 36, 29, 0.35);
 }
 
 /* ---- Calendar events as native list rows ---- */
@@ -311,7 +307,7 @@
   background: color-mix(in srgb, var(--ev-color) 9%, transparent);
 }
 .atelier-studio-root .at-list-event.is-now .at-le-meta {
-  color: color-mix(in srgb, var(--ev-color) 80%, white);
+  color: color-mix(in srgb, var(--ev-color) 80%, #fff);
   font-weight: 650;
 }
 .atelier-studio-root .at-list-event.is-past {
@@ -319,7 +315,6 @@
 }
 .atelier-studio-root .at-list-event.is-past .at-le-title {
   text-decoration: line-through;
-  text-decoration-color: rgba(244, 238, 228, 0.25);
 }
 .atelier-studio-root .at-task-group-evcnt {
   margin-left: 6px;
@@ -349,9 +344,6 @@
 }
 .theme-light .atelier-studio-root .at-list-event.is-now .at-le-meta {
   color: color-mix(in srgb, var(--ev-color) 82%, #1f1a14);
-}
-.theme-light .atelier-studio-root .at-list-event.is-past .at-le-title {
-  text-decoration-color: rgba(42, 36, 29, 0.3);
 }
 
 @container at-tasks-stage (max-width: 440px) {

@@ -116,7 +116,7 @@
 }
 
 .at-kbd-item kbd {
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  font-family: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 5px;
@@ -275,9 +275,9 @@
 /* ==========================================================================
    ATELIER NATIVE EPUB READER — Apple Books Editorial Canvas
    ========================================================================== */
-.workspace-leaf-content[data-type="atelier-reader"] .view-content {
-  padding: 0 0 38px 0 !important;
-  overflow: hidden !important;
+:root .workspace-leaf-content[data-type="atelier-reader"] .view-content {
+  padding: 0 0 38px 0;
+  overflow: hidden;
 }
 
 .atelier-reader-root {
@@ -471,8 +471,11 @@
   }
 
 .at-reader-body * {
-  user-select: text !important;
   -webkit-user-select: text;
+}
+
+:root .at-reader-body * {
+  user-select: text;
 }
 
 .at-reader-body ::selection {
@@ -510,15 +513,22 @@
   width: 100%;
   max-width: none;
   margin: 0;
-  column-count: 2;
-  column-fill: auto;
-  column-gap: 64px;
-  column-rule: 1px solid var(--rd-border);
+  --rd-page-count: 2;
+  gap: 0 64px;
+  background: linear-gradient(var(--rd-border), var(--rd-border)) center / 1px 100% no-repeat;
 }
 
-.atelier-reader-root[data-layout="spread"] .at-reader-body p,
-.atelier-reader-root[data-layout="spread"] .at-reader-body blockquote {
-  break-inside: avoid-column;
+/* Keep horizontal page flow in sync with supportsSpread() and getSpreadMetrics(). */
+@supports (column-count: 2) and (column-fill: auto) {
+  .atelier-reader-root[data-layout="spread"] .at-reader-body {
+    column-count: var(--rd-page-count);
+    column-fill: auto;
+  }
+
+  .atelier-reader-root[data-layout="spread"] .at-reader-body :is(p, blockquote) {
+    orphans: 3;
+    widows: 3;
+  }
 }
 
 .at-reader-body h1,
@@ -570,7 +580,6 @@
 .at-reader-body a {
   color: var(--rd-accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   cursor: pointer;
 }
@@ -607,9 +616,8 @@ mark.at-hl-rose {
 
 mark.at-hl-underline {
   background: transparent;
-  text-decoration: underline;
-  text-decoration-color: var(--rd-accent);
-  text-decoration-thickness: 2px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px var(--rd-accent);
   text-underline-offset: 3px;
 }
 
@@ -889,8 +897,11 @@ mark.at-hl-underline {
   font-size: 13px;
   line-height: 1.45;
   color: var(--rd-ink);
-  user-select: text !important;
   -webkit-user-select: text;
+}
+
+:root .at-reader-hl-quote {
+  user-select: text;
 }
 
   .at-reader-hl-note {
@@ -969,7 +980,8 @@ mark.at-hl-underline {
     grid-template-columns: 1fr;
   }
   .atelier-reader-root[data-layout="spread"] .at-reader-body {
-    column-count: 1;
+    --rd-page-count: 1;
+    background-image: none;
   }
 }
 
@@ -981,20 +993,21 @@ mark.at-hl-underline {
 
 @container at-reader (max-width: 860px) {
   .atelier-reader-root[data-layout="spread"] .at-reader-body {
-    column-count: 1;
+    --rd-page-count: 1;
+    background-image: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-focus-item,
-  .at-undo-toast,
-  .at-reader-body,
-  .at-hl-popover,
-  .at-reader-appear-pop,
-  .at-reader-drawer,
-  .at-reader-progress-fill {
-    animation: none !important;
-    transition: none !important;
+  :root .at-focus-item,
+  :root .at-undo-toast,
+  :root .at-reader-body,
+  :root .at-hl-popover,
+  :root .at-reader-appear-pop,
+  :root .at-reader-drawer,
+  :root .at-reader-progress-fill {
+    animation: none;
+    transition: none;
   }
 }
 
@@ -1053,7 +1066,7 @@ input.at-task-filter-inp,
 }
 
 .atelier-reader-root[data-font="mono"] .at-reader-body {
-  font-family: "SF Mono", "Cascadia Mono", "Consolas", "JetBrains Mono", ui-monospace, monospace;
+  font-family: "SF Mono", "Cascadia Mono", "Consolas", "JetBrains Mono", monospace;
   font-size: calc(var(--at-reader-size) * 0.9);
 }
 
@@ -1068,11 +1081,11 @@ input.at-task-filter-inp,
   transition: opacity 180ms ease;
 }
 
-.atelier-reader-root.focus-spotlight .at-reader-body p:hover,
-.atelier-reader-root.focus-spotlight .at-reader-body blockquote:hover,
-.atelier-reader-root.focus-spotlight .at-reader-body li:hover,
-.atelier-reader-root.focus-spotlight .at-reader-body .at-focus-active {
-  opacity: 1 !important;
+:root .atelier-reader-root.focus-spotlight .at-reader-body p:hover,
+:root .atelier-reader-root.focus-spotlight .at-reader-body blockquote:hover,
+:root .atelier-reader-root.focus-spotlight .at-reader-body li:hover,
+:root .atelier-reader-root.focus-spotlight .at-reader-body .at-focus-active {
+  opacity: 1;
 }
 
 .atelier-reader-root.focus-spotlight .at-reader-body blockquote p,
@@ -1174,9 +1187,14 @@ input.at-task-filter-inp,
 .at-book-edit-modal select,
 .at-modal-form select,
 .at-modal-form input[type="text"] {
-  height: auto !important;
   min-height: 36px;
   line-height: 1.35;
+}
+
+:root .at-book-edit-modal select,
+:root .at-modal-form select,
+:root .at-modal-form input[type="text"] {
+  height: auto;
 }
 
 label.at-action-btn {
@@ -1301,8 +1319,11 @@ label.at-action-btn:hover {
   font-size: 12.5px;
   line-height: 1.45;
   font-family: inherit;
-  user-select: text !important;
   -webkit-user-select: text;
+}
+
+:root .at-reader-chnote-ta {
+  user-select: text;
 }
 
 .at-reader-chnote-ta:focus {

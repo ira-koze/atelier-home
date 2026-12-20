@@ -3,7 +3,7 @@
    Guided Setup Banner & Upgraded Interactive Studio Tour
    (29q-ambient-aurora.css)
    - Directly inspired by RayLight volumetric top-cascading rays
-   - Unlayered CSS · Zero :has() · Zero !important · Zero modal leaks
+   - Unlayered CSS · Zero :has() · no priority flags · Zero modal leaks
    - Dark Noir & Warm Parchment (.theme-light) parity · 390x844 mobile safe
    - GPU-only transform breathing · Frozen under prefers-reduced-motion
    ========================================================================== */

@@ -368,11 +368,42 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   dialog.at-gallery-lightbox .at-action-btn,
   dialog.at-gallery-lightbox .at-mini-btn,
   .modal.atelier-modal .modal-close-button {
-    min-block-size: 44px !important;
-    min-inline-size: 44px !important;
-    height: auto !important;
-    width: auto !important;
     box-sizing: border-box;
+  }
+  :root .atelier-studio-root .at-tab-btn,
+  :root .atelier-studio-root .at-topbar .at-cfg-btn,
+  :root .atelier-studio-root .at-topbar .at-action-btn,
+  :root .atelier-studio-root .at-cal-toolbar .at-cal-nav-ico-btn,
+  :root .atelier-studio-root .at-bm-tools-btn,
+  :root .atelier-studio-root .at-bm-rand-btn,
+  :root .atelier-studio-root .at-bm-dock-btn,
+  :root .atelier-studio-root .at-bm-star-btn,
+  :root .atelier-studio-root .at-gal-star-btn,
+  :root .atelier-studio-root .at-gal-select-check,
+  :root .atelier-studio-root .at-gal-vid-play-btn,
+  :root .atelier-studio-root .at-gal-board-del,
+  :root .atelier-studio-root .at-book-edit-btn,
+  :root .atelier-studio-root .at-card-edit-btn,
+  :root .atelier-studio-root .at-pin-thumb-btn,
+  :root .atelier-studio-root .at-sel-box,
+  :root .atelier-studio-root .at-tip-dismiss,
+  :root .atelier-reader-root .at-reader-icon-btn,
+  :root .atelier-reader-root .at-reader-nav-btn,
+  :root .atelier-reader-root .at-reader-seg,
+  :root .atelier-reader-root .at-reader-swatch,
+  :root .atelier-reader-root .at-reader-toc-item,
+  :root .atelier-reader-root .at-reader-sheet-close,
+  :root .atelier-reader-root .at-reader-quiet-hud,
+  :root .at-hl-popover .at-hl-pop-btn,
+  :root dialog.at-bm-peek-dialog .at-bm-peek-close,
+  :root dialog.at-epub-lightbox .at-epub-lb-close,
+  :root dialog.at-gallery-lightbox .at-action-btn,
+  :root dialog.at-gallery-lightbox .at-mini-btn,
+  :root .modal.atelier-modal .modal-close-button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    height: auto;
+    width: auto;
   }
 
   /* Keep task check circles visually refined (20px ring) inside a 44x44 touch hit box */
@@ -380,14 +411,16 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     position: relative;
     min-block-size: 44px;
     min-inline-size: 44px;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 !important;
     box-sizing: border-box;
     margin: -12px 0 -12px -12px;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
+  }
+  :root .atelier-studio-root .at-check-btn:not(.at-proj-next-chk):not(.at-sub-chk) {
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
   }
 
   .atelier-studio-root .at-check-btn:not(.at-proj-next-chk):not(.at-sub-chk)::after {
@@ -444,8 +477,11 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
 
   .atelier-studio-root .at-topbar .at-search-wrap input.at-search-input {
     min-block-size: 44px;
-    height: 44px !important;
     box-sizing: border-box;
+  }
+
+  :root .atelier-studio-root .at-topbar .at-search-wrap input.at-search-input {
+    height: 44px;
   }
 
   .atelier-studio-root .at-topbar .at-search-wrap:not(:focus-within) .at-cmd-pill {
@@ -463,7 +499,10 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
     width: 56px;
     min-width: 56px;
-    color: transparent !important;
+  }
+  :root .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input,
+  :root .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
+    color: transparent;
   }
 
   .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder,
@@ -496,24 +535,31 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
     width: 56px;
     min-width: 56px;
-    color: transparent !important;
+  }
+  :root .at-search-wrap:not(:focus-within) input.at-search-input,
+  :root .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input {
+    color: transparent;
   }
 
-  .at-search-wrap:not(:focus-within) input.at-search-input::placeholder,
-  .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder {
-    color: transparent !important;
+  :root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder,
+  :root .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) input.at-search-input::placeholder {
+    color: transparent;
   }
 
   .at-search-wrap:not(:focus-within) .at-cmd-pill,
   .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill {
-    border-color: transparent !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 0 4px !important;
     border-radius: 999px;
     font-size: 10.5px;
     white-space: nowrap;
     line-height: 1;
+  }
+
+  :root .at-search-wrap:not(:focus-within) .at-cmd-pill,
+  :root .theme-light .atelier-studio-root .at-search-wrap:not(:focus-within) .at-cmd-pill {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 4px;
   }
 }
 
@@ -524,8 +570,7 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    row-gap: 8px;
-    column-gap: 8px;
+    gap: 8px;
     padding-bottom: 12px;
     margin-bottom: 16px;
     max-width: 100%;
@@ -628,8 +673,7 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    row-gap: 8px;
-    column-gap: 8px;
+    gap: 8px;
     max-width: 100%;
   }
 
@@ -1180,16 +1224,22 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   }
 
   .atelier-studio-root .at-bm-stage input.at-lib-search {
-    width: auto !important;
     flex: 1 1 0;
     min-inline-size: 0;
     max-width: 100%;
   }
 
+  :root .atelier-studio-root .at-bm-stage input.at-lib-search {
+    width: auto;
+  }
+
   .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-card {
-    flex-direction: column !important;
     align-items: stretch;
     gap: 8px;
+  }
+
+  :root .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-card {
+    flex-direction: column;
   }
 
   .atelier-studio-root .at-bookmarks-grid.is-list .at-bm-top,
@@ -1208,7 +1258,10 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     max-width: 100vw;
     height: 100dvh;
     max-height: 100dvh;
-    border-left: none !important;
+  }
+
+  :root dialog.at-bm-peek-dialog {
+    border-left: none;
   }
 
   dialog.at-bm-peek-dialog .at-bm-peek-head {
@@ -1614,20 +1667,26 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     align-items: flex-start;
     gap: 5px;
     max-width: 100%;
-    height: auto !important;
     min-height: 0;
-    white-space: normal !important;
     text-align: left;
+  }
+
+  :root .at-echo-ref {
+    height: auto;
+    white-space: normal;
   }
 
   .at-echo-ref .at-btn-lbl {
     flex: 1 1 auto;
     min-width: 0;
     max-width: 100%;
-    white-space: normal !important;
     overflow-wrap: anywhere;
     line-height: 1.35;
     text-align: left;
+  }
+
+  :root .at-echo-ref .at-btn-lbl {
+    white-space: normal;
   }
 
   .at-echo-ref .at-ico,
@@ -1765,8 +1824,8 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .atelier-studio-root .at-masonry-grid.cols-3,
   .atelier-studio-root .at-masonry-grid.cols-4,
   .atelier-studio-root .at-masonry-grid.cols-5 {
-    column-count: 2;
-    column-gap: 10px;
+    --at-gallery-columns: 2;
+    gap: 0 10px;
   }
 
   .atelier-studio-root .at-masonry-card {
@@ -1790,9 +1849,12 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   }
 
   .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
-    min-block-size: 24px !important;
     min-inline-size: 24px;
-    padding: 2px 5px !important;
+  }
+
+  :root .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
+    min-block-size: 24px;
+    padding: 2px 5px;
   }
 
   .atelier-studio-root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-mini-btn {
@@ -1811,8 +1873,13 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
   .at-masonry-grid.cols-3,
   .at-masonry-grid.cols-4,
   .at-masonry-grid.cols-5 {
-    column-count: 2 !important;
-    column-gap: 10px;
+    gap: 0 10px;
+  }
+  :root .at-masonry-grid,
+  :root .at-masonry-grid.cols-3,
+  :root .at-masonry-grid.cols-4,
+  :root .at-masonry-grid.cols-5 {
+    --at-gallery-columns: 2;
   }
 
   .at-masonry-card {
@@ -1833,10 +1900,10 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     gap: 4px;
   }
 
-  .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
-    min-block-size: 24px !important;
-    min-inline-size: 24px !important;
-    padding: 2px 5px !important;
+  :root .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-gal-ov-edit {
+    min-block-size: 24px;
+    min-inline-size: 24px;
+    padding: 2px 5px;
   }
 
   .at-masonry-card:not(.kind-audio) .at-masonry-overlay .at-mini-btn {
@@ -1851,20 +1918,20 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
 }
 
 @media (max-width: 340px) {
-  .atelier-studio-root .at-masonry-grid,
-  .atelier-studio-root .at-masonry-grid.cols-3,
-  .atelier-studio-root .at-masonry-grid.cols-4,
-  .atelier-studio-root .at-masonry-grid.cols-5 {
-    column-count: 1 !important;
+  :root .atelier-studio-root .at-masonry-grid,
+  :root .atelier-studio-root .at-masonry-grid.cols-3,
+  :root .atelier-studio-root .at-masonry-grid.cols-4,
+  :root .atelier-studio-root .at-masonry-grid.cols-5 {
+    --at-gallery-columns: 1;
   }
 }
 
 @container at-studio (max-width: 340px) {
-  .at-masonry-grid,
-  .at-masonry-grid.cols-3,
-  .at-masonry-grid.cols-4,
-  .at-masonry-grid.cols-5 {
-    column-count: 1 !important;
+  :root .at-masonry-grid,
+  :root .at-masonry-grid.cols-3,
+  :root .at-masonry-grid.cols-4,
+  :root .at-masonry-grid.cols-5 {
+    --at-gallery-columns: 1;
   }
 }
 
@@ -1879,10 +1946,10 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     outline-offset: 2px;
   }
 
-  .atelier-studio-root .at-tab-btn.active,
-  .atelier-reader-root .at-reader-icon-btn.active,
-  .atelier-reader-root .at-reader-seg.active {
-    border: 2px solid Highlight !important;
+  :root .atelier-studio-root .at-tab-btn.active,
+  :root .atelier-reader-root .at-reader-icon-btn.active,
+  :root .atelier-reader-root .at-reader-seg.active {
+    border: 2px solid Highlight;
   }
 
   .atelier-reader-root .at-reader-appear-pop,
@@ -1896,13 +1963,13 @@ dialog.at-epub-lightbox :is(button, [tabindex]):focus-visible {
     scroll-behavior: auto;
   }
 
-  .atelier-reader-root .at-reader-tap-flash,
-  .atelier-reader-root .at-reader-tap-flash.is-flashing,
-  .atelier-reader-root .at-reader-appear-pop,
-  .atelier-reader-root .at-reader-appear-pop.open,
-  .atelier-reader-root .at-reader-drawer,
-  .atelier-reader-root .at-reader-overlay-backdrop {
-    animation: none !important;
-    transition: none !important;
+  :root .atelier-reader-root .at-reader-tap-flash,
+  :root .atelier-reader-root .at-reader-tap-flash.is-flashing,
+  :root .atelier-reader-root .at-reader-appear-pop,
+  :root .atelier-reader-root .at-reader-appear-pop.open,
+  :root .atelier-reader-root .at-reader-drawer,
+  :root .atelier-reader-root .at-reader-overlay-backdrop {
+    animation: none;
+    transition: none;
   }
 }

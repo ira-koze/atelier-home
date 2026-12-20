@@ -14,7 +14,6 @@
 .modal.atelier-modal.at-tp-modal.is-tp-stage {
   width: 100vw;
   max-width: 100vw;
-  height: 100vh;
   height: 100dvh;
   max-height: 100dvh;
   margin: 0;
@@ -577,7 +576,7 @@
   border-radius: 5px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
-  font-family: var(--font-monospace, ui-monospace, monospace);
+  font-family: var(--font-monospace, monospace);
   font-size: 10.5px;
   color: rgba(255, 255, 255, 0.75);
 }

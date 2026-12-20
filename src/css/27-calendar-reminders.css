@@ -251,8 +251,8 @@ dialog.at-reminder-overlay[open]:not([data-closing])::backdrop {
   --at-accent: var(--at-rem-tint, #d9844e);
 }
 
-.at-rem-emblem-ico .at-ico-accent {
-  stroke: var(--at-rem-tint, #d9844e) !important;
+:root .at-rem-emblem-ico .at-ico-accent {
+  stroke: var(--at-rem-tint, #d9844e);
 }
 
 /* Status Kicker & Editorial Serif Title */

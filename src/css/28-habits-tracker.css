@@ -302,8 +302,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
-    row-gap: 10px;
-    column-gap: 8px;
+    gap: 10px 8px;
     padding: 12px 13px;
     align-items: center;
   }
@@ -988,11 +987,11 @@ input[type="text"].at-habit-form-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-habit-check,
-  .at-habit-dot,
-  .at-habits-cell,
-  .at-habits-row-acts {
-    transition: none !important;
+  :root .at-habit-check,
+  :root .at-habit-dot,
+  :root .at-habits-cell,
+  :root .at-habits-row-acts {
+    transition: none;
   }
 
   .at-habit-check.is-just-completed,

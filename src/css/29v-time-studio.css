@@ -672,7 +672,7 @@
   }
   .at-tm-studio-metric-val.at-tm-mono {
     font-size: 0.98rem;
-    font-family: var(--at-mono, ui-monospace, SFMono-Regular, monospace);
+    font-family: var(--at-mono, SFMono-Regular, monospace);
   }
 
   .at-tm-studio-metric-sub {

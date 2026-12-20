@@ -66,19 +66,22 @@
 }
 
 .atelier-modal button.mod-cta {
-  background: var(--at-accent, #d9844e) !important;
   color: #111114;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
   border: 1px solid transparent;
-  box-shadow: none !important;
   border-radius: 999px;
   padding: 6px 15px;
   height: auto;
   min-height: 32px;
   box-sizing: border-box;
   cursor: pointer;
+}
+
+:root .atelier-modal button.mod-cta {
+  background: var(--at-accent, #d9844e);
+  box-shadow: none;
 }
 
 .atelier-modal button.mod-cta:hover {
@@ -146,13 +149,16 @@
   height: auto;
   line-height: 1.35;
   box-sizing: border-box;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
   color: var(--at-ink);
   font-size: 15px;
   padding: 2px 0;
   outline: none;
+}
+
+:root .at-cmd-input {
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
 .at-cmd-input::placeholder {
@@ -161,7 +167,7 @@
 
 .at-cmd-kbd,
 .at-cmd-hint kbd {
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  font-family: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   font-size: 10.5px;
   padding: 2px 6px;
   border-radius: 5px;
@@ -362,7 +368,7 @@
   }
 
 .at-kbd-keys kbd {
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
+  font-family: "SF Mono", "Cascadia Mono", "Consolas", Menlo, monospace;
   font-size: 10.5px;
   padding: 2px 6px;
   border-radius: 5px;
@@ -2040,7 +2046,10 @@ body.at-focus-running .atelier-studio-root .at-focus-item:not(.is-focusing):hove
   padding-left: 10px;
   padding-right: 10px;
   box-shadow: inset 2px 0 0 var(--at-accent);
-  opacity: 1 !important;
+}
+
+:root .atelier-studio-root .at-focus-item.is-focusing {
+  opacity: 1;
 }
 
 .at-focus-live-chip {

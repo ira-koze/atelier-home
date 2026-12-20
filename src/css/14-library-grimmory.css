@@ -144,9 +144,7 @@
 
 .atelier-studio-root button.at-lib-ribbon-btn {
   appearance: none;
-  background: transparent !important;
   border: none;
-  box-shadow: none !important;
   padding: 1px 3px;
   height: auto;
   font-size: 11.5px;
@@ -157,6 +155,11 @@
   cursor: pointer;
   line-height: 1.2;
   transition: color 140ms ease;
+}
+
+:root .atelier-studio-root button.at-lib-ribbon-btn {
+  background: transparent;
+  box-shadow: none;
 }
 
 .atelier-studio-root button.at-lib-ribbon-btn:hover {
@@ -349,9 +352,12 @@ summary.at-shelf-group-sum .at-sec-link {
 }
 
 .at-shelf-inline-edit:hover {
-  opacity: 1 !important;
   background: rgba(244, 238, 228, 0.1);
   color: var(--at-accent);
+}
+
+:root .at-shelf-inline-edit:hover {
+  opacity: 1;
 }
 
 /* ---------- 4. BOOK CARD GRIMMORY SIGNALS & NEXT-IN-SERIES ---------- */
@@ -463,9 +469,9 @@ summary.at-shelf-group-sum .at-sec-link {
   border-color: color-mix(in srgb, var(--at-accent) 52%, transparent);
 }
 
-.atelier-studio-root .at-book-edit-btn.has-shelves {
-  color: #e9b17f !important;
-  opacity: 0.92 !important;
+:root .atelier-studio-root .at-book-edit-btn.has-shelves {
+  color: #e9b17f;
+  opacity: 0.92;
 }
 
 /* Keep List layout rows compact with zero action-button overflow */
@@ -584,10 +590,6 @@ summary.at-shelf-group-sum .at-sec-link {
 
 .at-bsp-close {
   appearance: none;
-  background: transparent !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-  color: #b4ada4 !important;
   width: 24px;
   height: 24px;
   padding: 0;
@@ -599,9 +601,16 @@ summary.at-shelf-group-sum .at-sec-link {
   cursor: pointer;
 }
 
-.at-bsp-close:hover {
-  background: rgba(244, 238, 228, 0.09) !important;
-  color: #ffffff !important;
+:root .at-bsp-close {
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: #b4ada4;
+}
+
+:root .at-bsp-close:hover {
+  background: rgba(244, 238, 228, 0.09);
+  color: #ffffff;
 }
 
 .at-bsp-list {
@@ -899,15 +908,21 @@ dialog.at-lib-dialog .at-sec-link {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: rgba(244, 238, 228, 0.06) !important;
-  border: 1px solid rgba(244, 238, 228, 0.14) !important;
-  color: #e8e2d8 !important;
   border-radius: 9px;
   box-shadow: none;
   box-sizing: border-box;
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
+}
+
+:root dialog.at-lib-dialog .at-action-btn,
+:root dialog.at-lib-dialog .at-mini-btn,
+:root dialog.at-lib-dialog label.at-mini-btn,
+:root dialog.at-lib-dialog .at-sec-link {
+  background: rgba(244, 238, 228, 0.06);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  color: #e8e2d8;
 }
 
 dialog.at-lib-dialog .at-action-btn {
@@ -927,12 +942,12 @@ dialog.at-lib-dialog label.at-mini-btn {
   font-weight: 500;
 }
 
-dialog.at-lib-dialog .at-mini-btn:hover,
-dialog.at-lib-dialog label.at-mini-btn:hover,
-dialog.at-lib-dialog .at-action-btn:hover {
-  background: rgba(244, 238, 228, 0.11) !important;
-  border-color: rgba(244, 238, 228, 0.24) !important;
-  color: #ffffff !important;
+:root dialog.at-lib-dialog .at-mini-btn:hover,
+:root dialog.at-lib-dialog label.at-mini-btn:hover,
+:root dialog.at-lib-dialog .at-action-btn:hover {
+  background: rgba(244, 238, 228, 0.11);
+  border-color: rgba(244, 238, 228, 0.24);
+  color: #ffffff;
 }
 
 dialog.at-lib-dialog .at-book-edit-cover-ctrls .at-top-actions {
@@ -942,25 +957,25 @@ dialog.at-lib-dialog .at-book-edit-cover-ctrls .at-top-actions {
 }
 
 dialog.at-lib-dialog .at-sec-link {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #c9c2b8 !important;
   height: auto;
 }
 
-dialog.at-lib-dialog .at-sec-link:hover {
-  color: #ffffff !important;
+:root dialog.at-lib-dialog .at-sec-link {
+  background: transparent;
+  border-color: transparent;
+  color: #c9c2b8;
 }
 
-dialog.at-lib-dialog .at-sec-link.at-link-danger {
-  color: #e08686 !important;
+:root dialog.at-lib-dialog .at-sec-link:hover {
+  color: #ffffff;
+}
+
+:root dialog.at-lib-dialog .at-sec-link.at-link-danger {
+  color: #e08686;
 }
 
 dialog.at-lib-dialog .at-action-btn.accent,
 dialog.at-lib-dialog button.mod-cta {
-  background: var(--at-accent, #d9844e) !important;
-  border: 1px solid var(--at-accent, #d9844e) !important;
-  color: #14110e !important;
   font-weight: 600;
   height: auto;
   min-height: 31px;
@@ -968,6 +983,13 @@ dialog.at-lib-dialog button.mod-cta {
   box-sizing: border-box;
   border-radius: 9px;
   cursor: pointer;
+}
+
+:root dialog.at-lib-dialog .at-action-btn.accent,
+:root dialog.at-lib-dialog button.mod-cta {
+  background: var(--at-accent, #d9844e);
+  border: 1px solid var(--at-accent, #d9844e);
+  color: #14110e;
 }
 
 dialog.at-lib-dialog button.mod-cta:hover {
@@ -1034,26 +1056,29 @@ dialog.at-lib-dialog .at-enrich-status.is-error {
   gap: 4px;
   padding: 2px 7px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 238, 228, 0.12) !important;
-  background: rgba(244, 238, 228, 0.035) !important;
-  box-shadow: none !important;
-  color: #9e978e !important;
   font-size: 10.5px;
   font-weight: 500;
-  height: auto !important;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.at-field-lock-btn:hover {
-  border-color: rgba(244, 238, 228, 0.25) !important;
-  color: #e8e2d8 !important;
+:root .at-field-lock-btn {
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  background: rgba(244, 238, 228, 0.035);
+  box-shadow: none;
+  color: #9e978e;
+  height: auto;
 }
 
-.at-field-lock-btn.is-locked {
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent) !important;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent) !important;
-  color: #f7c99f !important;
+:root .at-field-lock-btn:hover {
+  border-color: rgba(244, 238, 228, 0.25);
+  color: #e8e2d8;
+}
+
+:root .at-field-lock-btn.is-locked {
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 18%, transparent);
+  color: #f7c99f;
 }
 
 /* Status & Star Rating Controls (Stacked Calm Block inside 440px Drawer) */
@@ -1080,7 +1105,6 @@ dialog.at-lib-dialog .at-status-pill {
   border: 1px solid rgba(244, 238, 228, 0.14);
   background: rgba(244, 238, 228, 0.03);
   box-shadow: none;
-  color: #bfb8ae !important;
   font-size: 11.5px;
   font-weight: 500;
   height: auto;
@@ -1088,28 +1112,44 @@ dialog.at-lib-dialog .at-status-pill {
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
+:root dialog.at-lib-dialog .at-status-pill {
+  color: #bfb8ae;
+}
+
 dialog.at-lib-dialog .at-status-pill:hover {
-  color: #ffffff !important;
   border-color: rgba(244, 238, 228, 0.28);
+}
+
+:root dialog.at-lib-dialog .at-status-pill:hover {
+  color: #ffffff;
 }
 
 dialog.at-lib-dialog .at-status-pill.active {
   background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
-  color: #fad3ad !important;
   font-weight: 600;
+}
+
+:root dialog.at-lib-dialog .at-status-pill.active {
+  color: #fad3ad;
 }
 
 dialog.at-lib-dialog .at-status-pill.status-finished.active {
   background: rgba(111, 168, 132, 0.22);
   border-color: rgba(111, 168, 132, 0.56);
-  color: #b7e5c7 !important;
+}
+
+:root dialog.at-lib-dialog .at-status-pill.status-finished.active {
+  color: #b7e5c7;
 }
 
 dialog.at-lib-dialog .at-status-pill.status-dropped.active {
   background: rgba(214, 90, 90, 0.2);
   border-color: rgba(214, 90, 90, 0.52);
-  color: #f3b5b5 !important;
+}
+
+:root dialog.at-lib-dialog .at-status-pill.status-dropped.active {
+  color: #f3b5b5;
 }
 
 .at-star-rating-line {
@@ -1278,17 +1318,23 @@ dialog.at-lib-dialog .at-shelf-assign-chip {
   border: 1px solid rgba(244, 238, 228, 0.14);
   background: rgba(244, 238, 228, 0.03);
   box-shadow: none;
-  color: #c8c1b7 !important;
   font-size: 12px;
   height: auto;
   cursor: pointer;
 }
 
+:root dialog.at-lib-dialog .at-shelf-assign-chip {
+  color: #c8c1b7;
+}
+
 dialog.at-lib-dialog .at-shelf-assign-chip.active {
   background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
   border-color: color-mix(in srgb, var(--at-accent, #d9844e) 58%, transparent);
-  color: #fad3ad !important;
   font-weight: 600;
+}
+
+:root dialog.at-lib-dialog .at-shelf-assign-chip.active {
+  color: #fad3ad;
 }
 
 .at-book-quick-list-row,
@@ -1536,27 +1582,33 @@ dialog.at-lib-dialog .at-seg-btn.active {
   gap: 5px;
   padding: 5px 8px;
   border-radius: 7px;
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #bab3aa !important;
   font-size: 11.5px;
   font-weight: 500;
-  height: auto !important;
   white-space: nowrap;
   cursor: pointer;
   transition: background 130ms ease, color 130ms ease;
 }
 
-.at-lib-display-popover .at-seg-btn:hover {
-  color: #ffffff !important;
-  background: rgba(244, 238, 228, 0.06) !important;
+:root .at-lib-display-popover .at-seg-btn {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #bab3aa;
+  height: auto;
+}
+
+:root .at-lib-display-popover .at-seg-btn:hover {
+  color: #ffffff;
+  background: rgba(244, 238, 228, 0.06);
 }
 
 .at-lib-display-popover .at-seg-btn.active {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent) !important;
-  color: #fad3ad !important;
   font-weight: 600;
+}
+
+:root .at-lib-display-popover .at-seg-btn.active {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 22%, transparent);
+  color: #fad3ad;
 }
 
 .at-ldp-hidden-row {
@@ -1575,10 +1627,6 @@ dialog.at-lib-dialog .at-seg-btn.active {
   gap: 7px;
   padding: 6px 8px;
   border-radius: 8px;
-  border: 1px solid transparent !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #d8cfc4 !important;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -1586,9 +1634,16 @@ dialog.at-lib-dialog .at-seg-btn.active {
   transition: background 130ms ease, color 130ms ease;
 }
 
-.at-lib-display-hidden-btn:hover {
-  background: rgba(244, 238, 228, 0.07) !important;
-  color: #ffffff !important;
+:root .at-lib-display-hidden-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  color: #d8cfc4;
+}
+
+:root .at-lib-display-hidden-btn:hover {
+  background: rgba(244, 238, 228, 0.07);
+  color: #ffffff;
 }
 
 /* Flagship Right-Docked 460px Add Book Slide-Over Drawer */
@@ -2090,11 +2145,14 @@ dialog.at-lib-dialog button.at-link-picker-item.is-kb-active {
   }
 
 dialog.at-lib-dialog .at-sec-link.at-link-danger.is-confirming {
-  background: rgba(214, 72, 72, 0.22) !important;
-  border: 1px solid rgba(214, 72, 72, 0.56) !important;
-  color: #ffb8b8 !important;
   padding: 4px 10px;
   font-weight: 600;
+}
+
+:root dialog.at-lib-dialog .at-sec-link.at-link-danger.is-confirming {
+  background: rgba(214, 72, 72, 0.22);
+  border: 1px solid rgba(214, 72, 72, 0.56);
+  color: #ffb8b8;
 }
 
   .at-hidden-books-list {
@@ -2347,46 +2405,46 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
   border-bottom-color: rgba(34, 28, 22, 0.09);
 }
 
-.theme-light dialog.at-lib-dialog .at-action-btn,
-.theme-light dialog.at-lib-dialog .at-mini-btn,
-.theme-light dialog.at-lib-dialog label.at-mini-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.16) !important;
-  color: #292524 !important;
+:root .theme-light dialog.at-lib-dialog .at-action-btn,
+:root .theme-light dialog.at-lib-dialog .at-mini-btn,
+:root .theme-light dialog.at-lib-dialog label.at-mini-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.16);
+  color: #292524;
 }
 
-.theme-light dialog.at-lib-dialog .at-action-btn:hover,
-.theme-light dialog.at-lib-dialog .at-mini-btn:hover,
-.theme-light dialog.at-lib-dialog label.at-mini-btn:hover {
-  background: #f5f1ea !important;
-  border-color: rgba(34, 28, 22, 0.26) !important;
-  color: #1c1917 !important;
+:root .theme-light dialog.at-lib-dialog .at-action-btn:hover,
+:root .theme-light dialog.at-lib-dialog .at-mini-btn:hover,
+:root .theme-light dialog.at-lib-dialog label.at-mini-btn:hover {
+  background: #f5f1ea;
+  border-color: rgba(34, 28, 22, 0.26);
+  color: #1c1917;
 }
 
-.theme-light dialog.at-lib-dialog .at-sec-link {
-  color: #5f574f !important;
+:root .theme-light dialog.at-lib-dialog .at-sec-link {
+  color: #5f574f;
 }
 
-.theme-light dialog.at-lib-dialog .at-status-pill,
-.theme-light dialog.at-lib-dialog .at-shelf-assign-chip,
-.theme-light dialog.at-lib-dialog .at-field-lock-btn {
-  background: #ffffff !important;
-  border-color: rgba(34, 28, 22, 0.16) !important;
-  color: #463e37 !important;
+:root .theme-light dialog.at-lib-dialog .at-status-pill,
+:root .theme-light dialog.at-lib-dialog .at-shelf-assign-chip,
+:root .theme-light dialog.at-lib-dialog .at-field-lock-btn {
+  background: #ffffff;
+  border-color: rgba(34, 28, 22, 0.16);
+  color: #463e37;
 }
 
-.theme-light dialog.at-lib-dialog .at-status-pill.active,
-.theme-light dialog.at-lib-dialog .at-shelf-assign-chip.active,
-.theme-light dialog.at-lib-dialog .at-field-lock-btn.is-locked {
-  background: rgba(184, 98, 44, 0.14) !important;
-  border-color: rgba(184, 98, 44, 0.45) !important;
-  color: #8f461a !important;
+:root .theme-light dialog.at-lib-dialog .at-status-pill.active,
+:root .theme-light dialog.at-lib-dialog .at-shelf-assign-chip.active,
+:root .theme-light dialog.at-lib-dialog .at-field-lock-btn.is-locked {
+  background: rgba(184, 98, 44, 0.14);
+  border-color: rgba(184, 98, 44, 0.45);
+  color: #8f461a;
 }
 
-.theme-light dialog.at-lib-dialog .at-status-pill.status-finished.active {
-  background: rgba(66, 133, 91, 0.14) !important;
-  border-color: rgba(66, 133, 91, 0.42) !important;
-  color: #245e39 !important;
+:root .theme-light dialog.at-lib-dialog .at-status-pill.status-finished.active {
+  background: rgba(66, 133, 91, 0.14);
+  border-color: rgba(66, 133, 91, 0.42);
+  color: #245e39;
 }
 
 .theme-light dialog.at-lib-dialog .at-magic-preview-count {
@@ -2429,13 +2487,13 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
   border-color: rgba(34, 28, 22, 0.12);
 }
 
-.theme-light dialog.at-lib-dialog .at-seg-btn {
-  color: #5f574f !important;
+:root .theme-light dialog.at-lib-dialog .at-seg-btn {
+  color: #5f574f;
 }
 
-.theme-light dialog.at-lib-dialog .at-seg-btn.active {
-  background: rgba(184, 98, 44, 0.15) !important;
-  color: #8f461a !important;
+:root .theme-light dialog.at-lib-dialog .at-seg-btn.active {
+  background: rgba(184, 98, 44, 0.15);
+  color: #8f461a;
 }
 
 .theme-light dialog.at-lib-dialog .at-taskfeed-count,
@@ -2511,27 +2569,27 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
   border-color: rgba(34, 28, 22, 0.12);
 }
 
-.theme-light .at-lib-display-popover .at-seg-btn {
-  color: #5f574f !important;
+:root .theme-light .at-lib-display-popover .at-seg-btn {
+  color: #5f574f;
 }
 
-.theme-light .at-lib-display-popover .at-seg-btn:hover {
-  color: #1c1917 !important;
-  background: rgba(34, 28, 22, 0.05) !important;
+:root .theme-light .at-lib-display-popover .at-seg-btn:hover {
+  color: #1c1917;
+  background: rgba(34, 28, 22, 0.05);
 }
 
-.theme-light .at-lib-display-popover .at-seg-btn.active {
-  background: rgba(184, 98, 44, 0.15) !important;
-  color: #8f461a !important;
+:root .theme-light .at-lib-display-popover .at-seg-btn.active {
+  background: rgba(184, 98, 44, 0.15);
+  color: #8f461a;
 }
 
-.theme-light .at-lib-display-popover .at-lib-display-hidden-btn {
-  color: #463e37 !important;
+:root .theme-light .at-lib-display-popover .at-lib-display-hidden-btn {
+  color: #463e37;
 }
 
-.theme-light .at-lib-display-popover .at-lib-display-hidden-btn:hover {
-  background: rgba(34, 28, 22, 0.06) !important;
-  color: #1c1917 !important;
+:root .theme-light .at-lib-display-popover .at-lib-display-hidden-btn:hover {
+  background: rgba(34, 28, 22, 0.06);
+  color: #1c1917;
 }
 
 .theme-light dialog.at-lib-dialog.at-add-book-drawer {
@@ -2681,14 +2739,14 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
   border-top-color: rgba(34, 28, 22, 0.1);
 }
 
-.theme-light dialog.at-lib-dialog .at-sec-link.at-link-danger {
-  color: #b43232 !important;
+:root .theme-light dialog.at-lib-dialog .at-sec-link.at-link-danger {
+  color: #b43232;
 }
 
-.theme-light dialog.at-lib-dialog .at-sec-link.at-link-danger.is-confirming {
-  background: rgba(186, 56, 56, 0.14) !important;
-  border-color: rgba(186, 56, 56, 0.48) !important;
-  color: #8f1d1d !important;
+:root .theme-light dialog.at-lib-dialog .at-sec-link.at-link-danger.is-confirming {
+  background: rgba(186, 56, 56, 0.14);
+  border-color: rgba(186, 56, 56, 0.48);
+  color: #8f1d1d;
 }
 
 /* ---------- 10. SPLIT-PANE @container at-studio & MOBILE 390x844 ZERO-OVERFLOW PARITY ---------- */
@@ -2744,8 +2802,6 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
 
 @container at-studio (max-width: 780px) {
   .at-books-sidebar {
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
     align-items: stretch;
     overflow-x: visible;
     overflow-y: visible;
@@ -2753,6 +2809,10 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     padding: 10px;
     max-width: 100%;
     box-sizing: border-box;
+  }
+  :root .at-books-sidebar {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
   .at-books-sidebar .at-shelf-core-group {
     display: grid;
@@ -2772,8 +2832,10 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
-    padding: 7px 10px !important;
     box-sizing: border-box;
+  }
+  :root .at-books-sidebar .at-taskfeed-nav {
+    padding: 7px 10px;
   }
   .at-books-sidebar .at-taskfeed-nav-left {
     min-width: 0;
@@ -2788,8 +2850,6 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
 
 @media (max-width: 780px) {
   .atelier-studio-root .at-books-sidebar {
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
     align-items: stretch;
     overflow-x: visible;
     overflow-y: visible;
@@ -2797,6 +2857,10 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     padding: 10px;
     max-width: 100%;
     box-sizing: border-box;
+  }
+  :root .atelier-studio-root .at-books-sidebar {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
   .atelier-studio-root .at-books-sidebar .at-shelf-core-group {
     display: grid;
@@ -2816,8 +2880,10 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
-    padding: 7px 10px !important;
     box-sizing: border-box;
+  }
+  :root .atelier-studio-root .at-books-sidebar .at-taskfeed-nav {
+    padding: 7px 10px;
   }
   .atelier-studio-root .at-books-sidebar .at-taskfeed-nav-left {
     min-width: 0;
@@ -2952,23 +3018,23 @@ dialog.at-lib-dialog :is(button, input, select, textarea, label, summary):focus-
 
 /* ---------- 12. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
-  dialog.at-lib-dialog,
-  dialog.at-lib-dialog.at-book-detail-dialog,
-  dialog.at-lib-dialog.at-add-book-drawer,
-  .at-lib-display-popover,
-  .at-book-shelf-popover {
-    animation: none !important;
+  :root dialog.at-lib-dialog,
+  :root dialog.at-lib-dialog.at-book-detail-dialog,
+  :root dialog.at-lib-dialog.at-add-book-drawer,
+  :root .at-lib-display-popover,
+  :root .at-book-shelf-popover {
+    animation: none;
   }
 
-  .at-lib-goal-fill,
-  .at-lib-ribbon-btn,
-  .at-shelf-group-caret,
-  .at-book-adv-caret,
-  .at-shelf-inline-edit,
-  .at-field-lock-btn,
-  .at-book-color-swatch,
-  dialog.at-lib-dialog .at-star-btn,
-  dialog.at-lib-dialog .at-status-pill {
-    transition: none !important;
+  :root .at-lib-goal-fill,
+  :root .at-lib-ribbon-btn,
+  :root .at-shelf-group-caret,
+  :root .at-book-adv-caret,
+  :root .at-shelf-inline-edit,
+  :root .at-field-lock-btn,
+  :root .at-book-color-swatch,
+  :root dialog.at-lib-dialog .at-star-btn,
+  :root dialog.at-lib-dialog .at-status-pill {
+    transition: none;
   }
 }

@@ -116,8 +116,8 @@
 }
 
 
-.atelier-studio-root .at-sec-link {
-  color: var(--at-accent-ink, var(--at-accent, #d9844e)) !important;
+:root .atelier-studio-root .at-sec-link {
+  color: var(--at-accent-ink, var(--at-accent, #d9844e));
 }
 
 .theme-light .atelier-studio-root .at-ico.is-accent .at-ico-accent,

@@ -31,16 +31,16 @@
   }
 }
 
-.workspace-leaf-content[data-type="atelier-studio"] .view-content {
-  padding: 0 !important;
-  background-color: var(--at-bg, #0b0b0d) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
+:root .workspace-leaf-content[data-type="atelier-studio"] .view-content {
+  padding: 0;
+  background-color: var(--at-bg, #0b0b0d);
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
-.workspace-leaf-content[data-type="atelier-studio"] #editingToolbarModalBar,
-.workspace-leaf-content[data-type="atelier-reader"] #editingToolbarModalBar {
-  display: none !important;
+:root .workspace-leaf-content[data-type="atelier-studio"] #editingToolbarModalBar,
+:root .workspace-leaf-content[data-type="atelier-reader"] #editingToolbarModalBar {
+  display: none;
 }
 
 /* Whisper-quiet Obsidian bottom-right status bar until hovered (toggleable in Settings).
@@ -83,15 +83,15 @@ body.at-autohide-statusbar.ap-popover-visible .status-bar {
   box-sizing: border-box;
 }
 
-.atelier-studio-root h1,
-.atelier-studio-root h2,
-.atelier-studio-root h3,
-.atelier-studio-root h4,
-.atelier-reader-root h1,
-.atelier-reader-root h2,
-.atelier-reader-root h3,
-.atelier-reader-root h4 {
-  border-bottom: none !important;
+:root .atelier-studio-root h1,
+:root .atelier-studio-root h2,
+:root .atelier-studio-root h3,
+:root .atelier-studio-root h4,
+:root .atelier-reader-root h1,
+:root .atelier-reader-root h2,
+:root .atelier-reader-root h3,
+:root .atelier-reader-root h4 {
+  border-bottom: none;
 }
 
 /* ---------- TOP STUDIO NAV BAR (IN-DASHBOARD TABS) ---------- */
@@ -151,7 +151,6 @@ body.at-autohide-statusbar.ap-popover-visible .status-bar {
   appearance: none;
   border: none;
   outline: none;
-  box-shadow: none !important;
   background: transparent;
   color: var(--at-muted);
   font-family: var(--at-sans);
@@ -162,6 +161,10 @@ body.at-autohide-statusbar.ap-popover-visible .status-bar {
   white-space: nowrap;
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease;
+}
+
+:root .at-tab-btn {
+  box-shadow: none;
 }
 
 .at-tab-btn:focus-visible {
@@ -903,9 +906,7 @@ body.at-autohide-statusbar.ap-popover-visible .status-bar {
   display: inline-flex;
   align-items: center;
   height: auto;
-  background: rgba(244, 238, 228, 0.06) !important;
   border: 1px solid rgba(244, 238, 228, 0.14);
-  box-shadow: none !important;
   border-radius: 999px;
   padding: 6px 13px;
   color: #f4f0e8;
@@ -918,12 +919,22 @@ body.at-autohide-statusbar.ap-popover-visible .status-bar {
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
+:root .atelier-studio-root .at-eco-links a,
+:root .atelier-studio-root .at-eco-links button {
+  background: rgba(244, 238, 228, 0.06);
+  box-shadow: none;
+}
+
 .atelier-studio-root .at-eco-links a:hover,
 .atelier-studio-root .at-eco-links button:hover {
-  background: rgba(217, 132, 78, 0.16) !important;
   border-color: rgba(217, 132, 78, 0.48);
   color: #f6cfa9;
   opacity: 1;
+}
+
+:root .atelier-studio-root .at-eco-links a:hover,
+:root .atelier-studio-root .at-eco-links button:hover {
+  background: rgba(217, 132, 78, 0.16);
 }
 
 /* ---------- LIBRARY & PILLARS ---------- */
@@ -1418,39 +1429,44 @@ dialog[class*="at-"] .at-mini-btn {
   font-size: 11px;
   font-weight: 500;
   padding: 4px 11px;
-  height: auto !important;
   min-height: 26px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent) !important;
-  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent) !important;
-  color: #f6cfa9 !important;
-  box-shadow: none !important;
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease, transform 110ms ease, color 140ms ease;
 }
 
-.atelier-studio-root .at-mini-btn:hover,
-.atelier-modal .at-mini-btn:hover,
-dialog[class*="at-"] .at-mini-btn:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent) !important;
-  color: #fff2e6 !important;
+:root .atelier-studio-root .at-mini-btn,
+:root .atelier-modal .at-mini-btn,
+:root dialog[class*="at-"] .at-mini-btn {
+  height: auto;
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--at-accent, #d9844e) 42%, transparent);
+  color: #f6cfa9;
+  box-shadow: none;
 }
 
-.atelier-studio-root .at-mini-btn.ghost,
-.atelier-modal .at-mini-btn.ghost,
-dialog[class*="at-"] .at-mini-btn.ghost {
-  background: rgba(244, 238, 228, 0.05) !important;
-  border: 1px solid rgba(244, 238, 228, 0.14) !important;
-  color: var(--at-muted, #a69f96) !important;
+:root .atelier-studio-root .at-mini-btn:hover,
+:root .atelier-modal .at-mini-btn:hover,
+:root dialog[class*="at-"] .at-mini-btn:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 28%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 65%, transparent);
+  color: #fff2e6;
 }
 
-.atelier-studio-root .at-mini-btn.ghost:hover,
-.atelier-modal .at-mini-btn.ghost:hover,
-dialog[class*="at-"] .at-mini-btn.ghost:hover {
-  background: rgba(244, 238, 228, 0.11) !important;
-  border-color: rgba(244, 238, 228, 0.28) !important;
-  color: var(--at-ink, #f4f0e8) !important;
+:root .atelier-studio-root .at-mini-btn.ghost,
+:root .atelier-modal .at-mini-btn.ghost,
+:root dialog[class*="at-"] .at-mini-btn.ghost {
+  background: rgba(244, 238, 228, 0.05);
+  border: 1px solid rgba(244, 238, 228, 0.14);
+  color: var(--at-muted, #a69f96);
+}
+
+:root .atelier-studio-root .at-mini-btn.ghost:hover,
+:root .atelier-modal .at-mini-btn.ghost:hover,
+:root dialog[class*="at-"] .at-mini-btn.ghost:hover {
+  background: rgba(244, 238, 228, 0.11);
+  border-color: rgba(244, 238, 228, 0.28);
+  color: var(--at-ink, #f4f0e8);
 }
 
 .atelier-studio-root .at-mini-btn:active,
@@ -1465,22 +1481,27 @@ dialog[class*="at-"] .at-action-btn:active,
   transform: scale(0.96);
 }
 
-.atelier-studio-root .at-mini-btn.active,
-.atelier-modal .at-mini-btn.active,
-dialog[class*="at-"] .at-mini-btn.active {
-  border-color: #f4f0e8 !important;
+:root .atelier-studio-root .at-mini-btn.active,
+:root .atelier-modal .at-mini-btn.active,
+:root dialog[class*="at-"] .at-mini-btn.active {
+  border-color: #f4f0e8;
 }
 
 .atelier-studio-root .at-sec-link,
 .atelier-modal .at-sec-link,
 dialog[class*="at-"] .at-sec-link {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: color-mix(in srgb, var(--at-accent, #d9844e) 86%, #f7c39c) !important;
   padding: 2px 4px;
   height: auto;
   cursor: pointer;
+}
+
+:root .atelier-studio-root .at-sec-link,
+:root .atelier-modal .at-sec-link,
+:root dialog[class*="at-"] .at-sec-link {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--at-accent, #d9844e) 86%, #f7c39c);
 }
 
 .atelier-studio-root .at-sec-link:hover,
@@ -1488,16 +1509,17 @@ dialog[class*="at-"] .at-sec-link {
 dialog[class*="at-"] .at-sec-link:hover {
   background: transparent;
   box-shadow: none;
-  color: #f7c39c !important;
+}
+
+:root .atelier-studio-root .at-sec-link:hover,
+:root .atelier-modal .at-sec-link:hover,
+:root dialog[class*="at-"] .at-sec-link:hover {
+  color: #f7c39c;
 }
 
 .atelier-studio-root .at-action-btn,
 .atelier-modal .at-action-btn,
 dialog[class*="at-"] .at-action-btn {
-  background: rgba(244, 238, 228, 0.06) !important;
-  border: 1px solid var(--at-border-strong, rgba(244, 238, 228, 0.17)) !important;
-  color: #f4f0e8 !important;
-  box-shadow: none !important;
   border-radius: 999px;
   padding: 6px 13px;
   font-size: 12px;
@@ -1506,26 +1528,35 @@ dialog[class*="at-"] .at-action-btn {
   cursor: pointer;
 }
 
-.atelier-studio-root .at-action-btn:hover,
-.atelier-modal .at-action-btn:hover,
-dialog[class*="at-"] .at-action-btn:hover {
-  background: rgba(244, 238, 228, 0.13) !important;
-  color: #ffffff !important;
+:root .atelier-studio-root .at-action-btn,
+:root .atelier-modal .at-action-btn,
+:root dialog[class*="at-"] .at-action-btn {
+  background: rgba(244, 238, 228, 0.06);
+  border: 1px solid var(--at-border-strong, rgba(244, 238, 228, 0.17));
+  color: #f4f0e8;
+  box-shadow: none;
 }
 
-.atelier-studio-root .at-action-btn.accent,
-.atelier-modal .at-action-btn.accent,
-dialog[class*="at-"] .at-action-btn.accent {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 55%, transparent) !important;
-  color: #fad7b6 !important;
+:root .atelier-studio-root .at-action-btn:hover,
+:root .atelier-modal .at-action-btn:hover,
+:root dialog[class*="at-"] .at-action-btn:hover {
+  background: rgba(244, 238, 228, 0.13);
+  color: #ffffff;
 }
 
-.atelier-studio-root .at-action-btn.accent:hover,
-.atelier-modal .at-action-btn.accent:hover,
-dialog[class*="at-"] .at-action-btn.accent:hover {
-  background: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent) !important;
-  color: #fff3e8 !important;
+:root .atelier-studio-root .at-action-btn.accent,
+:root .atelier-modal .at-action-btn.accent,
+:root dialog[class*="at-"] .at-action-btn.accent {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 20%, transparent);
+  border-color: color-mix(in srgb, var(--at-accent, #d9844e) 55%, transparent);
+  color: #fad7b6;
+}
+
+:root .atelier-studio-root .at-action-btn.accent:hover,
+:root .atelier-modal .at-action-btn.accent:hover,
+:root dialog[class*="at-"] .at-action-btn.accent:hover {
+  background: color-mix(in srgb, var(--at-accent, #d9844e) 32%, transparent);
+  color: #fff3e8;
 }
 
 .atelier-reader-root[data-theme="paper"],
@@ -1536,29 +1567,37 @@ dialog[class*="at-"] .at-action-btn.accent:hover {
 .atelier-reader-root .at-reader-icon-btn,
 .atelier-reader-root .at-reader-nav-btn,
 .atelier-reader-root .at-reader-seg {
-  background: transparent !important;
-  color: var(--rd-ink) !important;
-  border: 1px solid var(--rd-border) !important;
   box-shadow: none;
 }
 
-.atelier-reader-root .at-reader-icon-btn:hover,
-.atelier-reader-root .at-reader-nav-btn:hover,
-.atelier-reader-root .at-reader-seg:hover {
-  background: var(--rd-surface) !important;
+:root .atelier-reader-root .at-reader-icon-btn,
+:root .atelier-reader-root .at-reader-nav-btn,
+:root .atelier-reader-root .at-reader-seg {
+  background: transparent;
+  color: var(--rd-ink);
+  border: 1px solid var(--rd-border);
+}
+
+:root .atelier-reader-root .at-reader-icon-btn:hover,
+:root .atelier-reader-root .at-reader-nav-btn:hover,
+:root .atelier-reader-root .at-reader-seg:hover {
+  background: var(--rd-surface);
 }
 
 .atelier-reader-root .at-reader-seg.active {
-  background: color-mix(in srgb, var(--rd-accent) 20%, transparent) !important;
-  border-color: var(--rd-accent) !important;
-  color: var(--rd-ink) !important;
   font-weight: 600;
 }
 
-.atelier-reader-root .at-reader-icon-btn.active {
-  background: rgba(217, 132, 78, 0.22) !important;
-  border-color: var(--rd-accent) !important;
-  color: var(--rd-accent) !important;
+:root .atelier-reader-root .at-reader-seg.active {
+  background: color-mix(in srgb, var(--rd-accent) 20%, transparent);
+  border-color: var(--rd-accent);
+  color: var(--rd-ink);
+}
+
+:root .atelier-reader-root .at-reader-icon-btn.active {
+  background: rgba(217, 132, 78, 0.22);
+  border-color: var(--rd-accent);
+  color: var(--rd-accent);
 }
 
 .atelier-reader-root .at-reader-swatch.sw-noir { background: #121216; color: #ebe5d9; box-shadow: none; }
@@ -1566,7 +1605,8 @@ dialog[class*="at-"] .at-action-btn.accent:hover {
 .atelier-reader-root .at-reader-swatch.sw-paper { background: #fbfaf6; color: #1e1b18; box-shadow: none; }
 .atelier-reader-root .at-reader-swatch.sw-sepia { background: #f4ecdc; color: #322619; box-shadow: none; }
 .atelier-reader-root .at-reader-swatch.sw-midnight { background: #070a10; color: #d5dceb; box-shadow: none; }
-.atelier-reader-root .at-reader-swatch.active { border-color: var(--rd-accent) !important; box-shadow: 0 0 0 1.5px var(--rd-accent); }
+.atelier-reader-root .at-reader-swatch.active { box-shadow: 0 0 0 1.5px var(--rd-accent); }
+:root .atelier-reader-root .at-reader-swatch.active { border-color: var(--rd-accent); }
 
 /* ---------- ECOSYSTEM TAB ---------- */
 .at-pre-box {
@@ -1895,14 +1935,18 @@ input.at-lib-search,
 
 .at-modal-form input[type="checkbox"],
 .at-modal-form input[type="radio"] {
-  width: 16px !important;
-  height: 16px !important;
   min-width: 16px;
   min-height: 16px;
-  padding: 0 !important;
   margin: 0;
   border-radius: 4px;
   flex-shrink: 0;
+}
+
+:root .at-modal-form input[type="checkbox"],
+:root .at-modal-form input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
 }
 
 .at-ch-avatar {

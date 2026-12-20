@@ -429,15 +429,22 @@
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-color: var(--at-border, rgba(244, 238, 228, 0.14)) !important;
   color: var(--at-ink-soft, rgba(244, 240, 232, 0.84));
   font-size: 11px;
 }
 
+
+:root .atelier-studio-root .at-hero.at-hero--minimal .at-hero-wins-pill {
+  border-color: var(--at-border, rgba(244, 238, 228, 0.14));
+}
+
 .atelier-studio-root .at-hero.at-hero--minimal .at-hero-wins-pill:hover {
   background: rgba(244, 238, 228, 0.05);
-  border-color: var(--at-accent, #d9844e) !important;
   color: var(--at-ink, #faf7f2);
+}
+
+:root .atelier-studio-root .at-hero.at-hero--minimal .at-hero-wins-pill:hover {
+  border-color: var(--at-accent, #d9844e);
 }
 
 .atelier-studio-root .at-hero.at-hero--minimal .at-hero-body {
@@ -602,8 +609,12 @@
   background: rgba(244, 238, 228, 0.04);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-color: var(--at-border, rgba(244, 238, 228, 0.14)) !important;
   color: var(--at-ink-soft, rgba(244, 240, 232, 0.88));
+}
+
+
+:root .atelier-studio-root .at-hero.at-hero--focus .at-hero-wins-pill.is-compact {
+  border-color: var(--at-border, rgba(244, 238, 228, 0.14));
 }
 
 .atelier-studio-root .at-hero.at-hero--focus .at-hero-wins-pill.is-compact .at-hero-wins-ring {
@@ -724,13 +735,19 @@
 
 .theme-light .atelier-studio-root .at-hero.at-hero--minimal.no-photo .at-hero-wins-pill {
   background: rgba(255, 255, 255, 0.6);
-  border-color: rgba(34, 28, 22, 0.14) !important;
   color: #1c1917;
+}
+
+:root .theme-light .atelier-studio-root .at-hero.at-hero--minimal.no-photo .at-hero-wins-pill {
+  border-color: rgba(34, 28, 22, 0.14);
 }
 
 .theme-light .atelier-studio-root .at-hero.at-hero--minimal.no-photo .at-hero-wins-pill:hover {
   background: #ffffff;
-  border-color: var(--at-accent, #b8622c) !important;
+}
+
+:root .theme-light .atelier-studio-root .at-hero.at-hero--minimal.no-photo .at-hero-wins-pill:hover {
+  border-color: var(--at-accent, #b8622c);
 }
 
 .theme-light .atelier-studio-root .at-hero.at-hero--minimal.no-photo .at-hero-title {
@@ -780,8 +797,11 @@
 
 .theme-light .atelier-studio-root .at-hero.at-hero--focus.no-photo .at-hero-wins-pill.is-compact {
   background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(34, 28, 22, 0.15) !important;
   color: #1c1917;
+}
+
+:root .theme-light .atelier-studio-root .at-hero.at-hero--focus.no-photo .at-hero-wins-pill.is-compact {
+  border-color: rgba(34, 28, 22, 0.15);
 }
 
 .theme-light .atelier-studio-root .at-hero.at-hero--focus.no-photo .at-hero-dock .at-btn {
@@ -1744,7 +1764,7 @@ body.theme-light .atelier-studio-root .at-hero:not(.no-photo)[data-hero-theme-ad
 
 /* ==========================================================================
    PART 7D — ADAPTIVE HERO NEXT-COVER HOVER PILL & INSPECTOR LINK (Wave 30)
-   Zero !important · Unlayered · Dark Noir + Warm Parchment .theme-light
+   no priority flags · Unlayered · Dark Noir + Warm Parchment .theme-light
    ========================================================================== */
 
 .atelier-studio-root .at-hero button.at-hero-next-cover-btn {
@@ -1975,11 +1995,11 @@ body.theme-light .atelier-studio-root .at-hero:not(.no-photo)[data-hero-theme-ad
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-studio-root .at-hero.at-hero--editorial *,
-  .atelier-studio-root .at-hero.at-hero--split *,
-  .atelier-studio-root .at-hero.at-hero--minimal *,
-  .atelier-studio-root .at-hero.at-hero--focus * {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  :root .atelier-studio-root .at-hero.at-hero--editorial *,
+  :root .atelier-studio-root .at-hero.at-hero--split *,
+  :root .atelier-studio-root .at-hero.at-hero--minimal *,
+  :root .atelier-studio-root .at-hero.at-hero--focus * {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
   }
 }

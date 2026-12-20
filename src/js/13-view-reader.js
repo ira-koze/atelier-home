@@ -595,10 +595,15 @@ class AtelierReaderView extends BaseFileView {
     return document.body?.getAttribute?.("data-ap-reader-spotlight") === "1";
   }
 
+  supportsSpread() {
+    const css = this.contentEl?.ownerDocument?.defaultView?.CSS;
+    return css?.supports?.("column-count", "2") && css.supports("column-fill", "auto");
+  }
+
   applyThemeClasses(root) {
     const s = this.plugin.settings;
     const paneW = root.clientWidth || 0;
-    const effectiveLayout = s.readerLayout === "spread" && (paneW === 0 || paneW > 860) ? "spread" : "scroll";
+    const effectiveLayout = s.readerLayout === "spread" && this.supportsSpread() && (paneW === 0 || paneW > 860) ? "spread" : "scroll";
     root.dataset.theme = s.readerTheme || "noir";
     root.dataset.font = s.readerFont || "serif";
     root.dataset.width = s.readerWidth || "classic";
@@ -3963,7 +3968,7 @@ class AtelierReaderView extends BaseFileView {
   isSpreadMode() {
     const paneW = this.contentEl?.clientWidth || 0;
     return (
-      this.plugin.settings.readerLayout === "spread" &&
+      this.plugin.settings.readerLayout === "spread" && this.supportsSpread() &&
       (paneW > 0 ? paneW > 860 : window.innerWidth > 860) &&
       Boolean(this.stageEl)
     );
