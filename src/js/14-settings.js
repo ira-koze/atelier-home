@@ -5960,7 +5960,7 @@ class AtelierSettingTab extends PluginSettingTab {
     }
 
     // Updates, What's New & Safe OTA Check Card
-    const curVer = String(this.plugin?.manifest?.version || "1.0.1");
+    const curVer = String(this.plugin?.manifest?.version || "1.0.2");
     const verBadge = document.createElement("span");
     verBadge.className = "at-set-count-chip";
     verBadge.textContent = `v${curVer} · Community`;

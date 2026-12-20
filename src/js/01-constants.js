@@ -474,7 +474,7 @@ const DEFAULT_SETTINGS = {
 const ATELIER_PRIVACY_BLOG_URL = "https://shop.irakozehornet.com/blog/how-atelier-works-and-privacy";
 
 const ATELIER_CHANGELOG = Object.freeze([{
-  version:"1.0.1", title:"Community edition", date:"2026-12-20",
+  version:"1.0.2", title:"Community edition", date:"2026-12-20",
   items:["Open the dashboard from the command palette.", "Plan tasks, capture jots and read EPUBs without a Hub account."]
 }]);
 

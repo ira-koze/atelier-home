@@ -1,3 +1,4 @@
+import {transformSync} from 'esbuild';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
@@ -8,10 +9,18 @@ function bundle(ext) {
     /^[0-9][a-z0-9-]+[.](js|css)$/i.test(name) && name.endsWith('.' + ext)
   ).map(name => fs.readFileSync(root + '/' + name, 'utf8').replace(/\r\n/g, '\n').trimEnd()).join('\n') + '\n';
 }
-const js = 'const ATELIER_PUBLIC_RELEASE = true;\n' + bundle('js');
+const source = 'const ATELIER_PUBLIC_RELEASE = true;\n' + bundle('js');
+const js = transformSync(source, {
+  loader: 'js', target: 'es2020', minify: true, sourcemap: false,
+  legalComments: 'inline',
+  banner: '/*! Atelier Home (c) 2026 ira-koze. Voice preview: hexgrad/Kokoro-82M, Apache-2.0. */'
+}).code;
 new vm.Script(js);
+const css = transformSync(bundle('css'), {
+  loader: 'css', minifyWhitespace: true, legalComments: 'inline'
+}).code;
 fs.mkdirSync('dist', {recursive:true});
 fs.writeFileSync('dist/main.js', js);
 fs.writeFileSync('main.js', js);
-fs.writeFileSync('dist/styles.css', bundle('css'));
+fs.writeFileSync('dist/styles.css', css);
 fs.writeFileSync('dist/manifest.json', fs.readFileSync('manifest.json','utf8').replace(/\r\n/g, '\n'));
