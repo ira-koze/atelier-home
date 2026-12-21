@@ -1,8 +1,8 @@
 {
   "name": "atelier-home",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test community.test.cjs"

@@ -474,6 +474,9 @@ const DEFAULT_SETTINGS = {
 const ATELIER_PRIVACY_BLOG_URL = "https://shop.irakozehornet.com/blog/how-atelier-works-and-privacy";
 
 const ATELIER_CHANGELOG = Object.freeze([{
+  version:"1.0.4", title:"MITNC-1.0 license", date:"2026-12-20",
+  items:["Atelier Home is released under the MIT + NO CLAUDE License (MITNC-1.0).", "Earlier releases keep their original terms."]
+}, {
   version:"1.0.3", title:"Layout and theme compatibility", date:"2026-12-20",
   items:["Improved compact controls in Tasks and Jots.", "Reader and gallery layouts adapt to column support."]
 }, {

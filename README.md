@@ -1,12 +1,14 @@
 # Atelier Home
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 A desktop dashboard for Obsidian. Plan your day, capture a jot, organize bookmarks or open an EPUB without leaving your vault. The standalone community edition works without an Atelier Hub installation, account or activation key.
 
-## Try version 1.0.3
+## Try version 1.0.4
 
 Start in a new vault or back up your existing one. This is an initial community build. It has been exercised in a simulated Obsidian environment, with native desktop testing still pending.
 
-1. Download **main.js**, **manifest.json** and **styles.css** from [GitHub Releases](https://github.com/ira-koze/atelier-home-releases/releases/tag/1.0.3). The automatic source archives do not contain the built plugin.
+1. Download **main.js**, **manifest.json** and **styles.css** from [GitHub Releases](https://github.com/ira-koze/atelier-home-releases/releases/tag/1.0.4). The automatic source archives do not contain the built plugin.
 2. Place the three files directly in `.obsidian/plugins/atelier-home/` inside your test vault. Use your custom configuration folder if you changed it.
 3. Reload Obsidian. In **Settings → Community plugins**, enable community plugins and switch on **Atelier Home**.
 4. Open the command palette and run **Open Atelier Studio Dashboard**. Choose **Capture** to add your first item. Automatic startup is off by default. Enable the Bookmarks space in settings to display it.
@@ -23,7 +25,7 @@ Optional speech, camera and gesture tools may request device permissions, use sy
 
 ## License and support
 
-Atelier Home 1.0.3 is a closed-source release. Copyright 2026 ira-koze. You may install and use this version for free. The terms of earlier releases remain unchanged. The bundled voice preview is attributed to [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Atelier Home 1.0.4 is released under the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/LICENSE), SPDX identifier `LicenseRef-MITNC-1.0`. Copyright (c) 2026 ira-koze. You may copy, modify, distribute, sublicense and sell the work under its terms. Earlier releases retain their original terms. The bundled voice preview is attributed to [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 To report a problem, include your Obsidian and plugin versions and steps to reproduce it in a new vault. Leave out personal notes, settings files and credentials.
 

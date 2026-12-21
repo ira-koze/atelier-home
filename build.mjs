@@ -13,11 +13,12 @@ const source = 'const ATELIER_PUBLIC_RELEASE = true;\n' + bundle('js');
 const js = transformSync(source, {
   loader: 'js', target: 'es2020', minify: true, sourcemap: false,
   legalComments: 'inline',
-  banner: '/*! Atelier Home (c) 2026 ira-koze. Voice preview: hexgrad/Kokoro-82M, Apache-2.0. */'
+  banner: '/*! Atelier Home 1.0.4 (c) 2026 ira-koze. SPDX-License-Identifier: LicenseRef-MITNC-1.0. License: https://github.com/the-shop/mitnc/blob/main/LICENSE. Voice preview: hexgrad/Kokoro-82M, Apache-2.0. */'
 }).code;
 new vm.Script(js);
 const css = transformSync(bundle('css'), {
-  loader: 'css', minifyWhitespace: true, legalComments: 'inline'
+  loader: 'css', minifyWhitespace: true, legalComments: 'inline',
+  banner: '/*! Atelier Home 1.0.4 (c) 2026 ira-koze. SPDX-License-Identifier: LicenseRef-MITNC-1.0. License: https://github.com/the-shop/mitnc/blob/main/LICENSE. */'
 }).code;
 fs.mkdirSync('dist', {recursive:true});
 fs.writeFileSync('dist/main.js', js);

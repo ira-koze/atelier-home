@@ -70,3 +70,12 @@ test('compiled styles avoid priority flags, global resets and unsupported font a
   assert.match(css, /@supports\s*\(column-count:\s*2\)\s*and\s*\(column-fill:\s*auto\)/);
   assert.match(css, /@supports\s+not\s*\(column-count:\s*2\)/);
 });
+
+test('release declares the MITNC-1.0 license', () => {
+  const fs = require('node:fs');
+  const manifest = JSON.parse(fs.readFileSync('manifest.json','utf8'));
+  const pkg = JSON.parse(fs.readFileSync('package.json','utf8'));
+  assert.match(fs.readFileSync('LICENSE','utf8'), /SPDX-License-Identifier: LicenseRef-MITNC-1\.0/);
+  assert.equal(pkg.license, 'SEE LICENSE IN LICENSE');
+  assert.doesNotMatch(manifest.description, /closed source/i);
+});
