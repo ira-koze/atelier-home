@@ -2,22 +2,21 @@
 
 [![Watch the Atelier Home video tour for Obsidian](media/atelier-home.webp)](https://ira-koze.github.io/atelier-home/)
 
-[▶ Watch the full tour (0:52)](https://ira-koze.github.io/atelier-home/)
+**[Install Atelier Home →](https://ira-koze.github.io/atelier-home/install/)** · [▶ Watch the full tour (0:52)](https://ira-koze.github.io/atelier-home/)
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 A desktop dashboard for Obsidian. Plan your day, capture a jot, organize bookmarks or open an EPUB without leaving your vault. The standalone community edition works without an Atelier Hub installation, account or activation key.
 
-## Try version 1.0.4
+## Install version 1.0.4
 
-Start in a new vault or back up your existing one. This is an initial community build. It has been exercised in a simulated Obsidian environment, with native desktop testing still pending.
+Use Obsidian 1.8.0 or later on desktop. Try a new vault or back up your vault first. This community build has passed simulated checks. Testing in the desktop app is still pending.
 
-1. Download **main.js**, **manifest.json** and **styles.css** from [GitHub Releases](https://github.com/ira-koze/atelier-home-releases/releases/tag/1.0.4). The automatic source archives do not contain the built plugin.
-2. Place the three files directly in `.obsidian/plugins/atelier-home/` inside your test vault. Use your custom configuration folder if you changed it.
-3. Reload Obsidian. In **Settings → Community plugins**, enable community plugins and switch on **Atelier Home**.
-4. Open the command palette and run **Open Atelier Studio Dashboard**. Choose **Capture** to add your first item. Automatic startup is off by default. Enable the Bookmarks space in settings to display it.
+1. Close Obsidian. [Choose the offline Windows installer or the desktop ZIP](https://ira-koze.github.io/atelier-home/install/). The unsigned Windows installer is for fresh installs with the default configuration folder.
+2. Reopen your vault. In **Settings → Community plugins**, turn on community plugins and enable **Atelier Home**.
+3. Run **Open Atelier Studio Dashboard** from the command palette. Choose **Capture** to add your first item. Automatic startup is off by default. Enable the Bookmarks space in settings to display it.
 
-Use only one edition per vault. Other editions may use the same plugin ID. To update manually, close Obsidian and replace only those three files. Preserve your settings file.
+Use one edition per vault. To update the same edition, close Obsidian and copy only `main.js`, `manifest.json` and `styles.css` from the ZIP into the existing plugin folder. Keep your settings and other files.
 
 ## Files and privacy
 
