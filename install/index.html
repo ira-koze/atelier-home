@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Atelier Home for Obsidian</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 3rem;max-width:72rem;background:radial-gradient(ellipse at 18% 0%,#2a201a,transparent 55%),#100f0e;color:#d8cdc2;font:1rem/1.55 system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.3rem 0;border-bottom:1px solid #493e36}
+a,small{color:#edb689;text-underline-offset:.25em}
+a:hover{color:white}
+h1,h2,strong{color:#fff3e6}
+h1{font:normal clamp(2.5rem,6vw,4.5rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.6rem 0}
+h2{font-size:1.4rem;margin:0 0 .6rem}
+small{display:block;letter-spacing:.1em;font-weight:600;text-transform:uppercase;margin-top:2.6rem}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin:1.7rem 0 2rem}
+article{padding:clamp(1rem,3vw,1.7rem);border:1px solid #493e36;border-radius:1rem;background:#1c1916}
+article:first-child{border-color:#946b4d;background:linear-gradient(140deg,#34251c,#1c1916)}
+p{margin:.65rem 0}
+.button{display:block;text-align:center;font-weight:650;text-decoration:none;border:1px solid #edb689;border-radius:.6rem;padding:.8rem;margin:1.2rem 0}
+article:first-child .button,.button:hover{background:#edb689;color:#201611}
+article:first-child .button:hover{background:#ffcca5}
+code{overflow-wrap:anywhere;color:#ffdabf}
+ol{padding-left:1.4rem}li{margin:.4rem 0}
+footer{margin-top:2rem;border-top:1px solid #493e36;border-bottom:none;font-size:.92rem}
+</style>
+<header><strong>Atelier Home</strong><a href="../">Watch the tour ↗</a></header>
+<main>
+<small>Version 1.0.4 · Obsidian desktop 1.8.0+</small>
+<h1>Install Atelier Home</h1>
+<p>Start with a new vault or back up your existing one. <strong>Close Obsidian before installing.</strong></p>
+<section aria-label="Download options">
+<article>
+<h2>Windows installer</h2>
+<p>Fresh installs · Works offline</p>
+<a class="button" href="https://github.com/ira-koze/atelier-home-releases-1/releases/download/1.0.4/Atelier-Home-1.0.4-Windows.exe">Download for Windows (.exe)</a>
+<p>Open the installer, choose your vault or browse to its folder, then select <strong>Install</strong>.</p>
+<p>Requires the default <code>.obsidian</code> folder. Existing installs are left in place.</p>
+<p>This installer is unsigned. Windows may show a warning. If unsure, use the ZIP.</p>
+</article>
+<article>
+<h2>Manual install</h2>
+<p>Windows · macOS · Linux</p>
+<a class="button" href="https://github.com/ira-koze/atelier-home-releases-1/releases/download/1.0.4/Atelier-Home-1.0.4.zip">Download ZIP (1.6 MB)</a>
+<p>Extract the ZIP. Copy the <code>atelier-home</code> folder containing <code>main.js</code> into your vault’s <code>.obsidian/plugins/</code> folder.</p>
+<p>Show hidden files if needed. If you changed your configuration folder, use its <code>plugins</code> folder instead.</p>
+</article>
+</section>
+<h2>Enable Atelier Home</h2>
+<ol>
+<li>Reopen your vault and go to <strong>Settings → Community plugins</strong>.</li>
+<li>Turn on community plugins if needed, then enable <strong>Atelier Home</strong>.</li>
+<li>In the command palette, run <strong>Open Atelier Studio Dashboard</strong>.</li>
+</ol>
+<p><strong>Updating?</strong> Keep one edition per vault. With Obsidian closed, replace only <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> from the same edition’s ZIP. Keep your settings and other files.</p>
+<p>This community build has passed simulated checks. Testing in the desktop app is still pending.</p>
+</main>
+<footer><a href="https://github.com/ira-koze/atelier-home#files-and-privacy">Files and privacy</a><a href="https://github.com/ira-koze/atelier-home-releases-1/releases/tag/1.0.4">GitHub release ↗</a></footer>
+</html>
