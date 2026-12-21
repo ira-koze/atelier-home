@@ -1,5 +1,9 @@
 # Atelier Home
 
+[![Watch the Atelier Home video tour for Obsidian](media/atelier-home.webp)](https://ira-koze.github.io/atelier-home/)
+
+[▶ Watch the full tour (0:52)](https://ira-koze.github.io/atelier-home/)
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 A desktop dashboard for Obsidian. Plan your day, capture a jot, organize bookmarks or open an EPUB without leaving your vault. The standalone community edition works without an Atelier Hub installation, account or activation key.
